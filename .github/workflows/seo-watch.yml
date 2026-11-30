@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
   id-token: write
-  issues: write
+  actions: read
 
 jobs:
   watch:
@@ -46,6 +46,7 @@ jobs:
           GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           SITEMAP_RESET: ${{ inputs.reset_sitemap && '1' || '' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/seo-watch.mjs
 
       - name: Upload the report
@@ -57,18 +58,12 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-      # GitHub emails the repository owner when a new issue is opened, so a
-      # broken site still reaches a human even if the browser blocks ntfy.
-      - name: Open an issue when the check fails
+      # Real alerting is the ntfy message. This one fires if the step itself
+      # failed, even when the script could not send its own message.
+      - name: Alert when the check fails
         if: failure()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const date = new Date().toISOString().slice(0, 10)
-            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `SEO watch failed — ${date}`,
-              body: `The daily SEO watch failed.\n\nRun: ${run}\n\nThe report is attached to the run as the \`seo-report\` artifact.`,
-            })
+        env:
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'jessica-ops-5d2a8c71' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -fsS -H "Title: Jessica SEO watch failed" -H "Priority: high" -H "Tags: rotating_light" -d "The daily SEO watch failed. $RUN_URL" "https://ntfy.sh/$NTFY_TOPIC" || true

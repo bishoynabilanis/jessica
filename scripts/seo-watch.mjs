@@ -64,10 +64,43 @@ function canonicalOf(html) {
 
 /* ------------------------------- health ------------------------------- */
 
+const lastmods = new Map()
+
+/* Time of the last successful run of this workflow, or null when it cannot be read. */
+async function lastSuccessTime() {
+  const repo = process.env.GITHUB_REPOSITORY
+  const token = process.env.GITHUB_TOKEN
+  if (!repo || !token) return null
+  try {
+    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/seo-watch.yml/runs?status=success&per_page=1`, {
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(15000),
+    })
+    if (!res.ok) return null
+    const data = await res.json()
+    const at = data.workflow_runs?.[0]?.created_at
+    return at ? new Date(at) : null
+  } catch {
+    return null
+  }
+}
+
+/* Only URLs whose sitemap lastmod is on or after the day of the last successful run. */
+export function changedSince(urls, mods, since) {
+  if (!since) return urls
+  const day = since.toISOString().slice(0, 10)
+  return urls.filter((url) => (mods.get(url) || '').slice(0, 10) >= day && mods.has(url))
+}
+
 async function checkSitemap() {
   try {
     const res = await get(SITEMAP_URL)
     const urls = [...res.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
+    for (const block of res.text.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim()
+      const mod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim()
+      if (loc && mod) lastmods.set(loc, mod)
+    }
     record('Sitemap', res.status === 200 && res.type.includes('xml') && urls.length > 0, `${res.status} · ${urls.length} URLs · ${res.type || 'no type'}`)
     return urls
   } catch (error) {
@@ -93,6 +126,10 @@ async function checkUrls(urls) {
 }
 
 async function pingIndexNow(urls) {
+  if (!urls.length) {
+    record('IndexNow ping', true, 'skipped · no changed URLs since the last successful run')
+    return
+  }
   try {
     const res = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
@@ -105,7 +142,7 @@ async function pingIndexNow(urls) {
       }),
       signal: AbortSignal.timeout(20000),
     })
-    record('IndexNow ping', res.status === 200 || res.status === 202, `HTTP ${res.status}`)
+    record('IndexNow ping', res.status === 200 || res.status === 202, `HTTP ${res.status} · ${urls.length} changed URLs`)
   } catch (error) {
     record('IndexNow ping', false, error.message)
   }
@@ -335,7 +372,7 @@ async function notify(text) {
 
 const urls = await checkSitemap()
 const badUrls = await checkUrls(urls.length ? urls : KEY_PAGES)
-await pingIndexNow(urls.length ? urls : KEY_PAGES)
+await pingIndexNow(urls.length ? changedSince(urls, lastmods, await lastSuccessTime()) : KEY_PAGES)
 
 let report = null
 try {
