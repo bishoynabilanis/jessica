@@ -4,8 +4,21 @@ import { lazy } from 'react'
  * Route-level code splitting: each screen is a separate chunk, loaded on
  * demand. Keeps the first paint small on slow 3G connections.
  */
+/**
+ * GitHub Pages sometimes answers a chunk request with a transient 503. Retry
+ * the import a couple of times before giving up, so the screen still opens.
+ */
+export function retryImport<T>(loader: () => Promise<T>, tries = 3, delayMs = 800): Promise<T> {
+  return loader().catch((error: unknown) => {
+    if (tries <= 1) throw error
+    return new Promise<T>((resolve, reject) => {
+      setTimeout(() => retryImport(loader, tries - 1, delayMs).then(resolve, reject), delayMs)
+    })
+  })
+}
+
 function page<T extends Record<string, unknown>>(loader: () => Promise<T>, name: keyof T) {
-  return lazy(() => loader().then((module) => ({ default: module[name] as React.ComponentType })))
+  return lazy(() => retryImport(loader).then((module) => ({ default: module[name] as React.ComponentType })))
 }
 
 export const LazyKidsApp = page(() => import('@/kids/KidsApp'), 'KidsApp')
