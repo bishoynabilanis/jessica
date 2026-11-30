@@ -10,11 +10,12 @@ import { RiddleModal } from '@/components/RiddleModal'
 // These two modals pull in markdown/katex and the QR encoder, which are only
 // needed once the learner actually opens them — keep them out of the first load.
 const VisionSolverModal = lazy(() =>
-  import('@/components/tools/VisionSolver').then((m) => ({ default: m.VisionSolverModal })),
+  retryImport(() => import('@/components/tools/VisionSolver')).then((m) => ({ default: m.VisionSolverModal })),
 )
-const ShareAppModal = lazy(() => import('@/components/ShareApp').then((m) => ({ default: m.ShareAppModal })))
+const ShareAppModal = lazy(() => retryImport(() => import('@/components/ShareApp')).then((m) => ({ default: m.ShareAppModal })))
 import { tr, UI_LANGUAGES } from '@/i18n'
 import { isKidsWorld } from '@/lib/stage'
+import { retryImport } from '@/pages/lazy'
 
 export function TopBar({ onMenu }: { onMenu: () => void }) {
   const navigate = useNavigate()
