@@ -14,6 +14,21 @@ import { I18nProvider, loadLanguage } from './i18n'
 import type { UiLanguage } from './types'
 import { ErrorBoundary } from './components/ErrorBoundary'
 
+// A lazy chunk can fail to load after the retries (transient 503, flaky
+// network). Reload once; the timestamp cap stops a reload loop.
+window.addEventListener('vite:preloadError', (event) => {
+  try {
+    const key = 'jessica-chunk-reload-at'
+    const last = Number(sessionStorage.getItem(key) || 0)
+    if (Date.now() - last < 60_000) return
+    sessionStorage.setItem(key, String(Date.now()))
+    event.preventDefault()
+    window.location.reload()
+  } catch {
+    // storage blocked: let the error boundary handle it
+  }
+})
+
 function savedLanguage(): UiLanguage | undefined {
   try {
     const raw = localStorage.getItem('jessica-profile-v1')
