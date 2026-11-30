@@ -65,4 +65,5 @@ jobs:
         env:
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'jessica-ops-5d2a8c71' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: curl -fsS -H "Title: Jessica SEO watch failed" -H "Priority: high" -H "Tags: rotating_light" -d "The daily SEO watch failed. $RUN_URL" "https://ntfy.sh/$NTFY_TOPIC" || true
+        run: |
+          curl -fsS -H "Title: Jessica SEO watch failed" -H "Priority: high" -H "Tags: rotating_light" -d "The daily SEO watch failed. $RUN_URL" "https://ntfy.sh/$NTFY_TOPIC" || true
