@@ -61,8 +61,12 @@ self.addEventListener('fetch', (event) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            const copy = res.clone()
-            caches.open(RUNTIME).then((c) => c.put(req, copy))
+            // Never cache an error response (e.g. a transient 503): it would be
+            // served forever and break the app until the next deploy.
+            if (res.ok) {
+              const copy = res.clone()
+              caches.open(RUNTIME).then((c) => c.put(req, copy))
+            }
             return res
           }),
       ),
@@ -84,8 +88,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone()
-          caches.open(SHELL).then((c) => c.put('./index.html', copy))
+          if (res.ok) {
+            const copy = res.clone()
+            caches.open(SHELL).then((c) => c.put('./index.html', copy))
+          }
           return res
         })
         .catch(() => caches.match('./index.html', { ignoreVary: true })),
@@ -98,6 +104,8 @@ self.addEventListener('fetch', (event) => {
     caches.match(req, { ignoreVary: true }).then((hit) => {
       const network = fetch(req)
         .then((res) => {
+          // Only good responses replace the cache; on a 503 keep the cached copy.
+          if (!res.ok) return hit || res
           const copy = res.clone()
           caches.open(RUNTIME).then((c) => c.put(req, copy))
           return res
