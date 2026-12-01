@@ -26,6 +26,7 @@ function validateVideo(v) {
   if (!SAFE_ID.test(v.id)) throw new Error(`generate-watch: unsafe id ${JSON.stringify(v.id)}`)
   if (!SAFE_ID.test(v.youtubeId)) throw new Error(`generate-watch: unsafe youtubeId for ${v.id}`)
   if (!ISO_TZ.test(v.uploadDate)) throw new Error(`generate-watch: uploadDate must be ISO 8601 with timezone for ${v.id}`)
+  if (Number.isNaN(Date.parse(v.uploadDate))) throw new Error(`generate-watch: uploadDate is not a real date for ${v.id}`)
 }
 
 const GRADE_AR = {
