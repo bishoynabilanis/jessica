@@ -34,7 +34,8 @@ test('a Primary 1 child opens the grammar notebook, sees the lessons and can ope
   await page.goto('/#/kids/library')
   await page.getByTestId('grammar-entry').click()
   await expect(page.getByRole('heading', { name: 'Grammar notebook' })).toBeVisible()
-  await expect(page.locator('[data-testid^="grammar-p1-t1-"]')).toHaveCount(6)
+  await expect(page.locator('[data-testid^="grammar-p1-t1-"]')).toHaveCount(12)
+  await expect(page.locator('[data-testid^="grammar-p2-t1-"]')).toHaveCount(12)
 
   await page.getByTestId('grammar-p1-t1-u1-l1').getByRole('button').click()
   const video = page.getByTestId('grammar-p1-t1-u1-l1').locator('video')
