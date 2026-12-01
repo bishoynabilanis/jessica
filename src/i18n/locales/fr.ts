@@ -1,6 +1,11 @@
 /** French UI dictionary. Machine-translated, with reviewed core terms. */
 export const french: Record<string, string> = {
   /* --------------------------- Question bank --------------------------- */
+  "Grammar notebook": "Cahier de grammaire",
+  "A short video and a notebook page for every English lesson.": "Une courte vidéo et une page de cahier pour chaque leçon d'anglais.",
+  "Notebook page (PDF)": "Page du cahier (PDF)",
+  "Primary {n} · Unit {u} · Lesson {l}": "Primaire {n} · Unité {u} · Leçon {l}",
+  "More lessons are coming soon.": "D'autres leçons arrivent bientôt.",
   "25 minutes, counted into your plan": "25 minutes comptées dans ton plan",
   "Answer some quiz questions and your skills will appear here automatically.": "Réponds à quelques questions et tes compétences apparaîtront ici automatiquement.",
   "Ask your teacher to send the full link or scan the QR code again.": "Demande à ton professeur le lien complet ou scanne à nouveau le QR.",

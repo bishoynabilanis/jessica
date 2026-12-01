@@ -1,6 +1,11 @@
 /** Indonesian UI dictionary. Machine-translated, with reviewed core terms. */
 export const indonesian: Record<string, string> = {
   /* --------------------------- Question bank --------------------------- */
+  "Grammar notebook": "Buku tata bahasa",
+  "A short video and a notebook page for every English lesson.": "Video singkat dan halaman buku untuk setiap pelajaran bahasa Inggris.",
+  "Notebook page (PDF)": "Halaman buku (PDF)",
+  "Primary {n} · Unit {u} · Lesson {l}": "Kelas {n} SD · Unit {u} · Pelajaran {l}",
+  "More lessons are coming soon.": "Pelajaran lainnya segera hadir.",
   "25 minutes, counted into your plan": "25 menit dihitung ke rencanamu",
   "Answer some quiz questions and your skills will appear here automatically.": "Jawab beberapa soal dan keterampilanmu muncul di sini otomatis.",
   "Ask your teacher to send the full link or scan the QR code again.": "Minta tautan lengkap ke gurumu atau pindai QR lagi.",
