@@ -55,7 +55,7 @@ header {
   background: linear-gradient(140deg, var(--mint), var(--sky)); color: #04121a; font-size: 20px;
 }
 .brand i { color: var(--mint); font-style: normal; }
-.nav-links { display: flex; flex-wrap: wrap; gap: 6px; row-gap: 6px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 14px; row-gap: 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .nav-links a:hover { color: var(--text); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
