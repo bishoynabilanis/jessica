@@ -60,6 +60,10 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "p3-t1-u4-l2", grade: 3, unit: 4, lesson: 2, titleEn: "Linking Words", titleAr: "كلمات بتوصّل الحكاية", source: "English Primary 3, Term 1, Unit 4: Let's Tell Stories! (linking words in stories)" },
   { id: "p3-t1-u4-l3", grade: 3, unit: 4, lesson: 3, titleEn: "Tricky Past Verbs", titleAr: "أفعال الماضي الشاذة", source: "English Primary 3, Term 1, Unit 4: Let's Tell Stories! (irregular past simple verbs)" },
   { id: "p3-t1-u4-l4", grade: 3, unit: 4, lesson: 4, titleEn: "Feelings in the Past", titleAr: "الإحساس في الماضي", source: "English Primary 3, Term 1, Unit 4: Let's Tell Stories! (feelings in the past, story verbs)" },
+  { id: "p3-t1-u6-l1", grade: 3, unit: 6, lesson: 1, titleEn: "Goals and Dreams", titleAr: "الأهداف والأحلام", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (goals and dreams, Samer's Goal story)" },
+  { id: "p3-t1-u6-l2", grade: 3, unit: 6, lesson: 2, titleEn: "Happening Now", titleAr: "بيحصل دلوقتي", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (present continuous tense, Mona's bike)" },
+  { id: "p3-t1-u6-l3", grade: 3, unit: 6, lesson: 3, titleEn: "Tamer's Success", titleAr: "نجاح تامر", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (Tamer's success story, story order words)" },
+  { id: "p3-t1-u6-l4", grade: 3, unit: 6, lesson: 4, titleEn: "Capitals and Punctuation", titleAr: "الحروف الكبيرة وعلامات الترقيم", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (capital letters and punctuation)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
