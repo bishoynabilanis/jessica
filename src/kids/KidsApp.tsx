@@ -2,6 +2,7 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { KidsShell } from '@/kids/KidsShell'
 import { KidsHome } from '@/pages/KidsHome'
 import { KidsLibrary } from '@/kids/KidsLibrary'
+import { KidsGrammar } from '@/kids/KidsGrammar'
 import { KidsPlay } from '@/kids/KidsPlay'
 import { KidsCards } from '@/kids/KidsCards'
 import { KidsMe } from '@/kids/KidsMe'
@@ -28,6 +29,7 @@ export function KidsApp() {
           <Route index element={<KidsHome />} />
           <Route path="library" element={<KidsLibrary />} />
           <Route path="reader/:bookId" element={<Reader />} />
+          <Route path="grammar" element={<KidsGrammar />} />
           <Route path="play" element={<KidsPlay />} />
           <Route path="practice" element={<KidsPractice />} />
           <Route path="stars" element={<KidsStars />} />

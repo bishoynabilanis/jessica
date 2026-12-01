@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Download, Info, Sparkles, Trash2, Upload } from 'lucide-react'
 import type { OfficialBook } from '@/data/officialBooks'
 import { officialFor } from '@/data/officialBooks'
@@ -70,6 +71,16 @@ export function KidsLibrary() {
           e.target.value = ''
         }}
       />
+
+      <Link to="/kids/grammar" data-testid="grammar-entry">
+        <Card className="flex items-center gap-3 border-sun/30 bg-sun/10 p-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-sun/25 text-2xl">📓</span>
+          <span>
+            <span className="block font-display text-base font-extrabold text-main">{tr('Grammar notebook')}</span>
+            <span className="block text-[11px] text-muted">{tr('A short video and a notebook page for every English lesson.')}</span>
+          </span>
+        </Card>
+      </Link>
 
       {books.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2">

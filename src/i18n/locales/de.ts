@@ -1,6 +1,11 @@
 /** German UI dictionary. Machine-translated, with reviewed core terms. */
 export const german: Record<string, string> = {
   /* --------------------------- Question bank --------------------------- */
+  "Grammar notebook": "Grammatikheft",
+  "A short video and a notebook page for every English lesson.": "Ein kurzes Video und eine Heftseite für jede Englischlektion.",
+  "Notebook page (PDF)": "Heftseite (PDF)",
+  "Primary {n} · Unit {u} · Lesson {l}": "Primarstufe {n} · Einheit {u} · Lektion {l}",
+  "More lessons are coming soon.": "Weitere Lektionen kommen bald.",
   "25 minutes, counted into your plan": "25 Minuten, die in deinem Plan zählen",
   "Answer some quiz questions and your skills will appear here automatically.": "Beantworte ein paar Fragen und deine Fähigkeiten erscheinen hier automatisch.",
   "Ask your teacher to send the full link or scan the QR code again.": "Bitte deinen Lehrer um den vollständigen Link oder scanne den QR erneut.",

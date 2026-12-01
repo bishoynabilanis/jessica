@@ -1,6 +1,11 @@
 /** Spanish UI dictionary. Machine-translated, with reviewed core terms. */
 export const spanish: Record<string, string> = {
   /* --------------------------- Question bank --------------------------- */
+  "Grammar notebook": "Cuaderno de gramática",
+  "A short video and a notebook page for every English lesson.": "Un vídeo corto y una página de cuaderno para cada lección de inglés.",
+  "Notebook page (PDF)": "Página del cuaderno (PDF)",
+  "Primary {n} · Unit {u} · Lesson {l}": "Primaria {n} · Unidad {u} · Lección {l}",
+  "More lessons are coming soon.": "Pronto habrá más lecciones.",
   "25 minutes, counted into your plan": "25 minutos contados en tu plan",
   "Answer some quiz questions and your skills will appear here automatically.": "Responde algunas preguntas y tus destrezas aparecerán aquí automáticamente.",
   "Ask your teacher to send the full link or scan the QR code again.": "Pide a tu profesor el enlace completo o escanea el QR otra vez.",
