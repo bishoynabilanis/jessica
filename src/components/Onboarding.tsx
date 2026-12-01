@@ -82,6 +82,17 @@ export function Onboarding() {
                 </div>
               ))}
             </div>
+
+            <p className="pt-1 text-center text-[10px] text-muted">
+              <a
+                href="https://www.youtube.com/@JessicaGrammarEG"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-aurora-300 underline-offset-2 hover:underline"
+              >
+                {settings.language === 'ar' ? 'قناة جيسيكا على يوتيوب' : tr('Jessica on YouTube')}
+              </a>
+            </p>
           </div>
 
           <div className="flex flex-col p-5 sm:p-7">
