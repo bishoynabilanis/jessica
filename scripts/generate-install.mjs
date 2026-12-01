@@ -218,6 +218,7 @@ ${FIXES.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
   <p>جاهز تجرّب؟ أول حاجة اعملها: اختبار ٦٠ ثانية على مستوى صف ابنك.</p>
   <a class="btn" href="../quiz/">⏱️ ابدأ اختبار ٦٠ ثانية</a>
   <a class="btn ghost" href="../../">📲 افتح التطبيق كامل</a>
+  <button class="btn ghost" type="button" onclick="navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(function(){}) : window.open('https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href), '_blank')">🔗 شارك الصفحة</button>
 </div>
 
 <div class="faq">
