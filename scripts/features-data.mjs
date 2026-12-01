@@ -12,6 +12,7 @@ export const FEATURES = [
     slug: 'virtual-labs',
     emoji: '🧪',
     color: '#21e6c9',
+    share: true,
     appPath: '#/labs',
     related: ['kids', 'flashcards', 'school-exam'],
     ar: {
@@ -91,6 +92,7 @@ export const FEATURES = [
     slug: 'school-exam',
     emoji: '📄',
     color: '#21e6c9',
+    share: true,
     appPath: '#/school-exam',
     related: ['grade-paper', 'mistakes-review', 'monthly-report'],
     ar: {
@@ -166,6 +168,7 @@ export const FEATURES = [
     slug: 'grade-paper',
     emoji: '✅',
     color: '#6b8cff',
+    share: true,
     appPath: '#/grade',
     related: ['school-exam', 'monthly-report', 'mistakes-review'],
     ar: {
@@ -241,6 +244,7 @@ export const FEATURES = [
     slug: 'monthly-report',
     emoji: '🗓️',
     color: '#f5b544',
+    share: true,
     appPath: '#/report-month',
     related: ['grade-paper', 'mistakes-review', 'class-mode'],
     ar: {
@@ -316,6 +320,7 @@ export const FEATURES = [
     slug: 'mistakes-review',
     emoji: '🎯',
     color: '#ff7a7a',
+    share: true,
     appPath: '#/mistakes',
     related: ['school-exam', 'monthly-report', 'grade-paper'],
     ar: {
@@ -391,6 +396,7 @@ export const FEATURES = [
     slug: 'egyptian-voice',
     emoji: '🗣️',
     color: '#a78bfa',
+    share: true,
     appPath: '#/settings',
     related: ['offline', 'kids', 'school-exam'],
     ar: {
@@ -466,6 +472,7 @@ export const FEATURES = [
     slug: 'offline',
     emoji: '📴',
     color: '#34d399',
+    share: true,
     appPath: '#/install',
     related: ['egyptian-voice', 'kids', 'mistakes-review'],
     ar: {
@@ -541,6 +548,7 @@ export const FEATURES = [
     slug: 'class-mode',
     emoji: '🏫',
     color: '#38bdf8',
+    share: true,
     appPath: '#/teacher',
     related: ['grade-paper', 'monthly-report', 'offline'],
     ar: {
@@ -616,6 +624,7 @@ export const FEATURES = [
     slug: 'kids',
     emoji: '🧸',
     color: '#f472b6',
+    share: true,
     appPath: '#/kids',
     related: ['offline', 'egyptian-voice', 'monthly-report'],
     ar: {
@@ -692,6 +701,7 @@ export const FEATURES = [
     slug: 'camera-solver',
     emoji: '📷',
     color: '#fb923c',
+    share: true,
     appPath: '#/solve',
     related: ['school-exam', 'flashcards', 'offline'],
     ar: {
@@ -767,6 +777,7 @@ export const FEATURES = [
     slug: 'flashcards',
     emoji: '🃏',
     color: '#22d3ee',
+    share: true,
     appPath: '#/study',
     related: ['mistakes-review', 'offline', 'monthly-report'],
     ar: {
@@ -842,6 +853,7 @@ export const FEATURES = [
     slug: 'profiles',
     emoji: '👧',
     color: '#c084fc',
+    share: true,
     appPath: '#/profiles',
     related: ['monthly-report', 'kids', 'offline'],
     ar: {
@@ -917,6 +929,7 @@ export const FEATURES = [
     slug: 'certificates',
     emoji: '🏅',
     color: '#facc15',
+    share: true,
     appPath: '#/certificate',
     related: ['monthly-report', 'kids', 'class-mode'],
     ar: {

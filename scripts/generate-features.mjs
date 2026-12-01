@@ -294,6 +294,7 @@ function indexPage(lang) {
   </section>
   <div class="feature-grid">${cards}</div>
   <p class="lead">${esc(outro)}</p>
+  ${shareRow(h1, canonical, rtl)}
   <div class="cta-box">
     <h2>${rtl ? 'ابدأ من كتابك' : 'Start from your book'}</h2>
     <p>${rtl ? 'نزّل كتاب الوزارة مرة واحدة، واستورده، وجرّب أي ميزة.' : 'Download one ministry book, import it, and try any feature.'}</p>

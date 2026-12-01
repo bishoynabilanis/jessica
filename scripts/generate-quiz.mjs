@@ -310,6 +310,7 @@ function indexPage() {
   <p>جيسيكا فيها كتب الوزارة الرسمية لكل الصفوف، ومدرس ذكي يشرح أي صفحة، وبطاقات مراجعة — كل ده مجانًا وبدون حساب.</p>
   <a class="btn" href="${up}../">افتح Jessica ←</a>
   <a class="btn ghost" href="${up}grades/">كتب الوزارة</a>
+  <p><button class="btn ghost" type="button" onclick="navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(function(){}) : window.open('https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href), '_blank')">🔗 شارك الصفحة</button></p>
   <div class="quiz-related">
     <a href="${up}install/">📲 تثبيت التطبيق</a>
     <a href="${up}guides/">📘 أدلة المذاكرة</a>

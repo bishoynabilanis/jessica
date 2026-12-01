@@ -1,0 +1,45 @@
+// Every public welcome page a parent can land on must carry a share control
+// (navigator.share / shareApp / a wa.me share link). Rule 132: this check has
+// its own deliberate failure - run with SHARE_CHECK_BREAK=<relative file> to
+// strip share controls from one page in memory and watch the check fail.
+import fs from 'node:fs'
+import path from 'node:path'
+
+const ROOTS = [
+  'public/welcome/index.html',
+  'public/welcome/en/index.html',
+  'public/welcome/install/index.html',
+  'public/welcome/en/install/index.html',
+  'public/welcome/bank/index.html',
+  'public/welcome/en/bank/index.html',
+  'public/welcome/focus/index.html',
+  'public/welcome/en/focus/index.html',
+  'public/welcome/quiz/index.html',
+  'public/welcome/en/quiz/index.html',
+  'public/welcome/features/index.html',
+  'public/welcome/en/features/index.html',
+]
+for (const dir of ['public/welcome/features', 'public/welcome/en/features']) {
+  for (const entry of fs.readdirSync(dir)) {
+    const file = path.join(dir, entry, 'index.html')
+    if (fs.existsSync(file)) ROOTS.push(file)
+  }
+}
+
+const NEEDLE = /wa\.me\/\?text=|navigator\.share|shareApp\s*\(/
+const breakFile = process.env.SHARE_CHECK_BREAK
+let failed = 0
+for (const file of ROOTS) {
+  let html = fs.readFileSync(file, 'utf8')
+  if (breakFile && file === breakFile) {
+    html = html.replace(/wa\.me\/\?text=/g, 'about:blank').replace(/navigator\.share/g, 'false').replace(/shareApp\s*\(/g, 'noop(')
+  }
+  const ok = NEEDLE.test(html)
+  if (!ok) failed++
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${file}`)
+}
+if (failed) {
+  console.error(`${failed} page(s) missing a share control`)
+  process.exit(1)
+}
+console.log(`share check: ${ROOTS.length} pages OK`)
