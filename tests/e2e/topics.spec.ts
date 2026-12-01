@@ -58,7 +58,7 @@ test('every topic page loads with valid structured data', async ({ page }) => {
 
 test('topic pages are linked from the landing page and topic hub', async ({ page }) => {
   await page.goto('/welcome/')
-  const navLink = page.locator('header a[href="./topics/"]')
+  const navLink = page.locator('#topics a[href="./topics/"]')
   await expect(navLink).toBeVisible()
   await navLink.click()
   await expect(page).toHaveURL(/\/welcome\/topics\/$/)
