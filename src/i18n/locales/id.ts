@@ -5,6 +5,8 @@ export const indonesian: Record<string, string> = {
   "A short video and a notebook page for every English lesson.": "Video singkat dan halaman buku untuk setiap pelajaran bahasa Inggris.",
   "Notebook page (PDF)": "Halaman buku (PDF)",
   "Primary {n} · Unit {u} · Lesson {l}": "Kelas {n} SD · Unit {u} · Pelajaran {l}",
+  "Preparatory {n} · Unit {u} · Lesson {l}": "Kelas {n} SMP · Unit {u} · Pelajaran {l}",
+
   "More lessons are coming soon.": "Pelajaran lainnya segera hadir.",
   "25 minutes, counted into your plan": "25 menit dihitung ke rencanamu",
   "Answer some quiz questions and your skills will appear here automatically.": "Jawab beberapa soal dan keterampilanmu muncul di sini otomatis.",

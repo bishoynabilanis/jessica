@@ -37,6 +37,7 @@ test('a Primary 1 child opens the grammar notebook, sees the lessons and can ope
   await expect(page.locator('[data-testid^="grammar-p1-t1-"]')).toHaveCount(12)
   await expect(page.locator('[data-testid^="grammar-p2-t1-"]')).toHaveCount(12)
   await expect(page.locator('[data-testid^="grammar-p3-t1-"]')).toHaveCount(25)
+  await expect(page.locator('[data-testid^="grammar-pr1-t1-"]')).toHaveCount(4)
 
   await page.getByTestId('grammar-p1-t1-u1-l1').getByRole('button').click()
   const video = page.getByTestId('grammar-p1-t1-u1-l1').locator('video')

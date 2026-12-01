@@ -32,7 +32,7 @@ export function KidsGrammar() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[10px] font-bold text-muted">
-                    {tr('Primary {n} · Unit {u} · Lesson {l}', { n: lesson.grade, u: lesson.unit, l: lesson.lesson })}
+                    {tr(lesson.grade >= 7 ? 'Preparatory {n} · Unit {u} · Lesson {l}' : 'Primary {n} · Unit {u} · Lesson {l}', { n: lesson.grade, u: lesson.unit, l: lesson.lesson })}
                   </span>
                   <span className="block font-display text-base font-extrabold text-main" dir="ltr">{lesson.titleEn}</span>
                   <span className="block text-xs text-muted">{lesson.titleAr}</span>

@@ -2901,6 +2901,8 @@ export const arabic: Record<string, string> = {
   "A short video and a notebook page for every English lesson.": "فيديو قصير وصفحة كراسة لكل درس إنجليزي.",
   "Notebook page (PDF)": "صفحة الكراسة (PDF)",
   "Primary {n} · Unit {u} · Lesson {l}": "الصف {n} الابتدائي · وحدة {u} · درس {l}",
+  "Preparatory {n} · Unit {u} · Lesson {l}": "الصف {n} الإعدادي · وحدة {u} · درس {l}",
+
   "More lessons are coming soon.": "دروس تانية جاية قريب.",
   "No books yet": "مفيش كتب لسه",
   "Ask a grown-up to add your school book from the Library.": "اطلب من حد كبير يضيف كتاب مدرستك من المكتبة.",
