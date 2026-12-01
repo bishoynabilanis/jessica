@@ -1,0 +1,192 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import { VIDEOS } from './watch-videos-data.mjs'
+
+/**
+ * Builds the static /watch/<id>/ pages (one per published YouTube lesson
+ * video), the /watch/ index, and the video:video entries in
+ * public/sitemap.xml. Runs in `npm run content` before
+ * generate-html-sitemap.mjs so the human sitemap picks the pages up.
+ *
+ * Pages come from scripts/watch-template.html with {{PLACEHOLDER}} filling.
+ * Everything the template needs is derived from one entry in
+ * scripts/watch-videos-data.mjs; the duration is read from the lesson mp4 in
+ * public/grammar (mvhd box) with the entry's durationSec as fallback.
+ */
+
+const BASE = 'https://bishoynabilanis.github.io/jessica'
+const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
+const SITEMAP = 'public/sitemap.xml'
+
+const GRADE_AR = {
+  1: 'الأول الابتدائي',
+  2: 'الثاني الابتدائي',
+  3: 'الثالث الابتدائي',
+  4: 'الرابع الابتدائي',
+  5: 'الخامس الابتدائي',
+  6: 'السادس الابتدائي',
+  7: 'الأول الإعدادي',
+  8: 'الثاني الإعدادي',
+  9: 'الثالث الإعدادي',
+}
+
+const escXml = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/** Duration in seconds from the mp4's mvhd box, or null if unreadable. */
+function mp4DurationSec(file) {
+  try {
+    const buf = fs.readFileSync(file)
+    const at = buf.indexOf('mvhd')
+    if (at < 0) return null
+    const version = buf.readUInt8(at + 4)
+    if (version === 1) {
+      const timescale = buf.readUInt32BE(at + 24)
+      const duration = Number(buf.readBigUInt64BE(at + 28))
+      return timescale ? Math.round(duration / timescale) : null
+    }
+    const timescale = buf.readUInt32BE(at + 16)
+    const duration = buf.readUInt32BE(at + 20)
+    return timescale ? Math.round(duration / timescale) : null
+  } catch {
+    return null
+  }
+}
+
+function isoDuration(sec) {
+  const h = Math.floor(sec / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  const s = sec % 60
+  return `PT${h ? `${h}H` : ''}${m}M${s}S`
+}
+
+function shortSummary(full, max = 155) {
+  const flat = String(full).replace(/\s+/g, ' ').trim()
+  if (flat.length <= max) return flat
+  const cut = flat.slice(0, max)
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
+
+function renderTemplate(map) {
+  return TEMPLATE.replace(/\{\{[^}]*\}\}/g, (token) => {
+    const key = token.slice(2, -2)
+    if (key in map) return map[key]
+    if (key.startsWith('SUMMARY_AR_SHORT')) return map.SUMMARY_SHORT
+    if (key.startsWith('ISO8601_DURATION')) return map.ISO_DURATION
+    throw new Error(`generate-watch: no value for ${token}`)
+  })
+}
+
+function renderPage(video, index) {
+  const sec = mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) ?? video.durationSec
+  if (!sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
+  const prev = VIDEOS[index - 1]
+  const next = VIDEOS[index + 1]
+  return renderTemplate({
+    ID: video.id,
+    YOUTUBE_ID: video.youtubeId,
+    GRADE_AR: GRADE_AR[video.grade] ?? String(video.grade),
+    UNIT: String(video.unit),
+    LESSON: String(video.lesson),
+    TITLE_AR: video.titleAr,
+    SUMMARY_AR_FULL: video.summaryAr,
+    SUMMARY_SHORT: shortSummary(video.summaryAr),
+    UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
+    ISO_DURATION: isoDuration(sec),
+    PREV_ID: prev ? prev.id : '',
+    NEXT_ID: next ? next.id : '',
+  })
+}
+
+function renderIndex() {
+  const groups = new Map()
+  for (const v of VIDEOS) {
+    const label = GRADE_AR[v.grade] ?? String(v.grade)
+    if (!groups.has(label)) groups.set(label, [])
+    groups.get(label).push(v)
+  }
+  const sections = [...groups.entries()]
+    .map(
+      ([label, items]) => `  <section>
+    <h2>${label}</h2>
+    <ul>
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الدرس ${v.lesson} · ${v.titleAr}</a></li>`).join('\n')}
+    </ul>
+  </section>`,
+    )
+    .join('\n')
+  const body = VIDEOS.length
+    ? sections
+    : '  <p>دروس الفيديو بتتضاف هنا أول بأول - تابعونا.</p>'
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>كل دروس الفيديو - Jessica</title>
+<meta name="description" content="كل دروس شرح قواعد الإنجليزي بالفيديو حسب منهج وزارة التربية والتعليم المصرية - Jessica" />
+<link rel="canonical" href="${BASE}/watch/" />
+</head>
+<body>
+<main>
+  <h1>كل دروس الفيديو</h1>
+${body}
+  <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaGrammarEG">قناة جيسيكا على يوتيوب</a></p>
+</main>
+</body>
+</html>
+`
+}
+
+function sitemapEntries() {
+  const today = new Date().toISOString().slice(0, 10)
+  const blocks = [
+    `<url>
+  <loc>${BASE}/watch/</loc>
+  <lastmod>${today}</lastmod>
+</url>`,
+  ]
+  for (const v of VIDEOS) {
+    const sec = mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) ?? v.durationSec
+    const date = v.uploadDate.slice(0, 10)
+    blocks.push(`<url>
+  <loc>${BASE}/watch/${v.id}/</loc>
+  <lastmod>${date}</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/${escXml(v.youtubeId)}/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح قواعد إنجليزي | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | الوحدة ${v.unit} | ${escXml(v.titleAr)}</video:title>
+    <video:description>${escXml(v.summaryAr)}</video:description>
+    <video:player_loc>https://www.youtube.com/embed/${escXml(v.youtubeId)}</video:player_loc>
+    <video:duration>${sec}</video:duration>
+    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>`)
+  }
+  return blocks
+}
+
+function updateSitemap() {
+  let xml = fs.readFileSync(SITEMAP, 'utf8')
+  // Drop previously generated watch entries (idempotent regeneration).
+  xml = xml.replace(/[ \t]*<url>\s*<loc>https:\/\/bishoynabilanis\.github\.io\/jessica\/watch\/[\s\S]*?<\/url>\n?/g, '')
+  if (VIDEOS.length && !xml.includes('xmlns:video=')) {
+    xml = xml.replace(
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"',
+    )
+  }
+  const entries = sitemapEntries().map((b) => `  ${b}\n`).join('')
+  xml = xml.replace('</urlset>', `${entries}</urlset>`)
+  fs.writeFileSync(SITEMAP, xml)
+}
+
+fs.mkdirSync('public/watch', { recursive: true })
+for (const [index, video] of VIDEOS.entries()) {
+  const dir = path.join('public/watch', video.id)
+  fs.mkdirSync(dir, { recursive: true })
+  fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video, index))
+}
+fs.writeFileSync('public/watch/index.html', renderIndex())
+updateSitemap()
+console.log(`generate-watch: ${VIDEOS.length} video page(s) + index, sitemap updated`)
