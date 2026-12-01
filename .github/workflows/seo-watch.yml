@@ -2,8 +2,9 @@ name: SEO watch
 
 on:
   schedule:
-    # Every day at 05:30 UTC (07:30 in Cairo in winter).
+    # Every day at 05:30 UTC (07:30 in Cairo in winter). Second slot at 06:00 UTC as a backup: GitHub sometimes skips a scheduled run.
     - cron: '30 5 * * *'
+    - cron: '0 6 * * *'
   workflow_dispatch:
     inputs:
       reset_sitemap:
