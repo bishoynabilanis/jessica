@@ -356,6 +356,7 @@ function markdown(report) {
 
 async function notify(text) {
   if (!NTFY_TOPIC) return
+  if (!problems.length && !badUrls && !process.env.NOTIFY_ON_SUCCESS) return
   try {
     await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
       method: 'POST',
