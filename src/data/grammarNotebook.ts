@@ -72,6 +72,10 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr1-t1-u1-l2", grade: 7, unit: 1, lesson: 2, titleEn: "Present Simple", titleAr: "المضارع البسيط", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (present simple, he/she/it + s and -es)" },
   { id: "pr1-t1-u1-l3", grade: 7, unit: 1, lesson: 3, titleEn: "Adverbs of Frequency", titleAr: "ظروف التكرار", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (adverbs of frequency, Tarek's blog)" },
   { id: "pr1-t1-u1-l4", grade: 7, unit: 1, lesson: 4, titleEn: "Nouns, Verbs, Adjectives", titleAr: "الاسم والفعل والصفة", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (nouns, verbs, adjectives)" },
+  { id: "pr1-t1-u2-l1", grade: 7, unit: 2, lesson: 1, titleEn: "How Do You Learn?", titleAr: "إزاي بتتعلم؟", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (learning styles: visual, auditory, kinesthetic)" },
+  { id: "pr1-t1-u2-l2", grade: 7, unit: 2, lesson: 2, titleEn: "Can and Can't", titleAr: "أقدر ومقدرش", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (can / can't for ability)" },
+  { id: "pr1-t1-u2-l3", grade: 7, unit: 2, lesson: 3, titleEn: "Learning Right Now", titleAr: "بنتعلم دلوقتي", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (present continuous)" },
+  { id: "pr1-t1-u2-l4", grade: 7, unit: 2, lesson: 4, titleEn: "Study Tips", titleAr: "نصايح المذاكرة", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (study techniques, review, regularly, improve)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
