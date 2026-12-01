@@ -85,7 +85,7 @@ export function Onboarding() {
 
             <p className="pt-1 text-center text-[10px] text-muted">
               <a
-                href="https://www.youtube.com/@JessicaGrammarEG"
+                href="https://www.youtube.com/@JessicaEduEG"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold text-aurora-300 underline-offset-2 hover:underline"

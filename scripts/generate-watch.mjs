@@ -18,6 +18,16 @@ const BASE = 'https://bishoynabilanis.github.io/jessica'
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
 const SITEMAP = 'public/sitemap.xml'
 
+// id and youtubeId go unescaped into URLs, uploadDate raw into JSON-LD/XML:
+// they must be provably safe before a page builds.
+const SAFE_ID = /^[A-Za-z0-9_-]+$/
+const ISO_TZ = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/
+function validateVideo(v) {
+  if (!SAFE_ID.test(v.id)) throw new Error(`generate-watch: unsafe id ${JSON.stringify(v.id)}`)
+  if (!SAFE_ID.test(v.youtubeId)) throw new Error(`generate-watch: unsafe youtubeId for ${v.id}`)
+  if (!ISO_TZ.test(v.uploadDate)) throw new Error(`generate-watch: uploadDate must be ISO 8601 with timezone for ${v.id}`)
+}
+
 const GRADE_AR = {
   1: 'الأول الابتدائي',
   2: 'الثاني الابتدائي',
@@ -150,7 +160,7 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 <main>
   <h1>كل دروس الفيديو</h1>
 ${body}
-  <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaGrammarEG">قناة جيسيكا على يوتيوب</a></p>
+  <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
 </main>
 </body>
 </html>
@@ -201,6 +211,7 @@ function updateSitemap() {
 }
 
 fs.mkdirSync('public/watch', { recursive: true })
+for (const video of VIDEOS) validateVideo(video)
 for (const [index, video] of VIDEOS.entries()) {
   const dir = path.join('public/watch', video.id)
   fs.mkdirSync(dir, { recursive: true })
