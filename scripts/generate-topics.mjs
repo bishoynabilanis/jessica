@@ -943,6 +943,8 @@ function head({ topic, ld }) {
   .faq p { margin-bottom: 0; }
   .rel-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
   .rel-grid a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 6px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
   .rel-grid a:hover { color: var(--text); border-color: rgba(46,230,197,.35); }
   .back { display: inline-block; margin-top: 26px; color: var(--mint); font-size: 13px; font-weight: 700; }
 </style>
@@ -958,6 +960,14 @@ ${JSON.stringify(ld)}
 <h1>${topic.h1}</h1>
 <p class="meta">⏱️ ${ar(topic.minutes)} دقايق قراءة · آخر تحديث نوفمبر ٢٠٢٦</p>
 <p class="lead">${topic.intro}</p>`
+}
+
+function shareRow(title, url) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>شارك الصفحة:</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
 }
 
 function page(topic) {
@@ -1014,6 +1024,7 @@ ${body}
   <a href="../../grades/">📚 كتب الوزارة</a>
   <a href="../../install/">📲 تثبيت التطبيق</a>
 </div>
+${shareRow(topic.title, url)}
 <a class="back" href="../">← كل مواضيع المذاكرة</a>
 </article></div></main>
 <footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../../sitemap/">خريطة الموقع</a> · <a href="../">المواضيع</a> · <a href="../../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
@@ -1067,6 +1078,8 @@ const hub = `<!doctype html>
   .topic-card span { color: var(--muted); font-size: 13px; line-height: 1.9; }
   .topic-card small { color: var(--mint); font-size: 12px; font-weight: 700; margin-top: auto; }
   .more { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 50px; }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 40px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
   .more a { border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .more a:hover { color: var(--text); border-color: rgba(46,230,197,.35); }
 </style>
@@ -1105,6 +1118,7 @@ ${TOPICS.map((topic) => `  <a class="topic-card" href="./${topic.slug}/">
   <a href="../guides/">📘 أدلة المذاكرة</a>
   <a href="../install/">📲 تثبيت التطبيق</a>
 </div>
+${shareRow('مواضيع المذاكرة — Jessica', `${BASE}/welcome/topics/`)}
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
 </body>

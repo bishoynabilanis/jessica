@@ -349,6 +349,8 @@ const STYLE = `
   .article ul li::marker { color: var(--mint); }
   .lead { border-inline-start: 3px solid var(--mint); padding-inline-start: 14px; }
   .cta-box { margin-top: 28px; border: 1px solid rgba(46,230,197,.3); background: rgba(46,230,197,.07); border-radius: 18px; padding: 18px; text-align: center; }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 6px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
   .cta-box p { color: var(--text); font-weight: 700; margin-bottom: 10px; }
   .faq { margin-top: 30px; }
   .faq details { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: rgba(255,255,255,.03); margin-bottom: 8px; }
@@ -365,6 +367,14 @@ const STYLE = `
   .topic-card b { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
   .topic-card span { color: var(--muted); font-size: 13px; line-height: 1.8; }
 `
+
+function shareRowEn(title, url) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>Share this page:</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
+}
 
 function page({ title, description, h1, body, canonical, arPath, jsonld, depth = 2 }) {
   const A = depth === 3 ? '../../../../' : '../../../'
@@ -457,6 +467,8 @@ ${topic.faq.map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(it
   <a href="{{E}}">🌍 English page</a>
 </div>
 
+${shareRowEn(`${topic.title} | Jessica`, canonical)}
+
 <a class="back" href="{{E}}topics/">← Back to the guides</a>`
 
   const jsonld = `<script type="application/ld+json">
@@ -541,6 +553,8 @@ ${TOPICS.map(
   <a href="{{E}}bank/">🧩 Question bank</a>
   <a href="{{E}}focus/">⏱️ Focus timer</a>
 </div>
+${shareRowEn(`${HUB.title} | Jessica`, hubCanonical)}
+
 <a class="back" href="{{E}}">← Back to the English page</a>`
 
 const hubJsonLd = `<script type="application/ld+json">

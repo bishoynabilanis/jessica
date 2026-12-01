@@ -18,7 +18,19 @@ const ROOTS = [
   'public/welcome/en/quiz/index.html',
   'public/welcome/features/index.html',
   'public/welcome/en/features/index.html',
+  'public/welcome/topics/index.html',
+  'public/welcome/en/topics/index.html',
+  'public/welcome/guides/index.html',
+  'public/welcome/grades/index.html',
+  'public/welcome/sitemap/index.html',
+  'public/welcome/en/sitemap/index.html',
 ]
+for (const dir of ['public/welcome/topics', 'public/welcome/en/topics', 'public/welcome/guides', 'public/welcome/en/guides', 'public/welcome/quiz']) {
+  for (const entry of fs.readdirSync(dir)) {
+    const file = path.join(dir, entry, 'index.html')
+    if (fs.existsSync(file)) ROOTS.push(file)
+  }
+}
 for (const dir of ['public/welcome/features', 'public/welcome/en/features']) {
   for (const entry of fs.readdirSync(dir)) {
     const file = path.join(dir, entry, 'index.html')
