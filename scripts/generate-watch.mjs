@@ -33,6 +33,15 @@ const GRADE_AR = {
 const escXml = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// Free-text fields (titleAr, summaryAr) must never land raw in markup or
+// JSON-LD: a double quote or & would break the attribute / the JSON.
+const escText = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escAttr = (value) => escText(value).replace(/"/g, '&quot;')
+// JSON string literal (with quotes) safe to embed in an inline <script>:
+// JSON.stringify escapes quotes/backslashes, \u003c stops a </script> breakout.
+const escJson = (value) => JSON.stringify(String(value)).replace(/</g, '\\u003c')
+
 /** Duration in seconds from the mp4's mvhd box, or null if unreadable. */
 function mp4DurationSec(file) {
   try {
@@ -71,8 +80,6 @@ function renderTemplate(map) {
   return TEMPLATE.replace(/\{\{[^}]*\}\}/g, (token) => {
     const key = token.slice(2, -2)
     if (key in map) return map[key]
-    if (key.startsWith('SUMMARY_AR_SHORT')) return map.SUMMARY_SHORT
-    if (key.startsWith('ISO8601_DURATION')) return map.ISO_DURATION
     throw new Error(`generate-watch: no value for ${token}`)
   })
 }
@@ -82,19 +89,31 @@ function renderPage(video, index) {
   if (!sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
   const prev = VIDEOS[index - 1]
   const next = VIDEOS[index + 1]
+  const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
+  const title = String(video.titleAr)
+  const summary = String(video.summaryAr)
+  // Prev/next links only where a neighbour exists (no empty href="..//").
+  const nav = []
+  if (prev) nav.push(`<a href="../${prev.id}/">الدرس السابق</a>`)
+  if (next) nav.push(`<a href="../${next.id}/">الدرس التالي</a>`)
+  nav.push('<a href="../">كل الدروس</a>')
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
-    GRADE_AR: GRADE_AR[video.grade] ?? String(video.grade),
+    GRADE_AR_TEXT: escText(gradeAr),
+    GRADE_AR_ATTR: escAttr(gradeAr),
+    GRADE_AR_JSON: escJson(gradeAr),
     UNIT: String(video.unit),
     LESSON: String(video.lesson),
-    TITLE_AR: video.titleAr,
-    SUMMARY_AR_FULL: video.summaryAr,
-    SUMMARY_SHORT: shortSummary(video.summaryAr),
+    TITLE_AR_TEXT: escText(title),
+    TITLE_AR_ATTR: escAttr(title),
+    NAME_JSON: escJson(`شرح قواعد إنجليزي | ${gradeAr} | الوحدة ${video.unit} | ${title}`),
+    DESCRIPTION_JSON: escJson(summary),
+    SUMMARY_FULL_TEXT: escText(summary),
+    SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
     ISO_DURATION: isoDuration(sec),
-    PREV_ID: prev ? prev.id : '',
-    NEXT_ID: next ? next.id : '',
+    NAV_LINKS: nav.join(' | '),
   })
 }
 
@@ -110,7 +129,7 @@ function renderIndex() {
       ([label, items]) => `  <section>
     <h2>${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الدرس ${v.lesson} · ${v.titleAr}</a></li>`).join('\n')}
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الدرس ${v.lesson} · ${escText(v.titleAr)}</a></li>`).join('\n')}
     </ul>
   </section>`,
     )
