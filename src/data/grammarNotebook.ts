@@ -64,6 +64,10 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "p3-t1-u6-l2", grade: 3, unit: 6, lesson: 2, titleEn: "Happening Now", titleAr: "بيحصل دلوقتي", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (present continuous tense, Mona's bike)" },
   { id: "p3-t1-u6-l3", grade: 3, unit: 6, lesson: 3, titleEn: "Tamer's Success", titleAr: "نجاح تامر", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (Tamer's success story, story order words)" },
   { id: "p3-t1-u6-l4", grade: 3, unit: 6, lesson: 4, titleEn: "Capitals and Punctuation", titleAr: "الحروف الكبيرة وعلامات الترقيم", source: "English Primary 3, Term 1, Unit 6: Dare to Dream (capital letters and punctuation)" },
+  { id: "pr1-t1-u1-l1", grade: 7, unit: 1, lesson: 1, titleEn: "Digital Devices", titleAr: "الأجهزة الرقمية", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (digital devices, Joury's email)" },
+  { id: "pr1-t1-u1-l2", grade: 7, unit: 1, lesson: 2, titleEn: "Present Simple", titleAr: "المضارع البسيط", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (present simple, he/she/it + s and -es)" },
+  { id: "pr1-t1-u1-l3", grade: 7, unit: 1, lesson: 3, titleEn: "Adverbs of Frequency", titleAr: "ظروف التكرار", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (adverbs of frequency, Tarek's blog)" },
+  { id: "pr1-t1-u1-l4", grade: 7, unit: 1, lesson: 4, titleEn: "Nouns, Verbs, Adjectives", titleAr: "الاسم والفعل والصفة", source: "English Preparatory 1, Term 1, Unit 1: Life in a Digital World (nouns, verbs, adjectives)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`

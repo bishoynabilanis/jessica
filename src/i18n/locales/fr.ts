@@ -5,6 +5,8 @@ export const french: Record<string, string> = {
   "A short video and a notebook page for every English lesson.": "Une courte vidéo et une page de cahier pour chaque leçon d'anglais.",
   "Notebook page (PDF)": "Page du cahier (PDF)",
   "Primary {n} · Unit {u} · Lesson {l}": "Primaire {n} · Unité {u} · Leçon {l}",
+  "Preparatory {n} · Unit {u} · Lesson {l}": "Collège {n} · Unité {u} · Leçon {l}",
+
   "More lessons are coming soon.": "D'autres leçons arrivent bientôt.",
   "25 minutes, counted into your plan": "25 minutes comptées dans ton plan",
   "Answer some quiz questions and your skills will appear here automatically.": "Réponds à quelques questions et tes compétences apparaîtront ici automatiquement.",

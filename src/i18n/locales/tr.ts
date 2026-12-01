@@ -5,6 +5,8 @@ export const turkish: Record<string, string> = {
   "A short video and a notebook page for every English lesson.": "Her İngilizce dersi için kısa bir video ve bir defter sayfası.",
   "Notebook page (PDF)": "Defter sayfası (PDF)",
   "Primary {n} · Unit {u} · Lesson {l}": "İlkokul {n} · Ünite {u} · Ders {l}",
+  "Preparatory {n} · Unit {u} · Lesson {l}": "Ortaokul {n} · Ünite {u} · Ders {l}",
+
   "More lessons are coming soon.": "Yeni dersler yakında geliyor.",
   "25 minutes, counted into your plan": "Planına sayılan 25 dakika",
   "Answer some quiz questions and your skills will appear here automatically.": "Birkaç soru yanıtla, becerilerin burada otomatik görünsün.",
