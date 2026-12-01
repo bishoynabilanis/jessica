@@ -69,6 +69,8 @@ const STYLE = `
   .month-table td ul { margin: 0; padding-inline-start: 18px; line-height: 1.9; }
   .rel-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin: 22px 0 8px; }
   .rel-grid a { font-weight: 600; font-size: 14.5px; }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 26px 0 6px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
   .note { color: var(--muted); font-size: 13px; line-height: 2; }
   .plan-box { border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; background: rgba(255,255,255,.03); margin: 16px 0 26px; }
   .plan-box h2 { font-size: 19px; margin: 0 0 8px; }
@@ -143,6 +145,14 @@ ${body}
 ${footer}
 </body>
 </html>`
+}
+
+function shareRow(title, url, rtl) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>${rtl ? 'شارك الصفحة:' : 'Share this page:'}</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
 }
 
 function reelBlock(depth, id, caption, heading) {
@@ -569,7 +579,8 @@ for (const guide of guides) {
 ${guide.bodyAr}
 ${reel}
 <section><h2>أسئلة شائعة</h2>${faqHtml(guide.faqsAr)}</section>
-${guide.linksAr}`
+${guide.linksAr}
+${shareRow(guide.ar.title, canonical, true)}`
     const html = shell({ lang: 'ar', dir: 'rtl', depth, title: guide.ar.title, description: guide.ar.description, canonical, altAr: canonical, altEn, jsonld: faqJson(guide.faqsAr), body, footerAr: true })
     const dir = path.join('public/welcome/guides', guide.arSlug)
     fs.mkdirSync(dir, { recursive: true })
@@ -590,7 +601,8 @@ ${guide.linksAr}`
 ${guide.bodyEn}
 ${reel}
 <section><h2>Common questions</h2>${faqHtml(guide.faqsEn)}</section>
-${guide.linksEn}`
+${guide.linksEn}
+${shareRow(guide.en.title, canonical, false)}`
     const html = shell({ lang: 'en', dir: 'ltr', depth, title: guide.en.title, description: guide.en.description, canonical, altAr, altEn: canonical, jsonld: faqJson(guide.faqsEn), body, footerAr: false })
     const dir = path.join('public/welcome/en/guides', guide.enSlug)
     fs.mkdirSync(dir, { recursive: true })

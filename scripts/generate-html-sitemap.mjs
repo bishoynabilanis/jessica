@@ -80,6 +80,14 @@ const enCore = [
 ].filter((url) => urls.includes(url))
 const enOther = enAll.filter((url) => !enCore.includes(url))
 
+function shareRow(title, url, rtl) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>${rtl ? 'شارك الصفحة:' : 'Share this page:'}</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
+}
+
 const sharedStyle = `<style>
   .map-grid { display:grid; gap:26px; margin:22px 0 30px; }
   .map-grid section { border:1px solid var(--line); border-radius:20px; padding:18px 20px; background:rgba(255,255,255,.03); }
@@ -88,6 +96,8 @@ const sharedStyle = `<style>
   .map-grid a { color:var(--muted); font-size:14px; }
   .map-grid a:hover { color:var(--text); }
   .map-lead { color:var(--muted); line-height:2.1; font-size:15px; }
+  .share-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin:0 0 34px; }
+  .share-row b { font-size:14px; color:var(--muted); }
 </style>`
 
 const ar = `<!doctype html>
@@ -138,6 +148,7 @@ ${sharedStyle}
   </div>
   <h2 style="font-size:21px">إزاي تستخدم الخريطة؟</h2>
   <p class="map-lead">لو عندك امتحان قريب: افتح صفحة الصف، اختار المادة، ونزّل كتاب الوزارة، وبعدها افتح بنك الأسئلة واعمل تدريب ١٠ أسئلة على نفس الدرس. لو عندك مشكلة في مهارة معينة: صفحة المواضيع فيها دليل لكل مهارة. ولو عايز تفهم ميزة قبل ما تستخدمها: صفحة الميزات فيها شرح المشكلة والحل والخطوات. وكل صفحة صف فيها روابط للمواد والكتب الرسمية، فمش محتاج ترجع للخريطة كل مرة.</p>
+${shareRow('خريطة الموقع — كل صفحات Jessica', `${BASE}/welcome/sitemap/`, true)}
 </main>
 <footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../en/sitemap/">English map</a> · <a href="../../">التطبيق</a></span></div></footer>
 </body>
@@ -188,6 +199,7 @@ ${sharedStyle}
   </div>
   <h2 style="font-size:21px">How to use this map</h2>
   <p class="map-lead">If an exam is close: open the grade page, pick the subject, download the ministry book, then open the question bank and run a ten-question drill on the same lesson. If one skill is the problem, the topics page has a guide for each skill. To understand a feature before using it, the features pages explain the problem, the solution and the steps. Every grade page links to its subjects and official books, so you rarely need to come back here.</p>
+${shareRow('Site map — every Jessica page', `${BASE}/welcome/en/sitemap/`, false)}
 </main>
 <footer><div class="wrap foot"><span>© Jessica — made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">الخريطة العربية</a> · <a href="../../../">App</a></span></div></footer>
 </body>

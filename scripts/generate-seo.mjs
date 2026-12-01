@@ -495,6 +495,9 @@ fs.writeFileSync(
   <span class="eyebrow">🇪🇬 ${books.length} كتاب رسمي</span>
   <h1>كتب الوزارة لكل الصفوف</h1>
   <p>من الأول الابتدائي للتالت الإعدادي. اختار صفك، نزّل الكتب الرسمية للترم الأول بروابط مباشرة، واستوردها في Jessica مرة واحدة عشان تذاكر منها أوفلاين.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <button class="btn ghost" type="button" onclick="navigator.share ? navigator.share({ title: document.title, url: location.href }).catch(function(){}) : window.open('https://wa.me/?text=' + encodeURIComponent(document.title + ' ' + location.href), '_blank')">🔗 شارك الصفحة</button>
+  </div>
 </section>
 <div class="grades">${gradeCards}</div>
 <section class="about" style="margin-top:34px">

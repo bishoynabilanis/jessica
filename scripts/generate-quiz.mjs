@@ -132,6 +132,14 @@ ${body}
 `
 }
 
+function shareRow(title, url) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>شارك الصفحة:</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
+}
+
 function gradePage(grade) {
   const up = '../../'
   const canonical = `${BASE}/welcome/quiz/${grade.slug}/`
@@ -249,7 +257,9 @@ function gradePage(grade) {
 <section class="quiz-others">
   <h2>جرّب صف تاني</h2>
   <div class="quiz-grades">${others}</div>
-</section>`
+</section>
+
+${shareRow(`اختبار رياضيات ${grade.name} | Jessica`, canonical)}`
 
   return shell({
     up,

@@ -179,3 +179,6 @@
 .quiz-related a:hover { color: var(--text, #eef3ff); border-color: rgba(46, 230, 197, .35); }
 
 .quiz-full-btn { width: 100%; margin-top: 10px; }
+
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 6px; }
+.share-row b { font-size: 14px; color: var(--muted, #9aa6c7); }

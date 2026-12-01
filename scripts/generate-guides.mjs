@@ -314,6 +314,8 @@ function head({ title, description, slug, ld, emoji }) {
   .article .reel { margin: 26px 0; text-align: center; }
   .article .reel video { width: 100%; max-width: 400px; border-radius: 18px; border: 1px solid var(--line); background: #000; }
   .article .reel-cap { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 6px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
 </style>
 <script type="application/ld+json">
 ${JSON.stringify(ld)}
@@ -324,6 +326,14 @@ ${JSON.stringify(ld)}
 <header><div class="wrap nav"><a class="brand" href="../../"><span class="mark">J</span><span>jessica<i>.</i></span></a><a class="btn sm" href="../../../">افتح التطبيق</a></div></header>
 <main><div class="wrap"><article class="article">
 <span class="eyebrow">${emoji || '📘'} دليل مذاكرة</span>`
+}
+
+function shareRow(title, url) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>شارك الصفحة:</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
 }
 
 function foot({ slug }) {
@@ -389,6 +399,7 @@ ${body}
   <a class="btn ghost" href="../../quiz/">⏱️ اختبر نفسك في ٦٠ ثانية</a>
 </div>
 <div class="faq"><h2>أسئلة شائعة</h2>${faq}</div>
+${shareRow(guide.title, url)}
 ${foot({ slug: guide.slug })}
 <script type="application/ld+json">
 ${JSON.stringify(faqLd)}
@@ -446,6 +457,8 @@ fs.writeFileSync(
   .guide-card small { margin-top: auto; color: var(--mint); font-size: 11px; font-weight: 700; }
   .guides-note { margin-top: 30px; color: var(--muted); font-size: 13px; line-height: 2; }
   @media (max-width: 860px) { .guide-grid { grid-template-columns: 1fr; } }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 0 0 40px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
 </style>
 <script type="application/ld+json">
 ${JSON.stringify(indexLd)}
@@ -472,6 +485,7 @@ ${JSON.stringify(indexLd)}
   </ul>
   <p>بعد كل دليل، فيه اختبار ٦٠ ثانية بيقيس اللي فهمته — <a href="../quiz/" style="color:var(--mint)">جرّبه من هنا</a>.</p>
 </section>
+${shareRow('أدلة المذاكرة — Jessica', `${BASE}/welcome/guides/`)}
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../topics/">مواضيع المذاكرة</a></span></footer>
 </body>

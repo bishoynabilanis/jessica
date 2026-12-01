@@ -38,6 +38,14 @@ for (const b of books.filter((x) => x.term === 'Term 1')) {
   combos.get(key).push(b)
 }
 
+function shareRow(title, url, rtl) {
+  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`
+  const wa = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`
+  return `<div class="share-row"><b>${rtl ? 'شارك الصفحة:' : 'Share this page:'}</b>
+      <a class="btn ghost" href="${fb}" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a class="btn ghost" href="${wa}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div>`
+}
+
 function unitsFor(list, preferLang) {
   const preferred = list.find((b) => b.language === preferLang) || list[0]
   return TOC_UNITS[preferred.id] || null
@@ -79,6 +87,8 @@ const STYLE = `
   .faq p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.9; }
   .rel-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
   .rel-grid a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .share-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 26px 0 6px; }
+  .share-row b { font-size: 14px; color: var(--muted); }
   .rel-grid a:hover { color: var(--text); border-color: rgba(46,230,197,.35); }
   .note { font-size: 12px; color: var(--muted); line-height: 1.9; margin-top: 16px; }
 `
@@ -439,6 +449,7 @@ console.log('total pages written:', written)
 </ul></section>
 <section class="faq"><h2>Common questions</h2>${faq.html}</section>
 <div class="rel-grid"><a href="../../grades/">📚 Browse books by grade</a><a href="../../">🏠 Jessica in English</a><a href="../../../guides/ministry-books-download/">🇪🇬 النسخة العربية</a></div>
+${shareRow('How to Download Egyptian Ministry Textbooks | Jessica', canonical, false)}
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
