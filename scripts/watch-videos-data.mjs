@@ -528,7 +528,7 @@ export const VIDEOS = [
     unit: 1,
     lesson: 2,
     titleAr: "المضارع البسيط",
-    summaryAr: "المضارع البسيط بنستخدمه للعادات والحقائق. مع he/she/it بنزوّد s للفعل زي She usually cycles to school يعني هي عادة بتركب العجلة للمدرسة. والسؤال بـ Does: Does Noha speak English? يعني نهال بتتكلم إنجليزي؟",
+    summaryAr: "المضارع البسيط بنستخدمه للعادات والحقائق. مع he/she/it بنزوّد s للفعل زي She usually cycles to school يعني هي عادة بتركب العجلة للمدرسة. والسؤال بـ Does: Does Noha speak English? يعني نهى بتتكلم إنجليزي؟",
     uploadDate: "2026-12-02T11:45:18+00:00",
   },
   {
@@ -618,7 +618,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 3,
     titleAr: "الأفعال الشاذة و was/were",
-    summaryAr: "الأفعال الشاذة في الماضي: go تبقى went وbuy تبقى bought. زي I bought apples, oranges, bananas, and grapes يعني اشتريت تفاح وبرتقال وموز وعنب. وwas/were مع الضماير.",
+    summaryAr: "الأفعال الشاذة في الماضي: go تبقى went. زي I bought apples, oranges, bananas, and grapes يعني اشتريت تفاح وبرتقال وموز وعنب. وwas/were مع الضماير.",
     uploadDate: "2026-12-02T12:06:07+00:00",
   },
   {
@@ -758,7 +758,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 2,
     titleAr: "الماضي البسيط والمستمر",
-    summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي I played. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: She was running when she fell يعني كانت بتركض لما وقعت، I was reading a story at 10:00 yesterday يعني كنت بقرا قصة الساعة ١٠ إمبارح.",
+    summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي She fell during the race يعني وقعت في السباق. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: She was running when she fell يعني كانت بتركض لما وقعت، I was reading a story at 10:00 yesterday يعني كنت بقرا قصة الساعة ١٠ إمبارح.",
     uploadDate: "2026-12-02T13:28:11+00:00",
   },
   {
