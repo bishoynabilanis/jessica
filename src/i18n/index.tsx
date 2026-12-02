@@ -2902,6 +2902,7 @@ export const arabic: Record<string, string> = {
   "Notebook page (PDF)": "صفحة الكراسة (PDF)",
   "Primary {n} · Unit {u} · Lesson {l}": "الصف {n} الابتدائي · وحدة {u} · درس {l}",
   "Preparatory {n} · Unit {u} · Lesson {l}": "الصف {n} الإعدادي · وحدة {u} · درس {l}",
+  "Preparatory {n} · Review {r} · Lesson {l}": "الصف {n} الإعدادي · مراجعة {r} · درس {l}",
 
   "More lessons are coming soon.": "دروس تانية جاية قريب.",
   "No books yet": "مفيش كتب لسه",
