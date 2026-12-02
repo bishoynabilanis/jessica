@@ -528,7 +528,7 @@ export const VIDEOS = [
     unit: 1,
     lesson: 2,
     titleAr: "المضارع البسيط",
-    summaryAr: "المضارع البسيط بنستخدمه للعادات والحقائق. مع he/she/it بنزوّد s للفعل: She cycles. ولو الفعل بينتهي بـ ch أو sh أو s أو x بنزوّد es زي checks. والسؤال بـ Does: Does Noha speak English?",
+    summaryAr: "المضارع البسيط بنستخدمه للعادات والحقائق. مع he/she/it بنزوّد s للفعل زي She usually cycles to school يعني هي عادة بتركب العجلة للمدرسة. والسؤال بـ Does: Does Noha speak English? يعني نهال بتتكلم إنجليزي؟",
     uploadDate: "2026-12-02T11:45:18+00:00",
   },
   {
@@ -578,7 +578,7 @@ export const VIDEOS = [
     unit: 2,
     lesson: 3,
     titleAr: "بنتعلم دلوقتي",
-    summaryAr: "المضارع المستمر للي بيحصل دلوقتي: am/is/are + فعل آخره ing. I am reading يعني أنا باقرا دلوقتي. ولو الفعل بينتهي بـ e بنشيلها زي use تبقى using.",
+    summaryAr: "المضارع المستمر للي بيحصل دلوقتي: am/is/are + فعل آخره ing. ولو الفعل بينتهي بـ e بنشيلها زي use تبقى using. تدريب الكتاب: Layla ... (use) an app to learn words.",
     uploadDate: "2026-12-02T11:59:10+00:00",
   },
   {
@@ -608,7 +608,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 2,
     titleAr: "الماضي البسيط: الأفعال المنتظمة",
-    summaryAr: "الماضي البسيط للأفعال المنتظمة: بنزوّد ed، والنفي بـ didn't + المصدر، والسؤال بـ Did.",
+    summaryAr: "الماضي البسيط: الأفعال المنتظمة بنزوّدلها ed، وفي أفعال شاذة زي go تبقى went. تدريب الكتاب: Yesterday, I (go / went) to the library.",
     uploadDate: "2026-12-02T12:04:21+00:00",
   },
   {
@@ -618,7 +618,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 3,
     titleAr: "الأفعال الشاذة و was/were",
-    summaryAr: "الأفعال الشاذة في الماضي (go → went وbuy → bought وspend → spent) وwas/were مع الضماير.",
+    summaryAr: "الأفعال الشاذة في الماضي: go تبقى went وbuy تبقى bought. زي I bought apples, oranges, bananas, and grapes يعني اشتريت تفاح وبرتقال وموز وعنب. وwas/were مع الضماير.",
     uploadDate: "2026-12-02T12:06:07+00:00",
   },
   {
@@ -682,23 +682,13 @@ export const VIDEOS = [
     uploadDate: "2026-12-02T12:45:42+00:00",
   },
   {
-    id: "pr2-t1-u1-l2",
-    youtubeId: "OANOYUd6Y10",
-    grade: 8,
-    unit: 1,
-    lesson: 2,
-    titleAr: "المضارع البسيط",
-    summaryAr: "المضارع البسيط بنستخدمه للعادات والروتين: I play, she plays. مع he/she/it بنضيف s للفعل، وبنسأل وننفي بـ do و does.",
-    uploadDate: "2026-12-02T12:47:49+00:00",
-  },
-  {
     id: "pr2-t1-u1-l3",
     youtubeId: "bmBTuvpbvhg",
     grade: 8,
     unit: 1,
     lesson: 3,
     titleAr: "المضارع المستمر",
-    summaryAr: "المضارع المستمر بيكون am/is/are + فعل فيه ing زي I am studying now. بنستخدمه لحاجة بتحصل دلوقتي أو مؤقتًا أو ترتيب مستقبلي متفق عليه.",
+    summaryAr: "المضارع المستمر بيكون am/is/are + فعل فيه ing، لحاجة بتحصل دلوقتي. زي The students are studying now يعني الطلبة بيذاكروا دلوقتي، I am not watching TV now يعني أنا مش بتفرج على التلفزيون دلوقتي، The baby is sleeping يعني البيبي نايم.",
     uploadDate: "2026-12-02T13:23:39+00:00",
   },
   {
@@ -728,7 +718,7 @@ export const VIDEOS = [
     unit: 2,
     lesson: 2,
     titleAr: "المبني للمجهول",
-    summaryAr: "المبني للمجهول بنركّب فيه على الحاجة مش على اللي عملها: is/are + التصريف التالت زي The data is stored، ومع الأفعال الناقصة can be + التصريف التالت.",
+    summaryAr: "المبني للمجهول بنركّب فيه على الحاجة مش على اللي عملها: is/are + التصريف التالت زي A digital trail is created by people يعني أثر رقمي بيتعمل من الناس، ومع الأفعال الناقصة زي The use of social media should be limited يعني استخدام السوشيال ميديا المفروض يتحدد.",
     uploadDate: "2026-12-02T12:54:01+00:00",
   },
   {
@@ -768,7 +758,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 2,
     titleAr: "الماضي البسيط والمستمر",
-    summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي I played. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: I was sleeping when he called.",
+    summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي I played. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: She was running when she fell يعني كانت بتركض لما وقعت، I was reading a story at 10:00 yesterday يعني كنت بقرا قصة الساعة ١٠ إمبارح.",
     uploadDate: "2026-12-02T13:28:11+00:00",
   },
   {
@@ -798,7 +788,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 5,
     titleAr: "يلا نتكلم",
-    summaryAr: "درس المحادثة: بنتكلم عن المشاكل وإزاي نواجهها، وبنتعلم جمل للكلام زي What's the matter? و I think you should.",
+    summaryAr: "درس المحادثة: بنتكلم عن المشاكل وإزاي نواجهها. سؤال الكتاب: Is it good to give up when you face a problem? Why or why not? يعني هل كويس نستسلم لما نواجه مشكلة؟ وليه؟",
     uploadDate: "2026-12-02T13:06:16+00:00",
   },
   {
@@ -888,7 +878,7 @@ export const VIDEOS = [
     unit: 5,
     lesson: 2,
     titleAr: "جولة في القاهرة",
-    summaryAr: "المقارنة والتفضيل: tall, taller, the tallest. بنقارن بين حاجتين بـ er + than، وبنفضّل بـ the + est.",
+    summaryAr: "المقارنة والتفضيل: بنقارن بين حاجتين بـ more زي more intelligent يعني أذكى، وبنفضّل بـ the most زي the most intelligent يعني الأذكى.",
     uploadDate: "2026-12-02T13:59:37+00:00",
   },
   {
@@ -948,7 +938,7 @@ export const VIDEOS = [
     unit: 6,
     lesson: 2,
     titleAr: "مبتكرون ملهمون",
-    summaryAr: "الحالة الشرطية if: بنستخدم if + مضارع + will للحاجة الممكنة (If you study, you will pass)، وif + ماضي + would للحاجة التخيلية، مع تدريبات على الاختيار بين will و would.",
+    summaryAr: "الحالة الشرطية if: بنستخدم if + مضارع + will للحاجة الممكنة زي If students work hard like Zewail, they will achieve great success يعني لو الطلبة اجتهدوا زي زويل هيحققوا نجاح كبير.",
     uploadDate: "2026-12-02T14:51:11+00:00",
   },
   {
