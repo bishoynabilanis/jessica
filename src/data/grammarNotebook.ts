@@ -100,6 +100,12 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u2-l2", grade: 8, unit: 2, lesson: 2, titleEn: "The Passive", titleAr: "المبني للمجهول", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 2: present simple passive and modal passive)" },
   { id: "pr2-t1-u2-l3", grade: 8, unit: 2, lesson: 3, titleEn: "Managing Your Online Data", titleAr: "بياناتك أونلاين", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 3: Managing Your Online Data vocabulary)" },
   { id: "pr2-t1-u2-l4", grade: 8, unit: 2, lesson: 4, titleEn: "The Little Inventor", titleAr: "المخترع الصغير", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 4: Story Time - The Little Inventor, Chapter Two: Never Stop Trying)" },
+  { id: "pr2-t1-u3-l1", grade: 8, unit: 3, lesson: 1, titleEn: "Overcoming Challenges", titleAr: "نتغلّب على التحديات", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 1: Overcoming Challenges vocabulary)" },
+  { id: "pr2-t1-u3-l2", grade: 8, unit: 3, lesson: 2, titleEn: "Past Simple and Continuous", titleAr: "الماضي البسيط والمستمر", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 2: past simple and past continuous - Advice for Facing Challenges)" },
+  { id: "pr2-t1-u3-l3", grade: 8, unit: 3, lesson: 3, titleEn: "Facing Traffic Challenges", titleAr: "تحديات المرور", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 3: Facing Traffic Challenges)" },
+  { id: "pr2-t1-u3-l4", grade: 8, unit: 3, lesson: 4, titleEn: "Inspiring Success", titleAr: "نجاح ملهم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 4: Story Time - The Little Inventor, Chapter Three: Inspiring Success)" },
+  { id: "pr2-t1-u3-l5", grade: 8, unit: 3, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 5: Let's Talk - conversation about facing problems)" },
+  { id: "pr2-t1-u3-l6", grade: 8, unit: 3, lesson: 6, titleEn: "The Power of Facing Challenges", titleAr: "قوة مواجهة التحديات", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 6: The Power of Facing Challenges - writing)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
