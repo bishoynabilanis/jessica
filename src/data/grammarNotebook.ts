@@ -106,6 +106,12 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u3-l4", grade: 8, unit: 3, lesson: 4, titleEn: "Inspiring Success", titleAr: "نجاح ملهم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 4: Story Time - The Little Inventor, Chapter Three: Inspiring Success)" },
   { id: "pr2-t1-u3-l5", grade: 8, unit: 3, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 5: Let's Talk - conversation about facing problems)" },
   { id: "pr2-t1-u3-l6", grade: 8, unit: 3, lesson: 6, titleEn: "The Power of Facing Challenges", titleAr: "قوة مواجهة التحديات", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 6: The Power of Facing Challenges - writing)" },
+  { id: "pr2-t1-u4-l1", grade: 8, unit: 4, lesson: 1, titleEn: "A Journey Through Art!", titleAr: "رحلة في عالم الفن", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 1: A Journey Through Art! - A World of Imagination)" },
+  { id: "pr2-t1-u4-l2", grade: 8, unit: 4, lesson: 2, titleEn: "Exploring Art: Listen Up!", titleAr: "نستكشف الفن", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 2: connectors because, so, but, although - Exploring Art: Listen up!)" },
+  { id: "pr2-t1-u4-l3", grade: 8, unit: 4, lesson: 3, titleEn: "An Article About an Artist", titleAr: "مقال عن فنان", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 3: An article about an Artist - Mahmoud Mokhtar)" },
+  { id: "pr2-t1-u4-l4", grade: 8, unit: 4, lesson: 4, titleEn: "Different, but Connected", titleAr: "مختلفين لكن مترابطين", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter One: Different, but connected)" },
+  { id: "pr2-t1-u4-l5", grade: 8, unit: 4, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 5: Let's Talk - museum conversation about modern art)" },
+  { id: "pr2-t1-u4-l6", grade: 8, unit: 4, lesson: 6, titleEn: "My Performance Review", titleAr: "تقييم أدائي", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 6: My Performance Review - writing an email about art)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
