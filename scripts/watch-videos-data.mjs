@@ -258,7 +258,7 @@ export const VIDEOS = [
     unit: 1,
     lesson: 4,
     titleAr: "am, is, are",
-    summaryAr: "الفعل to be له ٣ أشكال. مع I نقول am، ومع he وshe وit نقول is، ومع you وwe وthey نقول are. زي I am eight وShe is kind وThey are friends.",
+    summaryAr: "الفعل to be له ٣ أشكال. مع I نقول am، ومع he وshe وit نقول is، ومع you وwe وthey نقول are. زي I am 8 years old يعني عمري ٨ سنين.",
     uploadDate: "2026-12-02T10:01:27+00:00",
   },
   {
@@ -288,7 +288,7 @@ export const VIDEOS = [
     unit: 2,
     lesson: 1,
     titleAr: "اتعرّف على عيلتي",
-    summaryAr: "لما نقدّم حد من عيلتنا نقول This is my mother يعني دي ماما. وبنقول My uncle is kind يعني عمي طيب.",
+    summaryAr: "لما نحكي عن عيلتنا نقول My mother is a teacher يعني ماما مدرّسة، وMy sister is kind يعني أختي طيبة.",
     uploadDate: "2026-12-02T10:05:59+00:00",
   },
   {
@@ -328,7 +328,7 @@ export const VIDEOS = [
     unit: 2,
     lesson: 5,
     titleAr: "وظايف في عيلتي",
-    summaryAr: "لما نقول وظيفة حد نقول He is a baker يعني هو خبّاز. وShe is a teacher يعني هي مدرّسة. وممكن نقول My aunt works as a doctor يعني عمتي بتشتغل دكتورة.",
+    summaryAr: "لما نقول وظيفة حد في العيلة: My father is a teacher يعني بابا مدرّس، My mother is a teacher يعني ماما مدرّسة، My aunt works as a doctor يعني عمتي بتشتغل دكتورة، He is a baker يعني هو خبّاز.",
     uploadDate: "2026-12-02T10:18:10+00:00",
   },
   {
@@ -338,7 +338,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 1,
     titleAr: "أماكن حواليّا",
-    summaryAr: "لما نسأل Where do you buy food? يعني بتشتري الأكل منين؟ نرد At the supermarket. وبنقول I live in a house يعني أنا بسكن في بيت.",
+    summaryAr: "لما نسأل Where do you buy food? يعني بتشتري الأكل منين؟ نرد باسم مكان. وبنتعلم أسماء أماكن حوالينا: house بيت، park حديقة، supermarket سوبر ماركت، library مكتبة، train station محطة قطار، museum متحف.",
     uploadDate: "2026-12-02T10:20:02+00:00",
   },
   {
@@ -358,7 +358,7 @@ export const VIDEOS = [
     unit: 3,
     lesson: 3,
     titleAr: "الحرف الكبير والنقطة",
-    summaryAr: "أول حرف في الجملة بيكون capital يعني كبير. وفي آخر الجملة بنحط period يعني نقطة. لو سؤال بنحط question mark يعني علامة استفهام. زي The Nile is long. وWhere is the museum?",
+    summaryAr: "أول حرف في الجملة بيكون capital يعني كبير. وفي آخر الجملة بنحط period يعني نقطة. لو سؤال بنحط question mark يعني علامة استفهام. زي The Nile River is the longest river in the world. وWhere is the nearest hospital?",
     uploadDate: "2026-12-02T10:23:22+00:00",
   },
   {
@@ -398,7 +398,7 @@ export const VIDEOS = [
     unit: 4,
     lesson: 1,
     titleAr: "بنحس بإيه؟",
-    summaryAr: "لما نحكي عن إحساسنا بنقول I am happy يعني أنا مبسوط. وبنسأل How do you feel? يعني حاسّس بإيه؟ وبنرد I feel sad يعني حاسّس إني زعلان.",
+    summaryAr: "لما نسأل عن الإحساس بنقول How do you feel when you play with your friends؟ يعني بتحس بإيه وانت بتلعب مع أصحابك؟",
     uploadDate: "2026-12-02T11:04:33+00:00",
   },
   {
@@ -408,7 +408,7 @@ export const VIDEOS = [
     unit: 4,
     lesson: 2,
     titleAr: "كلمات بتوصّل الحكاية",
-    summaryAr: "كلمات الربط بتوصّل أحداث الحكاية ببعض. when يعني لما، then يعني بعد كده، because يعني عشان، finally يعني في الآخر. زي They saw the cat. Then they helped it.",
+    summaryAr: "كلمات الربط بتوصّل أحداث الحكاية ببعض. when يعني لما، then يعني بعد كده، because يعني عشان، finally يعني في الآخر. زي Then, they quickly followed the sound, and soon they saw the cat.",
     uploadDate: "2026-12-02T11:05:58+00:00",
   },
   {
@@ -428,7 +428,7 @@ export const VIDEOS = [
     unit: 4,
     lesson: 4,
     titleAr: "الإحساس في الماضي",
-    summaryAr: "لما نحكي عن إحساس حصل وخلص بنقول felt يعني حسّ. وفيه أفعال تانية شكلها بيتغيّر: draw تبقى drew يعني رسم، fall تبقى fell يعني وقع، win تبقى won يعني كسب. زي Omar felt proud يعني عمر حسّ إنه فخور.",
+    summaryAr: "لما نحكي عن إحساس حصل وخلص بنقول felt يعني حسّ. وفيه أفعال تانية شكلها بيتغيّر: draw تبقى drew يعني رسم، fall تبقى fell يعني وقع، win تبقى won يعني كسب. زي They felt happy يعني هما حسّوا إنهم مبسوطين.",
     uploadDate: "2026-12-02T11:08:53+00:00",
   },
   {
@@ -438,7 +438,7 @@ export const VIDEOS = [
     unit: 5,
     lesson: 1,
     titleAr: "شغل البيت",
-    summaryAr: "الأفعال دي بتقول بنعمل إيه. tidy up يعني يلمّ، وclean يعني ينضّف، وshare يعني يتقاسم. ولما نحكي عن حد واحد بنزوّد s: Mona cleans the table يعني مونا بتنضّف الترابيزة.",
+    summaryAr: "الأفعال دي بتقول بنعمل إيه. tidy up يعني يلمّ، وclean يعني ينضّف، وshare يعني يتقاسم. زي First, they tidy up the living room. Then, they clean the table.",
     uploadDate: "2026-12-02T11:10:21+00:00",
   },
   {
@@ -468,7 +468,7 @@ export const VIDEOS = [
     unit: 5,
     lesson: 4,
     titleAr: "بساعد بلدي",
-    summaryAr: "لما نساعد الناس اللي حوالينا بنقول I help my community يعني أنا بساعد بلدي. plant يعني يزرع وdonate يعني يتبرّع.",
+    summaryAr: "لما نسأل حد بيعمل إيه عشان يساعد بلده نقول What do you do to help your community? ونرد I help my friends at school يعني بساعد أصحابي في المدرسة. plant يعني يزرع وdonate يعني يتبرّع.",
     uploadDate: "2026-12-02T11:14:55+00:00",
   },
   {
@@ -488,7 +488,7 @@ export const VIDEOS = [
     unit: 6,
     lesson: 2,
     titleAr: "بيحصل دلوقتي",
-    summaryAr: "لما حاجة بتحصل دلوقتي بنستخدم am, is, are + فعل آخره ing: She is riding يعني هي بتركب دلوقتي. مع I بنقول am، ومع he/she/it بنقول is، ومع we/they بنقول are. ولو الفعل بينتهي بـ e بنشيلها وبنزوّد ing زي ride تبقى riding.",
+    summaryAr: "لما حاجة بتحصل دلوقتي بنستخدم am, is, are + فعل آخره ing: زي Mona is riding around the garden path يعني مونا بتركب حوالين ممر الجنينة دلوقتي. مع I بنقول am، ومع he/she/it بنقول is، ومع we/they بنقول are. ولو الفعل بينتهي بـ e بنشيلها وبنزوّد ing زي ride تبقى riding.",
     uploadDate: "2026-12-02T11:18:12+00:00",
   },
   {
