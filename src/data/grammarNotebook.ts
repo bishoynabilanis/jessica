@@ -112,6 +112,12 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u4-l4", grade: 8, unit: 4, lesson: 4, titleEn: "Different, but Connected", titleAr: "مختلفين لكن مترابطين", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter One: Different, but connected)" },
   { id: "pr2-t1-u4-l5", grade: 8, unit: 4, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 5: Let's Talk - museum conversation about modern art)" },
   { id: "pr2-t1-u4-l6", grade: 8, unit: 4, lesson: 6, titleEn: "My Performance Review", titleAr: "تقييم أدائي", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 6: My Performance Review - writing an email about art)" },
+  { id: "pr2-t1-u5-l1", grade: 8, unit: 5, lesson: 1, titleEn: "Have You Ever Explored the World?", titleAr: "هل استكشفت العالم؟", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 1: Have You Ever Explored the World? - A Blogger's Journey)" },
+  { id: "pr2-t1-u5-l2", grade: 8, unit: 5, lesson: 2, titleEn: "A Tour Around Cairo", titleAr: "جولة في القاهرة", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 2: A Tour Around Cairo - comparatives and superlatives)" },
+  { id: "pr2-t1-u5-l3", grade: 8, unit: 5, lesson: 3, titleEn: "Around the World in Four Amazing Places", titleAr: "حول العالم في أربع أماكن مذهلة", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 3: Around the World in Four Amazing Places)" },
+  { id: "pr2-t1-u5-l4", grade: 8, unit: 5, lesson: 4, titleEn: "Freedom and Friendship", titleAr: "الحرية والصداقة", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter Two: Freedom and Friendship)" },
+  { id: "pr2-t1-u5-l5", grade: 8, unit: 5, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 5: Let's Talk - Around the World conversation)" },
+  { id: "pr2-t1-u5-l6", grade: 8, unit: 5, lesson: 6, titleEn: "Come Explore with Us!", titleAr: "تعالوا نستكشف مع بعض", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 6: Come Explore with Us! - writing a social media post)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
