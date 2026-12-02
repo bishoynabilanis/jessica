@@ -76,6 +76,22 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr1-t1-u2-l2", grade: 7, unit: 2, lesson: 2, titleEn: "Can and Can't", titleAr: "أقدر ومقدرش", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (can / can't for ability)" },
   { id: "pr1-t1-u2-l3", grade: 7, unit: 2, lesson: 3, titleEn: "Learning Right Now", titleAr: "بنتعلم دلوقتي", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (present continuous)" },
   { id: "pr1-t1-u2-l4", grade: 7, unit: 2, lesson: 4, titleEn: "Study Tips", titleAr: "نصايح المذاكرة", source: "English Preparatory 1, Term 1, Unit 2: Learning to Learn (study techniques, review, regularly, improve)" },
+  { id: "pr1-t1-u3-l1", grade: 7, unit: 3, lesson: 1, titleEn: "Samira Moussa", titleAr: "سميرة موسى", source: "English Preparatory 1, Term 1, Unit 3: Role Models (Dr. Samira Moussa biography)" },
+  { id: "pr1-t1-u3-l2", grade: 7, unit: 3, lesson: 2, titleEn: "Past Simple: -ed", titleAr: "الماضي البسيط: الأفعال المنتظمة", source: "English Preparatory 1, Term 1, Unit 3: Role Models (past simple: regular verbs)" },
+  { id: "pr1-t1-u3-l3", grade: 7, unit: 3, lesson: 3, titleEn: "Tricky Past + was/were", titleAr: "الأفعال الشاذة و was/were", source: "English Preparatory 1, Term 1, Unit 3: Role Models (past simple: irregular verbs, was / were)" },
+  { id: "pr1-t1-u3-l4", grade: 7, unit: 3, lesson: 4, titleEn: "Heroes Around Us", titleAr: "الأبطال اللي حوالينا", source: "English Preparatory 1, Term 1, Unit 3: Role Models (heroes and role models qualities)" },
+  { id: "pr1-t1-u4-l1", grade: 7, unit: 4, lesson: 1, titleEn: "Smart Choices", titleAr: "اختيارات ذكية", source: "English Preparatory 1, Term 1, Unit 4: Smart Choices (Smart Choices text vocabulary)" },
+  { id: "pr1-t1-u4-l2", grade: 7, unit: 4, lesson: 2, titleEn: "If ... Will", titleAr: "لو حصل كده ... هيحصل إيه", source: "English Preparatory 1, Term 1, Unit 4: Smart Choices (first conditional)" },
+  { id: "pr1-t1-u4-l3", grade: 7, unit: 4, lesson: 3, titleEn: "Should and Shouldn't", titleAr: "should و shouldn't", source: "English Preparatory 1, Term 1, Unit 4: Smart Choices (should / shouldn't for advice)" },
+  { id: "pr1-t1-u4-l4", grade: 7, unit: 4, lesson: 4, titleEn: "Choices Have Results", titleAr: "كل اختيار ليه نتيجة", source: "English Preparatory 1, Term 1, Unit 4: Smart Choices (decisions and consequences vocabulary)" },
+  { id: "pr1-t1-u5-l1", grade: 7, unit: 5, lesson: 1, titleEn: "Future Careers", titleAr: "وظايف المستقبل", source: "English Preparatory 1, Term 1, Unit 5: Future Dreams (future careers vocabulary)" },
+  { id: "pr1-t1-u5-l2", grade: 7, unit: 5, lesson: 2, titleEn: "Going To", titleAr: "going to", source: "English Preparatory 1, Term 1, Unit 5: Future Dreams (be + going to for future plans)" },
+  { id: "pr1-t1-u5-l3", grade: 7, unit: 5, lesson: 3, titleEn: "It's Going to Rain", titleAr: "هتمطر!", source: "English Preparatory 1, Term 1, Unit 5: Future Dreams (going to for predictions with evidence)" },
+  { id: "pr1-t1-u5-l4", grade: 7, unit: 5, lesson: 4, titleEn: "Talent and Effort", titleAr: "الموهبة والمجهود", source: "English Preparatory 1, Term 1, Unit 5: Future Dreams (talent and effort vocabulary)" },
+  { id: "pr1-t1-u6-l1", grade: 7, unit: 6, lesson: 1, titleEn: "Global Citizens", titleAr: "مواطنين العالم", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (being a global citizen vocabulary)" },
+  { id: "pr1-t1-u6-l2", grade: 7, unit: 6, lesson: 2, titleEn: "Must and Mustn't", titleAr: "must و mustn't", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (must / mustn't)" },
+  { id: "pr1-t1-u6-l3", grade: 7, unit: 6, lesson: 3, titleEn: "Tense Round-Up", titleAr: "مراجعة الأزمنة", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (review of tenses)" },
+  { id: "pr1-t1-u6-l4", grade: 7, unit: 6, lesson: 4, titleEn: "Helping Our Community", titleAr: "نساعد مجتمعنا", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (helping our community vocabulary)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
