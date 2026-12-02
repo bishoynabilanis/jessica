@@ -118,6 +118,12 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u5-l4", grade: 8, unit: 5, lesson: 4, titleEn: "Freedom and Friendship", titleAr: "الحرية والصداقة", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter Two: Freedom and Friendship)" },
   { id: "pr2-t1-u5-l5", grade: 8, unit: 5, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 5: Let's Talk - Around the World conversation)" },
   { id: "pr2-t1-u5-l6", grade: 8, unit: 5, lesson: 6, titleEn: "Come Explore with Us!", titleAr: "تعالوا نستكشف مع بعض", source: "English Preparatory 2, Term 1, Unit 5: Around the World (Lesson 6: Come Explore with Us! - writing a social media post)" },
+  { id: "pr2-t1-u6-l1", grade: 8, unit: 6, lesson: 1, titleEn: "Making Your Ideas Happen", titleAr: "حوّل أفكارك لحقيقة", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 1: Making Your Ideas Happen)" },
+  { id: "pr2-t1-u6-l2", grade: 8, unit: 6, lesson: 2, titleEn: "Inspiring Innovators", titleAr: "مبتكرون ملهمون", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 2: Inspiring Innovators - first and second conditional)" },
+  { id: "pr2-t1-u6-l3", grade: 8, unit: 6, lesson: 3, titleEn: "A Man of Impact", titleAr: "رجل صنع تأثيرًا", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 3: A Man of Impact - Hany Azer)" },
+  { id: "pr2-t1-u6-l4", grade: 8, unit: 6, lesson: 4, titleEn: "Teamwork", titleAr: "العمل بروح الفريق", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter Three: Teamwork)" },
+  { id: "pr2-t1-u6-l5", grade: 8, unit: 6, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 5: Let's Talk - Young Innovators conversation)" },
+  { id: "pr2-t1-u6-l6", grade: 8, unit: 6, lesson: 6, titleEn: "A Biography About Ahmed Idris", titleAr: "سيرة عن أحمد إدريس", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 6: A biography about Ahmed Idris - writing)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
