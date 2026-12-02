@@ -92,6 +92,10 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr1-t1-u6-l2", grade: 7, unit: 6, lesson: 2, titleEn: "Must and Mustn't", titleAr: "must و mustn't", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (must / mustn't)" },
   { id: "pr1-t1-u6-l3", grade: 7, unit: 6, lesson: 3, titleEn: "Tense Round-Up", titleAr: "مراجعة الأزمنة", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (review of tenses)" },
   { id: "pr1-t1-u6-l4", grade: 7, unit: 6, lesson: 4, titleEn: "Helping Our Community", titleAr: "نساعد مجتمعنا", source: "English Preparatory 1, Term 1, Unit 6: Global Citizens (helping our community vocabulary)" },
+  { id: "pr2-t1-u1-l1", grade: 8, unit: 1, lesson: 1, titleEn: "Gen Alpha", titleAr: "جيل ألفا", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (Gen Alpha vocabulary: digital natives, trends, emojis, memes, screen time)" },
+  { id: "pr2-t1-u1-l2", grade: 8, unit: 1, lesson: 2, titleEn: "Present Simple", titleAr: "المضارع البسيط", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (present simple for routines and habits)" },
+  { id: "pr2-t1-u1-l3", grade: 8, unit: 1, lesson: 3, titleEn: "Present Continuous", titleAr: "المضارع المستمر", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (present continuous: now, temporary, future arrangements)" },
+  { id: "pr2-t1-u1-l4", grade: 8, unit: 1, lesson: 4, titleEn: "Digital Balance", titleAr: "التوازن الرقمي", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (balance and digital habits vocabulary)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
