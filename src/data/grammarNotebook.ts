@@ -96,6 +96,10 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u1-l2", grade: 8, unit: 1, lesson: 2, titleEn: "Present Simple", titleAr: "المضارع البسيط", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (present simple for routines and habits)" },
   { id: "pr2-t1-u1-l3", grade: 8, unit: 1, lesson: 3, titleEn: "Present Continuous", titleAr: "المضارع المستمر", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (present continuous: now, temporary, future arrangements)" },
   { id: "pr2-t1-u1-l4", grade: 8, unit: 1, lesson: 4, titleEn: "Digital Balance", titleAr: "التوازن الرقمي", source: "English Preparatory 2, Term 1, Unit 1: Gen Alpha (balance and digital habits vocabulary)" },
+  { id: "pr2-t1-u2-l1", grade: 8, unit: 2, lesson: 1, titleEn: "Protecting Your Privacy", titleAr: "حماية خصوصيتك", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 1: Protecting Your Privacy in the Digital Age)" },
+  { id: "pr2-t1-u2-l2", grade: 8, unit: 2, lesson: 2, titleEn: "The Passive", titleAr: "المبني للمجهول", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 2: present simple passive and modal passive)" },
+  { id: "pr2-t1-u2-l3", grade: 8, unit: 2, lesson: 3, titleEn: "Managing Your Online Data", titleAr: "بياناتك أونلاين", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 3: Managing Your Online Data vocabulary)" },
+  { id: "pr2-t1-u2-l4", grade: 8, unit: 2, lesson: 4, titleEn: "The Little Inventor", titleAr: "المخترع الصغير", source: "English Preparatory 2, Term 1, Unit 2: My Digital Footprint (Lesson 4: Story Time - The Little Inventor, Chapter Two: Never Stop Trying)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
