@@ -74,6 +74,27 @@ export const officialBooks: OfficialBook[] = [
     language: 'en',
   },
 
+  {
+    id: 'off-p1-science-en-t1',
+    grade: 1,
+    subject: 'Science',
+    term: 'Term 1',
+    title: 'Discover (English, 2025-2026) — Primary 1',
+    url: file('2026/Primary/Primary1/Term1/StudentBook/Discovery_E_prim1_TR1.pdf'),
+    sizeMb: 9.7,
+    language: 'en',
+  },
+  {
+    id: 'off-p1-english-t2',
+    grade: 1,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 1, Term 2',
+    url: file('2026/Primary/Primary1/Term2/StudentBook/English_Prim1_Tr2.pdf'),
+    sizeMb: 3.5,
+    language: 'en',
+  },
+
   /* ------------------------------ Primary 2 ------------------------------ */
   {
     id: 'off-p2-english-t1',
@@ -124,6 +145,17 @@ export const officialBooks: OfficialBook[] = [
     title: 'Discover (English, 2025-2026) — Primary 2',
     url: file('2026/Primary/Primary2/Term1/StudentBook/Discovery_E_prim2_TR1_2.pdf'),
     sizeMb: 8.4,
+    language: 'en',
+  },
+
+  {
+    id: 'off-p2-english-t2',
+    grade: 2,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 2, Term 2',
+    url: file('2026/Primary/Primary2/Term2/StudentBook/English_Prim2_Tr2.pdf'),
+    sizeMb: 25.7,
     language: 'en',
   },
 
@@ -187,6 +219,17 @@ export const officialBooks: OfficialBook[] = [
     title: 'Discover (English, 2025-2026) — Primary 3',
     url: file('2026/Primary/Primary3/Term1/StudentBook/Discovery_E_prim3_TR1_2.pdf'),
     sizeMb: 15.0,
+    language: 'en',
+  },
+
+  {
+    id: 'off-p3-english-t2',
+    grade: 3,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 3, Term 2',
+    url: file('2026/Primary/Primary3/Term2/StudentBook/English_Prim3_Tr2.pdf'),
+    sizeMb: 4.5,
     language: 'en',
   },
 
@@ -272,6 +315,17 @@ export const officialBooks: OfficialBook[] = [
     language: 'en',
   },
 
+  {
+    id: 'off-p4-english-t2',
+    grade: 4,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 4, Term 2',
+    url: file('2026/Primary/Primary4/Term2/StudentBook/English_Prim4_Tr2.pdf'),
+    sizeMb: 210.5,
+    language: 'en',
+  },
+
   /* ------------------------------ Primary 5 ------------------------------ */
   {
     id: 'off-p5-english-t1',
@@ -341,6 +395,17 @@ export const officialBooks: OfficialBook[] = [
     title: 'Social Studies — Primary 5',
     url: file('2026_2027/Primary/Primary5/Term1/StudentBook/Social_studies_prim5_t1.pdf'),
     sizeMb: 14.3,
+    language: 'en',
+  },
+
+  {
+    id: 'off-p5-english-t2',
+    grade: 5,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 5, Term 2',
+    url: file('2026/Primary/Primary5/Term2/StudentBook/English_Prim5_Tr2.pdf'),
+    sizeMb: 6.8,
     language: 'en',
   },
 
@@ -414,6 +479,27 @@ export const officialBooks: OfficialBook[] = [
     url: file('2026_2027/Primary/Primary6/Term1/StudentBook/Science_Primary6_T1.pdf'),
     sizeMb: 32.9,
     language: 'ar',
+  },
+
+  {
+    id: 'off-p6-english-t2',
+    grade: 6,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Primary 6, Term 2',
+    url: file('2026/Primary/Primary6/Term2/StudentBook/English_Prim6_Tr2.pdf'),
+    sizeMb: 10.9,
+    language: 'en',
+  },
+  {
+    id: 'off-p6-ict-en-t2',
+    grade: 6,
+    subject: 'ICT',
+    term: 'Term 2',
+    title: 'ICT (English, 2025-2026) — Primary 6, Term 2',
+    url: file('2026/Primary/Primary6/Term2/StudentBook/ICT_EN_Prim6_TR2.pdf'),
+    sizeMb: 8.6,
+    language: 'en',
   },
 
   /* ------------------------------ Preparatory 1 (grade 7) ------------------------------ */
@@ -590,6 +676,17 @@ export const officialBooks: OfficialBook[] = [
     language: 'fr',
   },
 
+  {
+    id: 'off-g2-science-ar-t2',
+    grade: 8,
+    subject: 'Science',
+    term: 'Term 2',
+    title: 'العلوم (2025-2026) — الصف الثاني الإعدادي، الترم الثاني',
+    url: file('2026/Prepratory/Prepratory2/Term2/StudentBook/Science_AR_Prp2_Tr2.pdf'),
+    sizeMb: 43.2,
+    language: 'ar',
+  },
+
   /* ------------------------------ Preparatory 3 (grade 9) ------------------------------ */
   {
     id: 'off-g3-english-t1',
@@ -679,6 +776,16 @@ export const officialBooks: OfficialBook[] = [
     title: 'ICT (English) — Third Preparatory',
     url: file('2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_EN_Prp3_TR1.pdf'),
     sizeMb: 11.6,
+    language: 'en',
+  },
+  {
+    id: 'off-g3-english-t2',
+    grade: 9,
+    subject: 'English',
+    term: 'Term 2',
+    title: 'English (2025-2026) — Third Preparatory, Term 2',
+    url: file('2026/Prepratory/Prepratory3/Term2/StudentBook/English_Prp3_Tr2.pdf'),
+    sizeMb: 102.0,
     language: 'en',
   },
 ]
