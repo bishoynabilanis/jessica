@@ -326,6 +326,27 @@ export const officialBooks: OfficialBook[] = [
     language: 'en',
   },
 
+  {
+    id: 'off-p4-ict-ar-t1',
+    grade: 4,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف الرابع الابتدائي',
+    url: file('2026_2027/Primary/Primary4/Term1/StudentBook/ICT_ARABIC_Prim4_TR1.pdf'),
+    sizeMb: 12.7,
+    language: 'ar',
+  },
+  {
+    id: 'off-p4-arabic-t2',
+    grade: 4,
+    subject: 'Arabic',
+    term: 'Term 2',
+    title: 'اللغة العربية (2025-2026) — الصف الرابع الابتدائي، الترم الثاني',
+    url: file('2026/Primary/Primary4/Term2/StudentBook/Arabic_prim4_TR2.pdf'),
+    sizeMb: 20.6,
+    language: 'ar',
+  },
+
   /* ------------------------------ Primary 5 ------------------------------ */
   {
     id: 'off-p5-english-t1',
@@ -409,6 +430,27 @@ export const officialBooks: OfficialBook[] = [
     language: 'en',
   },
 
+  {
+    id: 'off-p5-ict-ar-t1',
+    grade: 5,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف الخامس الابتدائي',
+    url: file('2026_2027/Primary/Primary5/Term1/StudentBook/ICT_ARABIC_Prim5_TR1.pdf'),
+    sizeMb: 13.7,
+    language: 'ar',
+  },
+  {
+    id: 'off-p5-arabic-t2',
+    grade: 5,
+    subject: 'Arabic',
+    term: 'Term 2',
+    title: 'اللغة العربية (2025-2026) — الصف الخامس الابتدائي، الترم الثاني',
+    url: file('2026/Primary/Primary5/Term2/StudentBook/Arabic_prim5_TR2.pdf'),
+    sizeMb: 264.0,
+    language: 'ar',
+  },
+
   /* ------------------------------ Primary 6 ------------------------------ */
   {
     id: 'off-p6-english-t1',
@@ -416,8 +458,8 @@ export const officialBooks: OfficialBook[] = [
     subject: 'English',
     term: 'Term 1',
     title: 'English — Primary 6',
-    url: file('2026/Primary/Primary6/Term1/StudentBook/English_Prim6_Tr1.pdf'),
-    sizeMb: 15.2,
+    url: file('2026_2027/Primary/Primary6/Term1/StudentBook/English_Primary6_T1.pdf'),
+    sizeMb: 39.4,
     language: 'en',
   },
   {
@@ -426,8 +468,8 @@ export const officialBooks: OfficialBook[] = [
     subject: 'Arabic',
     term: 'Term 1',
     title: 'اللغة العربية — الصف السادس الابتدائي',
-    url: file('2026/Primary/Primary6/Term1/StudentBook/Arabic_prim6_T1.pdf'),
-    sizeMb: 18.1,
+    url: file('2026_2027/Primary/Primary6/Term1/StudentBook/Arabic_Primary6_T1.pdf'),
+    sizeMb: 44.3,
     language: 'ar',
   },
   {
@@ -502,6 +544,37 @@ export const officialBooks: OfficialBook[] = [
     language: 'en',
   },
 
+  {
+    id: 'off-p6-ict-ar-t1',
+    grade: 6,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف السادس الابتدائي',
+    url: file('2026_2027/Primary/Primary6/Term1/StudentBook/ICT_ARABIC_Prim6_TR1.pdf'),
+    sizeMb: 10.8,
+    language: 'ar',
+  },
+  {
+    id: 'off-p6-social-t1',
+    grade: 6,
+    subject: 'Social Studies',
+    term: 'Term 1',
+    title: 'Social Studies — Primary 6',
+    url: file('2026_2027/Primary/Primary6/Term1/StudentBook/Social_Studies_Primary6_T1.pdf'),
+    sizeMb: 90.0,
+    language: 'en',
+  },
+  {
+    id: 'off-p6-arabic-t2',
+    grade: 6,
+    subject: 'Arabic',
+    term: 'Term 2',
+    title: 'اللغة العربية (2025-2026) — الصف السادس الابتدائي، الترم الثاني',
+    url: file('2026/Primary/Primary6/Term2/StudentBook/Arabic_prim6_TR2.pdf'),
+    sizeMb: 13.9,
+    language: 'ar',
+  },
+
   /* ------------------------------ Preparatory 1 (grade 7) ------------------------------ */
   {
     id: 'off-g1-english-t1',
@@ -509,8 +582,8 @@ export const officialBooks: OfficialBook[] = [
     subject: 'English',
     term: 'Term 1',
     title: 'English — First Preparatory',
-    url: file('2026/Prepratory/Prepratory1/Term1/StudentBook/English_Prp1_Tr1.pdf'),
-    sizeMb: 5.7,
+    url: file('2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_Prep1_T1.pdf'),
+    sizeMb: 82.7,
     language: 'en',
   },
   {
@@ -519,8 +592,8 @@ export const officialBooks: OfficialBook[] = [
     subject: 'Arabic',
     term: 'Term 1',
     title: 'اللغة العربية — الصف الأول الإعدادي',
-    url: file('2026/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prp1_Tr1.pdf'),
-    sizeMb: 53.9,
+    url: file('2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Arabic_Prep1_T1.pdf'),
+    sizeMb: 52.6,
     language: 'ar',
   },
   {
@@ -582,6 +655,17 @@ export const officialBooks: OfficialBook[] = [
     url: file('2026/Prepratory/Prepratory1/Term1/StudentBook/French_Prp1_TR1.pdf'),
     sizeMb: 12.3,
     language: 'fr',
+  },
+
+  {
+    id: 'off-g1-ict-ar-t1',
+    grade: 7,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف الأول الإعدادي',
+    url: file('2026_2027/Prepratory/Prepratory1/Term1/StudentBook/ICT_ARABIC_Prp1_TR1.pdf'),
+    sizeMb: 6.3,
+    language: 'ar',
   },
 
   /* ------------------------------ Preparatory 2 (grade 8) ------------------------------ */
@@ -687,6 +771,27 @@ export const officialBooks: OfficialBook[] = [
     language: 'ar',
   },
 
+  {
+    id: 'off-g2-ict-ar-t1',
+    grade: 8,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف الثاني الإعدادي',
+    url: file('2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_ARABIC_Prp2_TR1.pdf'),
+    sizeMb: 5.4,
+    language: 'ar',
+  },
+  {
+    id: 'off-g2-ict-fr-t1',
+    grade: 8,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'ICT (français) — Deuxième Préparatoire',
+    url: file('2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_FR_Prp2_TR1.pdf'),
+    sizeMb: 4.5,
+    language: 'fr',
+  },
+
   /* ------------------------------ Preparatory 3 (grade 9) ------------------------------ */
   {
     id: 'off-g3-english-t1',
@@ -788,6 +893,17 @@ export const officialBooks: OfficialBook[] = [
     sizeMb: 102.0,
     language: 'en',
   },
+  {
+    id: 'off-g3-ict-ar-t1',
+    grade: 9,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'تكنولوجيا المعلومات — الصف الثالث الإعدادي',
+    url: file('2026_2027/Prepratory/Prepratory3/Term1/StudentBook/ICT_ARABIC_Prp3_TR1.pdf'),
+    sizeMb: 2.1,
+    language: 'ar',
+  },
+
 ]
 
 const PRIMARY_LABELS = [

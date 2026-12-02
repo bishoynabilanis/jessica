@@ -78,5 +78,7 @@ test('the four new Ministry books show up for the right student', async ({ page 
     window.localStorage.setItem('jessica-profile-v1', JSON.stringify(data))
   })
   await page.goto('/#/library')
-  await expect(page.locator('[data-testid="catalog-card"][data-subject="ICT"]')).toHaveCount(1)
+  await expect(page.locator('[data-testid="catalog-card"][data-subject="ICT"]')).toHaveCount(2)
+  await expect(page.locator('[data-testid="catalog-card"][data-subject="ICT"][data-language="en"]')).toHaveCount(1)
+  await expect(page.locator('[data-testid="catalog-card"][data-subject="ICT"][data-language="ar"]')).toHaveCount(1)
 })
