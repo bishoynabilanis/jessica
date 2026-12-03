@@ -611,6 +611,20 @@ const urls = [
     }
     return out
   })(),
+  ...(() => {
+    const dir = 'public/articles'
+    if (!fs.existsSync(dir)) return []
+    return fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && fs.existsSync(`${dir}/${d.name}/index.html`))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((d) => ({
+        loc: `${BASE}/articles/${d.name}/`,
+        file: `${dir}/${d.name}/index.html`,
+        freq: 'monthly',
+        priority: '0.8',
+      }))
+  })(),
   { loc: `${BASE}/`, file: 'index.html', freq: 'weekly', priority: '0.7' },
 ]
 
