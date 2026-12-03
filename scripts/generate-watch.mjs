@@ -105,8 +105,8 @@ function renderPage(video, index) {
   const summary = String(video.summaryAr)
   // Prev/next links only where a neighbour exists (no empty href="..//").
   const nav = []
-  if (prev) nav.push(`<a href="../${prev.id}/">الدرس السابق</a>`)
-  if (next) nav.push(`<a href="../${next.id}/">الدرس التالي</a>`)
+  if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
+  if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
   nav.push('<a href="../">كل الدروس</a>')
   return renderTemplate({
     ID: video.id,
@@ -140,7 +140,7 @@ function renderIndex() {
       ([label, items]) => `  <section>
     <h2>${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الدرس ${v.lesson} · ${escText(v.titleAr)}</a></li>`).join('\n')}
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a></li>`).join('\n')}
     </ul>
   </section>`,
     )
