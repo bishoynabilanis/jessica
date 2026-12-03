@@ -8,6 +8,8 @@ export interface GrammarLesson {
   id: string
   grade: number
   unit: number
+  /** Review lessons carry their review number (1 or 2); their unit only fixes the sort order. */
+  review?: number
   lesson: number
   titleEn: string
   titleAr: string
@@ -106,6 +108,8 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u3-l4", grade: 8, unit: 3, lesson: 4, titleEn: "Inspiring Success", titleAr: "نجاح ملهم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 4: Story Time - The Little Inventor, Chapter Three: Inspiring Success)" },
   { id: "pr2-t1-u3-l5", grade: 8, unit: 3, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 5: Let's Talk - conversation about facing problems)" },
   { id: "pr2-t1-u3-l6", grade: 8, unit: 3, lesson: 6, titleEn: "The Power of Facing Challenges", titleAr: "قوة مواجهة التحديات", source: "English Preparatory 2, Term 1, Unit 3: Facing Challenges (Lesson 6: The Power of Facing Challenges - writing)" },
+  { id: "pr2-t1-r1-l1", grade: 8, unit: 7, review: 1, lesson: 1, titleEn: "Review 1: Lesson 1", titleAr: "مراجعة ١: الدرس الأول", source: "English Preparatory 2, Term 1, Review 1: Lesson 1 (Gen Alpha, digital footprint vocabulary)" },
+  { id: "pr2-t1-r1-l2", grade: 8, unit: 7, review: 1, lesson: 2, titleEn: "Review 1: Lesson 2", titleAr: "مراجعة ١: الدرس الثاني", source: "English Preparatory 2, Term 1, Review 1: Lesson 2 (past continuous and past simple, active and passive footprint)" },
   { id: "pr2-t1-u4-l1", grade: 8, unit: 4, lesson: 1, titleEn: "A Journey Through Art!", titleAr: "رحلة في عالم الفن", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 1: A Journey Through Art! - A World of Imagination)" },
   { id: "pr2-t1-u4-l2", grade: 8, unit: 4, lesson: 2, titleEn: "Exploring Art: Listen Up!", titleAr: "نستكشف الفن", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 2: connectors because, so, but, although - Exploring Art: Listen up!)" },
   { id: "pr2-t1-u4-l3", grade: 8, unit: 4, lesson: 3, titleEn: "An Article About an Artist", titleAr: "مقال عن فنان", source: "English Preparatory 2, Term 1, Unit 4: Art and Expression (Lesson 3: An article about an Artist - Mahmoud Mokhtar)" },
@@ -124,6 +128,8 @@ export const GRAMMAR_LESSONS: GrammarLesson[] = [
   { id: "pr2-t1-u6-l4", grade: 8, unit: 6, lesson: 4, titleEn: "Teamwork", titleAr: "العمل بروح الفريق", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 4: Story Time - The Adventure of the Hidden Island, Chapter Three: Teamwork)" },
   { id: "pr2-t1-u6-l5", grade: 8, unit: 6, lesson: 5, titleEn: "Let's Talk", titleAr: "يلا نتكلم", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 5: Let's Talk - Young Innovators conversation)" },
   { id: "pr2-t1-u6-l6", grade: 8, unit: 6, lesson: 6, titleEn: "A Biography About Ahmed Idris", titleAr: "سيرة عن أحمد إدريس", source: "English Preparatory 2, Term 1, Unit 6: Young Innovators (Lesson 6: A biography about Ahmed Idris - writing)" },
+  { id: "pr2-t1-r2-l1", grade: 8, unit: 8, review: 2, lesson: 1, titleEn: "Review 2: Lesson 1", titleAr: "مراجعة ٢: الدرس الأول", source: "English Preparatory 2, Term 1, Review 2: Lesson 1 (listening about Dina, comparatives, linkers, reading)" },
+  { id: "pr2-t1-r2-l2", grade: 8, unit: 8, review: 2, lesson: 2, titleEn: "Review 2: Lesson 2", titleAr: "مراجعة ٢: الدرس الثاني", source: "English Preparatory 2, Term 1, Review 2: Lesson 2 (vocabulary, linkers, conditionals, story review)" },
 ]
 
 export const grammarAsset = (id: string, ext: 'mp4' | 'pdf') => `${import.meta.env.BASE_URL}grammar/${id}.${ext}`
