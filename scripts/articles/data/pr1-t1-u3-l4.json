@@ -1,0 +1,144 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 3,
+  "unit_title_en": "Role Models",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u3-l4",
+  "video_id": "BCOb0U7qRJE",
+  "title": "Unit 3 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 4,
+  "topic_en": "Story Time",
+  "upload_date": "2026-12-05T21:18:52-08:00",
+  "prev": "pr1-t1-u3-l3",
+  "next": "pr1-t1-u3-l5",
+  "pages": "٤٨-٤٩",
+  "meta_description": "شرح درس Story Time للصف الأول الإعدادي الترم الأول: الفصل التالت من The Magic Classroom وأهم الدروس وكلمات nod وgrin وcurious بأمثلة وتدريبات.",
+  "goals": [
+    "هتقدر تفهم الفصل التالت <span dir=\"ltr\">The Greatest Lessons</span> وتجاوب أسئلة الاختيار والأسئلة المباشرة.",
+    "هتقدر تستخدم <span dir=\"ltr\">nod</span> و<span dir=\"ltr\">grin</span> و<span dir=\"ltr\">curious</span> و<span dir=\"ltr\">determination</span> في الجمل الصح."
+  ],
+  "think_first": "قبل ما نقرا: تفتكر الأطفال هيوصلوا للأوضة الأخيرة؟ وإيه اللي هيلاقوه فيها؟ (أسئلة <span dir=\"ltr\">Before you read</span> ص ٤٨).",
+  "steps": [
+    {
+      "title": "الخطوة ١: اللي حصل في الفصل التالت",
+      "explain_html": "الفصل اسمه <span dir=\"ltr\">The Greatest Lessons</span>. في الأوضة الأخيرة لقى الأطفال كتاب بيلمع على <span dir=\"ltr\">crystal stand</span>. ظهر <span dir=\"ltr\">Mr. Adam</span> وقال إن السحر الحقيقي مش في الألغاز بل في القيم اللي أظهروها. الكلمات اللي ظهرت في الكتاب: <span dir=\"ltr\">Responsibility. Curiosity. Teamwork. Respect. Determination. Courage.</span> وأضاف <span dir=\"ltr\">Mr. Adam</span> قيمة <span dir=\"ltr\">honesty</span>. والأطفال وعدوا إنهم يستخدموا القيم دي في المدرسة والبيت وأونلاين.",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> <span dir=\"ltr\">Where was the glowing book?</span> بدوّر على <span dir=\"ltr\">glowing book</span>: <span dir=\"ltr\">the children found a glowing book on a crystal stand.</span> الإجابة: على <span dir=\"ltr\">crystal stand</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Who did the children see in the final room?</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Mr. Adam</span>: النص بيقول <span dir=\"ltr\">Mr. Adam appeared with a warm smile.</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: الكلمات",
+      "explain_html": "تمرين ص ٤٩: املا الجمل بالكلمات: <span dir=\"ltr\">Determination, Grin, curious, Nod</span>. الجمل: ١) بتحرّك الراس لفوق وتحت للموافقة. ٢) عايز تعرف أكتر عن حاجة. ٣) يبتسم. ٤) ما بيستسلمش حتى لما الأمور تصعب.",
+      "worked_html": "<p><b>مثال محلول:</b> الجملة ٣: <span dir=\"ltr\">... is to smile.</span> الكلمة اللي معناها يبتسم هي <span dir=\"ltr\">Grin</span>. وفي النص: <span dir=\"ltr\">Omar grinned</span> وهو بيتكلم عن الشجاعة.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">... means not giving up, even when things are hard.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Determination</span>. وباقي الإجابات: ١) <span dir=\"ltr\">Nod</span> ٢) <span dir=\"ltr\">curious</span> ٣) <span dir=\"ltr\">Grin</span>."
+      }
+    },
+    {
+      "title": "الخطوة ٣: الاختيار والأسئلة",
+      "explain_html": "ارجع للنص في كل سؤال. مثلاً سؤال ٢: <span dir=\"ltr\">Sara said that they ... so they solved every problem.</span> النص: <span dir=\"ltr\">We solved every problem by working together.</span>",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The children promised to ... after leaving the room.</span> النص: <span dir=\"ltr\">they promised to use these values in everything they did</span>. الإجابة <span dir=\"ltr\">c. use values they learned in life</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The children found a ... in the final room.</span> a. glowing book b. magic world c. locked door d. treasure box</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">a. glowing book</span>"
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تقول إن الأطفال لقوا <span dir=\"ltr\">treasure box</span>. <b>إزاي تتجنبها:</b> النص قال <span dir=\"ltr\">a glowing book on a crystal stand</span>.</p><p><b>غلطة ٢:</b> تنسى إن <span dir=\"ltr\">honesty</span> جت من كلام <span dir=\"ltr\">Mr. Adam</span>. <b>إزاي تتجنبها:</b> ارجع للنص: <span dir=\"ltr\">You also showed honesty</span>.</p>",
+  "practice": [
+    {
+      "q_html": "املا: <span dir=\"ltr\">... means to move the head up and down to show agreement.</span> و<span dir=\"ltr\">To be keen to learn or know more about something means ...</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Nod</span> و<span dir=\"ltr\">curious</span>"
+      }
+    },
+    {
+      "q_html": "املا: <span dir=\"ltr\">... is to smile.</span> و<span dir=\"ltr\">... means not giving up, even when things are hard.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Grin</span> و<span dir=\"ltr\">Determination</span>"
+      }
+    },
+    {
+      "q_html": "اختار: <span dir=\"ltr\">The children found a ... in the final room.</span> و<span dir=\"ltr\">Sara said that they ... so they solved every problem.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">a. glowing book</span> و<span dir=\"ltr\">b. worked together</span>"
+      }
+    },
+    {
+      "q_html": "اختار: <span dir=\"ltr\">The children promised to ... after leaving the room.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. use values they learned in life</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Where was the glowing book?</span> و<span dir=\"ltr\">Who did the children see in the final room?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "على <span dir=\"ltr\">crystal stand</span>. / <span dir=\"ltr\">Mr. Adam</span>."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">How did the children show honesty?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية من النص: <span dir=\"ltr\">Mr. Adam</span> قال إنهم أظهروا الأمانة، يعني عملوا الصح حتى لما مفيش حد بيشوفهم."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">How do you think the children help Omar to change?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٤٩ (Critical Thinking)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية: صدّقوا فيه، وكمان عمر قال <span dir=\"ltr\">I had courage because my friends believed in me.</span>"
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إيه أعظم الدروس اللي اتعلمها الأطفال؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "الأطفال اتعلموا إن السحر الحقيقي في القيم: المسؤولية والفضول والتعاون والاحترام والإصرار والشجاعة والأمانة. وكانوا بيحلوا المشاكل بالتعاون، ووعدوا يستخدموا القيم دي في المدرسة والبيت وأونلاين."
+  },
+  "summary": [
+    "الفصل التالت: الأطفال لقوا كتاب بيلمع وظهر <span dir=\"ltr\">Mr. Adam</span>.",
+    "القيم: <span dir=\"ltr\">Responsibility, Curiosity, Teamwork, Respect, Determination, Courage</span> وكمان <span dir=\"ltr\">honesty</span>.",
+    "<span dir=\"ltr\">nod</span> وافق، و<span dir=\"ltr\">grin</span> يبتسم، و<span dir=\"ltr\">curious</span> عايز يعرف، و<span dir=\"ltr\">determination</span> إصرار."
+  ],
+  "speaking_html": "اتناقش مع زميلك في سؤال <span dir=\"ltr\">Critical Thinking</span> (ص ٤٩): <span dir=\"ltr\">Why do you think the teacher was proud of the children?</span>",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 3: Role Models، الدرس 4، الصفحات ٤٨-٤٩.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  }
+}
