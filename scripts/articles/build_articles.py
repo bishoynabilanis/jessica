@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Generate /articles/<slug>/ pages from scripts/articles/data/<slug>.json
+(one file per lesson), plus /articles/ hub and grade hubs.
+Usage: build_articles.py [--data DIR] [--out DIR]   (defaults: data/ , public/articles)"""
+import json, glob, os, re, sys, html as H
+BASE = 'https://bishoynabilanis.github.io/jessica'
+ISO_TZ = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$')
+SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
+REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','meta_description','goals','think_first','steps',
+       'common_mistake_html','practice','self_explain_html','self_explain_answer','summary','speaking_html','source_html','link_labels','cta','prev','next','pages']
+MAX_PRACTICE = 7  # default is 3-5; up to 7 when the book's exercises warrant it (Ibrahim gate, Dec 6). Never raise past 7.
+GRADE_NUM = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+ALLOWED = {'span','b','i','em','strong','p','ul','ol','li','br','table','thead','tbody','tr','th','td'}
+CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;background:#fffaf2;color:#222}"
+ "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
+ "[dir=ltr]{unicode-bidi:isolate}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid #ddd;padding:6px 8px;font-size:15px;vertical-align:top}"
+ "iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}details{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:8px 0}"
+ "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
+ ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}")
+def e(s): return H.escape(str(s), quote=True)
+def safe_html(s, where):
+    """Data HTML is trusted repo content but still limited to a small tag set, no attributes except dir/colspan."""
+    for m in re.finditer(r'<(/?)([A-Za-z0-9]+)([^>]*)>', s):
+        tag, attrs = m.group(2).lower(), m.group(3).strip()
+        if tag not in ALLOWED: raise SystemExit('%s: tag <%s> not allowed' % (where, tag))
+        if m.group(1) == '/' and attrs: raise SystemExit('%s: attributes on closing tag' % where)
+        if attrs and not re.fullmatch(r'(?:(?:dir="ltr"|colspan="\d")\s*)+', attrs): raise SystemExit('%s: attribute not allowed in <%s %s>' % (where, tag, attrs))
+    if re.search(r'<[^>]*$', s) or '<!--' in s: raise SystemExit('%s: malformed html' % where)
+    return s
+def ex(s):
+    """English runs of 4+ words (sentences, examples) get their own ltr line so RTL never scrambles them; short terms stay inline.
+    Wrapping brackets and closing punctuation travel with the run so none is stranded on its own line."""
+    def f(m):
+        if len(m.group(2).split()) < 4: return m.group(0)
+        return '<span dir="ltr" class="ex">%s%s%s</span>' % (m.group(1), m.group(2), m.group(3))
+    return re.sub(r'(\(?)<span dir="ltr">([^<]*)</span>(\)?[.:!?؟]?)', f, s)
+def jld(o): return '<script type="application/ld+json">\n%s\n</script>' % json.dumps(o, ensure_ascii=False, indent=2).replace('<', '\\u003c')
+def det(summary, body): return '<details><summary>%s</summary><div>%s</div></details>' % (e(summary), ex(body))
+def validate(d, fn):
+    miss = [k for k in REQ if k not in d]
+    if miss: raise SystemExit('%s: missing %s' % (fn, miss))
+    if not SAFE.match(d['slug']) or not SAFE.match(d['video_id']): raise SystemExit('%s: unsafe id' % fn)
+    if not ISO_TZ.match(d['upload_date']): raise SystemExit('%s: upload_date needs full ISO with timezone' % fn)
+    if not 120 <= len(d['meta_description']) <= 160: raise SystemExit('%s: meta_description must be 120-160 chars (%d)' % (fn, len(d['meta_description'])))
+    if d['grade'] not in GRADE_NUM: raise SystemExit('%s: unknown grade %r' % (fn, d['grade']))
+    if not 3 <= len(d['practice']) <= MAX_PRACTICE: raise SystemExit('%s: practice needs 3-%d questions' % (fn, MAX_PRACTICE))
+    if len(d['summary']) != 3: raise SystemExit('%s: summary needs 3 lines' % fn)
+    if not d['steps']: raise SystemExit('%s: steps empty' % fn)
+    for st in d['steps']:
+        for k in ('title','explain_html','worked_html','complete_html','complete_answer'):
+            if k not in st: raise SystemExit('%s: step missing %s' % (fn, k))
+    for k in ('hub','all','prev','next'):
+        if k not in d['link_labels']: raise SystemExit('%s: link_labels.%s missing' % (fn, k))
+    if os.path.basename(fn) != d['slug'] + '.json': raise SystemExit('%s: filename must match slug' % fn)
+    for k in ('goals','summary'):
+        for x in d[k]: safe_html(x, fn + ':' + k)
+    for k in ('think_first','common_mistake_html','self_explain_html','speaking_html','source_html'): safe_html(d[k], fn + ':' + k)
+    for st in d['steps']:
+        for k in ('explain_html','worked_html','complete_html'): safe_html(st[k], fn + ':step')
+        if st['complete_answer'] is None:
+            if st['complete_html']: raise SystemExit('%s: step has a question but no answer' % fn)
+        else: safe_html(st['complete_answer']['answer_html'], fn + ':step answer')
+    items = list(d['practice']) + (d['listening_check']['items'] if d.get('listening_check') else [])
+    for q in items:
+        safe_html(q['q_html'], fn + ':practice'); safe_html(q['answer']['answer_html'], fn + ':practice answer')
+        if q.get('origin') not in ('book', 'own') or not q.get('origin_label'): raise SystemExit('%s: every exercise needs origin book|own and origin_label' % fn)
+    if d.get('listening_check'):
+        safe_html(d['listening_check']['intro_html'], fn + ':listening intro')
+        if not d['listening_check']['items']: raise SystemExit('%s: listening_check has no items' % fn)
+    if d.get('note_html'): safe_html(d['note_html'], fn + ':note')
+    safe_html(d['self_explain_answer']['answer_html'], fn + ':self answer'); safe_html(d['cta']['text_html'], fn + ':cta')
+    for u in (d['cta']['app_url'], d['cta']['channel_url']):
+        if not u.startswith('https://'): raise SystemExit('%s: cta url must be https' % fn)
+def url(slug): return '%s/articles/%s/' % (BASE, slug)
+def h1_title(t):
+    """Same text as the title; the leading English run is isolated ltr so RTL wrapping stays clean."""
+    m = re.match(r"^([A-Za-z0-9][A-Za-z0-9 '’:,.\-]*?)( \||$)", t)
+    if not m: return e(t)
+    return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(2)].rstrip() if m.group(2).strip() else t[:m.end(1)]), e(t[m.end(2):]))
+def page(d, titles):
+    s = d['slug']; g = GRADE_NUM[d['grade']]; L = d['link_labels']; nav = []
+    if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
+    if d['prev']: nav.append('<a rel="prev" href="../%s/">%s: %s</a>' % (d['prev'], e(L['prev']), e(titles.get(d['prev'], d['prev']))))
+    nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
+    nav.append('<a href="../">%s</a>' % e(L['all']))
+    article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
+      "inLanguage":"ar","datePublished":d['upload_date'],"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
+      "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
+    video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
+      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d['upload_date'],
+      "embedUrl":"https://www.youtube.com/embed/"+d['video_id'],"contentUrl":"https://www.youtube.com/watch?v="+d['video_id'],
+      "inLanguage":"ar","isFamilyFriendly":True}
+    crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Jessica جيسيكا","item":BASE+"/"},
+      {"@type":"ListItem","position":2,"name":L['all'],"item":BASE+"/articles/"},
+      {"@type":"ListItem","position":3,"name":d['grade'],"item":"%s/articles/grade-%d/" % (BASE, g)},
+      {"@type":"ListItem","position":4,"name":d['title'],"item":url(s)}]}
+    steps = ''.join('<h3>%s</h3>%s%s%s%s' % (e(st['title']), ex(st['explain_html']), ex(st['worked_html']), ex(st['complete_html']),
+        det(st['complete_answer']['summary'], st['complete_answer']['answer_html']) if st['complete_answer'] else '') for st in d['steps'])
+    prac = ''.join(
+        '<div class="q"><small class="tag">%s</small><div class="qrow"><b dir="ltr">%d.</b><div>%s</div></div>%s</div>' % (e(q['origin_label']), i + 1, ex(q['q_html']), det(q['answer']['summary'], q['answer']['answer_html'])) for i, q in enumerate(d['practice']))
+    lc = d.get('listening_check')
+    listen = '' if not lc else '<h2>%s</h2><p>%s</p>%s\n' % (e(lc['title']), ex(lc['intro_html']), ''.join(
+        '<div class="q"><small class="tag">%s</small><div class="qrow"><b dir="ltr">%d.</b><div>%s</div></div>%s</div>' % (e(q['origin_label']), i + 1, ex(q['q_html']), det(q['answer']['summary'], q['answer']['answer_html'])) for i, q in enumerate(lc['items'])))
+    note = ex(d.get('note_html') or '')
+    c = d['cta']
+    cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']))
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<meta property="og:title" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
+      '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
+      '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
+      '<iframe src="https://www.youtube.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
+      '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
+      '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
+      '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'
+      '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
+      '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
+      '<p class="cta">%s</p>\n</main></body></html>\n') % (
+      e(d['title']), e(d['meta_description']), url(s), e(d['title']), url(s), CSS, jld(article), jld(video), jld(crumbs),
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], d['video_id'], e(d['title']), d['video_id'],
+      ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
+      prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
+      ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
+def hub(title, items, desc, canon, crumb_up):
+    lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<style>%s</style></head><body><main>\n'
+      '<h1>%s</h1><p>%s</p><ul>%s</ul><p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, CSS, e(title), e(desc), lis, crumb_up)
+def main():
+    a = sys.argv[1:]; dd = a[a.index('--data')+1] if '--data' in a else os.path.join(os.path.dirname(__file__), 'data')
+    out = a[a.index('--out')+1] if '--out' in a else 'public/articles'
+    lessons = []
+    for fn in sorted(glob.glob(os.path.join(dd, '*.json'))):
+        d = json.load(open(fn, encoding='utf-8')); validate(d, fn); lessons.append(d)
+    titles = {d['slug']: d['title'] for d in lessons}
+    for d in lessons:
+        os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
+        open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(page(d, titles))
+    if not lessons: return
+    grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
+    for g, gar in grades:
+        os.makedirs(os.path.join(out, 'grade-%d' % g), exist_ok=True)
+        its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
+        open(os.path.join(out, 'grade-%d' % g, 'index.html'), 'w', encoding='utf-8').write(hub('شرح إنجليزي %s: كل الدروس' % gar,
+          its, 'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar, '%s/articles/grade-%d/' % (BASE, g), '../'))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub('مقالات شرح الإنجليزي من جيسيكا',
+      [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades], 'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.', BASE + '/articles/', '../'))
+if __name__ == '__main__': main()

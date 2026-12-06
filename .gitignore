@@ -20,3 +20,5 @@ seo-report.md
 # rendered films are build artefacts
 marketing/films/*/renders/
 marketing/films/*/.hyperframes/
+__pycache__/
+*.pyc
