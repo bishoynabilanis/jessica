@@ -1,0 +1,126 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 3,
+  "unit_title_en": "Role Models",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u3-l6",
+  "video_id": "BN0DRWHRtOE",
+  "title": "Unit 3 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 6,
+  "topic_en": "Team-Project Roundtable",
+  "upload_date": "2026-12-05T21:52:08-08:00",
+  "prev": "pr1-t1-u3-l5",
+  "next": "pr1-t1-u4-l1",
+  "pages": "٥٢",
+  "meta_description": "شرح درس Team-Project Roundtable للصف الأول الإعدادي الترم الأول: أسئلة النقاش عن القدوة وبوستر My Role Model بخطوات واضحة وأمثلة.",
+  "goals": [
+    "هتقدر تناقش مجموعتك عن قدوتك وأهم درس اتعلمته منه.",
+    "هتقدر تعمل بوستر <span dir=\"ltr\">My Role Model</span> فيه اسم وصورة وحقايق وصفات وجملة عن إلهامك."
+  ],
+  "think_first": "قبل ما نبدأ: مين قدوتك؟ وإيه أهم حاجة اتعلمتها منه؟ فكّر قبل النقاش (ص ٥٢).",
+  "steps": [
+    {
+      "title": "الخطوة ١: دايرة المشاركة والنقاش",
+      "explain_html": "الكتاب في ص ٥٢ بيقول اقعدوا في مجموعات وراجعوا اللي اتعلمتوه في الوحدة (<span dir=\"ltr\">Circle sharing</span>). وبعدين ناقشوا: ١) <span dir=\"ltr\">Who is your role model? Why did you choose this person? What makes them special to you?</span> ٢) <span dir=\"ltr\">What is the most important lesson you learned from your role model that can help you in your life?</span>",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> السؤال ١: <span dir=\"ltr\">My role model is Dr. Samira Moussa. I chose her because she was determined and kind.</span> (من درس سميرة موسى في الكتاب).</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> جاوب السؤال ٢ بجملة كاملة، وخلّيها عن درس من قدوتك.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية: <span dir=\"ltr\">The most important lesson is to never give up.</span> (الكتاب ذكر في درس القصة: <span dir=\"ltr\">Never give up</span>)."
+      }
+    },
+    {
+      "title": "الخطوة ٢: بوستر My Role Model",
+      "explain_html": "المطلوب في ص ٥٢: اعمل بوستر عن شخص بتحترمه، تبيّن فيه ليه هو مميز وإزاي بيلهمك تفكر في مستقبلك. ممكن تشتغل مع زميل أو مجموعة صغيرة. الخطوات: ١) اختار شخص مشهور أو من عيلتك أو مجتمعك. ٢) اكتب اسمه فوق البوستر وحط صورة (مرسومة أو مطبوعة). ٣) اكتب من ٣ لـ ٥ حقايق مهمة عن حياته وإنجازاته. ٤) اكتب من ٣ لـ ٤ صفات قوية أو كويسة عنده. ٥) أضف جملة واحدة تقول فيها إزاي بيلهمك وإزاي بيأثر على مستقبلك.",
+      "worked_html": "<p><b>مثال محلول:</b> الاسم: <span dir=\"ltr\">Dr. Samira Moussa</span>. حقيقة: <span dir=\"ltr\">She was born in Egypt in 1917.</span> صفة: <span dir=\"ltr\">determined</span>. جملة الإلهام: <span dir=\"ltr\">She inspires me to work hard for my dream.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> اكتب اسم قدوتك، وحقيقتين عنه، وصفتين، وجملة إلهام.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابتك إنت. استخدم الماضي البسيط في الحقايق (<span dir=\"ltr\">He helped...</span>) والصفات من الدرس (<span dir=\"ltr\">brave, kind, determined, caring</span>)."
+      }
+    },
+    {
+      "title": "الخطوة ٣: العرض",
+      "explain_html": "في العرض: قدّم بوسترك لمجموعتك الأول، وبعدين شاركه مع الفصل كله. اتكلم بجمل كاملة، وابدأ باسم قدوتك وليه اخترته.",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">My poster is about Dr. Samira Moussa. I chose her because she was kind and determined.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> اكتب أول جملتين هتقولهم لما تقدّم بوسترك.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية: <span dir=\"ltr\">My poster is about my role model.</span> <span dir=\"ltr\">I chose him because he is brave and caring.</span>"
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تحط حقايق أقل من ٣ أو أكتر من ٥، أو صفات مش من ٣ لـ ٤. <b>إزاي تتجنبها:</b> عُدّ: حقايق من ٣ لـ ٥ وصفات من ٣ لـ ٤.</p><p><b>غلطة ٢:</b> تنسى جملة الإلهام. <b>إزاي تتجنبها:</b> الكتاب بيطلب جملة واحدة عن إزاي بيلهمك وبيأثر على مستقبلك.</p>",
+  "practice": [
+    {
+      "q_html": "إيه العناصر المطلوبة في بوستر My Role Model؟",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٥٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "اسم الشخص فوق البوستر مع صورة، ٣ لـ ٥ حقايق عن حياته وإنجازاته، ٣ لـ ٤ صفات، وجملة عن إزاي بيلهمك وبيأثر على مستقبلك."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Who is your role model? Why did you choose this person? What makes them special to you?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٥٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة شخصية. مثال: <span dir=\"ltr\">My role model is Dr. Samira Moussa. I chose her because she was determined and kind.</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What is the most important lesson you learned from your role model that can help you in your life?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٥٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة شخصية. مثال: <span dir=\"ltr\">The most important lesson is to never give up.</span>"
+      }
+    },
+    {
+      "q_html": "اكتب جملة إلهام للبوستر.",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٥٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "مثال: <span dir=\"ltr\">She inspires me to work hard for my dream.</span>"
+      }
+    },
+    {
+      "q_html": "إزاي بتقدّم البوستر؟",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٥٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "تقدّمه لمجموعتك الأول، وبعدين تشاركه مع الفصل كله."
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إيه المطلوب في بوستر قدوتك؟ وإزاي بتقدّمه؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "البوستر فيه اسم وصورة، ٣ لـ ٥ حقايق، ٣ لـ ٤ صفات، وجملة عن الإلهام. وبقدّمه لمجموعتي الأول وبعدين للفصل."
+  },
+  "summary": [
+    "ناقش مجموعتك: مين قدوتك وليه، وإيه أهم درس منه.",
+    "البوستر: اسم وصورة، ٣-٥ حقايق، ٣-٤ صفات، جملة إلهام.",
+    "قدّم البوستر لمجموعتك الأول وبعدين للفصل."
+  ],
+  "speaking_html": "اقعد مع مجموعتك: كل واحد يجاوب سؤال بجملة كاملة، وقدموا البوستر للفصل.",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 3: Role Models، الدرس 6، الصفحات ٥٢.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  }
+}
