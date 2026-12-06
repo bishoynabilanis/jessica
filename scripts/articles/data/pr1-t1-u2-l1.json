@@ -1,0 +1,135 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "Learning to Learn",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u2-l1",
+  "video_id": "EpR12yKq0-o",
+  "title": "Unit 2 Lesson 1 My Learning Journey | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 1,
+  "topic_en": "My Learning Journey",
+  "upload_date": "2026-12-05T19:31:54-08:00",
+  "prev": "pr1-t1-u1-l6",
+  "next": "pr1-t1-u2-l2",
+  "pages": "٢٨-٢٩",
+  "meta_description": "شرح درس My Learning Journey للصف الأول الإعدادي الترم الأول: أنماط التعلم visual وauditory وkinesthetic ومعاني الكلمات بأمثلة محلولة وتدريبات.",
+  "goals": [
+    "هتقدر تحدد نمط تعلمك (<span dir=\"ltr\">learning style</span>) من جدول الكتاب وتفرّق بين <span dir=\"ltr\">visual</span> و<span dir=\"ltr\">auditory</span> و<span dir=\"ltr\">kinesthetic</span>.",
+    "هتقدر تجاوب عن الفكرة الرئيسية للنص <span dir=\"ltr\">Different Ways People Learn</span> وتشرح إزاي فهم نمطك بيساعدك."
+  ],
+  "think_first": "قبل ما نقرا: بتذاكر إزاي؟ بتقرا وتكتب ملاحظات ولا بتسمع وتتكلم ولا بتتحرك وتجرّب بإيدك؟ (فكرة جدول ص ٢٨).",
+  "steps": [
+    {
+      "title": "الخطوة ١: اعرف نمطك",
+      "explain_html": "تمرين ما قبل القراءة ص ٢٨ فيه ٩ عبارات عن طريقة تعلمك، وقدام كل عبارة خانتين: <span dir=\"ltr\">Always</span> أو <span dir=\"ltr\">Never</span>. حط علامة ✓ على اللي بيوصفك، وبعدين عدّ العلامات حسب اللون. القاعدة في الكتاب: لو <span dir=\"ltr\">yellow</span> فيه أكتر ✓ يبقى <span dir=\"ltr\">visual</span>، لو <span dir=\"ltr\">red</span> يبقى <span dir=\"ltr\">auditory</span>، لو <span dir=\"ltr\">green</span> يبقى <span dir=\"ltr\">kinesthetic</span>.",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> عبارة: <span dir=\"ltr\">I like to use neat notes, colorful pens, and pictures to help me remember things.</span> دي معناها بحب الألوان والصور والملاحظات المنظمة، وده معناه إنه بيتعلم بالنظر. الكتاب بيربط العبارات دي باللون الأصفر ونمط <span dir=\"ltr\">visual</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> عبارة: <span dir=\"ltr\">I like to say things out loud to remember them, or talk about topics with friends.</span> بتدل على أنهي نمط؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">auditory</span> لأنه بيتعلم بالسمع والكلام، زي ما النص بيقول: <span dir=\"ltr\">Auditory learners often repeat information out loud</span>."
+      }
+    },
+    {
+      "title": "الخطوة ٢: الكلمات الخمس",
+      "explain_html": "تمرين <span dir=\"ltr\">Vocabulary</span> ص ٢٩ بيطلب توصيل كل كلمة بمعناها:<table><thead><tr><th>الكلمة</th><th>معناها (من الكتاب)</th></tr></thead><tbody><tr><td><span dir=\"ltr\">visual</span></td><td><span dir=\"ltr\">related to sight and seeing</span></td></tr><tr><td><span dir=\"ltr\">mind maps</span></td><td><span dir=\"ltr\">a visual tool used to organize information</span></td></tr><tr><td><span dir=\"ltr\">auditory</span></td><td><span dir=\"ltr\">related to hearing things</span></td></tr><tr><td><span dir=\"ltr\">kinesthetic</span></td><td><span dir=\"ltr\">related to hands-on activities and physical action</span></td></tr><tr><td><span dir=\"ltr\">organize</span></td><td><span dir=\"ltr\">to arrange or put things in a particular order or a neat way</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول:</b> في النص: <span dir=\"ltr\">Visual learners often make maps and charts to organize information.</span> الخرايط والجداول وسيلة بصرية (<span dir=\"ltr\">visual</span>) بنرتّب بيها المعلومات، يبقى <span dir=\"ltr\">organize</span> معناها ترتيب الأشياء بشكل منظم.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Kinesthetic learners often use their hands to help them think.</span> إيه معنى <span dir=\"ltr\">kinesthetic</span>؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">related to hands-on activities and physical action</span>: متعلّق بالنشاط العملي والحركة."
+      }
+    },
+    {
+      "title": "الخطوة ٣: النص وأنماط التعلم التلاتة",
+      "explain_html": "النص <span dir=\"ltr\">Different Ways People Learn</span> ص ٢٩ بيقول كل واحد بيتعلم بطريقة مختلفة. <span dir=\"ltr\">Visual</span>: بيحب القراءة والصور والملاحظات الملونة، وبيعمل خرايط وجداول. <span dir=\"ltr\">Auditory</span>: بيحب الموسيقى وهو بيذاكر، وبيناقش مع أصحابه، وبيسمع شرح المدرسين، وبيعيد المعلومات بصوت عالي. <span dir=\"ltr\">Kinesthetic</span>: بيحب التجارب وبناء النماذج وأخذ بريك للحركة، وبيستخدم إيده في التفكير. والسؤال: <span dir=\"ltr\">What happens when you know how you learn best?</span>",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">What are the three learning styles in the text?</span> بدوّر على <span dir=\"ltr\">learners</span> في النص: <span dir=\"ltr\">visual learners</span> و<span dir=\"ltr\">auditory learners</span> و<span dir=\"ltr\">kinesthetic learners</span>. الإجابة: <span dir=\"ltr\">visual, auditory and kinesthetic.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">How can understanding your learning style help you?</span> الإجابة في آخر النص.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "فهم نمطك بيساعدك تذاكر أحسن (<span dir=\"ltr\">helps you study better</span>) وتختار الطرق المناسبة ليك، فالتعلم يبقى أسهل وأمتع (<span dir=\"ltr\">easier and more enjoyable</span>)."
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تقول إن كل الناس بتتعلم بنفس الطريقة. <b>إزاي تتجنبها:</b> أول جملة في النص: <span dir=\"ltr\">Every person learns differently.</span></p><p><b>غلطة ٢:</b> تخلط بين <span dir=\"ltr\">visual</span> و<span dir=\"ltr\">auditory</span>: الأولى بالعين والتانية بالأذن. <b>إزاي تتجنبها:</b> <span dir=\"ltr\">visual</span> = <span dir=\"ltr\">sight and seeing</span> و<span dir=\"ltr\">auditory</span> = <span dir=\"ltr\">hearing things</span>.</p>",
+  "practice": [
+    {
+      "q_html": "إيه معنى <span dir=\"ltr\">auditory</span>؟",
+      "origin": "own",
+      "origin_label": "من تأليفنا (مش من الكتاب)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">related to hearing things</span>: متعلق بالسمع."
+      }
+    },
+    {
+      "q_html": "وصّل: <span dir=\"ltr\">visual, mind maps, auditory, kinesthetic, organize</span> بمعانيها.",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">visual</span> = <span dir=\"ltr\">related to sight and seeing</span>. <span dir=\"ltr\">mind maps</span> = <span dir=\"ltr\">a visual tool used to organize information</span>. <span dir=\"ltr\">auditory</span> = <span dir=\"ltr\">related to hearing things</span>. <span dir=\"ltr\">kinesthetic</span> = <span dir=\"ltr\">related to hands-on activities and physical action</span>. <span dir=\"ltr\">organize</span> = <span dir=\"ltr\">to arrange or put things in a particular order or a neat way</span>."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What are the three learning styles in the text?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">visual, auditory and kinesthetic</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What is the main idea of this text?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "كل شخص بيتعلم بطريقة مختلفة، وفهم نمط تعلمك بيساعدك تذاكر أحسن."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">How can understanding your learning style help you?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "بيساعدني أذاكر أحسن، وأختار الطرق المناسبة، فالتعلم يبقى أسهل وأمتع."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What happens when you know how you learn best?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">This makes learning easier and more enjoyable.</span>"
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إيه أنماط التعلم التلاتة؟ وإيه اللي بيحبه كل نمط؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "<span dir=\"ltr\">Visual</span>: يتعلم بالنظر والصور والملاحظات الملونة والخرايط. <span dir=\"ltr\">Auditory</span>: يتعلم بالسمع والنقاش وإعادة الكلام بصوت عالي. <span dir=\"ltr\">Kinesthetic</span>: يتعلم بالحركة والتجارب واستخدام إيده."
+  },
+  "summary": [
+    "كل شخص بيتعلم بطريقة مختلفة، وفيه ٣ أنماط: <span dir=\"ltr\">visual, auditory, kinesthetic</span>.",
+    "<span dir=\"ltr\">yellow</span> = <span dir=\"ltr\">visual</span>، <span dir=\"ltr\">red</span> = <span dir=\"ltr\">auditory</span>، <span dir=\"ltr\">green</span> = <span dir=\"ltr\">kinesthetic</span> في جدول الكتاب.",
+    "فهم نمطك بيخلّي التعلم أسهل وأمتع."
+  ],
+  "speaking_html": "اتدرّب مع زميلك (ص ٢٩، <span dir=\"ltr\">Think-Pair-Share</span>): اسأله <span dir=\"ltr\">What learning style do you prefer?</span> و<span dir=\"ltr\">What things help you learn best?</span> وبعدين شاركوا رأيكم مع الفصل.",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 2: Learning to Learn، الدرس 1، الصفحات ٢٨-٢٩.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  }
+}

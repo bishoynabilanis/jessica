@@ -1,0 +1,144 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 1,
+  "unit_title_en": "Life in a Digital World",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u1-l4",
+  "video_id": "XFXOmtvYEE0",
+  "title": "Unit 1 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 4,
+  "topic_en": "Story Time",
+  "upload_date": "2026-12-05T18:59:18-08:00",
+  "prev": "pr1-t1-u1-l3",
+  "next": "pr1-t1-u1-l5",
+  "pages": "٢٠-٢١",
+  "meta_description": "شرح درس Story Time للصف الأول الإعدادي الترم الأول: قصة The Magic Classroom ومعاني cheerful وcurious وcollaborate وchallenge بأمثلة وتدريبات.",
+  "goals": [
+    "هتقدر تفهم قصة <span dir=\"ltr\">The Magic Classroom</span> وتحدد الشخصيات واللي حصل وتجاوب عن الأسئلة من النص.",
+    "هتقدر تشرح معنى <span dir=\"ltr\">cheerful</span> و<span dir=\"ltr\">curious</span> و<span dir=\"ltr\">collaborate</span> و<span dir=\"ltr\">challenge</span> بالتعريف وبالسياق."
+  ],
+  "think_first": "قبل ما نقرا: بتحب تشتغل مع غيرك؟ ليه؟ وعندك أصحاب خجولين أو متوترين؟ (أسئلة <span dir=\"ltr\">Before you read</span> ص ٢٠).",
+  "steps": [
+    {
+      "title": "الخطوة ١: اعرف الشخصيات واللي حصل",
+      "explain_html": "القصة اسمها <span dir=\"ltr\">Chapter One: The Magic Classroom, The First Challenge</span> في ص ٢٠. الأول اقراها وسجّل: مين؟ فين؟ إيه اللي حصل؟<table><thead><tr><th>السؤال</th><th>من القصة</th></tr></thead><tbody><tr><td>المدرس</td><td><span dir=\"ltr\">Mr. Adam</span></td></tr><tr><td>الأطفال</td><td><span dir=\"ltr\">Sara</span> و<span dir=\"ltr\">Omar</span> و<span dir=\"ltr\">Zain</span></td></tr><tr><td>المكان</td><td>مدرسة في قرية (<span dir=\"ltr\">a cheerful village school</span>) وبعدين <span dir=\"ltr\">the Magic Classroom</span></td></tr><tr><td>التحدي الأول</td><td>صندوق مقفول (<span dir=\"ltr\">a locked box</span>)</td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> السؤال: <span dir=\"ltr\">Name the children mentioned in the text.</span> بدوّر على أسماء الأطفال: <span dir=\"ltr\">Sara, who was always eager to learn</span> و<span dir=\"ltr\">Omar, who sometimes felt shy</span> و<span dir=\"ltr\">Zain, calm and kind</span>. مستر آدم مدرس مش طفل. الإجابة: <span dir=\"ltr\">Sara, Omar and Zain.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Who made the announcement?</span> a. Sara b. Omar c. Zain d. Mr. Adam</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">d. Mr. Adam</span> لأن النص بيقول <span dir=\"ltr\">their teacher, Mr. Adam, made an exciting announcement</span>."
+      }
+    },
+    {
+      "title": "الخطوة ٢: الكلمات الأربع",
+      "explain_html": "الكتاب في ص ٢١ بيطلب توصيل الكلمات بمعانيها:<table><thead><tr><th>الكلمة</th><th>معناها (من الكتاب)</th><th>بالمصري</th></tr></thead><tbody><tr><td><span dir=\"ltr\">cheerful</span></td><td><span dir=\"ltr\">happy and positive person</span></td><td>شخص سعيد وإيجابي</td></tr><tr><td><span dir=\"ltr\">curious</span></td><td><span dir=\"ltr\">feeling interested in learning and knowing</span></td><td>فضولي: عايز يتعلم ويعرف</td></tr><tr><td><span dir=\"ltr\">collaborate</span></td><td><span dir=\"ltr\">to work with another person or a group of people</span></td><td>يتعاون ويشتغل مع غيره</td></tr><tr><td><span dir=\"ltr\">challenge</span></td><td><span dir=\"ltr\">something that is difficult and tests someone's ability to compete</span></td><td>تحدي: حاجة صعبة بتختبر قدرتك</td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول:</b> في القصة: <span dir=\"ltr\">Only those who collaborate and stay curious can unlock the mysteries.</span> <span dir=\"ltr\">collaborate</span> جاية مع <span dir=\"ltr\">work together</span> في كلام مستر آدم، يبقى معناها يشتغلوا مع بعض.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The children were curious and excited.</span> إيه معنى <span dir=\"ltr\">curious</span> هنا؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">feeling interested in learning and knowing</span>: عايزين يعرفوا ويتعلموا، وده سبب إنهم متحمسين للغرفة السحرية."
+      }
+    },
+    {
+      "title": "الخطوة ٣: جاوب من النص وفكّر",
+      "explain_html": "أسئلة الكتاب بتسأل عن حاجات في القصة: <span dir=\"ltr\">Omar felt ...</span>، <span dir=\"ltr\">How did the children manage to solve the first challenge?</span>، <span dir=\"ltr\">What was Mr. Adam's advice?</span>. دوّر على الجملة اللي فيها الإجابة. وفي <span dir=\"ltr\">Critical Thinking</span> بيسألك <span dir=\"ltr\">Why do you think...?</span>، فإجابتك من تفكيرك مبنية على القصة.",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Omar felt ... at the beginning.</span> النص: <span dir=\"ltr\">Omar, who sometimes felt shy, looked nervous.</span> الإجابة <span dir=\"ltr\">b. nervous</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">How did the children manage to solve the first challenge?</span> a. They fought together b. They shared ideas c. They helped other teams d. They made a map</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">b. They shared ideas</span> لأن النص بيقول <span dir=\"ltr\">They shared ideas and solved the challenge by working as a team.</span>"
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تحسب <span dir=\"ltr\">Mr. Adam</span> من الأطفال في سؤال <span dir=\"ltr\">Name the children</span>. <b>إزاي تتجنبها:</b> المدرس مش طفل. الأطفال هنا <span dir=\"ltr\">Sara</span> و<span dir=\"ltr\">Omar</span> و<span dir=\"ltr\">Zain</span>.</p><p><b>غلطة ٢:</b> تجاوب عن شعور <span dir=\"ltr\">Omar</span> بكلمة من عندك. <b>إزاي تتجنبها:</b> دوّر على الجملة، النص قال <span dir=\"ltr\">looked nervous</span>.</p>",
+  "practice": [
+    {
+      "q_html": "إيه معنى <span dir=\"ltr\">collaborate</span>؟",
+      "origin": "own",
+      "origin_label": "من تأليفنا (مش من الكتاب)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">to work with another person or a group of people</span>: يتعاون مع غيره."
+      }
+    },
+    {
+      "q_html": "وصّل: <span dir=\"ltr\">cheerful, curious, collaborate, challenge</span> بمعانيها.",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢١",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">cheerful</span> = <span dir=\"ltr\">happy and positive person</span>. <span dir=\"ltr\">curious</span> = <span dir=\"ltr\">feeling interested in learning and knowing</span>. <span dir=\"ltr\">collaborate</span> = <span dir=\"ltr\">to work with another person or a group of people</span>. <span dir=\"ltr\">challenge</span> = <span dir=\"ltr\">something that is difficult and tests someone's ability to compete</span>."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Name the children mentioned in the text.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٠",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Sara, Omar and Zain.</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Omar felt ... at the beginning.</span> a. sad b. nervous c. excited d. happy",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢١",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">b. nervous</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Who made the announcement?</span> / <span dir=\"ltr\">How did the children manage to solve the first challenge?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢١",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">d. Mr. Adam</span> / <span dir=\"ltr\">b. They shared ideas</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">The children felt ... after they opened the box.</span> a. angry b. scared c. happy d. worried",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢١",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. happy</span> لأن النص بيقول <span dir=\"ltr\">They smiled, ready for whatever came next.</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What was Mr. Adam's advice?</span> و<span dir=\"ltr\">Who was always eager to learn?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢١",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "النصيحة: <span dir=\"ltr\">To succeed, you need to show responsibility and work together.</span> والفضولية دايماً هي <span dir=\"ltr\">Sara</span>."
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إيه اللي حصل في القصة؟ وليه الأطفال قدروا يحلّوا التحدي الأول؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "الأطفال دخلوا الغرفة السحرية، وعمر كان متوتر فشجعه زين. وبعدين اتعاونوا وتبادلوا الأفكار فالصندوق اتفتح، وجه تحدي جديد."
+  },
+  "summary": [
+    "قصة <span dir=\"ltr\">The Magic Classroom</span> بتحكي عن سارة وعمر وزين وتحدي الصندوق المقفول.",
+    "<span dir=\"ltr\">cheerful</span> سعيد، <span dir=\"ltr\">curious</span> فضولي، <span dir=\"ltr\">collaborate</span> يتعاون، <span dir=\"ltr\">challenge</span> تحدي.",
+    "التعاون وتبادل الأفكار هو اللي حلّ التحدي."
+  ],
+  "speaking_html": "اتدرّب مع زميلك على سؤالين <span dir=\"ltr\">Critical Thinking</span> (ص ٢١): <span dir=\"ltr\">Why do you think children were curious and excited about the Magic Classroom?</span> و<span dir=\"ltr\">Why do you think sharing ideas is useful?</span> وقارنوا إجاباتكم.",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 1: Life in a Digital World، الدرس 4، الصفحات ٢٠-٢١.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  }
+}

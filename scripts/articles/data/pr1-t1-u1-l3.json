@@ -1,0 +1,145 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 1,
+  "unit_title_en": "Life in a Digital World",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u1-l3",
+  "video_id": "UYHgcOYqjK0",
+  "title": "Unit 1 Lesson 3 Digital Devices | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 3,
+  "topic_en": "Digital Devices",
+  "upload_date": "2026-12-05T18:40:14-08:00",
+  "prev": "pr1-t1-u1-l2",
+  "next": "pr1-t1-u1-l4",
+  "pages": "١٨-١٩",
+  "meta_description": "شرح درس Digital Devices للصف الأول الإعدادي الترم الأول: إيميل جوري وأجهزتها الرقمية وعائلات الكلمات (word families) بأمثلة محلولة وتدريبات.",
+  "goals": [
+    "هتقدر تقرا إيميل جوري <span dir=\"ltr\">Digital Devices</span> وتجاوب أسئلة الاختيار من متعدد وأسئلة <span dir=\"ltr\">Read again</span> بالرجوع للنص.",
+    "هتقدر تفهم عائلة الكلمات (<span dir=\"ltr\">word family</span>) وتكوّن عائلة من كلمة أساسية زي <span dir=\"ltr\">board</span> و<span dir=\"ltr\">work</span>."
+  ],
+  "think_first": "قبل ما نقرا: إيه الأجهزة الرقمية اللي بتستخدمها في المدرسة أو البيت؟ وهل بتساعدك في يومك؟ ليه أو ليه لأ؟ (أسئلة <span dir=\"ltr\">Before you start</span> ص ١٨).",
+  "steps": [
+    {
+      "title": "الخطوة ١: اعرف كل جهاز بيعمل إيه",
+      "explain_html": "جوري بتكتب لصاحبتها تالية عن الأجهزة اللي بتستخدمها. اقرا الإيميل ص ١٨ واعمل جدول صغير: الجهاز وبيتستخدم في إيه:<table><thead><tr><th>الجهاز</th><th>بتستخدمه في (من الإيميل)</th></tr></thead><tbody><tr><td><span dir=\"ltr\">computer</span> و<span dir=\"ltr\">keyboard</span></td><td>تكتب الواجب (<span dir=\"ltr\">It is used for writing and typing</span>)</td></tr><tr><td><span dir=\"ltr\">mouse</span></td><td>تحرّك على الشاشة وتضغط على الحاجات</td></tr><tr><td><span dir=\"ltr\">headphones</span> أو <span dir=\"ltr\">speakers</span></td><td>تتفرج على فيديو أو تسمع موسيقى</td></tr><tr><td><span dir=\"ltr\">webcam</span></td><td>مكالمة فيديو مع صحابها</td></tr><tr><td><span dir=\"ltr\">microphone</span></td><td>تسجّل عرض (<span dir=\"ltr\">presentation</span>) للفصل</td></tr><tr><td><span dir=\"ltr\">smartboard</span></td><td>المدرسة بتعرض بيه صور وفيديو وملاحظات</td></tr><tr><td><span dir=\"ltr\">printer</span></td><td>تطبع واجبها</td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> السؤال: <span dir=\"ltr\">What digital device does Joury use to write her assignments?</span> بدوّر على <span dir=\"ltr\">write</span> في الإيميل: <span dir=\"ltr\">I use the keyboard to write my assignments.</span> الإجابة <span dir=\"ltr\">c. keyboard</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Why does Joury use a microphone?</span> الاختيارات: a. للكلام مع الصحاب أونلاين، b. لكتابة الواجب، c. لتسجيل عروض الفصل، d. لسماع موسيقى. اختار الإجابة من الإيميل.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. To record class presentations.</span> لأن الإيميل بيقول <span dir=\"ltr\">Sometimes, I have to record a presentation for class; that's when I use the microphone.</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: أسئلة Read again",
+      "explain_html": "في الأسئلة ٣ و٤ (ص ١٩) والسؤالين الأخيرين، الطريقة واحدة: اقرا السؤال، دوّر على الكلمة المفتاحية في الإيميل، وبعدين اختار أو اكتب. أسئلة الرأي زي <span dir=\"ltr\">Why do you think...?</span> إجابتها من تفكيرك لكن بتبني على النص.",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Which device is used to make video calls?</span> الكلمة المفتاحية <span dir=\"ltr\">video call</span>. في الإيميل: <span dir=\"ltr\">If I want to make a video call with my friends online, I use the webcam.</span> الإجابة <span dir=\"ltr\">b. webcam</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">What does Joury say about the printer?</span> a. بتساعدها تتفرج على فيديو، b. بتتستخدم لكتابة ملاحظات، c. مفيدة جداً، d. بتتستخدم للكلام أونلاين.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. It is very helpful.</span> لأن آخر الإيميل بيقول عن الطباعة <span dir=\"ltr\">It's super helpful!</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٣: عائلات الكلمات",
+      "explain_html": "الكتاب في <span dir=\"ltr\">Word-building skills</span> ص ١٩ بيقول: كل الكلمات ليها عائلات، وفيه نوع بيتكوّن من كلمات خارجة من نفس الكلمة الأساسية (<span dir=\"ltr\">root word</span>). مثال الكتاب: <table><thead><tr><th>الكلمة الأساسية</th><th>عائلتها</th></tr></thead><tbody><tr><td><span dir=\"ltr\">board</span></td><td><span dir=\"ltr\">keyboard, smartboard, noticeboard, board game</span></td></tr><tr><td><span dir=\"ltr\">work</span></td><td><span dir=\"ltr\">worker, homework, workbook, schoolwork</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول:</b> عايز أكوّن عائلة لـ <span dir=\"ltr\">work</span>. أدوّر على كلمات فيها <span dir=\"ltr\">work</span>: <span dir=\"ltr\">homework</span> (واجب البيت) و<span dir=\"ltr\">workbook</span> (كتاب التمارين). كلهم فيهم الجذر <span dir=\"ltr\">work</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> الكتاب بيطلب عائلتين لـ <span dir=\"ltr\">phone</span> و<span dir=\"ltr\">web</span>. من كلمات الدرس نفسه: إيه الكلمة اللي فيها <span dir=\"ltr\">phone</span>؟ وإيه الكلمتين اللي فيهم <span dir=\"ltr\">web</span>؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">headphones</span> فيها <span dir=\"ltr\">phone</span>. و<span dir=\"ltr\">webcam</span> و<span dir=\"ltr\">website</span> فيهم <span dir=\"ltr\">web</span>. (التمرين بيطلب قاموس أونلاين، فممكن تضيف كلمات زي <span dir=\"ltr\">smartphone</span> و<span dir=\"ltr\">web page</span> بعد ما تتأكد منها.)"
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تجاوب من مخك من غير ما ترجع للإيميل. <b>إزاي تتجنبها:</b> دوّر دايماً على الكلمة المفتاحية في النص، وبعدين اختار.</p><p><b>غلطة ٢:</b> تفتكر <span dir=\"ltr\">keyboard</span> و<span dir=\"ltr\">smartboard</span> مالهمش علاقة بـ <span dir=\"ltr\">board</span>. <b>إزاي تتجنبها:</b> الكلمة المركبة دايماً فيها كلمة تعرفها. شوف الجذر الأول.</p>",
+  "practice": [
+    {
+      "q_html": "إيه الجهاز اللي جوري بتستخدمه في مكالمة الفيديو؟",
+      "origin": "own",
+      "origin_label": "من تأليفنا (مش من الكتاب)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">webcam</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What digital device does Joury use to write her assignments?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٨",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. keyboard</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Why does Joury use a microphone?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٨",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. To record class presentations.</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Which device is used to make video calls?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">b. webcam</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">What does Joury say about the printer?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">c. It is very helpful.</span>"
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">How often does Joury use the digital devices?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "بتستخدمها كل يوم: الإيميل بيقول <span dir=\"ltr\">the digital devices I use every day</span> وبتقول <span dir=\"ltr\">I always do my homework on the computer</span>."
+      }
+    },
+    {
+      "q_html": "<span dir=\"ltr\">Why do you think the smartboard is an important device?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٩",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية: لأن المدرسة بتعرض بيها صور وفيديو وملاحظات للفصل كله، والإيميل بيقول ده بالنص (<span dir=\"ltr\">pictures, videos, and notes</span>). أي إجابة منطقية من النص مقبولة."
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إزاي تعرف الإجابة الصح في أسئلة الاختيار من الإيميل؟ وإيه معنى عائلة الكلمات؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "أدوّر على الكلمة المفتاحية في السؤال وأرجع للإيميل وأقرا الجملة اللي حواليها. وعائلة الكلمات كلمات خارجة من نفس الكلمة الأساسية زي <span dir=\"ltr\">board</span> فيها <span dir=\"ltr\">keyboard</span> و<span dir=\"ltr\">smartboard</span>."
+  },
+  "summary": [
+    "جوري بتستخدم أجهزة كتير: <span dir=\"ltr\">keyboard, mouse, headphones, webcam, microphone, smartboard, printer</span>.",
+    "في الأسئلة دوّر على الكلمة المفتاحية في الإيميل.",
+    "عائلة الكلمات من نفس الجذر: <span dir=\"ltr\">board</span> و<span dir=\"ltr\">work</span> مثلاً."
+  ],
+  "speaking_html": "اتدرّب مع زميلك: كل واحد يسأل التاني <span dir=\"ltr\">What digital devices do you use at school or home?</span> (ص ١٨) ويرد بجملة كاملة.",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 1: Life in a Digital World، الدرس 3، الصفحات ١٨-١٩.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  },
+  "note_html": "ملحوظة: سؤال القراءة الأول بيسأل <span dir=\"ltr\">How many digital devices does Joury use?</span> (ص ١٨). الكتاب مش بيدّي إجابة مكتوبة، فعدّ الأجهزة المذكورة في الإيميل بنفسك، وهتختلف النتيجة حسب لو عدّيت <span dir=\"ltr\">headphones</span> و<span dir=\"ltr\">speakers</span> جهاز واحد ولا اتنين."
+}
