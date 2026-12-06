@@ -49,8 +49,8 @@
   {
    "title": "الخطوة ٣: جاوب أسئلة التفاصيل بكلمة مفتاحية",
    "explain_html": "أسئلة التفاصيل (<span dir=\"ltr\">specific details</span>) إجابتها مكتوبة في النص بكلام قريب من السؤال. دوّر على كلمة مفتاحية من السؤال، واقرا الجملة اللي حواليها.",
-   "worked_html": "<p><b>مثال محلول:</b> السؤال: <span dir=\"ltr\">What do Gen Alpha children like creating to show their hobbies or opinions?</span> الكلمة المفتاحية <span dir=\"ltr\">creating</span>. في الفقرة الأولى: <span dir=\"ltr\">They like creating short videos to show their hobbies or opinions.</span> <b>الإجابة:</b> فيديوهات قصيرة (<span dir=\"ltr\">short videos</span>).</p>",
-   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Which generation does the text say you belong to?</span> الكلمة المفتاحية <span dir=\"ltr\">you are one of</span> في أول جملة.</p>",
+   "worked_html": "<p><b>مثال محلول (سؤال من عندنا):</b> السؤال: <span dir=\"ltr\">What do Gen Alpha children like creating to show their hobbies or opinions?</span> الكلمة المفتاحية <span dir=\"ltr\">creating</span>. في الفقرة الأولى: <span dir=\"ltr\">They like creating short videos to show their hobbies or opinions.</span> <b>الإجابة:</b> فيديوهات قصيرة (<span dir=\"ltr\">short videos</span>).</p>",
+   "complete_html": "<p><b>كمّل إنت (سؤال من عندنا):</b> <span dir=\"ltr\">Which generation does the text say you belong to?</span> الكلمة المفتاحية <span dir=\"ltr\">you are one of</span> في أول جملة.</p>",
    "complete_answer": {
     "summary": "الإجابة",
     "answer_html": "<span dir=\"ltr\">Gen Alpha</span>. النص بيبدأ بـ <span dir=\"ltr\">you are one of Gen Alpha</span>."
@@ -72,16 +72,16 @@
   {
    "q_html": "ما الفكرة الرئيسية للنص كله؟ (استخدم العنوان وآخر فقرة)",
    "origin": "book",
-   "origin_label": "من الكتاب ص ١٥",
+   "origin_label": "من الكتاب ص ١٤",
    "answer": {
     "summary": "إجابة نموذجية",
     "answer_html": "جيل ألفا جيل رقمي بيغيّر طريقة حياتنا وتواصلنا ويعبّر عن نفسه بأدوات رقمية. العنوان <span dir=\"ltr\">Gen Alpha: The Young Digital Natives</span> وآخر فقرة بتقول إن الجيل ده بيشكّل المستقبل."
    }
   },
   {
-   "q_html": "<span dir=\"ltr\">Why is Gen Alpha called “digital natives”?</span>",
+   "q_html": "<span dir=\"ltr\">According to the passage, why is Gen Alpha called “digital natives”?</span>",
    "origin": "book",
-   "origin_label": "من الكتاب ص ١٥",
+   "origin_label": "من الكتاب ص ١٤",
    "answer": {
     "summary": "الإجابة",
     "answer_html": "لأنهم بيتعلموا يستخدموا التكنولوجيا قبل ما يعرفوا يقروا (<span dir=\"ltr\">before they can read</span>)."
@@ -90,7 +90,7 @@
   {
    "q_html": "<span dir=\"ltr\">What does Gen Alpha rarely do?</span>",
    "origin": "book",
-   "origin_label": "من الكتاب ص ١٥",
+   "origin_label": "من الكتاب ص ١٤",
    "answer": {
     "summary": "الإجابة",
     "answer_html": "قلّما بيقضوا يوم من غير تكنولوجيا (<span dir=\"ltr\">rarely spends a day without using technology</span>)."
@@ -99,7 +99,7 @@
   {
    "q_html": "<span dir=\"ltr\">What are parents currently trying to balance for Gen Alpha regarding technology?</span>",
    "origin": "book",
-   "origin_label": "من الكتاب ص ١٦",
+   "origin_label": "من الكتاب ص ١٥",
    "answer": {
     "summary": "الإجابة",
     "answer_html": "بيحاولوا يوازنوا بين تقليل وقت الشاشة وتشجيع المهارات الرقمية المفيدة (<span dir=\"ltr\">limit screen time while also encouraging useful digital skills</span>)."
