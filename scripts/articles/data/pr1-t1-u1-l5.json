@@ -1,0 +1,144 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 1,
+  "unit_title_en": "Life in a Digital World",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u1-l5",
+  "video_id": "ZuYtTIC2SP0",
+  "title": "Unit 1 Lesson 5 An Email to a Friend | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 5,
+  "topic_en": "An Email to a Friend",
+  "upload_date": "2026-12-05T19:05:26-08:00",
+  "prev": "pr1-t1-u1-l4",
+  "next": "pr1-t1-u1-l6",
+  "pages": "٢٢-٢٣",
+  "meta_description": "شرح درس An Email to a Friend للصف الأول الإعدادي الترم الأول: كتابة إيميل لصاحبك عن يومك الرقمي وقواعد الحروف الكبيرة (capital letters) بأمثلة وتدريبات.",
+  "goals": [
+    "هتقدر تكتب إيميل لصاحبك من ٨٠ لـ ١٠٠ كلمة عن روتينك اليومي مع التكنولوجيا، من أول <span dir=\"ltr\">Hi</span> لآخر جملة الختام.",
+    "هتقدر تستخدم الحروف الكبيرة (<span dir=\"ltr\">capital letters</span>) صح في أول الجملة وأسماء الأعلام والأيام والشهور واللغات والضمير <span dir=\"ltr\">I</span>."
+  ],
+  "think_first": "قبل ما تكتب: لو هتبعت إيميل لصاحبك، بتبدأه بإيه؟ وبتخلّصه بإيه؟ وتحكيله عن إيه من يومك؟ اكتب إجابتك وقارنها بعد الدرس (من <span dir=\"ltr\">Helpful Hints</span> ص ٢٢).",
+  "steps": [
+    {
+      "title": "الخطوة ١: هيكل الإيميل واللغة المستهدفة",
+      "explain_html": "الكتاب في ص ٢٢ بيدّيك <span dir=\"ltr\">Helpful Hints</span>: ابدأ بـ <span dir=\"ltr\">Hi [friend's name],</span>، قول ليه بتكتب، استخدم جمل قصيرة وبسيطة، وخلّص بجملة زي <span dir=\"ltr\">Write back soon!</span> أو <span dir=\"ltr\">Talk to you later!</span>. واللغة المستهدفة (<span dir=\"ltr\">Target language</span>) نموذجين: <span dir=\"ltr\">I always check my mobile phone.</span> و<span dir=\"ltr\">Teachers usually use a smartboard to help us learn well.</span> يعني ظرف التكرار قبل الفعل. والكتاب بيطلب تدخّل ٦ كلمات على الأقل من <span dir=\"ltr\">tablet, ebooks, digital, phone, online, messages, smartboard, search, screen, websites, camera, tool</span>.",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> هبدأ بـ <span dir=\"ltr\">Hi Ayman,</span>. بعدين أقول ليه بكتب: <span dir=\"ltr\">I want to tell you about my digital day.</span> وبعد كده جملة قصيرة بظرف قبل الفعل: <span dir=\"ltr\">I always check my phone.</span> (استخدمت <span dir=\"ltr\">phone</span> من الكلمات المطلوبة).</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ختام مناسبة للإيميل من اللي الكتاب اقترحها.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Write back soon!</span> أو <span dir=\"ltr\">Talk to you later!</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: كمّل إيميل أحمد",
+      "explain_html": "تمرين ص ٢٢: كمّل إيميل أحمد لأيمن بالكلمات من قايمة المفردات. اقرا الجملة كلها وشوف الكلمة اللي تظبط معناها. مثلاً في أول الإيميل: <span dir=\"ltr\">I want to tell you about my (1) ... day.</span> هتلاقي كلمة <span dir=\"ltr\">digital</span> في القايمة، وده نفس عنوان الوحدة.",
+      "worked_html": "<p><b>مثال محلول:</b> الفراغ (٢): <span dir=\"ltr\">When I get up, I always check my (2) ...</span> إيه اللي بتتشيّك عليه الصبح؟ <span dir=\"ltr\">phone</span>، ودي نفس جملة الهدف <span dir=\"ltr\">I always check my mobile phone</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> الفراغ (٤): <span dir=\"ltr\">I have breakfast while I use my (4) ... to search for the latest news.</span> والفراغ (٨): <span dir=\"ltr\">I never read (8) ... on my tablet. I think they are boring.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "(٤) <span dir=\"ltr\">tablet</span> (بنقرا بيه الأخبار، ومعاك <span dir=\"ltr\">search</span>). (٨) <span dir=\"ltr\">ebooks</span> لأنه بيقول <span dir=\"ltr\">on my tablet</span>. ومعلومة: باقي الفراغات حسب القايمة: (١) <span dir=\"ltr\">digital</span> (٢) <span dir=\"ltr\">phone</span> (٣) <span dir=\"ltr\">messages</span> (٤) <span dir=\"ltr\">tablet</span> (٥) <span dir=\"ltr\">smartboard</span> (٦) <span dir=\"ltr\">websites</span> (٧) <span dir=\"ltr\">online</span> (٨) <span dir=\"ltr\">ebooks</span>."
+      }
+    },
+    {
+      "title": "الخطوة ٣: الحروف الكبيرة",
+      "explain_html": "في ص ٢٣ الكتاب بيشرح متى نكتب بحرف كبير:<table><thead><tr><th>القاعدة</th><th>مثال الكتاب</th></tr></thead><tbody><tr><td>أول الجملة</td><td><span dir=\"ltr\">The sun rises early in the morning.</span></td></tr><tr><td>الأسماء الخاصة</td><td><span dir=\"ltr\">Maha, Aswan, Egypt, Africa, Cairo Tower</span></td></tr><tr><td>الأيام والشهور والأعياد (مش الفصول)</td><td><span dir=\"ltr\">Monday, January, Christmas</span> (لكن <span dir=\"ltr\">spring, fall</span>)</td></tr><tr><td>اللغات والجنسيات</td><td><span dir=\"ltr\">Spanish, Egyptian, English, Arabic</span></td></tr><tr><td>الضمير <span dir=\"ltr\">I</span></td><td><span dir=\"ltr\">Rana and I love to read books.</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول:</b> الجملة: <span dir=\"ltr\">i went to alexandria last june.</span> أول كلمة تبدأ الجملة: <span dir=\"ltr\">I</span>. و<span dir=\"ltr\">alexandria</span> اسم مدينة، يعني اسم خاص: <span dir=\"ltr\">Alexandria</span>. و<span dir=\"ltr\">june</span> شهر: <span dir=\"ltr\">June</span>. الجملة بعد التصحيح: <span dir=\"ltr\">I went to Alexandria last June.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> صحّح: <span dir=\"ltr\">my friend ahmed lives on nahas street.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">My friend Ahmed lives on Nahas Street.</span> (أول الجملة، واسم أحمد، واسم الشارع)."
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تكتب <span dir=\"ltr\">spring</span> أو <span dir=\"ltr\">fall</span> بحرف كبير زي الشهور. <b>إزاي تتجنبها:</b> الكتاب بيقول الأيام والشهور والأعياد بحرف كبير بس <b>مش الفصول</b>.</p><p><b>غلطة ٢:</b> تكتب <span dir=\"ltr\">i</span> بحرف صغير. <b>إزاي تتجنبها:</b> الضمير <span dir=\"ltr\">I</span> دايماً كبير، حتى في وسط الجملة زي <span dir=\"ltr\">Rana and I love to read books.</span></p>",
+  "practice": [
+    {
+      "q_html": "اكتب كلمتين بيبدأوا بحرف كبير دايماً: يوم وشهر.",
+      "origin": "own",
+      "origin_label": "من تأليفنا (مش من الكتاب)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "مثلاً <span dir=\"ltr\">Monday</span> و<span dir=\"ltr\">January</span>. (والفصول زي <span dir=\"ltr\">spring</span> بحرف صغير)."
+      }
+    },
+    {
+      "q_html": "اختار الكلمة المناسبة للفراغ (١) و(٢) و(٣) في إيميل أحمد.",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "(١) <span dir=\"ltr\">digital</span> (٢) <span dir=\"ltr\">phone</span> (٣) <span dir=\"ltr\">messages</span>"
+      }
+    },
+    {
+      "q_html": "اختار الكلمة للفراغات (٥) و(٦) و(٧) و(٨).",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٢",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "(٥) <span dir=\"ltr\">smartboard</span> (٦) <span dir=\"ltr\">websites</span> (٧) <span dir=\"ltr\">online</span> (٨) <span dir=\"ltr\">ebooks</span>"
+      }
+    },
+    {
+      "q_html": "صحّح: <span dir=\"ltr\">i went to alexandria last june.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٣",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">I went to Alexandria last June.</span>"
+      }
+    },
+    {
+      "q_html": "صحّح: <span dir=\"ltr\">my friend ahmed lives on nahas street.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٣",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">My friend Ahmed lives on Nahas Street.</span>"
+      }
+    },
+    {
+      "q_html": "صحّح: <span dir=\"ltr\">she said, \"i love to visit london in spring.\"</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٣",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">She said, \"I love to visit London in spring.\"</span> (<span dir=\"ltr\">spring</span> بحرف صغير)."
+      }
+    },
+    {
+      "q_html": "اكتب إيميل ٨٠ لـ ١٠٠ كلمة لصاحبك عن روتينك مع التكنولوجيا (مهمتك ص ٢٣).",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ٢٣ (النموذج من تأليفنا)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "نموذج من تأليفنا (٨٧ كلمة): <span dir=\"ltr\">Hi Omar, How are you? I want to tell you about my digital day. When I get up, I always check my phone. I usually read messages from my friends. At school, our teacher sometimes uses a smartboard in the science class. After school, I often search for information on websites for my homework. In the evening, I sometimes play online games, but I never play for more than one hour. Before bed, I often read ebooks on my tablet. What about you? Write back soon! Salma</span> غيّره بروتينك إنت."
+      }
+    }
+  ],
+  "self_explain_html": "بكلماتك: إيه خطوات كتابة إيميل لصاحبك؟ ومتى بنكتب بحرف كبير؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "أبدأ بـ <span dir=\"ltr\">Hi</span> واسم صاحبي، أقول ليه بكتب، أكتب جمل قصيرة بظروف التكرار قبل الفعل، وأخلّص بـ <span dir=\"ltr\">Write back soon!</span>. وبكتب بحرف كبير أول الجملة وأسماء الأعلام والأيام والشهور واللغات والضمير <span dir=\"ltr\">I</span>."
+  },
+  "summary": [
+    "الإيميل: تحية، سبب الكتابة، جمل قصيرة، جملة ختام.",
+    "٦ كلمات على الأقل من المفردات المطلوبة، وظرف التكرار قبل الفعل.",
+    "حرف كبير: أول الجملة، الأسماء الخاصة، الأيام والشهور والأعياد، اللغات، و<span dir=\"ltr\">I</span>، ومش الفصول."
+  ],
+  "speaking_html": "اتبادل إيميلك مع زميلك واقراوا لبعض، وقول له إيه الكلمات من القايمة اللي لقيتها في إيميله (٦ كلمات على الأقل).",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 1: Life in a Digital World، الدرس 5، الصفحات ٢٢-٢٣.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  }
+}

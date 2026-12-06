@@ -1,0 +1,136 @@
+{
+  "grade": "أولى إعدادي",
+  "term": 1,
+  "unit": 1,
+  "unit_title_en": "Life in a Digital World",
+  "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "YouTube upload time from the channel data (Pacific time, -08:00), checked 2026-12-06",
+  "slug": "pr1-t1-u1-l2",
+  "video_id": "Od6niDW372A",
+  "title": "Unit 1 Lesson 2 How We Use Technology | شرح إنجليزي أولى إعدادي ترم 1",
+  "lesson": 2,
+  "topic_en": "How We Use Technology",
+  "upload_date": "2026-12-05T18:33:01-08:00",
+  "prev": "pr1-t1-u1-l1",
+  "next": "pr1-t1-u1-l3",
+  "pages": "١٦-١٧",
+  "meta_description": "شرح درس How We Use Technology للصف الأول الإعدادي الترم الأول: المضارع البسيط وظروف التكرار (adverbs of frequency) بأمثلة محلولة وتدريبات.",
+  "goals": [
+    "هتقدر تستخدم المضارع البسيط (<span dir=\"ltr\">present simple</span>) تتكلم عن عاداتك وروتينك اليومي.",
+    "هتقدر تختار ظرف التكرار المناسب (<span dir=\"ltr\">always, usually, often, sometimes, rarely, never</span>) وتحطه في مكانه الصح في الجملة."
+  ],
+  "think_first": "قبل ما نبدأ: قد إيه وقت بتقضيه على الموبايل أو التابلت كل يوم؟ وهل لازم توازن بين الأجهزة والأنشطة بره البيت؟ (أسئلة <span dir=\"ltr\">Before you start</span> ص ١٦).",
+  "steps": [
+    {
+      "title": "الخطوة ١: المضارع البسيط للعادات والحقائق",
+      "explain_html": "في صندوق <span dir=\"ltr\">Tip</span> ص ١٧ الكتاب بيقول: بنستخدم <span dir=\"ltr\">present simple</span> عشان نقول <b>حقائق</b> و<b>عادات</b> و<b>روتين يومي</b>. الأمثلة اللي في الكتاب:<table><thead><tr><th>الشكل</th><th>مثال الكتاب</th></tr></thead><tbody><tr><td>مثبت</td><td><span dir=\"ltr\">I run ... / He runs ...</span><br><span dir=\"ltr\">She usually cycles to school.</span></td></tr><tr><td>نفي</td><td><span dir=\"ltr\">I don't ride bikes.</span></td></tr><tr><td>سؤال</td><td><span dir=\"ltr\">Does Noha speak English?</span><br><span dir=\"ltr\">Do you enjoy your routine?</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>مثال محلول (بصوت عالي):</b> عايز أقول إن أحمد بيذاكر على اللابتوب كل يوم، وده روتين. هستخدم مضارع بسيط. أحمد = <span dir=\"ltr\">he</span> فالفعل بياخد s: <span dir=\"ltr\">Ahmed studies on his laptop.</span> (من نفس فكرة <span dir=\"ltr\">He runs</span> في الكتاب).</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> حوّل لنفي: <span dir=\"ltr\">I ride bikes.</span> لـ <span dir=\"ltr\">I ... ride bikes.</span> وبعدين اعمل سؤال عن نهى: <span dir=\"ltr\">... Noha speak English?</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">I don't ride bikes.</span> (مثال الكتاب نفسه) و<span dir=\"ltr\">Does Noha speak English?</span> (فاعل مفرد زي <span dir=\"ltr\">Noha</span> بيستخدم <span dir=\"ltr\">does</span> ومعاه الفعل من غير s)."
+      }
+    },
+    {
+      "title": "الخطوة ٢: سلّم ظروف التكرار",
+      "explain_html": "الكتاب في <span dir=\"ltr\">Language in use</span> ص ١٧ بيرتّب الظروف من الأقوى للأضعف، ومعاها النسبة:<table><thead><tr><th>الظرف</th><th>النسبة</th></tr></thead><tbody><tr><td><span dir=\"ltr\">always</span></td><td>١٠٠٪</td></tr><tr><td><span dir=\"ltr\">usually</span></td><td>٩٠٪</td></tr><tr><td><span dir=\"ltr\">often</span></td><td>٧٠٪</td></tr><tr><td><span dir=\"ltr\">sometimes</span></td><td>٥٠٪</td></tr><tr><td><span dir=\"ltr\">rarely</span></td><td>١٠٪</td></tr><tr><td><span dir=\"ltr\">never</span></td><td>٠٪</td></tr></tbody></table>الظروف دي بتقول <b>كام مرة</b> بيحصل الشيء. مثال الكتاب: <span dir=\"ltr\">A: How often do you use the computer in your school?</span>",
+      "worked_html": "<p><b>مثال محلول:</b> في الكتاب: <span dir=\"ltr\">B: I ... (50%) use the computer in my science class.</span> النسبة ٥٠٪ يبقى الكلمة المناسبة <span dir=\"ltr\">sometimes</span>. الإجابة: <span dir=\"ltr\">I sometimes use the computer in my science class.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">He ... (70%) uses his tablet for homework.</span> ما هو الظرف؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">often</span> لأن ٧٠٪ = <span dir=\"ltr\">often</span>. الجملة: <span dir=\"ltr\">He often uses his tablet for homework.</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٣: مكان الظرف في الجملة",
+      "explain_html": "القاعدة في الكتاب: الظرف بييجي <b>قبل الفعل الأساسي</b> لكن <b>بعد <span dir=\"ltr\">be</span></b>. يعني <span dir=\"ltr\">I always check my emails</span> (قبل <span dir=\"ltr\">check</span>) بس <span dir=\"ltr\">Ali is never late</span> (بعد <span dir=\"ltr\">is</span>).",
+      "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Ali is ... (0%) late for school.</span> فيه <span dir=\"ltr\">is</span> (وهو <span dir=\"ltr\">be</span>). الظرف بيتحط بعدها. ٠٪ = <span dir=\"ltr\">never</span>. يبقى <span dir=\"ltr\">Ali is never late for school.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> رتّب الكلمات: <span dir=\"ltr\">check / I / always / my emails / in the morning</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">I always check my emails in the morning.</span> (الظرف قبل الفعل <span dir=\"ltr\">check</span> وبعد <span dir=\"ltr\">I</span>)."
+      }
+    }
+  ],
+  "common_mistake_html": "<p><b>غلطة ١:</b> تحط الظرف في آخر الجملة زي ترتيب العربي. القاعدة اللي بيعلّمها الكتاب في الدرس ده إن الظرف قبل الفعل الأساسي. <b>إزاي تتجنبها:</b> قول <span dir=\"ltr\">I always check</span> مش <span dir=\"ltr\">I check always</span>، وبعد <span dir=\"ltr\">be</span> قول <span dir=\"ltr\">Ali is never late</span>.</p><p><b>غلطة ٢:</b> تنسى <span dir=\"ltr\">s</span> مع <span dir=\"ltr\">he/she</span> في المثبت، أو تحطها مع <span dir=\"ltr\">does</span> في السؤال. <b>إزاي تتجنبها:</b> <span dir=\"ltr\">He runs</span> في المثبت بس، و<span dir=\"ltr\">Does Noha speak ...?</span> من غير <span dir=\"ltr\">s</span>.</p>",
+  "practice": [
+    {
+      "q_html": "إيه الظرف اللي نسبته ١٠٠٪؟ وإيه اللي نسبته ٠٪؟",
+      "origin": "own",
+      "origin_label": "من تأليفنا (مش من الكتاب)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">always</span> (١٠٠٪) و<span dir=\"ltr\">never</span> (٠٪)."
+      }
+    },
+    {
+      "q_html": "كمّل: <span dir=\"ltr\">I ... (50%) use the computer in my science class.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٧ (Read and complete)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">sometimes</span>"
+      }
+    },
+    {
+      "q_html": "كمّل: <span dir=\"ltr\">He ... (70%) uses his tablet for homework.</span> و<span dir=\"ltr\">I ... (100%) check my emails in the morning.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٧ (Read and complete)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">often</span> و<span dir=\"ltr\">always</span>"
+      }
+    },
+    {
+      "q_html": "كمّل: <span dir=\"ltr\">Ali is ... (0%) late for school.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٧ (Read and complete)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">never</span>. (بعد <span dir=\"ltr\">is</span> حسب القاعدة)."
+      }
+    },
+    {
+      "q_html": "كمّل الجمل بالظرف الصح: <span dir=\"ltr\">I ... use my tablet to do homework. (70%)</span> / <span dir=\"ltr\">I ... watch videos on my phone. (90%)</span> / <span dir=\"ltr\">I ... take my mobile phone to school. (0%)</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٧ (Complete the sentences)",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">often</span> / <span dir=\"ltr\">usually</span> / <span dir=\"ltr\">never</span>"
+      }
+    },
+    {
+      "q_html": "اكتب ٣ جمل عن عادات أخوك أو أختك باستخدام ظروف التكرار.",
+      "origin": "book",
+      "origin_label": "من الكتاب ص ١٧",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "إجابة نموذجية: <span dir=\"ltr\">My brother always plays games after school.</span> / <span dir=\"ltr\">He sometimes helps me with my homework.</span> / <span dir=\"ltr\">He never watches videos at night.</span> (غيّر الجمل لعادات أخوك الحقيقية، والظرف قبل الفعل.)"
+      }
+    }
+  ],
+  "self_explain_html": "من غير ما تبص: إمتى بنستخدم المضارع البسيط؟ وفين بنحط ظرف التكرار في الجملة؟",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "بنستخدمه للحقائق والعادات والروتين اليومي. وظرف التكرار بيتحط قبل الفعل الأساسي وبعد <span dir=\"ltr\">be</span>، وبيقول كام مرة بيحصل الشيء."
+  },
+  "summary": [
+    "المضارع البسيط للحقائق والعادات والروتين.",
+    "<span dir=\"ltr\">always</span> ١٠٠٪، <span dir=\"ltr\">usually</span> ٩٠٪، <span dir=\"ltr\">often</span> ٧٠٪، <span dir=\"ltr\">sometimes</span> ٥٠٪، <span dir=\"ltr\">rarely</span> ١٠٪، <span dir=\"ltr\">never</span> ٠٪.",
+    "الظرف قبل الفعل الأساسي وبعد <span dir=\"ltr\">be</span>."
+  ],
+  "speaking_html": "اتدرّب مع زميلك (ص ١٧، <span dir=\"ltr\">Think-Pair-Share</span>): اسأله <span dir=\"ltr\">What device do you use most?</span> و<span dir=\"ltr\">When do you use it?</span> و<span dir=\"ltr\">Why do you use it?</span> وبعدين شاركوا رأيكم مع الفصل. (تمارين الاستماع ص ١٦ بتتحل مع الصوت في الفيديو أو في الفصل.)",
+  "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 1: Life in a Digital World، الدرس 2، الصفحات ١٦-١٧.",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الأول الإعدادي",
+    "all": "كل المقالات"
+  },
+  "note_html": "ملحوظة: الدرس فيه تمرين استماع عن <span dir=\"ltr\">digital</span> و<span dir=\"ltr\">screen time</span> و<span dir=\"ltr\">social media</span> و<span dir=\"ltr\">Egypt's Hybrid Bus</span> (ص ١٦). إجاباته على الصوت، فمش هنكتبها هنا من غير ما نسمعه."
+}
