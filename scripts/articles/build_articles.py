@@ -110,7 +110,7 @@ def page(d, titles):
       '<meta property="og:title" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
-      '<iframe src="https://www.youtube.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe>\n'
+      '<iframe src="https://www.youtube.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
       '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
       '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
       '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'

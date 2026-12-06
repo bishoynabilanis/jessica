@@ -28,6 +28,7 @@ def check(out, dd):
         body = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
         if '<script' in body or re.search(r'\son\w+=', body) or 'javascript:' in body: P.append(s + ' script or event handler in body')
         if ('src="https://www.youtube.com/embed/%s"' % d['video_id']) not in h or 'loading="lazy"' not in h: P.append(s + ' lazy embed missing')
+        if 'referrerpolicy="strict-origin-when-cross-origin"' not in re.search(r'<iframe[^>]*>', h).group(0): P.append(s + ' iframe referrerpolicy missing')
         order = ['aria-label="breadcrumb"', '<h1', '<iframe', '<h2>هتعرف إيه', '<h2>فكّر الأول', '<h2>الشرح خطوة', '<h2>غلطة شائعة', '<h2>جرّب بنفسك', '<h2>اتأكد إنك فهمت', '<h2>الخلاصة', '<p>المصدر:']
         pos = [h.find(k) for k in order]
         if -1 in pos or pos != sorted(pos): P.append(s + ' section order/presence wrong')
