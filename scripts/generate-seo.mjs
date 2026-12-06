@@ -614,7 +614,10 @@ const urls = [
   ...(() => {
     const dir = 'public/articles'
     if (!fs.existsSync(dir)) return []
-    return fs
+    const hub = fs.existsSync(`${dir}/index.html`)
+      ? [{ loc: `${BASE}/articles/`, file: `${dir}/index.html`, freq: 'weekly', priority: '0.8' }]
+      : []
+    return hub.concat(fs
       .readdirSync(dir, { withFileTypes: true })
       .filter((d) => d.isDirectory() && fs.existsSync(`${dir}/${d.name}/index.html`))
       .sort((a, b) => a.name.localeCompare(b.name))
@@ -623,7 +626,7 @@ const urls = [
         file: `${dir}/${d.name}/index.html`,
         freq: 'monthly',
         priority: '0.8',
-      }))
+      })))
   })(),
   { loc: `${BASE}/`, file: 'index.html', freq: 'weekly', priority: '0.7' },
 ]

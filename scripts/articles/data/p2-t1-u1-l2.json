@@ -1,0 +1,195 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Gen Alpha",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "YouTube RSS published (UTC), checked 2026-12-06",
+ "slug": "p2-t1-u1-l2",
+ "video_id": "jo918bUz0SA",
+ "title": "Unit 1 Lesson 2 Gen Alpha's Digital Life | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Gen Alpha's Digital Life",
+ "upload_date": "2026-12-06T12:04:44+00:00",
+ "prev": "p2-t1-u1-l1",
+ "next": "p2-t1-u1-l3",
+ "pages": "16-17",
+ "meta_description": "شرح درس Gen Alpha's Digital Life للصف الثاني الإعدادي الترم الأول: الاستماع وقاعدة المضارع المستمر مع أمثلة وتدريبات وإجابات.",
+ "goals": [
+  "هتقدر تستخدم <span dir=\"ltr\">present continuous</span> للكلام عن حاجة بتحصل دلوقتي أو مؤقتة أو ترتيب اتحدد واتأكد في المستقبل.",
+  "هتقدر تتعامل مع تمرين <span dir=\"ltr\">True/False</span> في الاستماع بالتوقّع قبل السماع، وتكمّل جمل بالكلمات <span dir=\"ltr\">balance</span> و <span dir=\"ltr\">limit</span> و <span dir=\"ltr\">emojis</span>."
+ ],
+ "think_first": "فكّر: كام ساعة بتقضي قدام الشاشة كل يوم؟ وبتتفرج أو بتسمع إيه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ١٦.) جاوب بجملة بتبدأ بـ <span dir=\"ltr\">I am ...ing</span>، زي <span dir=\"ltr\">I am watching ...</span>.",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع، توقّع من الدرس السابق واتأكد بالسماع",
+   "explain_html": "تمرين الاستماع ص ١٦ بيدّيك ٥ جمل <span dir=\"ltr\">True (T)</span> أو <span dir=\"ltr\">False (F)</span>. الحيلة: قبل ما تسمع، توقّع من اللي اتعلمته في الدرس اللي فات (نص <span dir=\"ltr\">Gen Alpha: The Young Digital Natives</span>). وبعدين اسمع واتأكد. وخلّي بالك من الكلمات القوية زي <span dir=\"ltr\">all</span> و <span dir=\"ltr\">never</span> لأنها غالبا بتخلّي الجملة غلط.",
+   "worked_html": "<p><b>مثال محلول:</b> جملة من عندنا: <span dir=\"ltr\">Gen Alpha children never use social media.</span> الدرس اللي فات قال إنهم بيستخدموا السوشيال ميديا (<span dir=\"ltr\">are using social media to learn about the world</span>). والكلمة <span dir=\"ltr\">never</span> قوية. توقّعي: <b>False</b>. لو الصوت قال حاجة تانية أراجع.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> جملة من عندنا: <span dir=\"ltr\">Gen Alpha children usually spend a lot of time online.</span> توقّعك من الدرس اللي فات؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "True. النص قال <span dir=\"ltr\">they usually spend a lot of time online</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: كمّل الجملة بالكلمة المناسبة",
+   "explain_html": "اقرا الجملة كاملة وبص على الكلمة قبل الفراغ أو بعده: محتاج فعل ولا اسم؟ في تمرين الكتاب صندوق كلمات فيه <span dir=\"ltr\">balance</span> و <span dir=\"ltr\">limit</span> و <span dir=\"ltr\">emojis</span>. <span dir=\"ltr\">limit</span> فعل ومعناه «تحط له حد أقصى». <span dir=\"ltr\">balance</span> ممكن تبقى فعل واسم بمعنى توازن. <span dir=\"ltr\">emojis</span> اسم جمع.",
+   "worked_html": "<p><b>مثال محلول (جملة من عندنا):</b> <span dir=\"ltr\">My brother tries to ____ his video-game time to one hour a day.</span> الفراغ بعد <span dir=\"ltr\">to</span> يعني فعل. <span dir=\"ltr\">limit</span> فعل ومعناه يناسب «وقت اللعب لساعة بس». يبقى <span dir=\"ltr\">limit</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت (من عندنا):</b> <span dir=\"ltr\">She sends funny ____ instead of words.</span> اختار من <span dir=\"ltr\">balance / limit / emojis</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">emojis</span>. الفراغ بعد <span dir=\"ltr\">funny</span> ومحتاج اسم جمع، و <span dir=\"ltr\">emojis</span> بيتبعتوا بدل الكلام."
+   }
+  },
+  {
+   "title": "الخطوة ٣: القاعدة، المضارع المستمر (Present Continuous)",
+   "explain_html": "القاعدة في ص ١٧ (<span dir=\"ltr\">Language in Use</span>):<ul><li>التركيب: <span dir=\"ltr\">Subject + am/is/are + verb + ing</span>.</li><li>بنستخدمه في ٣ حالات (حسب الكتاب): <b>حاجة بتحصل دلوقتي</b>، و<b>حاجة مؤقتة</b>، و<b>ترتيب في المستقبل</b> (حاجة اتحددت واتأكدت).</li><li>للمستقبل المرتب بنضيف كلمة زمن: <span dir=\"ltr\">Subject + am/is/are + verb + ing + future time expression</span>.</li><li>كلمات الزمن اللي ذكرها الكتاب: <span dir=\"ltr\">now, at the moment, today, this week, right now, next (month)</span>.</li></ul>مثال الكتاب للمستقبل المرتب: <span dir=\"ltr\">I am traveling to Luxor tomorrow at 9 p.m.</span>",
+   "worked_html": "<p><b>مثال محلول (جملة من عندنا):</b> <span dir=\"ltr\">My sister (cook) now.</span> الفاعل <span dir=\"ltr\">My sister</span> مفرد، يبقى <span dir=\"ltr\">is</span>. الفعل <span dir=\"ltr\">cook</span> يبقى <span dir=\"ltr\">cooking</span>. وكلمة <span dir=\"ltr\">now</span> بتدل إن الحدث دلوقتي. <b><span dir=\"ltr\">My sister is cooking now.</span></b></p>",
+   "complete_html": "<p><b>كمّل إنت (من عندنا):</b> <span dir=\"ltr\">The kids (watch) a cartoon at the moment.</span> فكّر: الفاعل جمع.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The kids are watching a cartoon at the moment.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> استخدام المضارع البسيط مع <span dir=\"ltr\">now</span> أو <span dir=\"ltr\">at the moment</span>، أو نسيان <span dir=\"ltr\">am/is/are</span> قبل الفعل أو نسيان <span dir=\"ltr\">verb + ing</span>. أمثلة من عندنا:</p><p>غلط: <span dir=\"ltr\">He is play now.</span><br>صح: <span dir=\"ltr\">He is playing now.</span></p><p>غلط: <span dir=\"ltr\">We watching TV now.</span><br>صح: <span dir=\"ltr\">We are watching TV now.</span></p><p><b>إزاي تتجنبها:</b> أول ما تشوف <span dir=\"ltr\">now</span> أو <span dir=\"ltr\">at the moment</span> أو <span dir=\"ltr\">Listen!</span> أو <span dir=\"ltr\">Look!</span>، اكتب <span dir=\"ltr\">am/is/are</span> الأول، وبعدين الفعل بـ <span dir=\"ltr\">-ing</span>، وراجع إن الاتنين موجودين.</p>",
+ "listening_check": {
+  "title": "اتأكد من الاستماع: جرّب بالتوقّع وبعدين راجع الإجابات",
+  "intro_html": "دي جمل تمرين الاستماع ص ١٦ (من الكتاب). توقّع الأول من الدرس اللي فات، وبعدين اسمع الصوت في الفيديو، وبعدين افتح الإجابة. الإجابات مبنية على نص الصوت (<span dir=\"ltr\">Audioscripts</span>) في آخر الكتاب (ص ١٠٣).",
+  "items": [
+   {
+    "q_html": "<span dir=\"ltr\">Gen Alpha can read before they use technology.</span>",
+    "origin": "book",
+    "origin_label": "من الكتاب ص ١٦",
+    "answer": {
+     "summary": "الإجابة",
+     "answer_html": "False. الصوت: <span dir=\"ltr\">Many of them learn to use apps before they can read</span>، يعني بيستخدموا التكنولوجيا قبل ما يقروا، مش العكس. وده كمان بيطابق الدرس اللي فات."
+    }
+   },
+   {
+    "q_html": "<span dir=\"ltr\">Parents are trying to limit screen time.</span>",
+    "origin": "book",
+    "origin_label": "من الكتاب ص ١٦",
+    "answer": {
+     "summary": "الإجابة",
+     "answer_html": "True. الصوت: <span dir=\"ltr\">Parents try to limit screen time and encourage useful skills</span>."
+    }
+   },
+   {
+    "q_html": "<span dir=\"ltr\">The speaker believes that all screen time is bad for Gen Alpha.</span>",
+    "origin": "book",
+    "origin_label": "من الكتاب ص ١٦",
+    "answer": {
+     "summary": "الإجابة",
+     "answer_html": "False. المتكلم بيقول إن <span dir=\"ltr\">too much</span> وقت الشاشة هو المشكلة، وإنهم لو اتوجّهوا صح ممكن يستخدموا التكنولوجيا لتحسين التعليم. مفيش كلام عن إن كله وحش."
+    }
+   },
+   {
+    "q_html": "<span dir=\"ltr\">Gen Alpha are slow learners and they aren’t adaptive.</span>",
+    "origin": "book",
+    "origin_label": "من الكتاب ص ١٦",
+    "answer": {
+     "summary": "الإجابة",
+     "answer_html": "False. الصوت: <span dir=\"ltr\">They are creative, quick learners, and very adaptive</span>."
+    }
+   },
+   {
+    "q_html": "<span dir=\"ltr\">Gen Alpha is also learning to balance online activities with real-life connections.</span>",
+    "origin": "book",
+    "origin_label": "من الكتاب ص ١٦",
+    "answer": {
+     "summary": "الإجابة",
+     "answer_html": "True. الصوت: <span dir=\"ltr\">The main challenge is balance</span>، والأهالي بيخلّوا الأطفال يلعبوا رياضة ويقضوا وقت مع العيلة، وده بيطابق جملة الدرس اللي فات عن التوازن."
+    }
+   }
+  ]
+ },
+ "practice": [
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Leila tries hard to ____ her work with her personal life.</span> اختار من <span dir=\"ltr\">balance / limit / emojis</span>.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">balance</span>. هنا فعل بمعنى يوازن بين الشغل والحياة الشخصية."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">You should ____ your screen time. It’s good for you.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">limit</span>. الفراغ بعد <span dir=\"ltr\">should</span> فمحتاج فعل ومعناه تقلل وقت الشاشة."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Some ____ express our feelings.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">emojis</span>. محتاج اسم جمع بيعبّر عن المشاعر."
+   }
+  },
+  {
+   "q_html": "كمّل بالصيغة الصح: <span dir=\"ltr\">He (write) his posts in English now.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">is writing</span>. <span dir=\"ltr\">now</span> بتدل إن الحدث دلوقتي."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The ship (sail) on Monday next week.</span> فكّر: ده حاجة بتحصل دلوقتي ولا ترتيب في المستقبل؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">is sailing</span>. ده ترتيب مستقبلي، وكلمة الزمن <span dir=\"ltr\">on Monday next week</span> بتدل عليه."
+   }
+  },
+  {
+   "q_html": "صحّح الغلط: <span dir=\"ltr\">Rahma eats apples at the moment.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Rahma is eating apples at the moment.</span> لأن <span dir=\"ltr\">at the moment</span> بتدل على حدث دلوقتي."
+   }
+  },
+  {
+   "q_html": "اقرا وانتبه للقاعدة: <span dir=\"ltr\">The students are studying now.</span> و <span dir=\"ltr\">Look! The birds are flying in the sky.</span> أنهي كلمة في كل جملة بتقولك إن الحدث دلوقتي؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">now</span> في الأولى، و <span dir=\"ltr\">Look!</span> في التانية."
+   }
+  }
+ ],
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين <span dir=\"ltr\">The baby is sleeping.</span> و <span dir=\"ltr\">I am traveling to Luxor tomorrow at 9 p.m.</span> من ناحية الزمن؟ وإيه اللي بيخلّي التركيب واحد؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الأولى بتحصل دلوقتي، والتانية ترتيب مؤكد في المستقبل. التركيب واحد (<span dir=\"ltr\">am/is/are + verb + ing</span>)، والفرق إن التانية فيها كلمة زمن مستقبلي."
+ },
+ "summary": [
+  "الاستماع: توقّع من الدرس اللي فات، واحذر الكلمات القوية زي all وnever، وبعدين اتأكد بالصوت.",
+  "الكلمات: balance (توازن)، limit (تحط حد أقصى)، emojis (رموز المشاعر).",
+  "المضارع المستمر: am/is/are + verb + ing، للحاجة اللي بتحصل دلوقتي أو المؤقتة أو الترتيب المؤكد في المستقبل."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ١٦): اسأله <span dir=\"ltr\">Does Gen Alpha use social media wisely?</span> و <span dir=\"ltr\">How bad is too much screen time for them?</span> وبعدين قول للفصل حاجة واحدة قالها.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 1: Gen Alpha، الدرس 2، الصفحات 16-17.",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
