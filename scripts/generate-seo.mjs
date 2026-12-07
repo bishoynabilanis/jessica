@@ -634,6 +634,7 @@ const urls = [
         priority: '0.8',
       })))
   })(),
+  { loc: `${BASE}/birthday/`, file: 'public/birthday/index.html', freq: 'monthly', priority: '0.7' },
   { loc: `${BASE}/`, file: 'index.html', freq: 'weekly', priority: '0.7' },
 ]
 

@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run content
       - run: npm run check:sitemap
+      - run: npm run check:birthday
       - run: npm run lint
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
