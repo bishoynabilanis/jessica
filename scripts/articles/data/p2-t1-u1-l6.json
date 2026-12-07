@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Gen Alpha",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "YouTube RSS published (UTC), checked 2026-12-07 (entry-aligned); titles confirmed live via oEmbed 2026-12-07",
+ "slug": "p2-t1-u1-l6",
+ "video_id": "N3fw9hGkhhk",
+ "title": "Unit 1 Lesson 6 Expressing Identity Online | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Expressing Identity Online",
+ "upload_date": "2026-12-06T14:15:27+00:00",
+ "prev": "p2-t1-u1-l5",
+ "next": null,
+ "pages": "24",
+ "meta_description": "شرح درس Expressing Identity Online للصف الثاني الإعدادي الترم الأول: إزاي تكتب بلوج ٩٠ لـ ١٠٠ كلمة بخطوات وأمثلة وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم يعني إيه <span dir=\"ltr\">blog</span> وتقرا بلوج قصير.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من كلمات الدرس في كتابتك.",
+  "هتقدر تكتب بلوج من ٩٠ لـ ١٠٠ كلمة بتخطيط."
+ ],
+ "think_first": "قبل ما نكتب: إيه اللي بتعمله على النت كل يوم؟ فكّر في ٣ حاجات.",
+ "steps": [
+  {
+   "title": "الخطوة ١: اعرف يعني إيه بلوج وكلماته",
+   "explain_html": "<span dir=\"ltr\">A blog</span> زي مذكرات أونلاين بيكتب فيها الشخص بانتظام عن موضوع. اللي بيكتبه اسمه <span dir=\"ltr\">a blogger</span>. وكلمات الدرس: <span dir=\"ltr\">trends</span>, <span dir=\"ltr\">emojis</span>, <span dir=\"ltr\">digital</span>, <span dir=\"ltr\">screen time</span>, <span dir=\"ltr\">balance</span>, <span dir=\"ltr\">in common</span>, <span dir=\"ltr\">include</span>, <span dir=\"ltr\">smartphones</span>, <span dir=\"ltr\">connect</span>, <span dir=\"ltr\">games</span>.",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">in common</span> معناها حاجات مشتركة بين اتنين. جملة من عندنا: <span dir=\"ltr\">My friend and I have football in common.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">in common</span> عنك وعن صاحبك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">My cousin and I have music in common.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: خطّط للبلوج قبل ما تكتب",
+   "explain_html": "الكتاب بيطلب <span dir=\"ltr\">a blog</span> من ٩٠ لـ ١٠٠ كلمة عن <span dir=\"ltr\">\"A Day in the Life of a Gen-Alpha Teen\"</span>. خطّط ٣ فقرات قصيرة: بداية الصبح، النهار، آخر اليوم. وحاول تستخدم ٦ كلمات من الكلمات اللي فاتت.<br>الجملتين المساعدتين من الكتاب: <span dir=\"ltr\">Today's young generation is changing the way we live and communicate.</span> و <span dir=\"ltr\">Gen Alpha rarely spends a day without using technology.</span>.",
+   "worked_html": "<p><b>مثال محلول (موضوع مختلف):</b> <span dir=\"ltr\">My Weekend. On Friday, I wake up late.</span> <span dir=\"ltr\">Then I play games with my cousins. In the evening, I connect with my friends online.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة افتتاحية لبلوج عن يومك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Hello, my name is Sara and I am a Gen Alpha teen.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: راجع كتابتك",
+   "explain_html": "بعد ما تكتب: عدّ الكلمات (٩٠ لـ ١٠٠)، وعدّ كلمات الدرس (٦ على الأقل)، وراجع الحروف الكبيرة أول كل جملة وعلامات الترقيم.",
+   "worked_html": "<p><b>مثال محلول:</b> جملة <span dir=\"ltr\">They follow the latest trends and use emojis.</span> فيها <span dir=\"ltr\">trends</span> و <span dir=\"ltr\">emojis</span> يعني اتنين من الكلمات.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> جملة <span dir=\"ltr\">Gen Alpha plays games on smartphones.</span> فيها كام كلمة من كلمات الدرس؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "اتنين: <span dir=\"ltr\">games</span> و <span dir=\"ltr\">smartphones</span>."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب أقل من ٩٠ كلمة أو أكتر من ١٠٠، أو ننسى كلمات الدرس.</p><p><b>إزاي تتجنبها:</b> بعد الكتابة عدّ الكلمات وحط علامة على كلمات الدرس اللي استخدمتها.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الكتاب بيطلب ٦ كلمات على الأقل من كلمات الدرس؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان نتمرن على كلمات الوحدة ونستخدمها في كتابة حقيقية."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل البلوج: <span dir=\"ltr\">They are true (1) ______ natives because they grow up using technology.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">digital</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">... using (3) ______, and playing online (4) ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">emojis</span> و <span dir=\"ltr\">games</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">They spend a lot of (5) ______ on their (6) ______, tablets, and computers.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">screen time</span> و <span dir=\"ltr\">smartphones</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">... have things (8) ______ with Generation Z.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">in common</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">They are learning to find a (9) ______ between using screens and enjoying real-world activities.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">balance</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">trends</span> و <span dir=\"ltr\">connect</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I connect with friends and follow new trends.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "البلوج مذكرات أونلاين، وكاتبها blogger.",
+  "خطّط ٣ فقرات واستخدم ٦ كلمات من الدرس على الأقل.",
+  "اكتب ٩٠ لـ ١٠٠ كلمة وراجع."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يحكي يومه في ٣ جمل بكلمات الدرس.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 1: Gen Alpha، الدرس 6، الصفحة 24.",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
