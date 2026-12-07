@@ -1,0 +1,127 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Gen Alpha",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "YouTube RSS published (UTC), checked 2026-12-07 (entry-aligned); titles confirmed live via oEmbed 2026-12-07",
+ "slug": "p2-t1-u1-l4",
+ "video_id": "uKJIWi-GX40",
+ "title": "Unit 1 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 4,
+ "topic_en": "Story Time",
+ "upload_date": "2026-12-06T13:18:08+00:00",
+ "prev": "p2-t1-u1-l3",
+ "next": "p2-t1-u1-l5",
+ "pages": "20-21",
+ "meta_description": "شرح درس Story Time للصف الثاني الإعدادي الترم الأول: قصة The Little Inventor وكلماتها الست بأمثلة محلولة وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي فكرة قصة <span dir=\"ltr\">The Little Inventor</span> وأحداثها بالترتيب بكلماتك.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">identity</span>, <span dir=\"ltr\">passionate</span>, <span dir=\"ltr\">permission</span>, <span dir=\"ltr\">curious</span>, <span dir=\"ltr\">fair</span>, <span dir=\"ltr\">special</span> في جمل من عندك.",
+  "هتقدر تشرح إزاي تستخدم الإنترنت بأمان زي ما القصة بتوضح."
+ ],
+ "think_first": "قبل ما نقرا: هل الفضول حاجة كويسة ولا وحشة في رأيك؟ وإيه اللي المفروض تعمله قبل ما تنزّل حاجة من الإنترنت؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٢٠.) جاوب بجملة وقارنها بإجابتك بعد الدرس.",
+ "steps": [
+  {
+   "title": "الخطوة ١: افهم الكلمات الست الأول",
+   "explain_html": "القصة فيها ٦ كلمات هتتكرر في التمارين. افهمها بجملة من عندنا، مش بس معنى:<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">identity</span></td><td>هويتك: إنت مين وإيه اللي بيميّزك</td><td><span dir=\"ltr\">Your name and your hobbies are part of your identity.</span></td></tr><tr><td><span dir=\"ltr\">passionate</span></td><td>متحمس جدا ومحب لحاجة</td><td><span dir=\"ltr\">My sister is passionate about painting.</span></td></tr><tr><td><span dir=\"ltr\">permission</span></td><td>إذن: إنك تستأذن قبل ما تعمل حاجة</td><td><span dir=\"ltr\">I ask for permission before I use my dad's laptop.</span></td></tr><tr><td><span dir=\"ltr\">curious</span></td><td>فضولي: عايز تعرف وتتعلم</td><td><span dir=\"ltr\">He is curious about how planes fly.</span></td></tr><tr><td><span dir=\"ltr\">fair</span></td><td>معرض: مناسبة الناس بتتجمع فيها تعرض حاجاتها</td><td><span dir=\"ltr\">Our school has a book fair every year.</span></td></tr><tr><td><span dir=\"ltr\">special</span></td><td>مميز: مختلف بشكل حلو</td><td><span dir=\"ltr\">A handmade card feels special.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> عايز تقول إن زميلك بيحب الرسم جدا: <span dir=\"ltr\">Omar is passionate about drawing.</span> فيها <span dir=\"ltr\">passionate</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة من عندك فيها <span dir=\"ltr\">curious</span> عن حاجة نفسك تعرفها.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">I am curious about robots.</span>. المهم: <span dir=\"ltr\">am curious</span> + about + الحاجة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: اتابع أحداث القصة بالترتيب",
+   "explain_html": "النص ص ٢٠ بيحكي عن <span dir=\"ltr\">Amal</span>، بنت فضولية بتحب تبني حاجات. الأحداث بالترتيب: الأطفال بيقولوا عليها <span dir=\"ltr\">strange</span>، وأهلها بيقولوا إن <span dir=\"ltr\">your identity is what makes you special</span>، والمعلّمة أعلنت عن <span dir=\"ltr\">Creative Fair</span>، وأمل بتقرر تبني <span dir=\"ltr\">a talking robot</span>، وبتقلق، وصاحبتها <span dir=\"ltr\">Yara</span> بتشجعها.",
+   "worked_html": "<p><b>مثال محلول:</b> ليه أمل قلقت؟ لأنها فكرت: <span dir=\"ltr\">What if others laugh at me again?</span> (خايفة الأطفال يضحكوا عليها تاني).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> مين اللي شجّع أمل وقال لها إيه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Yara</span>. صاحبتها قالت <span dir=\"ltr\">Just be yourself, Amal. We believe in you.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: المسؤولية الرقمية: الإنترنت بأمان",
+   "explain_html": "القصة بتقول إن أمل استخدمت الإنترنت بأمان وهي بتدور على أفكار: استأذنت قبل ما تنزّل أي حاجة، وما شاركتش معلوماتها الشخصية. دي نفس إجابة سؤال <span dir=\"ltr\">Before you read</span> الأول.<br>قاعدة ليك: لو مش متأكد، اسأل أهلك أو مدرسك الأول.",
+   "worked_html": "<p><b>مثال محلول:</b> ظهر لك إعلان بيقول <span dir=\"ltr\">Download this game now!</span>. نعمل إيه؟ منضغطش، ونسأل أهلنا الأول.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حد غريب في لعبة طلب منك اسمك الكامل وعنوانك. تعمل إيه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "ما تديش أي معلومات شخصية، وتبلّغ أهلك أو مدرسك. ده زي ما أمل ما شاركتش معلوماتها."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقول إن <span dir=\"ltr\">strange</span> معناها غريب بمعنى وحش. في القصة الأطفال قالوها لأمل، بس أهلها شافوا إن اختلافها هو <span dir=\"ltr\">special</span>.</p><p><b>إزاي تتجنبها:</b> اربط الكلمة بالقصة: <span dir=\"ltr\">special</span> معناها مختلف بشكل حلو.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه اللي خلّى أمل تكمّل رغم إن الأطفال قالوا لها <span dir=\"ltr\">You are strange</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "أهلها وصاحبتها شجّعوها، وهي كانت متحمسة لفكرتها (<span dir=\"ltr\">passionate</span>). فكملت شغلها."
+ },
+ "practice": [
+  {
+   "q_html": "اختار الإجابة: <span dir=\"ltr\">Amal was ______. a. lazy b. shy c. curious d. weak</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. curious</span>. النص بيقول إنها فضولية وبتحب تبني حاجات."
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Amal's parents always advised her to ______ herself. a. tease b. express c. punish d. face</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. express</span>. النص: <span dir=\"ltr\">Never be afraid to express who you are</span>."
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Amal asked ______ permission before downloading anything. a. on b. in c. at d. for</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. for</span>. التعبير الثابت: <span dir=\"ltr\">ask for permission</span>."
+   }
+  },
+  {
+   "q_html": "جاوب: ليه الأطفال بيقولوا على أمل <span dir=\"ltr\">\"strange\"</span>؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "لأنها كانت بتحب تبني حاجات وأوضتها مليانة ألعاب قديمة وأسلاك وماكينات صغيرة."
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">passionate</span> عن حاجة بتحبها.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">I am passionate about football.</span>."
+   }
+  }
+ ],
+ "summary": [
+  "القصة: أمل فضولية بتبني روبوت للمعرض، وأهلها وصاحبتها بيشجعوها.",
+  "هويتك هي اللي بتميّزك، والاختلاف ممكن يبقى حاجة حلوة.",
+  "على الإنترنت: استأذن قبل ما تنزّل، ولا تشارك معلوماتك الشخصية."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: اسأله <span dir=\"ltr\">Is it good or bad to be curious?</span> و <span dir=\"ltr\">What should you do before downloading something?</span> وبعدين قول للفصل رأيه.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 1: Gen Alpha، الدرس 4، الصفحات 20-21.",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

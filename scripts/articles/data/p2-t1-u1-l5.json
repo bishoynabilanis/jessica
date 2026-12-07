@@ -1,0 +1,127 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Gen Alpha",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "YouTube RSS published (UTC), checked 2026-12-07 (entry-aligned); titles confirmed live via oEmbed 2026-12-07",
+ "slug": "p2-t1-u1-l5",
+ "video_id": "kMN-5Rds4Qo",
+ "title": "Unit 1 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "upload_date": "2026-12-06T13:51:59+00:00",
+ "prev": "p2-t1-u1-l4",
+ "next": "p2-t1-u1-l6",
+ "pages": "22-23",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: مقابلة Saja وإبداء الرأي والاعتراض بأدب مع أمثلة وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم مقابلة <span dir=\"ltr\">Finding Balance</span> عن وقت الشاشة وتلخص أفكارها.",
+  "هتقدر تبدي رأيك بـ <span dir=\"ltr\">In my opinion</span> و <span dir=\"ltr\">I think</span> و <span dir=\"ltr\">For example</span>.",
+  "هتقدر تعترض بأدب بـ <span dir=\"ltr\">That's true, but ...</span>."
+ ],
+ "think_first": "قبل ما نقرا: إزاي بتوازن بين وقت الشاشة وباقي حاجاتك؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٢٢.) قول لزميلك إجابتك.",
+ "steps": [
+  {
+   "title": "الخطوة ١: افهم المقابلة",
+   "explain_html": "المقابلة بين مذيع وطالبة اسمها <span dir=\"ltr\">Saja</span> عمرها ١٤ سنة. بتقول إن وقت الشاشة عندها حوالي ٥ لـ ٦ ساعات، ومنها المذاكرة. عشان توازن: بتبعد التليفون وقت الأكل، وبتقلل الشاشة قبل النوم، وبتقضي وقت برة مع صحابها أو رياضة. نصيحتها: <span dir=\"ltr\">don't let it control you</span>.",
+   "worked_html": "<p><b>مثال محلول:</b> رأي <span dir=\"ltr\">Saja</span> في الإيموجي والميمز؟ بتشوف إنها <span dir=\"ltr\">funny and creative</span> يعني ممكن تبقى مضحكة ومبدعة.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Saja</span> بتعمل إيه وقت الأكل؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "بتبعد تليفونها: <span dir=\"ltr\">I put my phone away during meals.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: إبداء الرأي",
+   "explain_html": "الكتاب بيدّيك تعبيرات تبدأ بيها رأيك: <span dir=\"ltr\">In my opinion</span> و <span dir=\"ltr\">I think</span> و <span dir=\"ltr\">For example</span> (للمثال). بعد الرأي ادّي مثال عشان الفكرة توضح.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">In my opinion, we should read every day.</span> <span dir=\"ltr\">For example, I read ten minutes before school.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> قول رأيك في النوم بدري، وادّي مثال.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">In my opinion, sleeping early is important.</span> <span dir=\"ltr\">For example, I feel better in the morning.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الاعتراض بأدب",
+   "explain_html": "لما مش موافق، ما تقولش <span dir=\"ltr\">No!</span>. قول جملة من الكتاب: <span dir=\"ltr\">That's true, but ...</span> أو <span dir=\"ltr\">I get it, but ...</span> أو <span dir=\"ltr\">I understand, but ...</span> وبعدها رأيك.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">A: Football is the best sport.</span> <span dir=\"ltr\">B: I understand, but I prefer swimming.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> زميلك قال <span dir=\"ltr\">Homework is easy.</span>. اعترض بأدب.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">That's true, but some questions are difficult.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نعترض بشكل جاف. غلط: <span dir=\"ltr\">You are wrong.</span></p><p>الأحسن: <span dir=\"ltr\">I understand, but I think we need balance.</span></p><p><b>إزاي تتجنبها:</b> ابدأ بجملة بتحترم رأي اللي قدامك، وبعدين <span dir=\"ltr\">but</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه بنادّي مثال بعد <span dir=\"ltr\">In my opinion</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان المثال بيوضّح الرأي ويخلّي اللي بيسمعك يصدقك، زي ما الكتاب بيعمل مع <span dir=\"ltr\">For example</span>."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل من الصندوق: <span dir=\"ltr\">... don't you think that's too much use of your (2) ______?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">smartphone</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Our (3) ______ grew up with phones and tablets.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">generation</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We still need (5) ______. Too much screen time isn't good for our health.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">balance</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">it's also how I (7) ______ with people.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">connect</span>"
+   }
+  },
+  {
+   "q_html": "اعترض بأدب: <span dir=\"ltr\">A: Video games are a waste of time.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I understand, but some games help us think.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "المقابلة: Saja بتوازن بين الشاشة والحياة الحقيقية.",
+  "للرأي: In my opinion / I think + For example.",
+  "للاعتراض بأدب: That's true, but / I get it, but / I understand, but."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٢٢): اسأله <span dir=\"ltr\">What does she use her smartphone for?</span> و <span dir=\"ltr\">Do you agree with Saja's tips? Why or why not?</span> وبعدين بدّلوا الأدوار.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 1: Gen Alpha، الدرس 5، الصفحات 22-23.",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
