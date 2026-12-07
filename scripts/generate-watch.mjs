@@ -108,6 +108,11 @@ function renderPage(video, index) {
   if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
   nav.push('<a href="../">كل الدروس</a>')
+  // When a written article exists for this same lesson id, link it: the
+  // written explanation helps readers and cross-links the two sections.
+  const articleP = fs.existsSync(path.join('public/articles', video.id, 'index.html'))
+    ? `<p><a href="${BASE}/articles/${video.id}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
+    : ''
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
@@ -125,6 +130,7 @@ function renderPage(video, index) {
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
     ISO_DURATION: isoDuration(sec),
     NAV_LINKS: nav.join(' | '),
+    ARTICLE_P: articleP,
   })
 }
 
