@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "My Digital Footprint",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "slug": "p2-t1-u2-l4",
+ "video_id": "-UkaUxEeFYM",
+ "title": "شرح قواعد إنجليزي | تانية إعدادي | الترم الأول | الوحدة 2 | المخترع الصغير The Little Inventor",
+ "lesson": 4,
+ "topic_en": "The Little Inventor, Chapter Two",
+ "prev": "p2-t1-u2-l3",
+ "next": "p2-t1-u2-l5",
+ "pages": "34-35",
+ "meta_description": "شرح درس Story Time للصف الثاني الإعدادي الترم الأول: الفصل الثاني من The Little Inventor وكلمات المثابرة مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي الفصل التاني من قصة <span dir=\"ltr\">The Little Inventor</span> بكلماتك.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">persevere</span>, <span dir=\"ltr\">empathy</span>, <span dir=\"ltr\">frustrated</span>, <span dir=\"ltr\">trustworthy</span> في جمل.",
+  "هتقدر تشرح ليه الاستمرار وعدم النسخ بدون إذن مهمين."
+ ],
+ "think_first": "قبل ما نقرا: هل صح إنك تستسلم لما تواجه مشكلة؟ ليه أو ليه لأ؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٣٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الفصل التاني",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">persevere</span></td><td>يثابر ويكمل رغم الصعوبة</td><td><span dir=\"ltr\">I persevere when math is hard.</span></td></tr><tr><td><span dir=\"ltr\">empathy</span></td><td>تعاطف: إنك تحس باللي قدامك</td><td><span dir=\"ltr\">A good friend shows empathy.</span></td></tr><tr><td><span dir=\"ltr\">frustrated</span></td><td>محبط ومضايق</td><td><span dir=\"ltr\">He felt frustrated when the game stopped.</span></td></tr><tr><td><span dir=\"ltr\">trustworthy</span></td><td>موثوق فيه</td><td><span dir=\"ltr\">Choose trustworthy websites.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">She showed empathy to her friend.</span> فيها <span dir=\"ltr\">empathy</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">persevere</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">I will persevere and finish my homework.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث الفصل التاني",
+   "explain_html": "قرب موعد المعرض، وأمل واجهت مشاكل: الروبوت ما كانش بيتكلم، والأسلاك بتتقطع، وبعض الأطفال ضحكوا من ورا ضهرها. حسّت إنها تستسلم، بس افتكرت كلام أهلها وقررت تثابر. <span dir=\"ltr\">Yara</span> ساعدتها بالأفكار وأظهرت تعاطف. وفي الآخر الروبوت رمش وقال <span dir=\"ltr\">Hello!</span>.",
+   "worked_html": "<p><b>مثال محلول:</b> إيه اللي حصل لما أمل حسّت إنها تستسلم؟ افتكرت كلام أهلها وقررت تثابر.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> بماذا شجّعت <span dir=\"ltr\">Yara</span> أمل؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "قالت <span dir=\"ltr\">It's okay to make mistakes. You can do it.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: قيم أمل الرقمية",
+   "explain_html": "أمل راجعت مصادرها على النت عشان تتعلم من أماكن آمنة وموثوقة، وفضلت متمسكة بقيمها، وما نسختش شغل غيرها من غير إذن.",
+   "worked_html": "<p><b>مثال محلول:</b> سؤال: ليه راجعت أمل مصادرها؟ عشان تتعلم من أماكن آمنة وموثوقة.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي أمل ما عملتوش بالنسبة لشغل غيرها؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "ما نسختش شغلهم من غير إذن."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط <span dir=\"ltr\">persevere</span> (مثابرة) بـ <span dir=\"ltr\">frustrated</span> (محبط).</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">persevere</span> هي اللي بتكمل رغم الصعوبة، و<span dir=\"ltr\">frustrated</span> هو الإحساس بالضيق.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه كانت جملة <span dir=\"ltr\">\"It's okay to make mistakes.\"</span> مهمة لأمل؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنها حسّت بضغط وإحباط، والجملة بتطمّنها إن الغلط عادي وإنها تقدر تكمل. (رأي، ممكن تجاوب بكلماتك.)"
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Amal faced many problems... the robot didn't talk and the wires ______. a. changed colors b. kept warm c. kept breaking d. got shorter</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. kept breaking</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">When Amal felt like giving up, she ... decided to ______. a. go home b. persevere c. hide d. cry</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. persevere</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Yara ... showed ______ when she felt frustrated. a. anger b. surprise c. empathy d. confusion</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. empathy</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Amal made sure she never copied others' work without ______. a. thinking b. permission c. trying d. asking a question</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. permission</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: إيه المشاكل اللي واجهت أمل قبل المعرض؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "الروبوت ما كانش بيتكلم، والأسلاك فضلت تتقطع، وبعض الأطفال ضحكوا من ورا ضهرها."
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">frustrated</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">I felt frustrated when my phone froze.</span>."
+   }
+  }
+ ],
+ "summary": [
+  "أمل واجهت مشاكل بس ثابرت.",
+  "<span dir=\"ltr\">Yara</span> ساعدتها وأظهرت empathy.",
+  "راجعت مصادرها وما نسختش شغل غيرها من غير إذن."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: اسأله <span dir=\"ltr\">Is it the right thing to give up when you face a problem? Why / Why not?</span> وقول للفصل رأيه.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 4، الصفحتان 34-35.",
+ "upload_date": "2026-12-05T13:24:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
