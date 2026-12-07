@@ -17,7 +17,8 @@
     "lint:fix": "eslint . --fix",
     "check:share": "node scripts/check-share.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
-    "check:seo-watch": "node scripts/test-seo-watch-retry.mjs"
+    "check:seo-watch": "node scripts/test-seo-watch-retry.mjs",
+    "check:birthday": "node scripts/check-birthday.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
