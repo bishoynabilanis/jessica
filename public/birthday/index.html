@@ -31,8 +31,6 @@ h1{font-size:24px;line-height:1.6}
 label{display:block;margin:14px 0 6px;font-weight:700}
 input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:2px solid #1d2b53;border-radius:10px;background:#fff}
 .err{color:#e63946;font-weight:700;min-height:1.6em;margin:4px 0 0}
-.consent{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:14px 0}
-.consent input{margin-top:10px;min-width:22px;min-height:22px}
 button{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:12px;border:0;cursor:pointer}
 .go{background:#0b6e69;color:#fff}
 .go:disabled{background:#b9c0cc;cursor:not-allowed}
@@ -54,7 +52,6 @@ footer{margin-top:24px;font-size:14px;color:#4a5578}
 <label for="name">الاسم الأول</label>
 <input type="text" id="name" dir="auto" minlength="1" maxlength="20" autocomplete="off" required>
 <p class="err" id="err" role="alert"></p>
-<label class="consent"><input type="checkbox" id="consent"><span>أنا ولي الأمر أو بالغ، وأوافق إن الاسم الأول يتكتب على الكارت على جهازي فقط.</span></label>
 <button type="button" class="go" id="go" disabled>اعمل الكارت</button>
 <div id="out" hidden>
 <canvas id="card" width="1080" height="1080" aria-label="معاينة كارت التهنئة"></canvas>
@@ -84,10 +81,10 @@ var NAME_RE = /^(?:[ء-ي][ء-يً-ْ]*|[A-Za-z]+)(?: (?:[ء-ي][ء-يً-ْ]*|[A
 function validName(s){ return s.length >= 1 && s.length <= 20 && NAME_RE.test(s); }
 /*CHECK-END*/
 var nameEl = document.getElementById('name'), errEl = document.getElementById('err'),
-    consentEl = document.getElementById('consent'), goBtn = document.getElementById('go'),
+    goBtn = document.getElementById('go'),
     outEl = document.getElementById('out'), card = document.getElementById('card'),
     dlBtn = document.getElementById('dl'), shareBtn = document.getElementById('share');
-consentEl.addEventListener('change', function(){ goBtn.disabled = !consentEl.checked; });
+nameEl.addEventListener('input', function(){ goBtn.disabled = !nameEl.value.trim(); });
 goBtn.addEventListener('click', function(){
   var v = nameEl.value.trim();
   if (!validName(v)) { errEl.textContent = 'حروف عربي أو إنجليزي بس، من غير أرقام أو رموز أو لينكات، وبمسافة واحدة بين كل كلمتين.'; return; }

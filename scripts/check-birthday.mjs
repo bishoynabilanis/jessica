@@ -29,9 +29,9 @@ for (const bad of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'localStorage', 'se
   if (h.includes(bad)) P.push('page contains banned reference: ' + bad)
 if (/\.(png|jpg|jpeg|gif|webp|mp4)"?\s*(?:src|href)=/.test(h)) P.push('page references a remote media asset')
 
-// 3. No field beyond the first name: only text + checkbox inputs, no date/number/hidden fields.
+// 3. No field beyond the first name: text input only, no checkbox/date/number/hidden fields (open to kids, no adult gate).
 for (const m of h.matchAll(/<input[^>]*type="([a-z]+)"[^>]*>/gi))
-  if (!['text', 'checkbox'].includes(m[1].toLowerCase())) P.push('unexpected input type: ' + m[1])
+  if (m[1].toLowerCase() !== 'text') P.push('unexpected input type: ' + m[1])
 for (const bad of ['تاريخ الميلاد', 'السن', 'عمرك', 'الصف ال'])
   if (h.includes(bad)) P.push('page asks more than the first name: ' + bad)
 
@@ -47,9 +47,10 @@ if (!h.includes('<link rel="canonical" href="https://bishoynabilanis.github.io/j
 if (!h.includes('<meta property="og:image" content="https://bishoynabilanis.github.io/jessica/og.jpg">')) P.push('og:image wrong or missing')
 if (!h.includes('name="description"')) P.push('meta description missing')
 
-// 6. Consent gate: button starts disabled and only the checkbox enables it.
+// 6. Name gate: button starts disabled and only a typed name enables it; no adult-only restriction.
 if (!/<button[^>]*id="go"[^>]*disabled>/.test(h)) P.push('make-card button does not start disabled')
-if (!h.includes("goBtn.disabled = !consentEl.checked")) P.push('consent checkbox does not gate the button')
+if (!h.includes("goBtn.disabled = !nameEl.value.trim()")) P.push('name input does not gate the button')
+if (/ولي الأمر|بالغ/.test(h)) P.push('page carries an adult-only restriction')
 
 // 7. Name validation: run the page's own CHECK block against good and bad names.
 const block = h.match(/\/\*CHECK-BEGIN\*\/([\s\S]*?)\/\*CHECK-END\*\//)
