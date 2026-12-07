@@ -31,12 +31,15 @@ def safe_html(s, where):
         if attrs and not re.fullmatch(r'(?:(?:dir="ltr"|colspan="\d")\s*)+', attrs): raise SystemExit('%s: attribute not allowed in <%s %s>' % (where, tag, attrs))
     if re.search(r'<[^>]*$', s) or '<!--' in s: raise SystemExit('%s: malformed html' % where)
     return s
+def lang_en(h):
+    'English runs get lang=en so assistive tech and translate tools read them right.'
+    return h.replace('<span dir="ltr">', '<span dir="ltr" lang="en">')
 def ex(s):
     """English runs of 4+ words (sentences, examples) get their own ltr line so RTL never scrambles them; short terms stay inline.
     Wrapping brackets and closing punctuation travel with the run so none is stranded on its own line."""
     def f(m):
         if len(m.group(2).split()) < 4: return m.group(0)
-        return '<span dir="ltr" class="ex">%s%s%s</span>' % (m.group(1), m.group(2), m.group(3))
+        return '<span dir="ltr" lang="en" class="ex">%s%s%s</span>' % (m.group(1), m.group(2), m.group(3))
     return re.sub(r'(\(?)<span dir="ltr">([^<]*)</span>(\)?[.:!?؟]?)', f, s)
 def jld(o): return '<script type="application/ld+json">\n%s\n</script>' % json.dumps(o, ensure_ascii=False, indent=2).replace('<', '\\u003c')
 def det(summary, body): return '<details><summary>%s</summary><div>%s</div></details>' % (e(summary), ex(body))
@@ -155,7 +158,7 @@ def main():
             if d[k] and d[k] not in titles: raise SystemExit('%s: %s points to unknown lesson %r' % (d['slug'], k, d[k]))
     for d in lessons:
         os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
-        open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(page(d, titles))
+        open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(lang_en(page(d, titles)))
     if not lessons: return
     grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
     for g, gar in grades:

@@ -3,7 +3,7 @@
 Exit 1 with one line per problem; prints 'articles: no problems found' on success."""
 import sys, os, re, json, glob, html as H, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_articles import ex, PRINT_JS
+from build_articles import ex, lang_en, PRINT_JS
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def git_day(path):
@@ -23,7 +23,8 @@ def check(out, dd):
         t = re.search(r'<title>(.*?)</title>', h, re.S); h1 = re.findall(r'<h1[^>]*>(.*?)(?:<span class="badge">.*?)?</h1>', h, re.S)
         if not t or H.unescape(t.group(1)) != d['title']: P.append(s + ' <title> differs from video title')
         if len(h1) != 1 or H.unescape(re.sub(r'<[^>]+>', '', h1[0])) != d['title']: P.append(s + ' h1 differs from video title')
-        if re.match(r'[A-Za-z0-9]', d['title']) and '<h1><span dir="ltr">' not in h: P.append(s + ' h1 English run not isolated ltr')
+        if re.match(r'[A-Za-z0-9]', d['title']) and '<h1><span dir="ltr" lang="en">' not in h: P.append(s + ' h1 English run not isolated ltr')
+        if '<span dir="ltr">' in h: P.append(s + ' ltr span missing lang="en"')
         md = re.search(r'name="description" content="([^"]*)"', h)
         if not md or not 120 <= len(H.unescape(md.group(1))) <= 160: P.append(s + ' meta description not 120-160')
         if ('<link rel="canonical" href="https://bishoynabilanis.github.io/jessica/articles/%s/">' % s) not in h: P.append(s + ' canonical wrong')
@@ -52,7 +53,7 @@ def check(out, dd):
         if -1 in pos or pos != sorted(pos): P.append(s + ' section order/presence wrong')
         answers = [st['complete_answer'] for st in d['steps'] if st['complete_answer']] + [q['answer'] for q in d['practice']] + [q['answer'] for q in (d.get('listening_check') or {}).get('items', [])] + [d['self_explain_answer']]
         for a in answers:
-            if ('<details><summary>%s</summary><div>%s</div></details>' % (H.escape(a['summary']), ex(a['answer_html']))) not in h: P.append(s + ' answer not hidden in <details>: ' + re.sub('<[^>]+>', '', a['answer_html'])[:25])
+            if ('<details><summary>%s</summary><div>%s</div></details>' % (H.escape(a['summary']), lang_en(ex(a['answer_html'])))) not in h: P.append(s + ' answer not hidden in <details>: ' + re.sub('<[^>]+>', '', a['answer_html'])[:25])
         for k in ('prev', 'next'):
             if d[k] and d[k] not in known: P.append(s + ' %s points to unknown lesson %s' % (k, d[k]))
             if d[k] and ('rel="%s" href="../%s/"' % (k, d[k])) not in h: P.append(s + ' %s link missing' % k)
@@ -63,11 +64,11 @@ def check(out, dd):
         if len(re.findall(r'<small class="tag">[^<]+</small>', h)) != len(exs): P.append(s + ' exercise origin labels count differs from exercises')
         for lab in {q['origin_label'] for q in exs}:
             if h.count('<small class="tag">%s</small>' % H.escape(lab)) != sum(1 for q in exs if q['origin_label'] == lab): P.append(s + ' origin label mismatch: ' + lab)
-        for m_ in re.finditer(r'<span dir="ltr"( class="[^"]*")?>([^<]*)</span>', re.sub(r'<h1>.*?</h1>', '', body, flags=re.S)):
+        for m_ in re.finditer(r'<span dir="ltr" lang="en"( class="[^"]*")?>([^<]*)</span>', re.sub(r'<h1>.*?</h1>', '', body, flags=re.S)):
             if len(m_.group(2).split()) >= 4 and m_.group(1) != ' class="ex"': P.append(s + ' English sentence inline, not on its own ltr line: ' + m_.group(2)[:30])
         if body.count('class="qrow"') != len(exs): P.append(s + ' exercise number marker rows missing')
         if d.get('listening_check') and H.escape(d['listening_check']['title']) not in h: P.append(s + ' listening section missing')
-        if d.get('note_html') and ex(d['note_html']) not in h: P.append(s + ' note missing')
+        if d.get('note_html') and lang_en(ex(d['note_html'])) not in h: P.append(s + ' note missing')
         c = d['cta']
         if c['text_html'] not in h or ('href="%s"' % c['app_url']) not in h or ('href="%s"' % c['channel_url']) not in h: P.append(s + ' final CTA missing')
     for gdir in glob.glob(os.path.join(out, 'grade-*', 'index.html')) + [os.path.join(out, 'index.html')]:

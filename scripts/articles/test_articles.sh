@@ -13,7 +13,7 @@ open(p,'w',encoding='utf-8').write(r)
 PY
   if python3 validate_articles.py "$T/m" fixtures >/dev/null; then echo "MUTANT $1: SURVIVED"; bad=1; else echo "mutant $1: killed"; fi; }
 mut h1-differs 'publishable |</span>' 'publishable +</span>'
-mut h1-no-ltr-span '<h1><span dir="ltr">' '<h1><span>'
+mut h1-no-ltr-span '<h1><span dir="ltr" lang="en">' '<h1><span>'
 mut title-differs '<title>FIXTURE' '<title>Other'
 mut no-timezone '"uploadDate": "[^"]*"' '"uploadDate": "2026-12-06"'
 mut drop-videoobject '"@type": "VideoObject"' '"@type": "Thing"'
@@ -23,7 +23,8 @@ mut no-referrerpolicy ' referrerpolicy="strict-origin-when-cross-origin"' ''
 mut cta-gone 'href="https://youtube.com/@JessicaEduEG"' 'href="#"'
 mut origin-label-gone '<small class="tag">[^<]*</small>' ''
 mut sentence-inline 'class="ex"' 'class="x"'
-mut sentence-plain '<span dir="ltr" class="ex">' '<span dir="ltr">'
+mut sentence-plain '<span dir="ltr" lang="en" class="ex">' '<span dir="ltr" lang="en">'
+mut no-lang-en '<span dir="ltr" lang="en">' '<span dir="ltr">'
 mut qrow-gone '<div class="qrow">' '<div>'
 mut order-swap '<h2>هتعرف إيه' '<h2>جرّب بنفسك'
 mut ai-line '<h2>الخلاصة' '<h2>الخلاصة AI'
