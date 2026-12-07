@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Validate generated article pages against spec v1. Usage: validate_articles.py DIR DATA_DIR
 Exit 1 with one line per problem; prints 'articles: no problems found' on success."""
-import sys, os, re, json, glob, html as H
+import sys, os, re, json, glob, html as H, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_articles import ex, PRINT_JS
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+def git_day(path):
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], capture_output=True, text=True).stdout.strip()
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', out): return out
+    except Exception: pass
+    return None
+
 def check(out, dd):
     P = []
     known = {json.load(open(f2, encoding='utf-8'))['slug'] for f2 in glob.glob(os.path.join(dd, '*.json'))}
@@ -25,6 +32,12 @@ def check(out, dd):
             try: o = json.loads(b); types.append(o['@type'])
             except Exception: P.append(s + ' JSON-LD does not parse'); continue
             if o['@type'] == 'VideoObject' and not re.match(TZ, o.get('uploadDate', '')): P.append(s + ' uploadDate lacks timezone')
+            if o['@type'] == 'Article':
+                dm = o.get('dateModified', '')
+                if not re.match(r'^\d{4}-\d{2}-\d{2}$', dm): P.append(s + ' Article dateModified missing or not YYYY-MM-DD')
+                else:
+                    exp = d.get('dateModified') or git_day(fn) or d['upload_date'][:10]
+                    if dm != exp: P.append(s + ' Article dateModified %s differs from content change %s' % (dm, exp))
         if sorted(types) != ['Article', 'BreadcrumbList', 'VideoObject']: P.append(s + ' needs Article+VideoObject+BreadcrumbList, got %s' % types)
         body = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
         if PRINT_JS not in h: P.append(s + ' print script missing')

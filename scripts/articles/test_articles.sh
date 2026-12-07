@@ -34,6 +34,8 @@ mut print-css-gone '@media print' '@media scream'
 mut print-button-gone 'class="printbtn"' 'class="prnt"'
 mut print-js-mutated 'beforeprint' 'beforepr1nt'
 mut print-js-deleted '<script>\(function\(\)\{var b=document.*?</script>' ''
+mut no-datemodified '"dateModified": "[^"]*",' ''
+mut wrong-datemodified '"dateModified": "[^"]*"' '"dateModified": "1999-01-01"'
 # prev/next: data with a next slug must emit a link
 mkdir -p "$T/d"; python3 - "$T/d" <<'PY'
 import json,sys; d=json.load(open('fixtures/fixture-lesson.json')); d['next']='fixture-lesson'; json.dump(d,open(sys.argv[1]+'/fixture-lesson.json','w'),ensure_ascii=False)
@@ -48,6 +50,7 @@ import json,sys; p=sys.argv[1]+'/fixture-lesson.json'; d=json.load(open('fixture
 PY
   if python3 build_articles.py --data "$T/d" --out "$T/x" >/dev/null 2>&1; then echo "MUTANT $1: SURVIVED"; bad=1; else echo "mutant $1: rejected"; fi; }
 gen_bad bad-date "d['upload_date']='2026-12-01'"
+gen_bad bad-datemodified "d['dateModified']='yesterday'"
 gen_bad short-meta "d['meta_description']='قصير'"
 gen_bad script-tag "d['think_first']='<script>x()</script>'"
 gen_bad onclick-attr "d['common_mistake_html']='<p onclick=\"x()\">a</p>'"

@@ -624,6 +624,12 @@ const urls = [
       .map((d) => ({
         loc: `${BASE}/articles/${d.name}/`,
         file: `${dir}/${d.name}/index.html`,
+        // Real content change: the lesson's data file (or build_p1.py for
+        // Primary 1 lessons, whose content is inline there), not the generated
+        // html, which bulk rebuilds touch without changing content.
+        source: fs.existsSync(`scripts/articles/data/${d.name}.json`)
+          ? `scripts/articles/data/${d.name}.json`
+          : d.name.startsWith('p1-') ? 'scripts/articles/build_p1.py' : null,
         freq: 'monthly',
         priority: '0.8',
       })))
@@ -631,16 +637,34 @@ const urls = [
   { loc: `${BASE}/`, file: 'index.html', freq: 'weekly', priority: '0.7' },
 ]
 
-/** Real last-modified date per page (from git), falling back to today. */
-function lastModified(file) {
+/** Last commit date of a file (YYYY-MM-DD), or null outside a git checkout. */
+function gitDate(file) {
   try {
     const out = execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: 'utf8' }).trim()
-    return out || today
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
   } catch {
-    return today
+    return null
   }
 }
-for (const url of urls) url.lastmod = lastModified(url.file)
+
+/**
+ * Real last-modified date per page. A content source (article data JSON,
+ * build_p1.py) wins over the generated html: its dateModified field first,
+ * then its last commit date. Google uses lastmod only when it is consistently
+ * and verifiably accurate, so a bulk rebuild must not bump every date.
+ */
+function lastModified(file, source) {
+  if (source) {
+    try {
+      const dm = JSON.parse(fs.readFileSync(source, 'utf8')).dateModified
+      if (dm && /^\d{4}-\d{2}-\d{2}$/.test(dm)) return dm
+    } catch {}
+    const d = gitDate(source)
+    if (d) return d
+  }
+  return gitDate(file) || today
+}
+for (const url of urls) url.lastmod = lastModified(url.file, url.source)
 fs.writeFileSync(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
