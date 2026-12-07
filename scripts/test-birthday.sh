@@ -19,7 +19,9 @@ mut storage-used "var NAME_RE" "localStorage.setItem('n','x'); var NAME_RE"
 mut beacon-used "var NAME_RE" "navigator.sendBeacon('/x'); var NAME_RE"
 mut form-added "<main>" "<main><form action=\"/x\">"
 mut button-enabled 'id="go" disabled' 'id="go"'
-mut gate-removed 'goBtn.disabled = !consentEl.checked' 'goBtn.disabled = false'
+mut gate-removed 'goBtn.disabled = !nameEl.value.trim()' 'goBtn.disabled = false'
+mut adult-only '<button type="button" class="go"' '<span>أنا ولي الأمر أو بالغ</span><button type="button" class="go"'
+mut checkbox-added '<button type="button" class="go"' '<input type="checkbox" id="c"><button type="button" class="go"'
 mut google-fonts '</style>' '@import url(https://fonts.googleapis.com/x.css);</style>'
 mut digits-allowed 'A-Za-z' 'A-Za-z0-9'
 mut dob-field '<label for="name">' '<label for="dob">تاريخ الميلاد<input type="date" id="dob"></label><label for="name">'
