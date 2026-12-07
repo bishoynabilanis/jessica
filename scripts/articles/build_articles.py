@@ -107,7 +107,7 @@ def page(d, titles):
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
-      '<meta property="og:title" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
+      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
       '<iframe src="https://www.youtube.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
@@ -117,7 +117,7 @@ def page(d, titles):
       '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n</main></body></html>\n') % (
-      e(d['title']), e(d['meta_description']), url(s), e(d['title']), url(s), CSS, jld(article), jld(video), jld(crumbs),
+      e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
       e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], d['video_id'], e(d['title']), d['video_id'],
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
@@ -125,8 +125,9 @@ def page(d, titles):
 def hub(title, items, desc, canon, crumb_up):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul><p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, CSS, e(title), e(desc), lis, crumb_up)
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
+      '<h1>%s</h1><p>%s</p><ul>%s</ul><p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS, e(title), e(desc), lis, crumb_up)
 def main():
     a = sys.argv[1:]; dd = a[a.index('--data')+1] if '--data' in a else os.path.join(os.path.dirname(__file__), 'data')
     out = a[a.index('--out')+1] if '--out' in a else 'public/articles'
