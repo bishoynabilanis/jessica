@@ -67,12 +67,12 @@ gen_bad unknown-next "d['next']='no-such-lesson'"
 # ---------- Primary 1 print coverage (build_p1.py pages) ----------
 PILOT="p1-t1-u1-l1 p1-t1-u1-l3 p1-t1-u2-l1"  # hand-refreshed pilot pages (commit dff6629): checked structurally, not by diff
 mkdir -p "$T/p1" && (cd "$T/p1" && python3 "$OLDPWD/build_p1.py" >/dev/null) || { echo "P1 BUILD FAIL"; exit 1; }
-p1check() { ok=1; for f in "$1"/p1-*.html; do grep -q '@media print' "$f" && grep -q 'class="printbtn"' "$f" && grep -q 'beforeprint' "$f" || { echo "p1 print missing: $(basename "$f")"; ok=0; }; done; [ $ok = 1 ]; }
+p1check() { ok=1; for f in "$1"/p1-*.html; do grep -q '@media print' "$f" && grep -q 'class="printbtn"' "$f" && grep -q 'beforeprint' "$f" && grep -q 'property="og:title"' "$f" && grep -q 'property="og:description"' "$f" && grep -q 'property="og:image"' "$f" || { echo "p1 print/og missing: $(basename "$f")"; ok=0; }; done; [ $ok = 1 ]; }
 p1check "$T/p1" && echo "p1 print control: pass" || { echo "P1 CONTROL FAIL"; bad=1; }
 for f in "$T"/p1/p1-*.html; do
   s=$(basename "$f" .html)
   case " $PILOT " in
-    *" $s "*) grep -q '@media print' "../../public/articles/$s/index.html" && grep -q 'class="printbtn"' "../../public/articles/$s/index.html" && grep -q 'beforeprint' "../../public/articles/$s/index.html" || { echo "P1 $s: print feature missing in committed pilot page"; bad=1; } ;;
+    *" $s "*) grep -q '@media print' "../../public/articles/$s/index.html" && grep -q 'class="printbtn"' "../../public/articles/$s/index.html" && grep -q 'beforeprint' "../../public/articles/$s/index.html" && grep -q 'property="og:title"' "../../public/articles/$s/index.html" && grep -q 'property="og:image"' "../../public/articles/$s/index.html" || { echo "P1 $s: print/og feature missing in committed pilot page"; bad=1; } ;;
     *) diff -q "$f" "../../public/articles/$s/index.html" >/dev/null || { echo "P1 $s: committed page differs from generator output"; bad=1; } ;;
   esac
 done
@@ -82,4 +82,6 @@ cp -r "$T/p1" "$T/p1m2" && sed -i 's/beforeprint/beforepr1nt/' "$T/p1m2/p1-t1-u4
 p1check "$T/p1m2" >/dev/null 2>&1 && { echo "MUTANT p1-script: SURVIVED"; bad=1; } || echo "mutant p1-script: killed"
 cp -r "$T/p1" "$T/p1m3" && sed -i 's/@media print/@media scream/' "$T/p1m3/p1-t1-u6-l3.html"
 p1check "$T/p1m3" >/dev/null 2>&1 && { echo "MUTANT p1-css: SURVIVED"; bad=1; } || echo "mutant p1-css: killed"
+cp -r "$T/p1" "$T/p1m4" && sed -i 's/property="og:title"/property="og-tite"/' "$T/p1m4/p1-t1-u2-l3.html"
+p1check "$T/p1m4" >/dev/null 2>&1 && { echo "MUTANT p1-og: SURVIVED"; bad=1; } || echo "mutant p1-og: killed"
 rm -rf "$T"; [ $bad = 0 ] && echo "ALL PASS" || { echo "FAILURES"; exit 1; }
