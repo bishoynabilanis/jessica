@@ -3,7 +3,7 @@
 Exit 1 with one line per problem; prints 'articles: no problems found' on success."""
 import sys, os, re, json, glob, html as H, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_articles import ex, lang_en, PRINT_JS
+from build_articles import ex, lang_en, PRINT_JS, FB
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def git_day(path):
@@ -71,6 +71,8 @@ def check(out, dd):
         if d.get('note_html') and lang_en(ex(d['note_html'])) not in h: P.append(s + ' note missing')
         c = d['cta']
         if c['text_html'] not in h or ('href="%s"' % c['app_url']) not in h or ('href="%s"' % c['channel_url']) not in h: P.append(s + ' final CTA missing')
+        if 'href="%s"' % FB not in h: P.append(s + ' facebook page link missing')
+        if '<a class="skip" href="#main">' not in h or '<main id="main">' not in h: P.append(s + ' skip-to-content link missing')
     for gdir in glob.glob(os.path.join(out, 'grade-*', 'index.html')) + [os.path.join(out, 'index.html')]:
         if not os.path.exists(gdir): P.append(gdir + ' hub missing')
     return P

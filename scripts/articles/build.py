@@ -13,7 +13,8 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #cfd6ee;padding
 td.e{direction:ltr;text-align:left;font-family:"Noto Sans",Arial,sans-serif}
 .cta{background:#e6f7f1;border:2px solid #0b7d6e;border-radius:14px;padding:12px 18px;margin:22px 0}
 .cta a{display:inline-block;background:#0b7d6e;color:#fff;text-decoration:none;border-radius:10px;padding:6px 16px;margin:4px}
-.cta a.s{background:#3b4fd8}.cta a.w{background:#1f9d55}
+.cta a.s{background:#3b4fd8}.cta a.w{background:#1f9d55}.cta a.f{background:#1877f2}
+.skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}
 nav a{color:#3b4fd8}
 .printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0b7d6e;background:#fff;color:#0b7d6e;font:inherit;cursor:pointer}
 @media print{nav,.crumbs,.cta,.vid,.printbtn{display:none}body{font-size:21px;background:#fff}main{max-width:none}td,th{border:1px solid #000}}'''
@@ -25,6 +26,7 @@ def cta(title,url):
     return f'''<div class="cta"><b>كمّل مع جيسيكا</b><br>
 <a href="{APP}">افتح الدرس في تطبيق جيسيكا</a>
 <a class="s" href="{CH}?sub_confirmation=1">اشترك في القناة</a>
+<a class="f" href="https://www.facebook.com/people/%D8%AC%D9%8A%D8%B3%D9%8A%D9%83%D8%A7-%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D9%83%D8%AA%D8%A8-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/61597390977074/">تابع صفحة فيسبوك</a>
 <a class="w" href="https://wa.me/?text={t}">شارك الدرس مع صاحبك</a></div>'''
 import re as _re
 LAT=_re.compile(r"[A-Za-z][A-Za-z0-9'’ /+&;.,-]*[A-Za-z0-9'][.,?!:;]?|[A-Za-z][.,?!:;]?")
@@ -46,7 +48,7 @@ def page(slug,title,h1,meta,badge,body,url):
 <meta name="description" content="{escq(meta)}">
 <meta property="og:title" content="{escq(title)}"><meta property="og:description" content="{escq(meta)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article">
 <meta property="og:image" content="{ogimg(slug)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{url}"><style>{CSS}</style></head><body><main>
+<link rel="canonical" href="{url}"><style>{CSS}</style></head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">
 <nav><a href="{APP}">كل الدروس في تطبيق جيسيكا</a></nav>
 <span class="tag">{esc(badge)}</span><h1>{bidi(esc(h1))}</h1>
 <p><button type="button" class="printbtn">اطبع المقال</button></p>
