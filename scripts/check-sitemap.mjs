@@ -1,0 +1,41 @@
+// Verify public/sitemap.xml lastmod values against each page's real content
+// change (the same rule generate-seo.mjs uses). Run after npm run content.
+// Exits 1 with one line per problem.
+import fs from 'fs'
+import { execSync } from 'child_process'
+
+const xml = fs.readFileSync('public/sitemap.xml', 'utf8')
+const entries = [...xml.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)]
+if (!entries.length) { console.log('sitemap: no url entries'); process.exit(1) }
+
+const gitDate = (f) => {
+  try {
+    const out = execSync(`git log -1 --format=%cs -- "${f}"`, { encoding: 'utf8' }).trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
+  } catch { return null }
+}
+
+const problems = []
+const seen = new Set()
+for (const [, loc, lastmod] of entries) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) { problems.push(`${loc}: lastmod not YYYY-MM-DD`); continue }
+  seen.add(lastmod)
+  const m = loc.match(/\/articles\/([^/]+)\/$/)
+  if (!m) continue
+  const slug = m[1]
+  if (slug.startsWith('grade-')) continue
+  const source = fs.existsSync(`scripts/articles/data/${slug}.json`)
+    ? `scripts/articles/data/${slug}.json`
+    : slug.startsWith('p1-') ? 'scripts/articles/build_p1.py' : null
+  if (!source) continue
+  let expected = null
+  try {
+    const dm = JSON.parse(fs.readFileSync(source, 'utf8')).dateModified
+    if (dm && /^\d{4}-\d{2}-\d{2}$/.test(dm)) expected = dm
+  } catch {}
+  expected = expected || gitDate(source)
+  if (expected && lastmod !== expected) problems.push(`${loc}: lastmod ${lastmod} != content change ${expected}`)
+}
+if (seen.size < 2) problems.push(`sitemap: all ${entries.length} lastmod values identical (${[...seen][0]}); a bulk rebuild date is not a content change`)
+console.log(problems.join('\n') || `sitemap lastmod: ok (${entries.length} urls, ${seen.size} distinct dates)`)
+process.exit(problems.length ? 1 : 0)

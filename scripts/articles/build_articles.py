@@ -2,7 +2,7 @@
 """Generate /articles/<slug>/ pages from scripts/articles/data/<slug>.json
 (one file per lesson), plus /articles/ hub and grade hubs.
 Usage: build_articles.py [--data DIR] [--out DIR]   (defaults: data/ , public/articles)"""
-import json, glob, os, re, sys, html as H
+import json, glob, os, re, sys, html as H, subprocess
 BASE = 'https://bishoynabilanis.github.io/jessica'
 ISO_TZ = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$')
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
@@ -45,6 +45,7 @@ def validate(d, fn):
     if miss: raise SystemExit('%s: missing %s' % (fn, miss))
     if not SAFE.match(d['slug']) or not SAFE.match(d['video_id']): raise SystemExit('%s: unsafe id' % fn)
     if not ISO_TZ.match(d['upload_date']): raise SystemExit('%s: upload_date needs full ISO with timezone' % fn)
+    if d.get('dateModified') and not re.match(r'^\d{4}-\d{2}-\d{2}$', d['dateModified']): raise SystemExit('%s: dateModified must be YYYY-MM-DD' % fn)
     if not 120 <= len(d['meta_description']) <= 160: raise SystemExit('%s: meta_description must be 120-160 chars (%d)' % (fn, len(d['meta_description'])))
     if d['grade'] not in GRADE_NUM: raise SystemExit('%s: unknown grade %r' % (fn, d['grade']))
     if not 3 <= len(d['practice']) <= MAX_PRACTICE: raise SystemExit('%s: practice needs 3-%d questions' % (fn, MAX_PRACTICE))
@@ -81,6 +82,14 @@ def h1_title(t):
     m = re.match(r"^([A-Za-z0-9][A-Za-z0-9 '’:,.\-]*?)( \||$)", t)
     if not m: return e(t)
     return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(2)].rstrip() if m.group(2).strip() else t[:m.end(1)]), e(t[m.end(2):]))
+def content_date(d):
+    if d.get('dateModified'): return d['dateModified']
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', d.get('_file', '')], capture_output=True, text=True).stdout.strip()
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', out): return out
+    except Exception: pass
+    return d['upload_date'][:10]
+
 def page(d, titles):
     s = d['slug']; g = GRADE_NUM[d['grade']]; L = d['link_labels']; nav = []
     if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
@@ -88,7 +97,7 @@ def page(d, titles):
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
-      "inLanguage":"ar","datePublished":d['upload_date'],"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
+      "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
       "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
       "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d['upload_date'],
@@ -139,7 +148,7 @@ def main():
     out = a[a.index('--out')+1] if '--out' in a else 'public/articles'
     lessons = []
     for fn in sorted(glob.glob(os.path.join(dd, '*.json'))):
-        d = json.load(open(fn, encoding='utf-8')); validate(d, fn); lessons.append(d)
+        d = json.load(open(fn, encoding='utf-8')); validate(d, fn); d['_file'] = fn; lessons.append(d)
     titles = {d['slug']: d['title'] for d in lessons}
     for d in lessons:
         for k in ('prev', 'next'):

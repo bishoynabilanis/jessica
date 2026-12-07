@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-1/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-2/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-3/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,19 +62,19 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -104,433 +104,433 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/quiz/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/install/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/bank/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/focus/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/bank/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/focus/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/install/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/quiz/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/parents/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/study-plan/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/exam-anxiety/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/homework/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/memorization/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/topics/monthly-tests/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/virtual-labs/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/school-exam/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/grade-paper/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/monthly-report/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/mistakes-review/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/egyptian-voice/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/offline/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/class-mode/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/kids/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/camera-solver/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/flashcards/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/profiles/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/certificates/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/comfortable-reading/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/weak-phone/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/parent-card/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/daily-question/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/right-edition/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/weekly-sheet/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/science-board/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/battle-card/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/class-pack/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/book-games/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/lab-notebook/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/check-working/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/features/photo-text/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/virtual-labs/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/school-exam/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/grade-paper/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/monthly-report/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/mistakes-review/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/egyptian-voice/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/offline/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/class-mode/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/kids/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/camera-solver/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/flashcards/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/profiles/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/certificates/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/comfortable-reading/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/weak-phone/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/parent-card/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/daily-question/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/right-edition/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/weekly-sheet/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/science-board/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/battle-card/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/class-pack/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/book-games/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/lab-notebook/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/check-working/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/features/photo-text/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/sitemap/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/sitemap/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/topics/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -679,130 +679,1005 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bishoynabilanis.github.io/jessica/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-1/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-1/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-1/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-1/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-1/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-1/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-1/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-1/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-2/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-2/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-2/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-2/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-2/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-2/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-2/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-2/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-3/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-3/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-3/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-3/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-3/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-3/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-3/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-3/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-6/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-1/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-1/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-2/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/english/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/arabic/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/math/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/science/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/social-studies/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-3/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/grades/prep-3/french/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/ministry-books-download/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/guides/download-ministry-books/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/</loc>
-  <lastmod>2026-12-01</lastmod>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u1-l1/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/LbBmIQUTChI/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 1 | التحية والتعارف</video:title>
-    <video:description>لما نقابل حد نقول Hello. ولما نمشي نقول Goodbye. ولو عايزين نعرف اسمه نسأل What's your name؟ ونرد My name is Maya، ونحط اسمنا مكان مايا.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/LbBmIQUTChI</video:player_loc>
-    <video:duration>119</video:duration>
-    <video:publication_date>2026-12-01T23:05:21+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u1-l3/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/iFSsxZw9ZnA/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 1 | حواليّا في الفصل</video:title>
-    <video:description>في الفصل فيه حاجات كتير بنسميها بالإنجليزي. والمدرس ممكن يقولنا Stand up أو Sit down، فنقوم أو نقعد.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/iFSsxZw9ZnA</video:player_loc>
-    <video:duration>125</video:duration>
-    <video:publication_date>2026-12-01T23:09:09+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u2-l1/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/jAUwEbWdQcI/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 2 | في الجنينة</video:title>
-    <video:description>لما نشوف حاجة نقول I can see a bird يعني أنا شايف عصفور. ولو سألونا What's this؟ نرد This is a butterfly. ولو عايزين نقول لونها نقول The grass is green.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/jAUwEbWdQcI</video:player_loc>
-    <video:duration>120</video:duration>
-    <video:publication_date>2026-12-01T23:10:32+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u2-l3/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/pT1qK39vS3Y/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 2 | الأشكال والألوان</video:title>
-    <video:description>بنسأل What shape is this؟ يعني ده شكل إيه؟ ونرد This is a circle. وبنسأل What color is the square؟ ونرد The square is blue.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/pT1qK39vS3Y</video:player_loc>
-    <video:duration>137</video:duration>
-    <video:publication_date>2026-12-01T23:12:00+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u3-l1/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/U0CkFqoqTuU/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 3 | مين في عيلتي؟</video:title>
-    <video:description>لما نشوف صورة ونسأل Who's this؟ يعني ده مين؟ نرد This is my father. ونغيّر الكلمة حسب الشخص اللي في الصورة.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/U0CkFqoqTuU</video:player_loc>
-    <video:duration>117</video:duration>
-    <video:publication_date>2026-12-01T23:14:15+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u3-l3/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/xupg1JbBi6A/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 3 | الأرقام من 1 لـ 5</video:title>
-    <video:description>بنسأل How many books are there؟ يعني فيه كام كتاب؟ ولو واحد بس نقول There is 1 butterfly. ولو أكتر من واحد نقول There are 4 books. وممكن نقول I have 2 sisters يعني عندي أختين.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/xupg1JbBi6A</video:player_loc>
-    <video:duration>135</video:duration>
-    <video:publication_date>2026-12-01T23:15:57+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-4/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u4-l1/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/EPdnqldUms0/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 4 | من الراس للرجلين</video:title>
-    <video:description>لما نعدّ أجزاء جسمنا نقول I have 2 eyes يعني عندي عينين. ولو حاجة واحدة نقول I have 1 nose يعني عندي مناخير واحدة.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/EPdnqldUms0</video:player_loc>
-    <video:duration>127</video:duration>
-    <video:publication_date>2026-12-01T23:17:11+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-4/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u4-l3/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/rNhAj6lC_-s/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 4 | حواسّي الخمسة</video:title>
-    <video:description>بنستخدم حواسّنا كل يوم. بنقول I can see with my eyes يعني بشوف بعينيا. وI can hear with my ears يعني بسمع بودني.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/rNhAj6lC_-s</video:player_loc>
-    <video:duration>114</video:duration>
-    <video:publication_date>2026-12-01T23:18:22+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-5/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u5-l1/</loc>
-  <lastmod>2026-12-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/7AWbM3N9e_Y/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | الأول الابتدائي | الوحدة 5 | أهلاً في المزرعة</video:title>
-    <video:description>لما نشوف حيوان نقول Look at the cow! يعني بصّ على البقرة. وبنوصفه بكلمة big يعني كبير، أو small يعني صغير، زي The cow is big.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/7AWbM3N9e_Y</video:player_loc>
-    <video:duration>120</video:duration>
-    <video:publication_date>2026-12-01T23:19:38+00:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-5/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/primary-6/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/primary-6/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/prep-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/prep-1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/prep-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/prep-2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/monthly/prep-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/monthly/prep-3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/exam-schedule-2027/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/guides/exam-schedule-2027/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/december-revision/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/guides/december-revision/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/prep-3-model-exams/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/guides/prep-3-model-exams/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/guides/study-plan-term1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/welcome/en/guides/study-plan-term1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/grade-7/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/grade-8/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u3-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u3-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u4-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u4-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u5-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u5-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u6-l1/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p1-t1-u6-l3/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l1/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l2/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l3/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l1/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l2/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l3/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l4/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l5/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u1-l6/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l1/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l2/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l3/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l4/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l5/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u2-l6/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l1/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l2/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l3/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l4/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l5/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u3-l6/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bishoynabilanis.github.io/jessica/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

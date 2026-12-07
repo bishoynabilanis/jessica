@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: generate-seo reads each file's last commit date for
+          # sitemap lastmod; a shallow checkout makes every date the build date.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20

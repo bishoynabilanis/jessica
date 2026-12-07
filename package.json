@@ -15,7 +15,8 @@
     "audit:seo": "node scripts/audit-seo.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "check:share": "node scripts/check-share.mjs"
+    "check:share": "node scripts/check-share.mjs",
+    "check:sitemap": "node scripts/check-sitemap.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
