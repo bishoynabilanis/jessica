@@ -3,7 +3,7 @@
 Exit 1 with one line per problem; prints 'articles: no problems found' on success."""
 import sys, os, re, json, glob, html as H, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_articles import ex, lang_en, PRINT_JS, FB
+from build_articles import ex, lang_en, PRINT_JS, FB, word_count, reading_minutes
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def git_day(path):
@@ -39,6 +39,9 @@ def check(out, dd):
                 else:
                     exp = d.get('dateModified') or git_day(fn) or d['upload_date'][:10]
                     if dm != exp: P.append(s + ' Article dateModified %s differs from content change %s' % (dm, exp))
+                expm = reading_minutes(d)
+                if o.get('timeRequired') != 'PT%dM' % expm: P.append(s + ' Article timeRequired %r differs from expected PT%dM' % (o.get('timeRequired'), expm))
+                if o.get('wordCount') != word_count(d): P.append(s + ' Article wordCount %r differs from data count' % (o.get('wordCount'),))
         if sorted(types) != ['Article', 'BreadcrumbList', 'VideoObject']: P.append(s + ' needs Article+VideoObject+BreadcrumbList, got %s' % types)
         body = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
         if PRINT_JS not in h: P.append(s + ' print script missing')
@@ -73,6 +76,7 @@ def check(out, dd):
         if c['text_html'] not in h or ('href="%s"' % c['app_url']) not in h or ('href="%s"' % c['channel_url']) not in h: P.append(s + ' final CTA missing')
         if 'href="%s"' % FB not in h: P.append(s + ' facebook page link missing')
         if '<a class="skip" href="#main">' not in h or '<main id="main">' not in h: P.append(s + ' skip-to-content link missing')
+        if ('<p class="rt">⏱ قراءة حوالي %d دقايق</p>' % reading_minutes(d)) not in h: P.append(s + ' reading-time label missing or wrong')
     for gdir in glob.glob(os.path.join(out, 'grade-*', 'index.html')) + [os.path.join(out, 'index.html')]:
         if not os.path.exists(gdir): P.append(gdir + ' hub missing')
     return P
