@@ -2,9 +2,9 @@ name: SEO watch
 
 on:
   schedule:
-    # Every day at 05:30 UTC (07:30 in Cairo in winter). Second slot at 06:00 UTC as a backup: GitHub sometimes skips a scheduled run.
-    - cron: '30 5 * * *'
-    - cron: '0 6 * * *'
+    # Every day at 05:37 UTC (07:37 in Cairo in winter). Second slot at 06:11 UTC as a backup: GitHub sometimes skips a scheduled run.
+    - cron: '37 5 * * *'
+    - cron: '11 6 * * *'
   workflow_dispatch:
     inputs:
       reset_sitemap:
@@ -41,8 +41,8 @@ jobs:
       - name: Check the site, sitemap and Search Console
         env:
           SITE_URL: https://bishoynabilanis.github.io/jessica
-          # The 06:00 UTC backup slot notifies only on failure, so the phone gets one success message a day.
-          NOTIFY_ON_SUCCESS: ${{ github.event.schedule != '0 6 * * *' && '1' || '' }}
+          # The 06:11 UTC backup slot notifies only on failure, so the phone gets one success message a day.
+          NOTIFY_ON_SUCCESS: ${{ github.event.schedule != '11 6 * * *' && '1' || '' }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL || 'https://bishoynabilanis.github.io/jessica/' }}
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
           INDEXNOW_KEY: 8f3c1d7a9b2e6f405a1c8d3e7b9f2a64
