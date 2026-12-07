@@ -109,18 +109,36 @@ async function checkSitemap() {
   }
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+
 async function checkUrls(urls) {
   let bad = 0
   for (const url of urls) {
-    try {
-      const res = await get(url)
-      const ok = res.status === 200 && /<title>/i.test(res.text) && Boolean(canonicalOf(res.text))
-      if (!ok) bad += 1
-      record(url.replace(SITE, '') || '/', ok, `${res.status}${ok ? '' : ' · missing title/canonical'}`)
-    } catch (error) {
-      bad += 1
-      record(url.replace(SITE, ''), false, error.message)
+    let res = null
+    let error = null
+    let attempts = 0
+    // Retry with backoff: GitHub Pages serves short 503s while a deploy is mid-flight.
+    while (attempts < 3) {
+      if (attempts) await sleep(15000 * attempts)
+      attempts++
+      try {
+        res = await get(url)
+        error = null
+      } catch (e) {
+        error = e
+        continue
+      }
+      if (res.status === 200) break
     }
+    const name = url.replace(SITE, '') || '/'
+    if (error) {
+      bad += 1
+      record(name, false, `${error.message} (${attempts} attempts)`)
+      continue
+    }
+    const ok = res.status === 200 && /<title>/i.test(res.text) && Boolean(canonicalOf(res.text))
+    if (!ok) bad += 1
+    record(name, ok, `${res.status}${ok ? '' : ' · missing title/canonical'}${attempts > 1 ? ` · ${attempts} attempts` : ''}`)
   }
   return bad
 }
