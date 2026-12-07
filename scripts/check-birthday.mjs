@@ -24,7 +24,8 @@ if (!fileTpl) P.push('bday/card.tpl.html: card-tpl template missing')
 if (pageTpl && fileTpl && pageTpl[1] !== fileTpl[1]) P.push('card template in page differs from bday/card.tpl.html')
 
 // 2. Privacy: nothing leaves the device, nothing is stored, no form submits.
-for (const bad of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'localStorage', 'sessionStorage', 'indexedDB', 'document.cookie', '<form', 'fonts.googleapis.com', 'fonts.gstatic.com', 'sub_confirmation'])
+const fontHosts = ['googleapis', 'gstatic'].map(host => 'fonts.' + host + '.com')
+for (const bad of ['fetch(', 'XMLHttpRequest', 'sendBeacon', 'localStorage', 'sessionStorage', 'indexedDB', 'document.cookie', '<form', ...fontHosts, 'sub_confirmation'])
   if (h.includes(bad)) P.push('page contains banned reference: ' + bad)
 if (/\.(png|jpg|jpeg|gif|webp|mp4)"?\s*(?:src|href)=/.test(h)) P.push('page references a remote media asset')
 
