@@ -14,7 +14,10 @@ td.e{direction:ltr;text-align:left;font-family:"Noto Sans",Arial,sans-serif}
 .cta{background:#e6f7f1;border:2px solid #0b7d6e;border-radius:14px;padding:12px 18px;margin:22px 0}
 .cta a{display:inline-block;background:#0b7d6e;color:#fff;text-decoration:none;border-radius:10px;padding:6px 16px;margin:4px}
 .cta a.s{background:#3b4fd8}.cta a.w{background:#1f9d55}
-nav a{color:#3b4fd8}'''
+nav a{color:#3b4fd8}
+.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0b7d6e;background:#fff;color:#0b7d6e;font:inherit;cursor:pointer}
+@media print{nav,.crumbs,.cta,.vid,.printbtn{display:none}body{font-size:21px;background:#fff}main{max-width:none}td,th{border:1px solid #000}}'''
+PRINT_JS='<script>(function(){var b=document.querySelector(".printbtn");if(b){b.addEventListener("click",function(){window.print();});}window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>'
 def esc(s): return html.escape(s,quote=False)
 def escq(s): return html.escape(s)
 def cta(title,url):
@@ -44,7 +47,9 @@ def page(slug,title,h1,meta,badge,body,url):
 <link rel="canonical" href="{url}"><style>{CSS}</style></head><body><main>
 <nav><a href="{APP}">كل الدروس في تطبيق جيسيكا</a></nav>
 <span class="tag">{esc(badge)}</span><h1>{bidi(esc(h1))}</h1>
+<p><button type="button" class="printbtn">اطبع المقال</button></p>
 {vlink(slug)}{body}{cta(h1,url)}
+{PRINT_JS}
 </main></body></html>'''
 def en(s): return f'<div class="en">{esc(s)}</div>'
 def tbl(rows,head=None):
