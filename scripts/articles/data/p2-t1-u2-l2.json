@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "My Digital Footprint",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "slug": "p2-t1-u2-l2",
+ "video_id": "dRYvFu2E1KU",
+ "title": "Unit 2 Lesson 2 Staying Safe Online | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Staying Safe Online",
+ "upload_date": "2026-12-05T09:38:00+00:00",
+ "prev": "p2-t1-u2-l1",
+ "next": "p2-t1-u2-l3",
+ "pages": "30-31",
+ "meta_description": "شرح درس Staying Safe Online للصف الثاني الإعدادي الترم الأول: الاستماع وقاعدة المبني للمجهول Passive مع أمثلة وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تستخدم نصيحة <span dir=\"ltr\">Focus on the Big Picture</span> في الاستماع عشان تفهم الفكرة العامة.",
+  "هتقدر تكوّن جملة <span dir=\"ltr\">Passive</span> بصيغة <span dir=\"ltr\">Present Simple Passive</span> و<span dir=\"ltr\">Modal Passive</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">private</span>, <span dir=\"ltr\">trusted</span>, <span dir=\"ltr\">experience</span>, <span dir=\"ltr\">adult</span> في جمل من عندك."
+ ],
+ "think_first": "قبل ما نسمع: إيه اللي المفروض تعمله قبل ما تنشر حاجة على النت؟ وكلمة السر القوية المفروض تحتوي على إيه؟ (أسئلة <span dir=\"ltr\">Before you start</span> ص ٣٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع، ركّز على الفكرة العامة",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Listening Tip</span>: وإنت بتسمع، ركّز على الرسالة العامة بدل ما تعلق عند كلمة مش فاهمها. البودكاست (<span dir=\"ltr\">Web Guardians</span>) بيتكلم عن إزاي تحمي نفسك على النت: فكّر قبل ما تنشر، كلمة سر قوية، إعدادات الخصوصية، وتكلم شخص كبير موثوق لو حاجة ضايقتك. كلمات التمرين: <span dir=\"ltr\">private</span> و<span dir=\"ltr\">trusted</span> و<span dir=\"ltr\">experience</span> و<span dir=\"ltr\">adult</span>.",
+   "worked_html": "<p><b>مثال محلول:</b> جملة من عندنا: <span dir=\"ltr\">I asked an adult for help.</span> <span dir=\"ltr\">adult</span> يعني شخص كبير بالغ.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة من عندك فيها <span dir=\"ltr\">trusted</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">A trusted friend keeps my secret.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: المبني للمجهول Present Simple Passive",
+   "explain_html": "لما الأهم هو الشيء اللي اتعمل فيه الفعل مش اللي عمل الفعل، نستخدم <span dir=\"ltr\">Passive</span>. التركيب: <span dir=\"ltr\">object + am/is/are + p.p.</span>. الكتاب بيعرض المثال: الجملة الـActive والـPassive بتحمل نفس المعنى.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Students use tablets in class.</span> ← <span dir=\"ltr\">Tablets are used in class.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل: <span dir=\"ltr\">People store data online.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Data is stored online.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: المبني للمجهول مع should (Modal Passive)",
+   "explain_html": "مع الأفعال الناقصة زي <span dir=\"ltr\">should</span> التركيب: <span dir=\"ltr\">object + modal + be + past participle</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">We must protect our data.</span> ← <span dir=\"ltr\">Our data must be protected.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل: <span dir=\"ltr\">You should check the settings.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The settings should be checked.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الفعل الأصلي بدل اسم المفعول (p.p.) أو ننسى <span dir=\"ltr\">be</span> مع <span dir=\"ltr\">should</span>. أمثلة من عندنا:</p><p>غلط: <span dir=\"ltr\">Data are save.</span><br>صح: <span dir=\"ltr\">Data is saved.</span></p><p>غلط: <span dir=\"ltr\">Photos should shared.</span><br>صح: <span dir=\"ltr\">Photos should be shared.</span></p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">am/is/are</span> أو <span dir=\"ltr\">be</span> ضيف اسم المفعول، ومع الأفعال الناقصة اكتب <span dir=\"ltr\">be</span> قبله.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم الـ <span dir=\"ltr\">Passive</span> بدل الـ <span dir=\"ltr\">Active</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لما الشيء اللي اتعمل فيه الفعل هو المهم أو لما الفاعل مش مهم أو معروف. الكتاب بيوضح إن المعنى بيفضل نفسه."
+ },
+ "practice": [
+  {
+   "q_html": "صح (T) ولا غلط (F) من الاستماع: <span dir=\"ltr\">If something online makes you uncomfortable, ignore it.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "False. المذيعة قالت لو حسيت بعدم راحة، تكلم <span dir=\"ltr\">a trusted adult</span>."
+   }
+  },
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">A strong password is like a secret code.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "True. الصوت: <span dir=\"ltr\">A strong password is like a secret code that only you know</span>"
+   }
+  },
+  {
+   "q_html": "حوّل للمبني للمجهول: <span dir=\"ltr\">People upload videos on social media.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Videos are uploaded on social media.</span>"
+   }
+  },
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">You should protect your privacy on the internet.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Your privacy should be protected on the internet.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Online profiles ______ carefully. a. should design b. are design c. should be designed d. designed</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. should be designed</span>. الفعل الناقص + be + p.p."
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Passwords ______ by users often. a. should change b. should be changed c. are changing d. change</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. should be changed</span>"
+   }
+  },
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">Teachers keep the classroom clean.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The classroom is kept clean.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الاستماع: ركّز على الفكرة العامة، وتكلم مع شخص كبير موثوق لو حاجة ضايقتك.",
+  "Present Simple Passive: am/is/are + p.p.",
+  "Modal Passive: modal + be + p.p."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٣١): اسأله <span dir=\"ltr\">What are some ways to create a strong password?</span> و <span dir=\"ltr\">What do privacy settings allow you to do?</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 2، الصفحات 30-31 (والصوت من Audioscripts آخر الكتاب).",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

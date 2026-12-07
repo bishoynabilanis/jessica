@@ -1,0 +1,127 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "My Digital Footprint",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "slug": "p2-t1-u2-l1",
+ "video_id": "1_TcM7wJgqs",
+ "title": "Unit 2 Lesson 1 Protecting Your Privacy in the Digital Age | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 1,
+ "topic_en": "Protecting Your Privacy in the Digital Age",
+ "upload_date": "2026-12-06T14:51:54+00:00",
+ "prev": "p2-t1-u1-l6",
+ "next": "p2-t1-u2-l2",
+ "pages": "28-29",
+ "meta_description": "شرح درس Protecting Your Privacy in the Digital Age للصف الثاني الإعدادي الترم الأول: نصائح الأمان على النت وكلمات الدرس مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحدد الفكرة الرئيسية لنص عن حماية خصوصيتك على الإنترنت.",
+  "هتقدر تشرح نصائح كلمة السر القوية وإعدادات الخصوصية بكلماتك.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">digital footprint</span>, <span dir=\"ltr\">privacy</span>, <span dir=\"ltr\">secure</span>, <span dir=\"ltr\">password</span>, <span dir=\"ltr\">data</span>, <span dir=\"ltr\">trace</span>, <span dir=\"ltr\">setting</span> في جمل من عندك."
+ ],
+ "think_first": "قبل ما نقرا: بتستخدم الإنترنت؟ وبتستخدمه في إيه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٢٨.) جاوب بجملة.",
+ "steps": [
+  {
+   "title": "الخطوة ١: افهم كلمات الدرس",
+   "explain_html": "الكلمات دي هتقابلها في النص، وفهمها الأول بيسهّل القراءة:<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">digital footprint</span></td><td>أثرك الرقمي: كل اللي بتسيبه وراك على النت</td><td><span dir=\"ltr\">Your digital footprint grows when you post photos.</span></td></tr><tr><td><span dir=\"ltr\">privacy</span></td><td>خصوصية: إن حاجاتك الشخصية تبقى ليك</td><td><span dir=\"ltr\">I want privacy when I write in my diary.</span></td></tr><tr><td><span dir=\"ltr\">secure</span></td><td>آمن ومحمي</td><td><span dir=\"ltr\">Keep your account secure.</span></td></tr><tr><td><span dir=\"ltr\">password</span></td><td>كلمة السر</td><td><span dir=\"ltr\">Never share your password.</span></td></tr><tr><td><span dir=\"ltr\">data</span></td><td>بيانات</td><td><span dir=\"ltr\">My phone number is personal data.</span></td></tr><tr><td><span dir=\"ltr\">trace</span></td><td>أثر أو علامة</td><td><span dir=\"ltr\">A photo you post can leave a trace.</span></td></tr><tr><td><span dir=\"ltr\">setting</span></td><td>إعداد في التطبيق أو الموقع</td><td><span dir=\"ltr\">Open the settings of the app.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> جملة من عندنا فيها <span dir=\"ltr\">secure</span>: <span dir=\"ltr\">A long password helps keep your account secure.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة من عندك فيها <span dir=\"ltr\">privacy</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">Privacy is important for everyone.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: خدّ نصايح النص واحدة واحدة",
+   "explain_html": "النص (ص ٢٨) بيقول: كل حاجة بتعملها على النت بتسيب أثر زي البصمة (المواقع اللي بتزورها واللي بتنشره)، فخلي بالك قبل ما تنشر. كلمة السر القوية فيها حروف وأرقام ورموز، وما تستخدمش كلمات سهلة زي اسمك، وغيّرها من وقت للتاني، وما تشاركهاش مع حد. استخدم إعدادات الخصوصية عشان تتحكم مين يشوف معلوماتك. وما تنشرش عنوانك ولا رقم تليفونك.",
+   "worked_html": "<p><b>مثال محلول:</b> سؤال: كلمة السر القوية فيها إيه؟ الجواب من النص: <span dir=\"ltr\">letters, numbers, and symbols</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حسب النص، إيه المعلومات الشخصية اللي ما تنشرهاش؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">your address</span> و <span dir=\"ltr\">phone number</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: ٣ كلمات مفيدة: synonym و antonym و تخمين المعنى",
+   "explain_html": "النص طلب منك تخمّن معاني الكلمات الغامقة. نصيحة الكتاب: الـ <span dir=\"ltr\">antonym</span> معناها عكس الكلمة (strong ≠ weak)، والـ <span dir=\"ltr\">synonym</span> معناها نفس المعنى تقريبا.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">big</span> هو <span dir=\"ltr\">synonym</span> لـ <span dir=\"ltr\">large</span>. و <span dir=\"ltr\">hot</span> هو <span dir=\"ltr\">antonym</span> لـ <span dir=\"ltr\">cold</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه <span dir=\"ltr\">antonym</span> لكلمة <span dir=\"ltr\">weak</span>؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">strong</span>."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن <span dir=\"ltr\">digital footprint</span> هو اللي بننشره بس. النص بيقول إنه كمان <span dir=\"ltr\">the websites you visit</span>.</p><p><b>إزاي تتجنبها:</b> افتكر إن كل موقع بتزوره وكل منشور بيسيب أثر.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الكاتب بيقول نفكّر قبل ما ننشر صور أو أخبار؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن المنشورات بتسيب أثر ويصعب مسحها بعدين، وناس غريبة ممكن تشوف معلوماتك لو الإعدادات مش مضبوطة."
+ },
+ "practice": [
+  {
+   "q_html": "اربط الكلمة بمعناها: <span dir=\"ltr\">password</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">password</span> (معنى الكتاب: a secret word or phrase used to access personal information)."
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">secure</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">free from danger or risk</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">privacy</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the state of being free from public attention</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">trace</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a mark or impression left by something</span>"
+   }
+  },
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">It's okay to share your address with a stranger online.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "غلط. النص بيقول ما تشاركش عنوانك ولا رقم تليفونك."
+   }
+  }
+ ],
+ "summary": [
+  "كل حاجة بتعملها على النت بتسيب أثر (digital footprint).",
+  "كلمة السر القوية: حروف وأرقام ورموز، وما تشاركهاش.",
+  "اضبط إعدادات الخصوصية ولا تنشر بياناتك الشخصية."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٢٩): <span dir=\"ltr\">Why is it important to stay safe online?</span> و<span dir=\"ltr\">What should you do to stay safe online?</span> وبعدين قول للفصل حاجة قالها زميلك.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 1، الصفحات 28-29.",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

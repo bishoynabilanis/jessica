@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "My Digital Footprint",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer upload log via main 2026-12-07 (minute precision)",
+ "slug": "p2-t1-u2-l5",
+ "video_id": "VLYaivDAuoY",
+ "title": "Unit 2 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p2-t1-u2-l4",
+ "next": "p2-t1-u2-l6",
+ "pages": "36-37",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: حوار Hana وSalma عن الأمان على النت وإعطاء النصيحة مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم حوار <span dir=\"ltr\">Hana</span> و<span dir=\"ltr\">Salma</span> عن عادات الأمان على النت.",
+  "هتقدر تدّي نصيحة بتعبيرات زي <span dir=\"ltr\">It's important to ...</span> و<span dir=\"ltr\">We should ...</span> و<span dir=\"ltr\">I believe ...</span>.",
+  "هتقدر تتحدث عن بصمتك الرقمية."
+ ],
+ "think_first": "قبل ما نقرا: إيه اللي تعرفه عن بصمتك الرقمية؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٣٦.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: افهم الحوار",
+   "explain_html": "<span dir=\"ltr\">Hana</span> و<span dir=\"ltr\">Salma</span> بيتكلموا عن إزاي يفضلوا آمنين: كلمات سر قوية، ما يشاركوش بياناتهم الشخصية، يراجعوا إعدادات الخصوصية، يحدّثوا التطبيقات (عشان القديمة ممكن تتسرق منها بيانات)، ويفكروا قبل ما ينشروا لأن اللي على النت بيفضل للأبد.",
+   "worked_html": "<p><b>مثال محلول:</b> ليه لازم تراجع إعدادات الخصوصية؟ لأن لو مش مضبوطة، معلوماتك ممكن تتشاف وتتشارك من ناس تانية (النص).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي حصل لحساب ابن عم Hana؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "اتعمله <span dir=\"ltr\">hack</span> لأن كلمات السر كانت بسيطة قوي."
+   }
+  },
+  {
+   "title": "الخطوة ٢: تدّي نصيحة",
+   "explain_html": "التعبيرات من الكتاب: <span dir=\"ltr\">It's important to ...</span> و<span dir=\"ltr\">We should ...</span> و<span dir=\"ltr\">I believe</span> (مثال الكتاب بيبدأ بـ <span dir=\"ltr\">I believe we should always ...</span>).",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">It is important to log out of shared computers.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> قول نصيحة بـ <span dir=\"ltr\">We should ...</span> عن كلمات السر.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">We should change our passwords often.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: كلمات مفيدة من الحوار",
+   "explain_html": "كلمات زي <span dir=\"ltr\">trace</span> (تتبع) و<span dir=\"ltr\">hack</span> (اتسرق حسابه) و<span dir=\"ltr\">scary</span> (مخيف) و<span dir=\"ltr\">account</span> (حساب) بتظهر في الحوار.",
+   "worked_html": "<p><b>مثال محلول:</b> جملة من عندنا: <span dir=\"ltr\">My account is secure.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">scary</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">That film was scary.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقول نصيحة من غير مقدمة، زي <span dir=\"ltr\">Use strong passwords.</span>. الأحسن نبدأ بـ <span dir=\"ltr\">It's important to use strong passwords.</span>.</p><p><b>إزاي تتجنبها:</b> ابدأ بـ <span dir=\"ltr\">It's important to</span> أو <span dir=\"ltr\">We should</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه ممكن نحدّث التطبيقات؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن البرامج القديمة ممكن تتستخدم لسرقة البيانات، حسب كلام Hana وSalma."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل من الصندوق: <span dir=\"ltr\">I think it's the information people can see about me online, like my social media (1) ______ and what I post.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">account</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">You mean like trying to (3) ______ into my account?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">hack</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">That's why we always say (4) ______ to use strong, special passwords.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">it is important</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Try something more complex to keep your account (6) ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">secure</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Also, always check your account's (7) ______ settings.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">privacy</span>"
+   }
+  },
+  {
+   "q_html": "قول نصيحة بـ <span dir=\"ltr\">I believe ...</span> عن نشر الصور.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I believe we should ask before posting photos.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "النصايح: كلمات سر قوية، إعدادات خصوصية، تحديث التطبيقات، فكّر قبل ما تنشر.",
+  "للنصيحة: It's important to / We should / I believe.",
+  "اللي بيتنشر على النت بيفضل للأبد."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٣٦): اسأله <span dir=\"ltr\">What does Hana say about using the internet safely?</span> و<span dir=\"ltr\">Do you agree with Hana's advice? Why or why not?</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 5، الصفحتان 36-37.",
+ "upload_date": "2026-12-05T14:07:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

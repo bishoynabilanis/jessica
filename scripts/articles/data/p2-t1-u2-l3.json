@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "My Digital Footprint",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "slug": "p2-t1-u2-l3",
+ "video_id": "nb1vNeyL-zI",
+ "title": "شرح قواعد إنجليزي | الصف التاني الإعدادي | الترم الأول | الوحدة 2 | Managing Your Online Data",
+ "lesson": 3,
+ "topic_en": "Managing Your Online Data",
+ "prev": "p2-t1-u2-l2",
+ "next": "p2-t1-u2-l4",
+ "pages": "32-33",
+ "meta_description": "شرح درس Managing Your Online Data للصف الثاني الإعدادي الترم الأول: أنواع البصمة الرقمية وهويتك على النت مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفرّق بين <span dir=\"ltr\">active footprints</span> و<span dir=\"ltr\">passive footprints</span> في البصمة الرقمية.",
+  "هتقدر تشرح ليه لازم تفكر قبل ما تنشر على السوشيال ميديا.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">clue</span>, <span dir=\"ltr\">collect</span>, <span dir=\"ltr\">forever</span>, <span dir=\"ltr\">online identity</span> في جمل من عندك."
+ ],
+ "think_first": "قبل ما نقرا: إيه المنصات اللي بتستخدمها للسوشيال ميديا؟ وإيه أهمية إعدادات الخصوصية فيها في رأيك؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٣٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "الكلمات الأربع في تمرين <span dir=\"ltr\">Vocabulary</span>:<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">clue</span></td><td>دليل: معلومة صغيرة تساعدك</td><td><span dir=\"ltr\">The footprints were a clue for the detective.</span></td></tr><tr><td><span dir=\"ltr\">collect</span></td><td>يجمع حاجات بمرور الوقت</td><td><span dir=\"ltr\">My brother collects stickers.</span></td></tr><tr><td><span dir=\"ltr\">forever</span></td><td>للأبد</td><td><span dir=\"ltr\">Some photos stay online forever.</span></td></tr><tr><td><span dir=\"ltr\">online identity</span></td><td>هويتك على النت</td><td><span dir=\"ltr\">Your posts help build your online identity.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">I collect stamps.</span> فيها <span dir=\"ltr\">collect</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">forever</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">A promise can last forever.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: نوعين من البصمة الرقمية",
+   "explain_html": "النص (ص ٣٢) بيقول إن كل اللي بتعمله على السوشيال ميديا (بوست، تعليق، لايك) بيسيب دلايل عن اللي بتحبه وبتفكر فيه. وفي نوعين: <span dir=\"ltr\">Active footprints</span> لما تختار إنت تشارك حاجة، و<span dir=\"ltr\">Passive footprints</span> بتحصل من غير ما تاخد بالك، زي مواقع بتجمع معلومات عما بتدوّر عليه.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إنك تنشر صورة = <span dir=\"ltr\">active</span>. إن موقع يسجّل إنت بتدوّر على إيه من غير ما تعرف = <span dir=\"ltr\">passive</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> تكتب تعليق على فيديو. أي نوع؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Active</span> لأنك اخترت إنك تشارك."
+   }
+  },
+  {
+   "title": "الخطوة ٣: هويتك على النت وتفكّر قبل ما تنشر",
+   "explain_html": "كل اللي بتعمله بيبني <span dir=\"ltr\">your online identity</span>. ناس زي أصحابك أو مدرسيك أو حتى مدارس في المستقبل ممكن يشوفوا منشوراتك ويكوّنوا فكرة عنك. عشان كده: فكّر قبل ما تنشر، لأن السوشيال ميديا <span dir=\"ltr\">forever</span>. كن ذكي ولطيف وحريص.",
+   "worked_html": "<p><b>مثال محلول:</b> سؤال: ليه مهم نفكر قبل النشر؟ لأن الناس ممكن يشوفوا منشوراتك ويكوّنوا فكرة عنك (النص).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حسب النص، إيه نصيحة الكاتب الأخيرة لك؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Be smart, be kind, and be careful with what you post!</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن البصمة الرقمية بتبقى بس لما أنشر. النص بيقول إن في نوع بيحصل من غير ما تعرف (<span dir=\"ltr\">passive</span>).</p><p><b>إزاي تتجنبها:</b> افتكر إن المواقع بتجمع معلومات برضه.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين <span dir=\"ltr\">active footprints</span> و<span dir=\"ltr\">passive footprints</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الأولى لما إنت بتختار تنشر. التانية بتحصل من غير ما تاخد بالك، زي إن المواقع تجمع معلومات."
+ },
+ "practice": [
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">Your digital footprint only happens when you post something online.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "False. في بصمة <span dir=\"ltr\">passive</span> بتحصل من غير ما تعرف."
+   }
+  },
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">Social media can show others who you are.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "True. النص: الناس ممكن تكوّن فكرة عنك من منشوراتك."
+   }
+  },
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">It's safe to post anything online because it disappears quickly.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "False. النص بيقول إن السوشيال ميديا <span dir=\"ltr\">forever</span>."
+   }
+  },
+  {
+   "q_html": "كمّل من الصندوق: <span dir=\"ltr\">Ashraf thinks the internet will last ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">forever</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">You should protect your ______ and never share personal details online.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">online identity</span>"
+   }
+  },
+  {
+   "q_html": "اكتب نوع البصمة: موقع جمّع معلومات عن اللي بتدوّر عليه.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">passive</span>"
+   }
+  }
+ ],
+ "summary": [
+  "بصمتك الرقمية: active (إنت بتشارك) وpassive (بتحصل من غير ما تعرف).",
+  "كل اللي بتعمله بيبني online identity.",
+  "فكّر قبل ما تنشر لأن النت forever."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٣٢): اسأله <span dir=\"ltr\">What is the difference between active and passive footprints?</span> و<span dir=\"ltr\">Why is your digital footprint important?</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 3، الصفحتان 32-33.",
+ "upload_date": "2026-12-05T10:49:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
