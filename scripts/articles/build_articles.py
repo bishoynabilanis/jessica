@@ -95,6 +95,26 @@ def content_date(d):
     except Exception: pass
     return d['upload_date'][:10]
 
+def _words(s):
+    return len(re.sub(r'<[^>]+>', ' ', str(s)).split())
+def word_count(d):
+    """Words in the article body (HTML stripped): goals, think_first, steps, note, listening_check,
+    common_mistake, practice, self_explain, speaking, summary."""
+    n = sum(_words(x) for x in d['goals']) + _words(d['think_first'])
+    for st in d['steps']:
+        n += _words(st['title']) + _words(st['explain_html']) + _words(st['worked_html']) + _words(st['complete_html'])
+        if st['complete_answer']: n += _words(st['complete_answer']['answer_html'])
+    if d.get('note_html'): n += _words(d['note_html'])
+    lc = d.get('listening_check')
+    if lc:
+        n += _words(lc['intro_html'])
+        for q in lc['items']: n += _words(q['q_html']) + _words(q['answer']['answer_html'])
+    n += _words(d['common_mistake_html'])
+    for q in d['practice']: n += _words(q['q_html']) + _words(q['answer']['answer_html'])
+    n += _words(d['self_explain_html']) + _words(d['self_explain_answer']['answer_html']) + _words(d['speaking_html'])
+    return n + sum(_words(x) for x in d['summary'])
+def reading_minutes(d):
+    return max(1, -(-word_count(d) // 120))  # ~120 Arabic words a minute, rounded up
 def page(d, titles):
     s = d['slug']; g = GRADE_NUM[d['grade']]; L = d['link_labels']; nav = []
     if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
@@ -102,7 +122,7 @@ def page(d, titles):
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
-      "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
+      "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"wordCount":word_count(d),"timeRequired":"PT%dM" % reading_minutes(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
       "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
       "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d['upload_date'],
@@ -129,6 +149,7 @@ def page(d, titles):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
+      '<p class="rt">⏱ قراءة حوالي %d دقايق</p>\n'
       '<p><button type="button" class="printbtn">اطبع المقال</button></p>\n'
       '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
       '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
@@ -138,7 +159,7 @@ def page(d, titles):
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
-      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], d['video_id'], e(d['title']), d['video_id'],
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'],
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)

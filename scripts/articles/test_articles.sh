@@ -40,6 +40,9 @@ mut print-js-mutated 'beforeprint' 'beforepr1nt'
 mut print-js-deleted '<script>\(function\(\)\{var b=document.*?</script>' ''
 mut no-datemodified '"dateModified": "[^"]*",' ''
 mut wrong-datemodified '"dateModified": "[^"]*"' '"dateModified": "1999-01-01"'
+mut wrong-timerequired '"timeRequired": "PT[0-9]*M"' '"timeRequired": "PT999M"'
+mut wrong-wordcount '"wordCount": [0-9]+' '"wordCount": 1'
+mut wrong-rt-label '⏱ قراءة حوالي [0-9]+ دقايق' '⏱ قراءة حوالي 999 دقايق'
 # prev/next: data with a next slug must emit a link
 mkdir -p "$T/d"; python3 - "$T/d" <<'PY'
 import json,sys; d=json.load(open('fixtures/fixture-lesson.json')); d['next']='fixture-lesson'; json.dump(d,open(sys.argv[1]+'/fixture-lesson.json','w'),ensure_ascii=False)
