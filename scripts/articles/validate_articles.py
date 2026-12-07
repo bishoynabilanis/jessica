@@ -8,6 +8,7 @@ TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def check(out, dd):
     P = []
+    known = {json.load(open(f2, encoding='utf-8'))['slug'] for f2 in glob.glob(os.path.join(dd, '*.json'))}
     for fn in sorted(glob.glob(os.path.join(dd, '*.json'))):
         d = json.load(open(fn, encoding='utf-8')); s = d['slug']; f = os.path.join(out, s, 'index.html'); g = GN[d['grade']]
         if not os.path.exists(f): P.append(s + ' page missing'); continue
@@ -40,6 +41,7 @@ def check(out, dd):
         for a in answers:
             if ('<details><summary>%s</summary><div>%s</div></details>' % (H.escape(a['summary']), ex(a['answer_html']))) not in h: P.append(s + ' answer not hidden in <details>: ' + re.sub('<[^>]+>', '', a['answer_html'])[:25])
         for k in ('prev', 'next'):
+            if d[k] and d[k] not in known: P.append(s + ' %s points to unknown lesson %s' % (k, d[k]))
             if d[k] and ('rel="%s" href="../%s/"' % (k, d[k])) not in h: P.append(s + ' %s link missing' % k)
             if not d[k] and ('rel="%s"' % k) in h: P.append(s + ' unexpected %s link' % k)
         if ('href="../grade-%d/"' % g) not in h or 'href="../">' not in h: P.append(s + ' hub links missing')

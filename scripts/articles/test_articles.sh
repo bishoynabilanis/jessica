@@ -60,6 +60,7 @@ gen_bad bad-origin "d['practice'][0]['origin']='x'"
 gen_bad no-origin-label "d['practice'][0]['origin_label']=''"
 gen_bad listening-script "d['listening_check']={'title':'t','intro_html':'<script>x</script>','items':[]}"
 gen_bad http-cta "d['cta']['app_url']='http://x.example/'"
+gen_bad unknown-next "d['next']='no-such-lesson'"
 # ---------- Primary 1 print coverage (build_p1.py pages) ----------
 PILOT="p1-t1-u1-l1 p1-t1-u1-l3 p1-t1-u2-l1"  # hand-refreshed pilot pages (commit dff6629): checked structurally, not by diff
 mkdir -p "$T/p1" && (cd "$T/p1" && python3 "$OLDPWD/build_p1.py" >/dev/null) || { echo "P1 BUILD FAIL"; exit 1; }
