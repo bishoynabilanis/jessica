@@ -16,7 +16,11 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  "[dir=ltr]{unicode-bidi:isolate}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid #ddd;padding:6px 8px;font-size:15px;vertical-align:top}"
  "iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}details{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:8px 0}"
  "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
- ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}")
+ ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}")
+PRINT_JS = ('<script>(function(){var b=document.querySelector(".printbtn");'
+ 'if(b){b.addEventListener("click",function(){window.print();});}'
+ 'window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});'
+ 'window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>')
 def e(s): return H.escape(str(s), quote=True)
 def safe_html(s, where):
     """Data HTML is trusted repo content but still limited to a small tag set, no attributes except dir/colspan."""
@@ -111,13 +115,14 @@ def page(d, titles):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
+      '<p><button type="button" class="printbtn">اطبع المقال</button></p>\n'
       '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
       '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
       '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
       '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'
       '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
-      '<p class="cta">%s</p>\n</main></body></html>\n') % (
+      '<p class="cta">%s</p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
       e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], d['video_id'], e(d['title']), d['video_id'],
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),

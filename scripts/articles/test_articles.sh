@@ -30,6 +30,10 @@ mut ai-line '<h2>الخلاصة' '<h2>الخلاصة AI'
 mut bad-canonical 'articles/fixture-lesson/">\n<link rel="icon"' 'articles/other/"><link rel="icon"'
 mut inline-script '<h2>الخلاصة' '<script>x()</script><h2>الخلاصة'
 mut no-meta-desc 'name="description" content="[^"]*"' 'name="description" content="قصير"'
+mut print-css-gone '@media print' '@media scream'
+mut print-button-gone 'class="printbtn"' 'class="prnt"'
+mut print-js-mutated 'beforeprint' 'beforepr1nt'
+mut print-js-deleted '<script>\(function\(\)\{var b=document.*?</script>' ''
 # prev/next: data with a next slug must emit a link
 mkdir -p "$T/d"; python3 - "$T/d" <<'PY'
 import json,sys; d=json.load(open('fixtures/fixture-lesson.json')); d['next']='fixture-lesson'; json.dump(d,open(sys.argv[1]+'/fixture-lesson.json','w'),ensure_ascii=False)

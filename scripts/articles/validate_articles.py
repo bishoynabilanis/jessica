@@ -3,7 +3,7 @@
 Exit 1 with one line per problem; prints 'articles: no problems found' on success."""
 import sys, os, re, json, glob, html as H
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_articles import ex
+from build_articles import ex, PRINT_JS
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
 GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def check(out, dd):
@@ -26,7 +26,11 @@ def check(out, dd):
             if o['@type'] == 'VideoObject' and not re.match(TZ, o.get('uploadDate', '')): P.append(s + ' uploadDate lacks timezone')
         if sorted(types) != ['Article', 'BreadcrumbList', 'VideoObject']: P.append(s + ' needs Article+VideoObject+BreadcrumbList, got %s' % types)
         body = re.sub(r'<script type="application/ld\+json">.*?</script>', '', h, flags=re.S)
+        if PRINT_JS not in h: P.append(s + ' print script missing')
+        body = body.replace(PRINT_JS, '')
         if '<script' in body or re.search(r'\son\w+=', body) or 'javascript:' in body: P.append(s + ' script or event handler in body')
+        if 'class="printbtn"' not in h or '>اطبع المقال</button>' not in h: P.append(s + ' print button missing')
+        if '@media print' not in h: P.append(s + ' print stylesheet missing')
         if ('src="https://www.youtube-nocookie.com/embed/%s"' % d['video_id']) not in h or 'loading="lazy"' not in h: P.append(s + ' lazy embed missing')
         if 'referrerpolicy="strict-origin-when-cross-origin"' not in re.search(r'<iframe[^>]*>', h).group(0): P.append(s + ' iframe referrerpolicy missing')
         order = ['aria-label="breadcrumb"', '<h1', '<iframe', '<h2>هتعرف إيه', '<h2>فكّر الأول', '<h2>الشرح خطوة', '<h2>غلطة شائعة', '<h2>جرّب بنفسك', '<h2>اتأكد إنك فهمت', '<h2>الخلاصة', '<p>المصدر:']
