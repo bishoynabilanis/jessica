@@ -142,6 +142,9 @@ def main():
         d = json.load(open(fn, encoding='utf-8')); validate(d, fn); lessons.append(d)
     titles = {d['slug']: d['title'] for d in lessons}
     for d in lessons:
+        for k in ('prev', 'next'):
+            if d[k] and d[k] not in titles: raise SystemExit('%s: %s points to unknown lesson %r' % (d['slug'], k, d[k]))
+    for d in lessons:
         os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
         open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(page(d, titles))
     if not lessons: return
