@@ -107,6 +107,7 @@ def page(d, titles):
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><main>\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
