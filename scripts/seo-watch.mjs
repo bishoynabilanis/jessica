@@ -143,6 +143,70 @@ async function checkUrls(urls) {
   return bad
 }
 
+/* ---------------------------- video title drift --------------------------- */
+
+/* oEmbed title for a video id (no API key), same retry/backoff as checkUrls. */
+async function oembedTitle(videoId) {
+  const api = `https://www.youtube.com/oembed?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D${videoId}&format=json`
+  let attempts = 0
+  while (attempts < 3) {
+    if (attempts) await sleep(15000 * attempts)
+    attempts++
+    let res = null
+    try {
+      res = await get(api)
+    } catch {
+      continue
+    }
+    if (res.status === 401 || res.status === 404) return { gone: res.status }
+    if (res.status === 200) {
+      try {
+        return { title: JSON.parse(res.text).title || '' }
+      } catch {
+        return { title: '' }
+      }
+    }
+  }
+  return {}
+}
+
+const decodeEntities = (s) =>
+  (s || '')
+    .replace(/&#(x?[0-9a-f]+);/gi, (m, c) => {
+      const n = parseInt(c.replace(/^x/i, ''), /^x/i.test(c) ? 16 : 10)
+      return Number.isNaN(n) || n > 0x10ffff ? m : String.fromCodePoint(n)
+    })
+    .replace(/&(amp|lt|gt|quot|apos);/gi, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" })[e.toLowerCase()] ?? m)
+const normTitle = (s) => decodeEntities(s).normalize('NFKC').replace(/\s+/g, ' ').trim()
+
+/* Every /articles/ page that embeds a video keeps its <title> equal to the video's live title. */
+async function checkTitleDrift(urls) {
+  let drift = 0
+  for (const url of urls.filter((u) => u.includes('/articles/'))) {
+    const name = `title drift ${url.replace(SITE, '')}`
+    const page = await get(url).catch(() => null)
+    if (!page || page.status !== 200) continue // page health is checkUrls' beat
+    const video = page.text.match(/youtube\.com\/watch\?v=([\w-]{11})/)?.[1]
+    if (!video) continue // article pages without a video are by design
+    const live = await oembedTitle(video)
+    if (live.gone) {
+      drift++
+      record(name, false, `video ${video} answers ${live.gone}`)
+      continue
+    }
+    if (!live.title) {
+      drift++
+      record(name, false, `oEmbed for ${video} gave no title after 3 attempts`)
+      continue
+    }
+    const pageTitle = normTitle(page.text.match(/<title>([^<]+)/i)?.[1])
+    const ok = pageTitle === normTitle(live.title)
+    if (!ok) drift++
+    record(name, ok, ok ? 'matches' : `page "${pageTitle}" vs video "${live.title}"`)
+  }
+  return drift
+}
+
 async function pingIndexNow(urls) {
   if (!urls.length) {
     record('IndexNow ping', true, 'skipped · no changed URLs since the last successful run')
@@ -391,6 +455,7 @@ async function notify(text) {
 
 const urls = await checkSitemap()
 const badUrls = await checkUrls(urls.length ? urls : KEY_PAGES)
+await checkTitleDrift(urls)
 await pingIndexNow(urls.length ? changedSince(urls, lastmods, await lastSuccessTime()) : KEY_PAGES)
 
 let report = null
