@@ -1,0 +1,58 @@
+name: SEO watchdog
+
+# Dispatches the SEO watch workflow when it has not run successfully
+# recently. The SEO watch cron ('37 5 * * *' and '11 6 * * *') is skipped
+# or delayed by GitHub for hours at a time; this watchdog gives the miss
+# many independent chances a day to be caught.
+#
+# Free tools only: ubuntu-latest runner, the preinstalled gh CLI and the
+# workflow's own GITHUB_TOKEN. No personal tokens, no external services.
+
+on:
+  schedule:
+    # Every 2 hours at :23, off the congested top-of-hour slot.
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # needed for gh workflow run (workflow_dispatch)
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch SEO watch if it has not succeeded in 18 hours
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          now=$(date -u +%s)
+
+          # Skip if a SEO watch run is already queued or running.
+          active=$(gh api "repos/$REPO/actions/workflows/seo-watch.yml/runs?per_page=5" \
+            --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting")] | length')
+          if [ "$active" -gt 0 ]; then
+            echo "A SEO watch run is already active; nothing to do."
+            exit 0
+          fi
+
+          # Age of the last successful SEO watch run (any trigger).
+          last=$(gh api "repos/$REPO/actions/workflows/seo-watch.yml/runs?per_page=5&status=success" \
+            --jq '.workflow_runs[0].created_at // empty')
+          if [ -z "$last" ]; then
+            age=999999
+          else
+            age=$(( now - $(date -u -d "$last" +%s) ))
+          fi
+
+          # 18h covers the daily 05:37 UTC slot plus GitHub's multi-hour
+          # cron delays without double-firing on a healthy day.
+          if [ "$age" -gt 64800 ]; then
+            echo "Last successful SEO watch was ${age}s ago; dispatching."
+            gh workflow run seo-watch.yml --repo "$REPO" --ref main
+          else
+            echo "Last successful SEO watch was ${age}s ago; OK."
+          fi
