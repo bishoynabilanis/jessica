@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Landing pages /learn/<slug>/ + /learn/ index. Reads article data JSON (same files build_articles.py uses).
+Usage: build_learn.py --data DIR [--data DIR2 ...] --out public/learn --lastmod YYYY-MM-DD [--sitemap-out FILE]"""
+import sys, os, re, json, glob, html as H
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_articles import BASE, CSS, jld, e, lang_en
+# one page per (grade, subject, term) that has real articles. prefix = article slug prefix.
+PAGES = [
+ dict(slug='prep1-english-t1', prefix='pr1-t1-', grade='أولى إعدادي', gnum=7, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الأول الإعدادي', hold=True),
+ dict(slug='prep2-english-t1', prefix='p2-t1-', grade='تانية إعدادي', gnum=8, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثاني الإعدادي', hold=True),
+ dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
+]
+APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
+CTA_AI = 'الشرح والتدريب جوه التطبيق بمساعدة الذكاء الاصطناعي، والفيديوهات مأخوذة من كتاب الوزارة.'
+def tags(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s)).strip()
+def faq(p, n, units, na):
+    g = p['gradelong']; t = p['termlong']
+    return [
+     ('هل فيديوهات %s ومقالاتها مجانية؟' % p['subject'], 'أيوه، كل الفيديوهات والمقالات هنا مجانية ومتاحة من غير حساب. والتطبيق نفسه مجاني ومفتوح المصدر.'),
+     ('الشرح على أي كتاب؟', 'الشرح على كتاب الوزارة الرسمي لـ%s %s، وكل مقال بيذكر أرقام صفحات الكتاب.' % (g, t)),
+     ('كام درس متاح دلوقتي؟', ('متاح حاليًا %d درس، لكل درس فيديو ومقال بأسئلة تجرّب بيها نفسك.' % n) if na == n else ('متاح حاليًا %d درس بفيديو لكل درس، والمقالات المكتوبة متاحة لـ%d منها.' % (n, na))),
+     ('أقدر أمرّن نفسي على الدرس بعد ما أشوفه؟', 'أيوه، كل مقال فيه جزء «جرّب بنفسك» بإجاباته، وفي التطبيق فيه امتحانات تدريبية وبطاقات مراجعة بتتعمل من كتابك.'),
+     ('فين بياناتي ومفتاحي في التطبيق؟', 'كل حاجة على جهازك فقط: المفتاح في المتصفح والكتب في تخزين التطبيق المحلي. مفيش سيرفر ومفيش حساب.'),
+    ]
+def intro(p, n, na):
+    if na == n:
+        mid = 'لكل درس فيديو شرح قصير ومقال مكتوب بنفس ترتيب كتاب الوزارة، مع أسئلة تجرّب بيها نفسك وإجاباتها. '
+        end = 'المقال بيشرح الدرس خطوة خطوة بأسلوب بسيط، وفي آخره أسئلة بإجاباتها تتأكد بيها إنك فهمت. '
+    else:
+        mid = 'لكل درس فيديو شرح قصير على كتاب الوزارة، وبنضيف المقالات المكتوبة للدروس تباعًا، وفي كل مقال أسئلة تجرّب بيها نفسك وإجاباتها. '
+        end = 'المقالات المتاحة دلوقتي بتشرح الدرس خطوة خطوة بأسلوب بسيط، والباقي بيتضاف أول ما يجهز. '
+    return ('هنا هتلاقي دروس %s %s %s في مكان واحد: %sابدأ من الدرس اللي محتاجه أو ارجع للدروس بالترتيب، وكل صف في الجدول تحت بيوديك للفيديو على يوتيوب وللمقال لو موجود. %sالدروس المتاحة دلوقتي: %d درس.') % (p['subject'], p['gradelong'], p['termlong'], mid, end, n)
+def meta(p, n, na=None):
+    na = n if na is None else na
+    cur = 'المنهج الجديد، ' if p.get('newcur') else ''
+    if na == n: tail = 'بفيديو ومقال وأسئلة تجرّب بيها نفسك، على كتاب الوزارة، ومجانًا'
+    elif na == 0: tail = 'بفيديو لكل درس، على كتاب الوزارة الرسمي، ومجانًا من جيسيكا'
+    else: tail = 'بفيديو لكل درس ومقالات لـ%d منها، على كتاب الوزارة، ومجانًا' % na
+    return 'شرح %s %s %s: %s%d درس %s، مرتبة وحدة بوحدة.' % (p['subject'], p['gradelong'], p['termlong'], cur, n, tail)
+def title(p): return 'شرح %s %s %s - فيديوهات مجانية | جيسيكا' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
+def head(t, d, canon, og='website'):
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#05070f">\n'
+      '<meta property="og:type" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n'
+      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS)
+def crumbs(items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
+def rowname(d):
+    if d.get('disp'): return d['disp']
+    t = d['title'].split(' | ')[0]
+    if t.startswith(('Unit', 'Review')): return t
+    return 'Unit %d Lesson %d %s' % (d['unit'], d['lesson'], d['topic_en'])
+def build_page(p, lessons):
+    n = len(lessons); na = sum(1 for d in lessons if d.get('slug')); units = len({d['unit'] for d in lessons}); canon = '%s/learn/%s/' % (BASE, p['slug'])
+    t = title(p); m = meta(p, n, na); fq = faq(p, n, units, na)
+    rows = ''.join('<tr><td>%s</td><td>%s</td><td><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td><td>%s</td></tr>' % (
+        e(rowname(d)), ('<a href="../../articles/%s/">مقال %s</a>' % (d['slug'], e(rowname(d)))) if d.get('slug') else '', d['video_id'], e(rowname(d)), e(tags(d['summary'][0])) if d.get('summary') else '') for d in lessons)
+    if na == 0:
+        rows = ''.join('<tr><td>%s</td><td><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td></tr>' % (e(rowname(d)), d['video_id'], e(rowname(d))) for d in lessons)
+        table = '<table><thead><tr><th>الدرس</th><th>الفيديو</th></tr></thead><tbody>%s</tbody></table>' % rows
+    else: table = '<table><thead><tr><th>الدرس</th><th>المقال</th><th>الفيديو</th><th>ملخص</th></tr></thead><tbody>%s</tbody></table>' % rows
+    fqh = ''.join('<details><summary>%s</summary><div>%s</div></details>' % (e(q), e(a)) for q, a in fq)
+    j_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fq]}
+    j_list = {"@context":"https://schema.org","@type":"ItemList","name":t,"numberOfItems":n,"itemListElement":[
+        {"@type":"ListItem","position":i+1,"url":('%s/articles/%s/' % (BASE, d['slug'])) if d.get('slug') else 'https://www.youtube.com/watch?v='+d['video_id'],"name":rowname(d)} for i,d in enumerate(lessons)]}
+    j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', BASE+'/learn/'), (t.split(' - ')[0], canon)])
+    h1 = 'شرح %s %s %s' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
+    body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل الشروحات</a></nav>\n'
+      '<h1>%s</h1>\n<p>%s</p>\n<h2>الدروس</h2>\n%s\n<h2>أسئلة شائعة</h2>\n%s\n'
+      '<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
+      e(h1), e(intro(p, n, na)), table, fqh, p['gnum'], e(p['grade']), e(CTA_AI), APP, CHANNEL)
+    return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
+def build_index(built):
+    canon = BASE + '/learn/'; t = 'شروحات مجانية لكل صف وترم | جيسيكا'
+    m = 'كل شروحات جيسيكا المجانية مرتبة بالصف والمادة والترم: فيديو ومقال لكل درس على كتاب الوزارة الرسمي، مع أسئلة تجرّب بيها نفسك بإجاباتها.'
+    lis = ''.join('<li><a href="%s/">%s</a> (%d درس)</li>' % (p['slug'], e(title(p).split(' - ')[0]), n) for p, n in built)
+    j_list = {"@context":"https://schema.org","@type":"ItemList","name":t,"numberOfItems":len(built),"itemListElement":[
+        {"@type":"ListItem","position":i+1,"url":'%s/learn/%s/' % (BASE, p['slug']),"name":title(p).split(' - ')[0]} for i,(p,n) in enumerate(built)]}
+    j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
+    body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
+      '<p>%s</p>\n<ul>%s</ul>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, e(CTA_AI), APP, CHANNEL)
+    return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
+def main():
+    a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']
+    out = a[a.index('--out')+1]; lm = a[a.index('--lastmod')+1]; sm = a[a.index('--sitemap-out')+1] if '--sitemap-out' in a else None
+    vf = a[a.index('--videos')+1] if '--videos' in a else None; held = '--include-held' in a
+    ls = []
+    for dd in dds:
+        for fn in sorted(glob.glob(os.path.join(dd, '*.json'))): ls.append(json.load(open(fn, encoding='utf-8')))
+    built = []
+    vids = json.load(open(vf, encoding='utf-8')) if vf else []
+    byvid = {d['video_id']: d for d in ls}
+    for p in PAGES:
+        if p.get('hold') and not held: continue
+        lessons = sorted([d for d in ls if d['slug'].startswith(p['prefix'])], key=lambda d: (d['unit'], d['lesson']))
+        seen = {d['video_id'] for d in lessons}
+        for v in vids:
+            if v['page'] == p['slug'] and v['video_id'] not in seen:
+                lessons.append({'video_id': v['video_id'], 'title': v['title'], 'disp': v.get('disp'), 'unit': v.get('unit', 0), 'lesson': v.get('lesson', 0), 'slug': None, 'summary': None})
+        lessons.sort(key=lambda d: (d['unit'], d['lesson']))
+        if not lessons: continue
+        os.makedirs(os.path.join(out, p['slug']), exist_ok=True)
+        open(os.path.join(out, p['slug'], 'index.html'), 'w', encoding='utf-8').write(build_page(p, lessons)); built.append((p, len(lessons)))
+    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(build_index(built))
+    if sm:
+        urls = [BASE + '/learn/'] + ['%s/learn/%s/' % (BASE, p['slug']) for p, n in built]
+        open(sm, 'w').write(''.join('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n' % (u, lm) for u in urls))
+if __name__ == '__main__': main()
