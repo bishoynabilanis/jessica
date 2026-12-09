@@ -1,0 +1,127 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Global Citizens",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u6-l6",
+ "video_id": "Usd_5dmtMK4",
+ "title": "Unit 6 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Team-Project Roundtable",
+ "prev": "pr1-t1-u6-l5",
+ "next": null,
+ "pages": "98",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 6: Global Citizens، الدرس 6، الصفحة 98.",
+ "meta_description": "شرح درس Team-Project Roundtable للصف الأول الإعدادي الترم الأول: عمل بوستر Make the World Better بجمل must وmustn't وعرضه على المجموعة والفصل.",
+ "goals": [
+  "هتقدر تعمل بوستر Do's and Don'ts للمواطن العالمي.",
+  "هتقدر تستخدم <span dir=\"ltr\">must</span> و<span dir=\"ltr\">mustn't</span> في جمل البوستر.",
+  "هتقدر تعرض البوستر وتشرح موضوعه."
+ ],
+ "think_first": "قبل ما نعمل البوستر: إيه المشكلة العالمية اللي مهتم بيها؟ (مثلا: تلوث، لطف، حماية الحيوانات.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الدايرة والتخطيط",
+   "explain_html": "النشاط الأول ص ٩٨: اقعدوا في مجموعات وراجعوا اللي اتعلمتوه في الوحدة. بعدين خططوا للبوستر مع زمايلك: اختار مشكلة عالمية، وفكّر في رسالة قصيرة وقوية، وقرر الصور والألوان.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> رسالة: <span dir=\"ltr\">Keep your city clean!</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب رسالة قصيرة عن حماية الحيوانات: <span dir=\"ltr\">Protect ______!</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي رسالة مناسبة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: قسّم البوستر",
+   "explain_html": "قسّم البوستر لجزئين: <span dir=\"ltr\">You must</span> و<span dir=\"ltr\">You mustn't</span>. اكتب ٣ جمل على الأقل لكل جزء. ضيف رسومات وعنوان أو شعار قصير زي <span dir=\"ltr\">Kindness is global!</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">We must save water.</span> و<span dir=\"ltr\">We mustn't throw plastic in the sea.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة <span dir=\"ltr\">must</span> عن مدرستك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة مناسبة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: العرض",
+   "explain_html": "اعرض البوستر على مجموعتك الأول وبعدين على الفصل. اشرح موضوعك، وليه اخترته، وإزاي الناس تقدر تساعد.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Our topic is saving water.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تشرح بيها ليه اخترت الموضوع: <span dir=\"ltr\">We chose it because ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي سبب منطقي."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب جمل البوستر كلها بـ<span dir=\"ltr\">must</span>.</p><p><b>إزاي تتجنبها:</b> وازن بين <span dir=\"ltr\">must</span> و<span dir=\"ltr\">mustn't</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه جزئين البوستر؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "جزء بـmust وجزء بـmustn't."
+ },
+ "practice": [
+  {
+   "q_html": "اعمل بوستر Do's and Don'ts: ٣ جمل على الأقل لكل جانب (must / mustn't) مع رسومات وشعار",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: ٣ و٣، شعار، رسومات، رسالة واضحة."
+   }
+  },
+  {
+   "q_html": "اشرح بوستر: موضوعك وليه اخترته وإزاي الناس تساعد.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة بجمل كاملة."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We ______ waste food. (must / mustn't)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mustn't</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We ______ help our neighbors. (must / mustn't)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">must</span>"
+   }
+  },
+  {
+   "q_html": "اكتب شعار قصير لبوستر عن <span dir=\"ltr\">kindness</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Kindness is global!</span>"
+   }
+  }
+ ],
+ "summary": [
+  "البوستر فيه جزء must وجزء mustn't.",
+  "اتدرّب على العرض.",
+  "الرسالة قصيرة وقوية."
+ ],
+ "speaking_html": "<p>اتدرّب: اعرض بوسترك في دقيقة.</p>",
+ "upload_date": "2026-12-06T06:33:38Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

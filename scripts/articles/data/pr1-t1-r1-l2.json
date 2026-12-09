@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 8,
+ "unit_title_en": "Review 1",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-r1-l2",
+ "video_id": "FjIS54FA0OM",
+ "title": "Review 1 Lesson 2 | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Review 1 Lesson 2",
+ "prev": "pr1-t1-r1-l1",
+ "next": null,
+ "pages": "56-58",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Review 1، الدرس 2، الصفحتان 56-58.",
+ "meta_description": "شرح Review 1 Lesson 2 للصف الأول الإعدادي الترم الأول: تصنيف الكلمات وإكمال جمل وقراءة نص عن التكنولوجيا في التعليم واختيار الزمن الصح مع تدريبات.",
+ "goals": [
+  "هتقدر تصنّف كلمات في مجموعات: تكنولوجيا وأنماط تعلم وصفات.",
+  "هتقدر تقرا نص عن التكنولوجيا في التعليم وتجاوب أسئلته.",
+  "هتقدر تختار الزمن الصح في جملة."
+ ],
+ "think_first": "قبل ما نراجع: أنت بتتعلم بالرؤية ولا بالسمع ولا بالعمل؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: تصنيف الكلمات",
+   "explain_html": "في التصنيف بنقسم الكلمات لمجموعات: <span dir=\"ltr\">Technology</span> (زي <span dir=\"ltr\">digital</span>)، و<span dir=\"ltr\">Learning Styles</span> (<span dir=\"ltr\">kinesthetic</span>)، و<span dir=\"ltr\">Personal Qualities</span> (<span dir=\"ltr\">caring</span>). اسأل نفسك: الكلمة دي بتخص إيه؟",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">laptop</span> → <span dir=\"ltr\">Technology</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">visual</span> ضمن أي مجموعة؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Learning Styles</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: قراءة النص",
+   "explain_html": "النص ص ٥٧ بيقول إن التكنولوجيا غيّرت طريقة التعلّم: أجهزة، وأنماط تعلم مختلفة، وصفوف حديثة. لكن فيه تحديات: لازم نستخدمها بحكمة ونركز. الفكرة الرئيسية: مزيج من القديم والجديد.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> نص عن الهواتف بيقول إنها مفيدة لكن لازم ننظم الوقت. الفكرة: فايدة وتحدي.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه المطلوب من الطلاب لما يستخدموا التكنولوجيا؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">to use technology wisely and stay focused</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: اختيار الزمن",
+   "explain_html": "<span dir=\"ltr\">Present simple</span> للعادة: <span dir=\"ltr\">He watches TV.</span>. <span dir=\"ltr\">Present continuous</span> للحاجة دلوقتي: <span dir=\"ltr\">She is writing now.</span>. <span dir=\"ltr\">Past simple</span> لحاجة خلصت: <span dir=\"ltr\">I went yesterday.</span>. وبعد <span dir=\"ltr\">can</span> و<span dir=\"ltr\">can't</span> نستخدم المصدر. وللمكان: <span dir=\"ltr\">on</span> و<span dir=\"ltr\">under</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My sister is reading right now.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Yesterday, we (play / played) football.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">played</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم المضارع مع <span dir=\"ltr\">yesterday</span>.</p><p><b>إزاي تتجنبها:</b> مع الكلمات الدالة على الماضي استخدم الماضي البسيط.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم المضارع المستمر؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لحاجة بتحصل دلوقتي."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Students need to ______ their time before exams. (organize / monitor)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">organize</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Working together helps us ______ better. (collaborate / challenge)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">collaborate</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Learning a new language is always a ______. (challenge / progress)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">challenge</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Students use digital devices like tablets and laptops to ______. (play games in class / take breaks / access information and communicate / avoid doing homework)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">access information and communicate</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">Name three types of learning styles mentioned in the text.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Seeing (visual), listening (auditory), and doing activities (kinesthetic).</span>"
+   }
+  },
+  {
+   "q_html": "اختار الصح: <span dir=\"ltr\">Yesterday, I (go / went) to the library.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">went</span>"
+   }
+  },
+  {
+   "q_html": "اختار الصح: <span dir=\"ltr\">She (is writing / writes) an email right now.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">is writing</span>"
+   }
+  }
+ ],
+ "summary": [
+  "التصنيف حسب معنى الكلمة.",
+  "النص بيتكلم عن فايدة التكنولوجيا وتحدياتها.",
+  "الزمن الصح من الكلمات الدالة."
+ ],
+ "speaking_html": "<p>اتدرّب: قول لزميلك جملة فيها زمن مضارع مستمر.</p>",
+ "upload_date": "2026-12-06T09:57:33Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

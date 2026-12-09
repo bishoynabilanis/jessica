@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Smart Choices",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u4-l3",
+ "video_id": "YN5bcjhPY3A",
+ "title": "Unit 4 Lesson 3 An Interview with an Athlete | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "An Interview with an Athlete",
+ "prev": "pr1-t1-u4-l2",
+ "next": "pr1-t1-u4-l4",
+ "pages": "64-65",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 4: Smart Choices، الدرس 3، الصفحتان 64-65.",
+ "meta_description": "شرح درس An Interview with an Athlete للصف الأول الإعدادي الترم الأول: حوار قرار حكيم وكلمات decision وinjury وrecover وsynonym وantonym مع تدريبات.",
+ "goals": [
+  "هتقدر تفهم حوار <span dir=\"ltr\">A Wise Decision</span> وتحدد فكرته.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">injury</span>, <span dir=\"ltr\">recover</span>, <span dir=\"ltr\">influence</span>, <span dir=\"ltr\">impact</span>, <span dir=\"ltr\">risk</span>.",
+  "هتقدر تختار مرادف وعكس الكلمة."
+ ],
+ "think_first": "قبل ما نقرا: واجهت مشكلة صعبة قبل كده؟ بتحس بإيه؟ وبتطلب مساعدة من مين؟ (٣ أسئلة <span dir=\"ltr\">Before you start</span> ص ٦٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">coach</span></td><td>مدرب</td><td><span dir=\"ltr\">The coach trains the team.</span></td></tr><tr><td><span dir=\"ltr\">race</span></td><td>سباق</td><td><span dir=\"ltr\">He won the race.</span></td></tr><tr><td><span dir=\"ltr\">medal</span></td><td>ميدالية</td><td><span dir=\"ltr\">She got a gold medal.</span></td></tr><tr><td><span dir=\"ltr\">advice</span></td><td>نصيحة</td><td><span dir=\"ltr\">I asked for advice.</span></td></tr><tr><td><span dir=\"ltr\">wise</span></td><td>حكيم</td><td><span dir=\"ltr\">It was a wise choice.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">My coach gave me advice.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">medal</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">He won a silver medal.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الحوار والمقابلة",
+   "explain_html": "المقابلة ص ٦٤ بين مذيع ولاعب شاب اسمه آدم. المذيع بيسأل وآدم بيجاوب عن قرار حكيم خده قبل سباق كبير. لاحظ إن آدم استخدم مهارات حل المشكلات، واتكلم مع المدرب، وفكّر في النتائج الإيجابية والسلبية. وفي الآخر نصح اللاعبين الصغيرين.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: مين اللي كلم آدم عشان يقرر؟ الإجابة: مدربه.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> آدم نصح اللاعبين الشباب يعملوا إيه قبل المخاطرة؟ (من الحوار)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">think carefully and ask for advice</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: المرادف والعكس",
+   "explain_html": "<span dir=\"ltr\">Synonym</span> كلمة بنفس المعنى. مثال: <span dir=\"ltr\">big → large</span>. و<span dir=\"ltr\">Antonym</span> كلمة بمعنى مضاد. مثال: <span dir=\"ltr\">hot → cold</span>. في الاختيار من متعدد اقرا الجملة وفكّر في معنى الكلمة الأول.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> عكس <span dir=\"ltr\">happy</span> هو <span dir=\"ltr\">sad</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> مرادف <span dir=\"ltr\">begin</span> هو؟ (<span dir=\"ltr\">start</span> / <span dir=\"ltr\">stop</span>)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">start</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط بين المرادف والعكس.</p><p><b>إزاي تتجنبها:</b> المرادف = نفس المعنى، والعكس = المعنى المضاد.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه آدم قرر ما يجريش السباق؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنه كان مصاب، والجري كان ممكن يزوّد الإصابة."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">Why did the athlete choose not to run the race?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "عشان رجله اتصابت، وكان خايف الإصابة تزيد."
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">This text is ______. (a personal letter / a newspaper article / an interview / a social media post)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">an interview</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من القائمة (<span dir=\"ltr\">decision - injury - recover - influence - impact - risk</span>): <span dir=\"ltr\">I couldn't take a ______ and play.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">risk</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is a synonym of consequence? (cause / result / rule / source)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">result</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is an antonym of responsible? (careful / smart / careless / important)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">careless</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Another word for \"choice\" is (decision / risk).</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">decision</span>"
+   }
+  },
+  {
+   "q_html": "اكتب عكس: <span dir=\"ltr\">positive</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">negative</span>"
+   }
+  }
+ ],
+ "summary": [
+  "المقابلة فيها سؤال وإجابة.",
+  "كلمات: injury, recover, impact, risk.",
+  "المرادف نفس المعنى والعكس معنى مضاد."
+ ],
+ "speaking_html": "<p>اتدرّب: اعمل مقابلة قصيرة مع زميلك عن قرار حكيم خده.</p>",
+ "upload_date": "2026-12-06T07:39:18Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

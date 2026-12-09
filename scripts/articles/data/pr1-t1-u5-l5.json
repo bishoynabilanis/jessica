@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Future Dreams",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u5-l5",
+ "video_id": "BrBiql5dxqM",
+ "title": "Unit 5 Lesson 5 My Dream Job! | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "My Dream Job!",
+ "prev": "pr1-t1-u5-l4",
+ "next": "pr1-t1-u5-l6",
+ "pages": "82-83",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 5: Future Dreams، الدرس 5، الصفحتان 82-83.",
+ "meta_description": "شرح درس My Dream Job للصف الأول الإعدادي الترم الأول: كتابة review عن وظيفة الأحلام بـ going to ونموذج the vet وعلامة الأبوستروف مع تدريبات.",
+ "goals": [
+  "هتقدر تكتب review قصير عن وظيفة أحلامك.",
+  "هتقدر تستخدم <span dir=\"ltr\">I am going to ...</span> في الكتابة.",
+  "هتقدر تستخدم الأبوستروف في الملكية والاختصار."
+ ],
+ "think_first": "قبل ما نكتب: إيه وظيفة أحلامك؟ وإيه الجانب الحلو والجانب الصعب فيها؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: أجزاء الـ review",
+   "explain_html": "الـ<span dir=\"ltr\">review</span> (ص ٨٢) بيوصف الحاجة اللي بتكتب عنها، وبيكتب الجوانب الحلوة والوحشة، وبيكتب رأيك فيها. النموذج عن وظيفة طبيب بيطري. لاحظ: بداية بالوظيفة، وبعدين الجانب الحلو، وبعدين الجانب الصعب، وبعدين الرأي، وأخيرًا الحلم.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My dream job is to become a teacher. The good side is helping students.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جانب صعب في وظيفة بتحبها: <span dir=\"ltr\">However, ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جانب مناسب."
+   }
+  },
+  {
+   "title": "الخطوة ٢: خطتك بـ going to",
+   "explain_html": "في مهمتك (ص ٨٣) اكتب review من ٨٠ لـ١٠٠ كلمة عن وظيفة أحلامك وإيه اللي هتعمله عشان توصلها. أسئلة بتساعدك: إيه وظيفتك؟ ليه عايزها؟ إيه المهارات؟ إيه اللي هتعمله (تذاكر، تتمرن، تتعلم)؟ هتستمتع بإيه؟ استخدم <span dir=\"ltr\">I am going to study ...</span> و<span dir=\"ltr\">I'm going to learn how to ...</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I am going to practice every day.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">I am going to ______ to reach my dream.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي خطوة مناسبة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: الأبوستروف",
+   "explain_html": "الأبوستروف بنستخدمه للملكية مع <span dir=\"ltr\">'s</span>: <span dir=\"ltr\">Noha's book</span>، ولو الجمع بينتهي بـ<span dir=\"ltr\">s</span> نحط الأبوستروف بعدها: <span dir=\"ltr\">the teachers' room</span>. وللاختصار: <span dir=\"ltr\">I'm</span> و<span dir=\"ltr\">He's</span> و<span dir=\"ltr\">don't</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">This is Sara's pen.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The boys ______ ball is red. (boys / boys')</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">boys'</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> ننسى الأبوستروف في الاختصار: <span dir=\"ltr\">dont</span>.</p><p><b>إزاي تتجنبها:</b> اكتب <span dir=\"ltr\">don't</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إزاي ترتب الـ review؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "بتعرّف بالوظيفة، وبعدين الجانب الحلو والصعب، وبعدين رأيك وخطتك."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل من الصندوق (<span dir=\"ltr\">Helping - caring - difference - study - treats</span>): <span dir=\"ltr\">A vet is a doctor who ______ animals.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">treats</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Vets need to ______ hard for many years.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">study</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Helping animals makes a ______ to them and their owners.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">difference</span>"
+   }
+  },
+  {
+   "q_html": "اكتب بالأبوستروف: <span dir=\"ltr\">She ll come soon.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She'll come soon.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب بالأبوستروف: <span dir=\"ltr\">The girls bags are over there.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The girls' bags are over there.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب review من ٨٠ لـ١٠٠ كلمة عن وظيفة أحلامك وإيه اللي هتعمله عشان توصل لها.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: الوظيفة، الجانب الحلو والصعب، رأيك، خطتك بـgoing to."
+   }
+  },
+  {
+   "q_html": "اكتب بالأبوستروف: <span dir=\"ltr\">This is Amir s mobile phone.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">This is Amir's mobile phone.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الـreview: وصف، جوانب حلوة وصعبة، رأي.",
+  "going to للخطة.",
+  "الأبوستروف للملكية وللاختصار."
+ ],
+ "speaking_html": "<p>اتدرّب: اقرا review بتاعك لزميلك واسأله إيه أحلى جزء.</p>",
+ "upload_date": "2026-12-06T09:28:32Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

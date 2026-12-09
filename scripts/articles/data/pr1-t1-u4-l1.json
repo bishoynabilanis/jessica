@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Smart Choices",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u4-l1",
+ "video_id": "soe47KPU0Yk",
+ "title": "Unit 4 Lesson 1 Think Before You Choose | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 1,
+ "topic_en": "Think Before You Choose",
+ "prev": null,
+ "next": "pr1-t1-u4-l2",
+ "pages": "60-61",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 4: Smart Choices، الدرس 1، الصفحتان 60-61.",
+ "meta_description": "شرح درس Think Before You Choose للصف الأول الإعدادي الترم الأول: نص يوسف وحفلة عيد ميلاده وكلمات decision وevaluate وresponsible مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص <span dir=\"ltr\">Youssef's party</span> وتحدد المشكلة اللي واجهت يوسف.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">decision</span>, <span dir=\"ltr\">evaluate</span>, <span dir=\"ltr\">positive</span>, <span dir=\"ltr\">negative</span>, <span dir=\"ltr\">responsible</span>, <span dir=\"ltr\">careless</span>.",
+  "هتقدر تتكلم عن مشكلة واجهتك بطريقة <span dir=\"ltr\">Think-Pair-Share</span>."
+ ],
+ "think_first": "قبل ما نقرا: إيه آخر قرار مهم خدته؟ كان قدامك اختيارات إيه؟ وإيه النتيجة؟ (٣ أسئلة <span dir=\"ltr\">Before you start</span> ص ٦٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات تساعدك في النص",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">choice</span></td><td>اختيار</td><td><span dir=\"ltr\">My choice was to stay home.</span></td></tr><tr><td><span dir=\"ltr\">polite</span></td><td>مؤدب</td><td><span dir=\"ltr\">A polite student says thank you.</span></td></tr><tr><td><span dir=\"ltr\">uncomfortable</span></td><td>مش مرتاح</td><td><span dir=\"ltr\">The noise made him uncomfortable.</span></td></tr><tr><td><span dir=\"ltr\">encourage</span></td><td>يشجّع</td><td><span dir=\"ltr\">Teachers encourage students to try.</span></td></tr><tr><td><span dir=\"ltr\">success</span></td><td>نجاح</td><td><span dir=\"ltr\">The trip was a success.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">She made a polite choice.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">encourage</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">My father encourages me to read.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: إزاي تاخد قرار",
+   "explain_html": "النص ص ٦٠ بيحكي عن يوسف في حفلة عيد ميلاده. اتحط في موقف صعب، وفكّر في الجانب الإيجابي والسلبي لكل اختيار قبل ما يقرر. الدرس بيعلّمك تفكر قبل ما تختار: اسأل نفسك إيه الاختيارات، وإيه النتيجة المحتملة لكل واحد.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> عايز تروح مباراة بس عندك امتحان بكرة. الإيجابي: تتفرج. السلبي: درجتك ممكن تقل. القرار: تذاكر الأول.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> فكّر في قرار عندك دلوقتي واكتب جانب إيجابي وجانب سلبي له.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إجابة منطقية."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اتكلم عن مشكلة واجهتك",
+   "explain_html": "في <span dir=\"ltr\">Think-Pair-Share</span> (ص ٦١) بنفكر في مشكلة واجهتنا، ونسأل زميلنا: هل واجهت مشكلة صعبة؟ مين ساعدك؟ إيه الدرس اللي اتعلمته؟ وبعدين نشارك رأينا مع الفصل. جاوب بجمل كاملة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I had a problem with my homework. My teacher helped me. I learned to ask early.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I learned that ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صادقة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقرر بسرعة من غير ما نفكر في النتيجة.</p><p><b>إزاي تتجنبها:</b> اكتب الاختيارات، وفكّر في الإيجابي والسلبي لكل واحد، وبعدين قرر.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه لازم نفكر قبل ما نقرر؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان نتجنب الغلط ونختار الأحسن."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">decision</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a choice you can make</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">evaluate</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">to think carefully before deciding</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">careless</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">not caring about your actions</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What problem did Youssef face?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "اتحط في قرار صعب: هل يخلّي زميلين غير مقربين يحضروا الحفلة ولا لا."
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How many close friends did Youssef invite at first?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">eight</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">A (careless / responsible) student does his homework on time.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">responsible</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">negative</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "قبل القرار نفكر في الإيجابي والسلبي.",
+  "كلمات: decision, evaluate, responsible, careless.",
+  "Think-Pair-Share بتساعدنا نتكلم عن مشاكلنا."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٦١): اسأله <span dir=\"ltr\">Have you ever had a difficult problem?</span></p>",
+ "upload_date": "2026-12-06T07:13:33Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

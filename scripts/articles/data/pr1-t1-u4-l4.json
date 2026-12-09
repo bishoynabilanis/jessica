@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Smart Choices",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u4-l4",
+ "video_id": "2fsAleCsjQg",
+ "title": "Unit 4 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 4,
+ "topic_en": "Story Time",
+ "prev": "pr1-t1-u4-l3",
+ "next": "pr1-t1-u4-l5",
+ "pages": "66-67",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 4: Smart Choices، الدرس 4، الصفحتان 66-67.",
+ "meta_description": "شرح درس Story Time للصف الأول الإعدادي الترم الأول: قصة The Dream Team الفصل الأول وكلمات create وignore وhonesty وgive up مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي أحداث قصة <span dir=\"ltr\">The Dream Team</span> بكلماتك.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">create</span>, <span dir=\"ltr\">ignore</span>, <span dir=\"ltr\">honesty</span>, <span dir=\"ltr\">give up</span>.",
+  "هتقدر تجاوب أسئلة صح وغلط وأسئلة فهم عن القصة."
+ ],
+ "think_first": "قبل ما نقرا: ليه التعاون مهم في الفريق؟ وتعمل إيه لو زميل في فريقك حس إنه مهمّش؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٦٦.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات القصة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">invention</span></td><td>اختراع</td><td><span dir=\"ltr\">The robot is a great invention.</span></td></tr><tr><td><span dir=\"ltr\">fair</span></td><td>عادل</td><td><span dir=\"ltr\">A fair team listens to everyone.</span></td></tr><tr><td><span dir=\"ltr\">role</span></td><td>دور</td><td><span dir=\"ltr\">Each member has a role.</span></td></tr><tr><td><span dir=\"ltr\">curiosity</span></td><td>فضول</td><td><span dir=\"ltr\">Curiosity helps us learn.</span></td></tr><tr><td><span dir=\"ltr\">step by step</span></td><td>خطوة خطوة</td><td><span dir=\"ltr\">We built it step by step.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Every player has a role.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">fair</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">It is not fair to ignore your friend.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث القصة",
+   "explain_html": "القصة ص ٦٦: في قرية مبهجة فيه معرض اختراعات سنوي، وخمس أطفال: سارة وعمر وزين وليلي وكريم قرروا يعملوا ماكينة. في أول اجتماع حصلت مشكلة في الفريق، وليلي حسّت إن أفكارها مش مسموعة. سارة هدّت الجو، وكريم فكّر الكل بحاجة مهمة. في الآخر كل واحد خد دور، وصداقتهم قويت.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: مين صمم النموذج؟ الإجابة: زين.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> مين اللي اقترح مواد صديقة للبيئة؟ (من القصة ص ٦٧)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Lily</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: أسئلة الفهم",
+   "explain_html": "في صح وغلط، ارجع للنص وشوف الجملة بالظبط. في سؤال <span dir=\"ltr\">Who said ...?</span> ابحث عن الكلام المقتبس بين علامتين التنصيص. وفي الأسئلة المفتوحة، رأيك مع سبب.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The children built a robot. True or False?</span> → <span dir=\"ltr\">False. They built a water-saving machine.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> صح ولا غلط: <span dir=\"ltr\">Zain fixed the pipes.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">False. Omar fixed the pipes.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نجاوب صح وغلط من الذاكرة.</p><p><b>إزاي تتجنبها:</b> ارجع للنص وقارن الجملة بالنص.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه كل عضو في الفريق محتاج يكون له دور؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان الشغل يتقسم والكل يحس إنه مهم."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">create</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">to make or invent something new</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">ignore</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">not to listen or give attention to someone or something</span>"
+   }
+  },
+  {
+   "q_html": "صح ولا غلط: <span dir=\"ltr\">There was a science exam in the cheerful village.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">False</span>"
+   }
+  },
+  {
+   "q_html": "مين قال: <span dir=\"ltr\">\"We must have honesty. Let's make honest choices and think carefully.\"</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Karim</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What did Omar want in the first meeting?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "عمر كان عايز يخلّص بسرعة ويبقى هو القائد."
+   }
+  },
+  {
+   "q_html": "اكتب: <span dir=\"ltr\">What is the opposite of \"ignore\"? (pay attention / forget)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">pay attention</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">A fair leader ______ to everyone. (listens / ignores)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">listens</span>"
+   }
+  }
+ ],
+ "summary": [
+  "القصة عن فريق بيعمل اختراع.",
+  "الاحترام والأمانة والإصرار مهمين للفريق.",
+  "في صح وغلط ارجع للنص."
+ ],
+ "speaking_html": "<p>اتدرّب: احكي لزميلك أحداث القصة في ٣ جمل.</p>",
+ "upload_date": "2026-12-06T08:36:26Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

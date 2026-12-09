@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Future Dreams",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u5-l1",
+ "video_id": "NKgmibdIWZ4",
+ "title": "Unit 5 Lesson 1 Discover Your Future! | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 1,
+ "topic_en": "Discover Your Future!",
+ "prev": null,
+ "next": "pr1-t1-u5-l2",
+ "pages": "74-75",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 5: Future Dreams، الدرس 1، الصفحتان 74-75.",
+ "meta_description": "شرح درس Discover Your Future للصف الأول الإعدادي الترم الأول: إعلان Future Career Path وكلمات job وdream وplan وpassion وopportunity مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم إعلان <span dir=\"ltr\">Discover Your Future</span> وتحدد غرضه.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">job</span>, <span dir=\"ltr\">dream</span>, <span dir=\"ltr\">plan</span>, <span dir=\"ltr\">passion</span>, <span dir=\"ltr\">opportunity</span>, <span dir=\"ltr\">designer</span>.",
+  "هتقدر تتكلم عن هدفك في المستقبل بطريقة <span dir=\"ltr\">Think-Pair-Share</span>."
+ ],
+ "think_first": "قبل ما نقرا: هل التخطيط للمستقبل مهم؟ وإيه اللي لازم الناس تعمله عشان توصل لأهدافها؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٧٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات المستقبل",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">ambition</span></td><td>طموح</td><td><span dir=\"ltr\">Her ambition is to become a pilot.</span></td></tr><tr><td><span dir=\"ltr\">profession</span></td><td>مهنة</td><td><span dir=\"ltr\">Teaching is a great profession.</span></td></tr><tr><td><span dir=\"ltr\">path</span></td><td>طريق للهدف</td><td><span dir=\"ltr\">He found his path in science.</span></td></tr><tr><td><span dir=\"ltr\">skill</span></td><td>مهارة</td><td><span dir=\"ltr\">Typing is a useful skill.</span></td></tr><tr><td><span dir=\"ltr\">succeed</span></td><td>ينجح</td><td><span dir=\"ltr\">If you try, you will succeed.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Her profession is teaching.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">ambition</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">My ambition is to be an engineer.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فهم الإعلان",
+   "explain_html": "الإعلان ص ٧٤ بيدعو القارئ يشترك في ورشة. بنسأل: الإعلان لمين؟ وبيعمل إيه؟ الإعلان بيستخدم جمل مشجعة وأسئلة وعلامات تعجب عشان يقنعك. في الفقرات: الوظائف المذكورة، وإيه اللي بتقدمه الشركة، وإيه اللي المفروض تعمله انت.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إعلان نادي رياضي بيقول: <span dir=\"ltr\">Join our club today!</span> الغرض: يشجعك تشترك.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الإعلان بيستخدم كلمة <span dir=\"ltr\">Don't wait</span> ليه؟ (عشان يخلّي القارئ يعمل حاجة دلوقتي)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إجابة قريبة من: عشان يشجعك تشترك بسرعة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اتكلم عن حلمك",
+   "explain_html": "<span dir=\"ltr\">Think-Pair-Share</span> ص ٧٥: فكّر في حلمك، واسأل زميلك: هل صعب تحقق حلمك؟ وإزاي ممكن توصله؟ وبعدين شارك رأيك مع الفصل.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My dream is to become a teacher. I can reach it by studying hard.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I can reach my dream by ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي خطوة منطقية."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقول <span dir=\"ltr\">dream</span> بمعنى وظيفة.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">dream</span> معناها حلم أو هدف، و<span dir=\"ltr\">job</span> معناها وظيفة.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الغرض من الإعلان؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "إنه يشجّع القارئ يشترك في ورشة مهنية."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is the purpose of this advertisement? (To give information about job history / To tell a story about a famous worker / To encourage readers to join a career workshop)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">To encourage readers to join a career workshop</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What does the word \"path\" mean in this text? (A road or street / A way to your dream or future / A rule to follow)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">A way to your dream or future</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من الصندوق (<span dir=\"ltr\">job - opportunity - dream - plan - passion - designer</span>): <span dir=\"ltr\">I want to find a good ______ after I graduate.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">job</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">My ______ is to become a doctor and help people.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">dream</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We need a skillful ______ for our project.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">designer</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">A (plan / path) is a list of steps for your future.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">plan</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">opportunity</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الإعلان بيشجّع القارئ على خطوة.",
+  "كلمات المستقبل: job, dream, plan, opportunity.",
+  "Think-Pair-Share لمناقشة الحلم."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٧٥): اسأله <span dir=\"ltr\">What is your dream goal?</span></p>",
+ "upload_date": "2026-12-06T08:31:38Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}
