@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Smart Choices",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u4-l2",
+ "video_id": "vgFILelzipk",
+ "title": "Unit 4 Lesson 2 Decisions and Consequences | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Decisions and Consequences",
+ "prev": "pr1-t1-u4-l1",
+ "next": "pr1-t1-u4-l3",
+ "pages": "62-63",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 4: Smart Choices، الدرس 2، الصفحتان 62-63.",
+ "meta_description": "شرح درس Decisions and Consequences للصف الأول الإعدادي الترم الأول: الشرط الأول if + will وshould وshouldn't وتدريبات التصحيح مع إجاباتها.",
+ "goals": [
+  "هتقدر تكوّن جملة <span dir=\"ltr\">first conditional</span>.",
+  "هتقدر تدّي نصيحة بـ<span dir=\"ltr\">should</span> و<span dir=\"ltr\">shouldn't</span>.",
+  "هتقدر تصحّح أخطاء في جمل الشرط."
+ ],
+ "think_first": "قبل ما نسمع: يعني إيه تاخد قرار ذكي؟ وليه الناس أحيانا بتاخد قرارات وحشة؟ وبتسأل مين لما تحتاج نصيحة؟ (٣ أسئلة <span dir=\"ltr\">Before you start</span> ص ٦٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الشرط الأول",
+   "explain_html": "الشرط الأول بنستخدمه للنتيجة المحتملة لفعل. الشكل: <span dir=\"ltr\">If</span> + المضارع البسيط، <span dir=\"ltr\">will</span> + المصدر. مثال من الكتاب ص ٦٣: <span dir=\"ltr\">If you study hard, you'll pass the test.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If it rains, we will stay at home.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">If I finish early, I ______ (play) football.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will play</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: should وshouldn't",
+   "explain_html": "<span dir=\"ltr\">should</span> للنصيحة: تعمل. <span dir=\"ltr\">shouldn't</span> للنصيحة: ماتعملش. بعدهم فعل أساسي. مثال: <span dir=\"ltr\">You should study hard.</span> و<span dir=\"ltr\">You shouldn't waste your time.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">You should drink water every day.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل لنصيحة: Don't stay up late. → <span dir=\"ltr\">You ______ stay up late.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">shouldn't</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: تصحيح الأخطاء",
+   "explain_html": "في التصحيح بنراجع: بعد <span dir=\"ltr\">if</span> المضارع (مش الماضي)، وبعد <span dir=\"ltr\">will</span> و<span dir=\"ltr\">should</span> فعل أساسي بدون <span dir=\"ltr\">to</span> أو <span dir=\"ltr\">-ing</span>. وكلمة <span dir=\"ltr\">careless</span> معناها مش مسؤول، فمينفعش نحطها في نصيحة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If he studied hard, he will pass.</span> → <span dir=\"ltr\">If he studies hard, he will pass.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> صحّح: <span dir=\"ltr\">You should to eat healthy food.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">You should eat healthy food.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">will</span> بعد <span dir=\"ltr\">if</span> في الشرط الأول.</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">if</span> استخدم المضارع، وفي النتيجة <span dir=\"ltr\">will</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم الشرط الأول؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لما نتكلم عن نتيجة محتملة في المستقبل لفعل بيحصل دلوقتي."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">goal</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">something you want to achieve</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">consequence</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the result or effect of an action</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If he ______ (isn't) do his homework, his teacher will be angry.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">doesn't</span>"
+   }
+  },
+  {
+   "q_html": "اكتب بـ<span dir=\"ltr\">should</span>: <span dir=\"ltr\">Listen to the coach to avoid injury.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">You should listen to the coach to avoid injury.</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">If you eat less sugar, you will being healthy and strong.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">If you eat less sugar, you will be healthy and strong.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If she works hard, she ______ (succeed).</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will succeed</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">You (should / shouldn't) cross the road when the light is red.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">shouldn't</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الشرط الأول: if + مضارع، will + فعل.",
+  "should نصيحة، shouldn't ممنوع أو غير مفيد.",
+  "في التصحيح راجع الزمن بعد if."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٦٣): اسأله <span dir=\"ltr\">What daily choices do you have to make?</span></p>",
+ "upload_date": "2026-12-06T07:07:46Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

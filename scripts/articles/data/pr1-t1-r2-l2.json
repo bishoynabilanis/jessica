@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 9,
+ "unit_title_en": "Review 2",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-r2-l2",
+ "video_id": "NsN-_kItocw",
+ "title": "Review 2 Lesson 2 | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Review 2 Lesson 2",
+ "prev": "pr1-t1-r2-l1",
+ "next": null,
+ "pages": "102-103",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Review 2، الدرس 2، الصفحتان 102-103.",
+ "meta_description": "شرح Review 2 Lesson 2 للصف الأول الإعدادي الترم الأول: مراجعة صنع القرار الذكي والشرط الأول وmust وmustn't وgoing to وكتابة سيرة قصيرة مع تدريبات.",
+ "goals": [
+  "هتقدر تكمّل نص عن القرارات الذكية بكلمات من الصندوق.",
+  "هتقدر تختار الصيغة الصح: شرط أول أو must أو going to.",
+  "هتقدر تكتب سيرة قصيرة عن شخص أثّر في حياتك."
+ ],
+ "think_first": "قبل ما نراجع: افتكر قاعدة من الوحدات الأخيرة: الشرط الأول أو must أو going to.",
+ "steps": [
+  {
+   "title": "الخطوة ١: إكمال النص من الصندوق",
+   "explain_html": "النص ص ١٠٢ عن صنع القرار. اقرا النص كله، وشوف إن كل فراغ محتاج صفة ولا اسم ولا فعل، واختار الكلمة اللي معناها يركّب من الصندوق: <span dir=\"ltr\">impact - smart - make - negative - skill</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> الصندوق: <span dir=\"ltr\">careful - quick</span>. الجملة: <span dir=\"ltr\">Be ______ when you cross the road.</span> → <span dir=\"ltr\">careful</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">A ______ student asks for help when needed. (smart / lazy)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">smart</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الشرط الأول وmust وgoing to",
+   "explain_html": "الشرط الأول: <span dir=\"ltr\">If + present, will + verb</span>. <span dir=\"ltr\">must</span> للضروري و<span dir=\"ltr\">mustn't</span> للممنوع. و<span dir=\"ltr\">going to</span> للخطط: <span dir=\"ltr\">They are going to visit us.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If it is sunny, we will go out.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">You ______ cross when the light is red. (must / mustn't)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mustn't</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: سيرة قصيرة",
+   "explain_html": "التمرين ص ١٠٣ بيطلب سيرة من ٨٠ لـ١٠٠ كلمة عن شخص أثّر في حياتك. اكتب اسمه وبماذا هو معروف، وخلفيته وشغفه، وإنجازاته، وإزاي بيشجع غيره أو بيغيّر.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My uncle is a doctor. He is known for helping poor families.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة عن إنجاز له: <span dir=\"ltr\">He ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إنجاز مناسب."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">will</span> بعد <span dir=\"ltr\">if</span> في الشرط الأول.</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">if</span> المضارع، وفي النتيجة <span dir=\"ltr\">will</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى نستخدم going to؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "للخطط والنوايا والتوقع بدليل."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل من الصندوق (<span dir=\"ltr\">impact - smart - make - negative - skill</span>): <span dir=\"ltr\">To make a ______ choice, we need to study the available options carefully.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">smart</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If you can't ______ a decision on your own, ask an adult.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">make</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">If it rains tomorrow, we (will stay / stay) indoors.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will stay</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">You (must / mustn't) forget your passport if you want to travel.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mustn't</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">They (are going to visit / visit) their grandparents next month.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">are going to visit</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">If you (study / studies) hard, you will pass the exam.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">study</span>"
+   }
+  },
+  {
+   "q_html": "اكتب سيرة من ٨٠ لـ١٠٠ كلمة عن شخص أثّر في حياتك.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: الاسم، الخلفية والشغف، الإنجازات، التأثير."
+   }
+  }
+ ],
+ "summary": [
+  "اقرا النص كله قبل الفراغات.",
+  "شرط أول: if + مضارع، will.",
+  "السيرة: اسم، خلفية، إنجازات، تأثير."
+ ],
+ "speaking_html": "<p>اتدرّب: اكتب جملة شرط أول عن مستقبلك.</p>",
+ "upload_date": "2026-12-06T10:43:40Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

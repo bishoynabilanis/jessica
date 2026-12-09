@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 8,
+ "unit_title_en": "Review 1",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-r1-l1",
+ "video_id": "pz8TtSasPkc",
+ "title": "Review 1 Lesson 1 | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 1,
+ "topic_en": "Review 1 Lesson 1",
+ "prev": null,
+ "next": "pr1-t1-r1-l2",
+ "pages": "55-56",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Review 1، الدرس 1، الصفحتان 55-56.",
+ "meta_description": "شرح Review 1 Lesson 1 للصف الأول الإعدادي الترم الأول: مراجعة كلمات الوحدات الثلاث وكتابة إيميل للمدرس بخطوات واضحة مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تراجع كلمات مثل <span dir=\"ltr\">goal</span> و<span dir=\"ltr\">achievement</span> و<span dir=\"ltr\">respect</span>.",
+  "هتقدر تكمّل جملة بالكلمة المناسبة من القائمة.",
+  "هتقدر تكتب إيميل قصير لمدرسك بخطوات صحيحة."
+ ],
+ "think_first": "قبل ما نراجع: افتكر كلمة اتعلمتها في الوحدات الأولى وقولها في جملة.",
+ "steps": [
+  {
+   "title": "الخطوة ١: إكمال الجمل من القائمة",
+   "explain_html": "التمرين الأول بيدّيك قائمة كلمات وجمل ناقصة. اقرا الجملة كلها، وشوف الفراغ محتاج اسم ولا صفة، واختار الكلمة اللي معناها يركّب، وبعدين اشطبها من القائمة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> القائمة: <span dir=\"ltr\">proud - tired</span>. الجملة: <span dir=\"ltr\">She felt ______ after winning.</span> → <span dir=\"ltr\">proud</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">He is a ______ student; he never misses class. (hardworking / lazy)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">hardworking</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الكلمات بمعانيها",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">goal</span></td><td>هدف</td><td><span dir=\"ltr\">My goal is to pass.</span></td></tr><tr><td><span dir=\"ltr\">achievement</span></td><td>إنجاز</td><td><span dir=\"ltr\">The prize is a big achievement.</span></td></tr><tr><td><span dir=\"ltr\">respect</span></td><td>احترام</td><td><span dir=\"ltr\">Show respect to teachers.</span></td></tr><tr><td><span dir=\"ltr\">cheerful</span></td><td>مبتهج</td><td><span dir=\"ltr\">She is always cheerful.</span></td></tr><tr><td><span dir=\"ltr\">sad</span></td><td>حزين</td><td><span dir=\"ltr\">He looked sad.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Her achievement made us proud.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">goal</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">My goal is to read more.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: كتابة إيميل للمدرس",
+   "explain_html": "الكتاب ص ٥٦ بيطلب إيميل من ٨٠ لـ١٠٠ كلمة لمدرسك عن صعوبة بتواجهك. الخطوات: عنوان واضح للموضوع، تحية مؤدبة، ذكر الموضوع الصعب، سبب الصعوبة، طلب اقتراحات أو مصادر، وخاتمة مؤدبة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Subject: Help with fractions</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب تحية مؤدبة: <span dir=\"ltr\">Dear ______,</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Dear Mr. Ali,</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الإيميل من غير عنوان أو تحية أو خاتمة.</p><p><b>إزاي تتجنبها:</b> اتبع الخطوات الست بالترتيب.</p>",
+ "self_explain_html": "<p>بكلماتك: إزاي تختار الكلمة المناسبة للفراغ؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "بقراءة الجملة كلها وفهم المعنى والنوع (اسم أو صفة)."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل من القائمة (<span dir=\"ltr\">smartboard - sad - respect - kinesthetic - goal - cheerful - achievement</span>): <span dir=\"ltr\">My main ______ for this year is to learn to search online.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">goal</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The students used the ______ to share their ideas in the classroom.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">smartboard</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">She is always ______, even when things are difficult.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">cheerful</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">It's important to show ______ for different cultures.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">respect</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Winning the championship was a huge ______ for the team.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">achievement</span>"
+   }
+  },
+  {
+   "q_html": "اكتب إيميل من ٨٠ لـ١٠٠ كلمة لمدرسك عن صعوبة بتواجهك.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: عنوان، تحية، الموضوع، السبب، طلب مساعدة، خاتمة."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Many students like ______ learning. They learn by doing activities.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">kinesthetic</span>"
+   }
+  }
+ ],
+ "summary": [
+  "اقرا الجملة كلها قبل ما تختار الكلمة.",
+  "كلمات المراجعة: goal, achievement, respect, cheerful.",
+  "الإيميل: عنوان وتحية وموضوع وسبب وطلب وخاتمة."
+ ],
+ "speaking_html": "<p>اتدرّب: قول جملة بكلمتين من المراجعة.</p>",
+ "upload_date": "2026-12-06T09:53:20Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

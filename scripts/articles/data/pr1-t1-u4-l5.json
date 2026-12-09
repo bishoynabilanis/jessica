@@ -1,0 +1,136 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Smart Choices",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u4-l5",
+ "video_id": "OnYAICHvEAw",
+ "title": "Unit 4 Lesson 5 Asking for and Giving Advice | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "Asking for and Giving Advice",
+ "prev": "pr1-t1-u4-l4",
+ "next": "pr1-t1-u4-l6",
+ "pages": "68-69",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 4: Smart Choices، الدرس 5، الصفحتان 68-69.",
+ "meta_description": "شرح درس Asking for and Giving Advice للصف الأول الإعدادي الترم الأول: نصايح بـ should وshouldn't وكتابة بلوج بوست وعلامة التعجب مع تدريبات.",
+ "goals": [
+  "هتقدر تدّي نصيحة لصاحبك بـ<span dir=\"ltr\">should</span> و<span dir=\"ltr\">shouldn't</span>.",
+  "هتقدر تكتب بلوج بوست قصير فيه عنوان وتفاصيل وخاتمة.",
+  "هتقدر تستخدم علامة التعجب <span dir=\"ltr\">!</span> وعلامات الترقيم الصح."
+ ],
+ "think_first": "قبل ما نكتب: لو صاحبك خايف من امتحان، هتنصحه بإيه؟ اكتب نصيحة بـ<span dir=\"ltr\">should</span>.",
+ "steps": [
+  {
+   "title": "الخطوة ١: إدّي نصيحة",
+   "explain_html": "الصيغة ص ٦٨: <span dir=\"ltr\">You should ask your teacher for help.</span> و<span dir=\"ltr\">You shouldn't waste your time on video games.</span>. بعد should فعل أساسي. اقرا موقف صاحبك، وشوف مشكلته، وقوله حاجة تنفعه وسبب لو تقدر.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> صاحبك بيتأخر كل يوم: <span dir=\"ltr\">You should wake up earlier.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> صاحبك بياكل حلويات كتير: <span dir=\"ltr\">You ______ eat too many sweets.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">shouldn't</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: البلوج بوست",
+   "explain_html": "المهمة ص ٦٩: اكتب بلوج بوست من ٨٠ لـ١٠٠ كلمة عن مشكلة واجهتك مع نصيحة. الـ<span dir=\"ltr\">Tip</span>: ابدأ بعنوان يجذب القارئ، وبعدين تفاصيل عن الموضوع، واستخدم صور مناسبة، واختم بدعوة للتصرف (<span dir=\"ltr\">call to action</span>). استخدم ٦ كلمات من كلمات الدرس على الأقل.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> عنوان: <span dir=\"ltr\">How I Stopped Wasting Time on Games</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ختام فيها دعوة: <span dir=\"ltr\">Try it today!</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة ختام مناسبة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: علامة التعجب",
+   "explain_html": "<span dir=\"ltr\">!</span> بنحطها في آخر جملة بتعبر عن انفعال قوي: دهشة أو فرحة أو غضب. مثال: <span dir=\"ltr\">That movie was fantastic!</span>. أما السؤال فعلامته <span dir=\"ltr\">?</span>، والجملة الخبرية آخرها نقطة <span dir=\"ltr\">.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The floor is wet!</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حط العلامة: <span dir=\"ltr\">How are you doing</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">How are you doing?</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">!</span> في كل جملة.</p><p><b>إزاي تتجنبها:</b> استخدمها بس للانفعال القوي.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه أجزاء البلوج بوست؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عنوان، تفاصيل، صور، ودعوة في الآخر."
+ },
+ "practice": [
+  {
+   "q_html": "حط علامة الترقيم: <span dir=\"ltr\">Where is my pencil</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Where is my pencil?</span>"
+   }
+  },
+  {
+   "q_html": "حط علامة الترقيم: <span dir=\"ltr\">Wow that's a big dog</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Wow! That's a big dog!</span>"
+   }
+  },
+  {
+   "q_html": "حط علامة الترقيم: <span dir=\"ltr\">Do you like to play football</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Do you like to play football?</span>"
+   }
+  },
+  {
+   "q_html": "اكتب بلوج بوست من ٨٠ لـ١٠٠ كلمة عن مشكلة واجهتك وفيها نصيحة.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: عنوان جذاب، تفاصيل، ٦ كلمات من الدرس، دعوة في الآخر."
+   }
+  },
+  {
+   "q_html": "اكتب نصيحة لصاحب بيلعب كتير: <span dir=\"ltr\">You ______ spend less time on games.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">should</span>"
+   }
+  },
+  {
+   "q_html": "حط العلامة: <span dir=\"ltr\">Be careful, the water is hot</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Be careful, the water is hot!</span>"
+   }
+  }
+ ],
+ "summary": [
+  "should نصيحة وshouldn't نصيحة بعدم الفعل.",
+  "البلوج بوست: عنوان، تفاصيل، صور، دعوة.",
+  "! للانفعال القوي بس."
+ ],
+ "speaking_html": "<p>اتدرّب: اقرا نصيحتك لزميلك وهو يقولك لو كانت مفيدة.</p>",
+ "upload_date": "2026-12-06T08:25:07Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

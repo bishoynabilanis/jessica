@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Global Citizens",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u6-l3",
+ "video_id": "ycqYxJmGXZo",
+ "title": "Unit 6 Lesson 3 Ocean Circle | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "Ocean Circle",
+ "prev": "pr1-t1-u6-l2",
+ "next": "pr1-t1-u6-l4",
+ "pages": "92-93",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 6: Global Citizens، الدرس 3، الصفحتان 92-93.",
+ "meta_description": "شرح درس Ocean Circle للصف الأول الإعدادي الترم الأول: نص A Global Responsibility عن حماية المحيطات وأدوات الربط because وso وalthough مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص <span dir=\"ltr\">A Global Responsibility</span> وغرضه.",
+  "هتقدر تحدد المشكلة الرئيسية وتحدد نوع النص.",
+  "هتقدر تستخدم <span dir=\"ltr\">because</span> و<span dir=\"ltr\">so</span> و<span dir=\"ltr\">although</span>."
+ ],
+ "think_first": "قبل ما نقرا: ليه المياه مهمة للناس والحيوانات؟ وإيه المشاكل لما الناس بترمي زبالة في البحر؟ (٣ أسئلة <span dir=\"ltr\">Before you start</span> ص ٩٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات النص",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">ocean</span></td><td>محيط</td><td><span dir=\"ltr\">The ocean is very big.</span></td></tr><tr><td><span dir=\"ltr\">plastic</span></td><td>بلاستيك</td><td><span dir=\"ltr\">Plastic is a danger to sea life.</span></td></tr><tr><td><span dir=\"ltr\">reduce</span></td><td>يقلل</td><td><span dir=\"ltr\">We should reduce waste.</span></td></tr><tr><td><span dir=\"ltr\">reusable</span></td><td>ممكن يتعاد استخدامه</td><td><span dir=\"ltr\">A reusable bottle is better.</span></td></tr><tr><td><span dir=\"ltr\">duty</span></td><td>واجب</td><td><span dir=\"ltr\">It is our duty to protect nature.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Reusable bags are useful.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">duty</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">It is my duty to help.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة النص وغرضه",
+   "explain_html": "النص ص ٩٢ بيقول إن المحيطات في خطر ولازم نتحرك. بيقدّم حاجات نعملها وحاجات مانعملهاش. غرض النص إنه يقنع القارئ يتصرف، فهو نص إقناعي مش قصة. في الآخر بيأكد إن كل فعل صغير بيفرق.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إعلان بيقول <span dir=\"ltr\">Save water today!</span> الغرض: يقنع الناس بالتوفير.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> هل النص ده ممكن يبقى قصة مضحكة؟ (آه / لأ)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "لأ، لأنه بيقنع القارئ بالتصرف."
+   }
+  },
+  {
+   "title": "الخطوة ٣: أدوات الربط",
+   "explain_html": "<span dir=\"ltr\">because</span> للسبب: <span dir=\"ltr\">I stayed home because it was cold.</span>. <span dir=\"ltr\">so</span> للنتيجة: <span dir=\"ltr\">It was cold, so I stayed home.</span>. <span dir=\"ltr\">although</span> للتناقض: <span dir=\"ltr\">Although it was cold, I went out.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">He was late because he missed the bus.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">I was thirsty, ______ I drank water. (so / although)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">so</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم <span dir=\"ltr\">although</span> و<span dir=\"ltr\">but</span> مع بعض في جملة واحدة.</p><p><b>إزاي تتجنبها:</b> استخدم واحدة بس.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين because وso؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "because بتدّي السبب، وso بتدّي النتيجة."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What does \"in danger\" mean? (safe / very good / not safe / clean)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">not safe</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is the main purpose of this text? (To entertain / To teach about sea animals / To convince readers to take action and protect the oceans / To describe a day at the beach)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">To convince readers to take action and protect the oceans</span>"
+   }
+  },
+  {
+   "q_html": "اذكر حاجتين ماننعملهاش: <span dir=\"ltr\">What two things must we NOT do to protect the oceans?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: منرميش زبالة في البحر، ومنسيبش بلاستيك على الشاطئ (أو منستخدمش زجاجات وأكياس بلاستيك كل يوم)."
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">I was tired, ______ I went to bed early. (although / because / so / but)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">so</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">He stayed home ______ he had a fever. (so / although / but / because)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">because</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">______ I was tired, I kept working. (so / But / Although / because)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Although</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We went inside ______ it was raining. (because / although)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">because</span>"
+   }
+  }
+ ],
+ "summary": [
+  "النص إقناعي عن حماية المحيطات.",
+  "because للسبب وso للنتيجة وalthough للتناقض.",
+  "لازم نتحرك ونقلل الزبالة."
+ ],
+ "speaking_html": "<p>اتدرّب: اقترح لزميلك فعل صغير لحماية البحر.</p>",
+ "upload_date": "2026-12-06T06:50:48Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}

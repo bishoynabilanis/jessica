@@ -84,8 +84,10 @@ def validate(d, fn):
 def url(slug): return '%s/articles/%s/' % (BASE, slug)
 def h1_title(t):
     """Same text as the title; the leading English run is isolated ltr so RTL wrapping stays clean."""
-    m = re.match(r"^([A-Za-z0-9][A-Za-z0-9 '’:,.\-]*?)( \||$)", t)
+    m = re.match(r"^([A-Za-z0-9][A-Za-z0-9 '’:,.!?\-]*?)( \||$| (?=[^\x00-\x7f]))", t)
     if not m: return e(t)
+    if m.group(2) == ' ' or not m.group(2).strip() and m.group(2):
+        return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(1)]), e(t[m.end(1):]))
     return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(2)].rstrip() if m.group(2).strip() else t[:m.end(1)]), e(t[m.end(2):]))
 def content_date(d):
     if d.get('dateModified'): return d['dateModified']

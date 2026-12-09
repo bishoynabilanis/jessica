@@ -1,0 +1,145 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Future Dreams",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u5-l4",
+ "video_id": "KxSAJGp_uKc",
+ "title": "Unit 5 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 4,
+ "topic_en": "Story Time",
+ "prev": "pr1-t1-u5-l3",
+ "next": "pr1-t1-u5-l5",
+ "pages": "80-81",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 5: Future Dreams، الدرس 4، الصفحتان 80-81.",
+ "meta_description": "شرح درس Story Time للصف الأول الإعدادي الترم الأول: قصة The Dream Team الفصل الثاني وكلمات aspiration وpurpose وdiscouraged مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي مشكلة الفريق وإزاي حلّوها.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">purpose</span>, <span dir=\"ltr\">aspiration</span>, <span dir=\"ltr\">discouraged</span>, <span dir=\"ltr\">blame</span>.",
+  "هتقدر تجاوب أسئلة فهم وتحدد مين قال إيه."
+ ],
+ "think_first": "قبل ما نقرا: هل الصداقة الكويسة بتساعد في التعاون؟ وإزاي بندعم بعض في الفريق؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٨٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الفصل التاني",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">purpose</span></td><td>هدف أو غرض</td><td><span dir=\"ltr\">The purpose of school is to learn.</span></td></tr><tr><td><span dir=\"ltr\">aspiration</span></td><td>طموح</td><td><span dir=\"ltr\">My aspiration is to travel.</span></td></tr><tr><td><span dir=\"ltr\">discouraged</span></td><td>محبط</td><td><span dir=\"ltr\">He felt discouraged after the test.</span></td></tr><tr><td><span dir=\"ltr\">blame</span></td><td>يلوم</td><td><span dir=\"ltr\">Do not blame your friend.</span></td></tr><tr><td><span dir=\"ltr\">unique</span></td><td>مميز</td><td><span dir=\"ltr\">Every fingerprint is unique.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The purpose of the project is to help.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">aspiration</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Her aspiration is to be a scientist.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث الفصل",
+   "explain_html": "الفصل التاني ص ٨٠: الماكينة بدأت تتشكل، لكن فيه مشكلة تانية. الفريق اتشجع بكلام سارة وعمر، وليلي اللي كانت خجولة لقت صوتها. اشتغلوا في وقت متأخر، واحترموا كل فكرة، وقسّموا المهام. في الآخر الماكينة اتجهزت وفريق فخور بيها وبصداقتهم.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: إيه اللي ليلي عملته بعد ما كانت خجولة؟ الإجابة: اتكلمت واقترحت تجربة تانية.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الفريق كان فخور بإيه في الآخر؟ (من القصة)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the machine and their friendship</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الأسئلة",
+   "explain_html": "في سؤال <span dir=\"ltr\">Who said ...?</span> دوّر على الجملة بين علامتين تنصيص وشوف مين قالها. وفي أسئلة الفهم، جاوب بجملة كاملة من النص. وفي الأسئلة الناقدة (Critical Thinking) رأيك مع سبب.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">\"It is a team project.\" Who said it? A teacher.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> جاوب: <span dir=\"ltr\">Why was the team proud?</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They built the machine and shared a friendship.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نجاوب من خيالنا مش من النص.</p><p><b>إزاي تتجنبها:</b> ارجع للنص قبل ما تجاوب.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الفريق ما لامش كريم لما غلط؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان الفريق بيدعم بعض ويساعد بدل ما يلوم."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The machine used ______ to water plants and clean small pathways. (wastewater / rainwater / salty water / water vapor)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">rainwater</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Some members felt ______ when they faced another problem. (excited / happy / proud / discouraged)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">discouraged</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">When Karim made a mistake, no one ______ him. (helped / noticed / blamed / praised)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">blamed</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What happened when Karim made a mistake?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">No one blamed him. They helped him fix it.</span>"
+   }
+  },
+  {
+   "q_html": "مين قال: <span dir=\"ltr\">\"We can make it better if we test it again and again.\"</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Lily</span>"
+   }
+  },
+  {
+   "q_html": "اكتب كلمة معناها <span dir=\"ltr\">not happy and has lost hope</span>: <span dir=\"ltr\">d______</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">discouraged</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">blame</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الفريق واجه مشكلة جديدة وحلّها بالتعاون.",
+  "كلمات: purpose, aspiration, discouraged, blame.",
+  "القصة بتعلّم الدعم والاحترام."
+ ],
+ "speaking_html": "<p>اتدرّب: احكي لزميلك الفصل التاني بكلماتك في ٣ جمل.</p>",
+ "upload_date": "2026-12-06T09:24:30Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}
