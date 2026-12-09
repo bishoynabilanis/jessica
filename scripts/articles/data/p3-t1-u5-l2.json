@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Design Thinking",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u5-l2",
+ "video_id": "TC8fNfzfc8M",
+ "title": "Unit 5 Lesson 2 Dream It, Build It | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Dream It, Build It",
+ "prev": "p3-t1-u5-l1",
+ "next": "p3-t1-u5-l3",
+ "pages": "75-76",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 2، الصفحتان 75-76. (الاستماع من Audioscripts، الدرس ٢.)",
+ "meta_description": "شرح درس Dream It, Build It للصف الثالث الإعدادي ترم أول (المنهج الجديد): مدونة سارة وDesign Sprint وكلمات الترتيب وجمل الأمر imperatives مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم فكرة <span dir=\"ltr\">design sprint</span> من مدونة سارة.",
+  "هتقدر ترتب خطوات بكلمات الترتيب <span dir=\"ltr\">First, Next, Then, Finally</span>.",
+  "هتقدر تستخدم جمل الأمر الإيجابية والنفي <span dir=\"ltr\">Don't / Never</span>."
+ ],
+ "think_first": "قبل ما نسمع: يعني إيه <span dir=\"ltr\">design sprint</span> في رأيك؟ وإنت شايف حل مشكلة تصميم بياخد وقت قد إيه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٧٥.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الاستماع",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">practical</span></td><td>عملي ومناسب</td><td><span dir=\"ltr\">A practical idea solves the problem.</span></td></tr><tr><td><span dir=\"ltr\">sprint</span></td><td>سباق قصير: عملية سريعة لحل مشكلة</td><td><span dir=\"ltr\">The team did a one-week sprint.</span></td></tr><tr><td><span dir=\"ltr\">crazy</span></td><td>غريب جدا</td><td><span dir=\"ltr\">It was a crazy idea, but it worked.</span></td></tr><tr><td><span dir=\"ltr\">ideation</span></td><td>مرحلة توليد الأفكار</td><td><span dir=\"ltr\">Ideation means thinking of many ideas.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">We need a practical solution.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">crazy</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">He had a crazy idea for the party.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: كلمات الترتيب",
+   "explain_html": "الكتاب ص ٧٥ بيشرح: <span dir=\"ltr\">Sequence adverbs organize the steps of a process</span>. للخطوة الأولى: <span dir=\"ltr\">First, / Firstly, / To begin with</span>. للتالية: <span dir=\"ltr\">Next, / Then, / After that, / Following this</span>. للآخر: <span dir=\"ltr\">Finally, / Lastly, / In conclusion, / To end</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, we chose a topic. Next, we made a plan. Finally, we presented it.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> رتّب بكلمات الترتيب: (لبست / صحيت / فطرت)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">First, I woke up. Then, I had breakfast. Finally, I got dressed.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: جمل الأمر (Imperatives)",
+   "explain_html": "ص ٧٦: جملة الأمر بتقول لحد يعمل حاجة (إيجابي): <span dir=\"ltr\">Brainstorm as many ideas as possible.</span> والنفي بيقول ما تعملش: <span dir=\"ltr\">Don't judge ideas during brainstorming.</span> و<span dir=\"ltr\">Never</span> أقوى من <span dir=\"ltr\">Don't</span> في المنع: <span dir=\"ltr\">Never waste your time.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Close the door.</span> و<span dir=\"ltr\">Don't run in the hall.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب أمر نفي لزميلك في المكتبة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Don't talk loudly.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نضيف <span dir=\"ltr\">to</span> بعد الأمر أو نكتبه بفعل متصرّف: <span dir=\"ltr\">Please, to modify your design.</span></p><p><b>إزاي تتجنبها:</b> الأمر بالفعل الأصلي من غير to: <span dir=\"ltr\">Please, modify your design.</span></p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين <span dir=\"ltr\">Don't</span> و<span dir=\"ltr\">Never</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الاتنين للنفي في الأمر، لكن Never أقوى وبتفيد المنع الشديد."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">practical</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">effective or suitable</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">crazy</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">very unusual</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">ideation</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">brainstorming or coming up with ideas</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">______ open the window. It's very cold outside. a. Do b. Don't c. Isn't d. Haven't</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Don't</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Never ______ smoking. It's harmful. a. tries b. try c. trying d. tried</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. try</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Don't ______ afraid of cats. They're cute. a. being b. been c. is d. be</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. be</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">Eman, listens carefully to what I say.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Eman, listen carefully to what I say.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "كلمات الترتيب بتنظم خطوات العملية.",
+  "الأمر الإيجابي بفعل أصلي، والنفي بـ Don't أو Never.",
+  "الـ design sprint عملية سريعة لحل مشكلة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٧٥): <span dir=\"ltr\">Have you ever solved a problem quickly?</span> وبعدين اتكلموا: تفضّل الشغل في فريق ولا لوحدك؟ ليه؟</p>",
+ "upload_date": "2026-12-07T13:27:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

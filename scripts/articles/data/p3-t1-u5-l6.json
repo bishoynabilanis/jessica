@@ -1,0 +1,118 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Design Thinking",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u5-l6",
+ "video_id": "A86ZHjkm7_M",
+ "title": "Unit 5 Lesson 6 Try, Learn, and Improve | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Try, Learn, and Improve",
+ "prev": "p3-t1-u5-l5",
+ "next": "p3-t1-u5-l7",
+ "pages": "82",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 6، الصفحة 82.",
+ "meta_description": "شرح درس Try, Learn, and Improve للصف الثالث الإعدادي ترم أول (المنهج الجديد): كتابة مراجعة لمشروع التصميم بكلمات الترتيب وجمل الفكرة والاختبار والتحسين.",
+ "goals": [
+  "هتقدر تكتب مراجعة عن مشروع تصميم جماعي.",
+  "هتقدر تستخدم كلمات الترتيب <span dir=\"ltr\">First, Next, Then, Finally</span>.",
+  "هتقدر تستخدم ٦ كلمات من قائمة الدرس."
+ ],
+ "think_first": "قبل ما نكتب: إيه المشكلة اللي مجموعتك عايزة تحلها؟ وإيه فكرتك؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: خطة الكتابة",
+   "explain_html": "نصايح ص ٨٢: ابدأ بالمشكلة. اذكر فكرتك بـ <span dir=\"ltr\">Our idea is to ...</span> أو <span dir=\"ltr\">We decided ...</span> اشرح إزاي هتختبرها: <span dir=\"ltr\">We will test by ...</span> وصف إزاي هتحسّنها: <span dir=\"ltr\">If students like it, we will ...</span> و<span dir=\"ltr\">If they don't like it, we can change ...</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Our group wants to solve the problem of a messy classroom. Our idea is to make a labeled shelf.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة المشكلة والفكرة لمجموعتك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي مشكلة وفكرة واضحة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: كلمات الترتيب والكلمات المطلوبة",
+   "explain_html": "استخدم <span dir=\"ltr\">First / Next / Then / Finally</span>. ولازم ٦ كلمات على الأقل من: <span dir=\"ltr\">challenges, define, prototype, solution, brainstorm, practical, buddy, sprint, closely, crazy, confused</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, we defined the problem. Next, we brainstormed a practical solution.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملتين بكلمتين من القائمة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملتين صحيحتين."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اكتب وراجع",
+   "explain_html": "اكتب حوالي ١١٠ كلمة. جملة ختام: خلّي آخر جملة بتقول إيه اللي هتغيّره لو الفكرة ما نجحتش. راجع الإملاء وكلمات الترتيب.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Finally, we will ask for feedback. If they don't like it, we can change the design.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة عن طريقة اختبار فكرتك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">We will test it by asking ten students to use it for one week.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الفكرة من غير ما نذكر إزاي هنختبرها.</p><p><b>إزاي تتجنبها:</b> اكتب بعد الفكرة جملة بـ <span dir=\"ltr\">We will test it by ...</span></p>",
+ "self_explain_html": "<p>بكلماتك: ليه لازم نختبر الفكرة قبل ما نطبقها؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان نعرف رأي الناس ونصلّح الغلطات قبل ما نكبّر الفكرة."
+ },
+ "practice": [
+  {
+   "q_html": "اكتب مراجعة حوالي ١١٠ كلمة عن مشروع مجموعتك بنصايح الكتابة.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: المشكلة، الفكرة، الاختبار، التحسين، كلمات ترتيب، ٦ كلمات من القائمة."
+   }
+  },
+  {
+   "q_html": "رتّب: <span dir=\"ltr\">Finally / First / Next</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">First, Next, Finally</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We will test it ______ asking students to use it. (by / on)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">by</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">prototype</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "ابدأ بالمشكلة وبعدين الفكرة.",
+  "اشرح إزاي هتختبر وتحسّن.",
+  "استخدم كلمات الترتيب و٦ كلمات من القائمة."
+ ],
+ "speaking_html": "<p>احكي لزميلك مشكلة مجموعتك وفكرتك بكلمات الترتيب.</p>",
+ "upload_date": "2026-12-07T14:39:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

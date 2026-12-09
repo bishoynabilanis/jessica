@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Personal Identity",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u1-l2",
+ "video_id": "2C-4lVxvUr0",
+ "title": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 2 | Self-Discovery",
+ "lesson": 2,
+ "topic_en": "Self-Discovery",
+ "prev": "p3-t1-u1-l1",
+ "next": "p3-t1-u1-l3",
+ "pages": "16-17",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 1: Personal Identity، الدرس 2، الصفحتان 16-17. (الاستماع من Audioscripts، الدرس ٢.)",
+ "meta_description": "شرح درس Self-Discovery للصف الثالث الإعدادي ترم أول (المنهج الجديد): استماع قصة ليلى وPresent Perfect المعلوم والمبني للمجهول مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم كلمات الاستماع <span dir=\"ltr\">support</span>, <span dir=\"ltr\">growth</span>, <span dir=\"ltr\">individuality</span>, <span dir=\"ltr\">confidence</span>.",
+  "هتقدر تستخدم <span dir=\"ltr\">Present Perfect</span> بالمعلوم والمبني للمجهول.",
+  "هتقدر تفرّق بين <span dir=\"ltr\">since</span> و<span dir=\"ltr\">for</span>."
+ ],
+ "think_first": "قبل ما نسمع: التجارب بتشكّل الشخصية؟ ليه؟ وتعمل إيه لما حد يدّيك رأيه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ١٦.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">support</span></td><td>دعم</td><td><span dir=\"ltr\">Teachers give us support.</span></td></tr><tr><td><span dir=\"ltr\">growth</span></td><td>نمو</td><td><span dir=\"ltr\">Growth takes time.</span></td></tr><tr><td><span dir=\"ltr\">individuality</span></td><td>تميّز: إنك تبقى إنت</td><td><span dir=\"ltr\">Individuality makes us special.</span></td></tr><tr><td><span dir=\"ltr\">confidence</span></td><td>ثقة</td><td><span dir=\"ltr\">She spoke with confidence.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Support from friends helps.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">growth</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Reading helps my personal growth.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: Present Perfect المعلوم",
+   "explain_html": "الكتاب ص ١٧: بنستخدم <span dir=\"ltr\">have / has + past participle</span> للتجارب في وقت مش محدد، والأفعال اللي بدأت وفاضلة لحد دلوقتي، والأفعال اللي خلصت حالًا. مثال: <span dir=\"ltr\">I have already done my homework.</span> و<span dir=\"ltr\">She has finished her work.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">We have visited the museum twice.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">He has just ______ (finish) his project.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">finished</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: المبني للمجهول وsince/for",
+   "explain_html": "المبني للمجهول: <span dir=\"ltr\">have / has</span> + <span dir=\"ltr\">been</span> + التصريف التالت. مثال: <span dir=\"ltr\">The Pyramids have been visited.</span> و<span dir=\"ltr\">since</span> مع نقطة زمنية، و<span dir=\"ltr\">for</span> مع فترة زمنية.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I have lived here since 2015.</span> و<span dir=\"ltr\">I have lived here for ten years.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اختار: <span dir=\"ltr\">She has studied English (since / for) three years.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">for</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">He have finished</span> بدل <span dir=\"ltr\">He has finished</span>.</p><p><b>إزاي تتجنبها:</b> مع الفاعل المفرد: <span dir=\"ltr\">has</span>، ومع الجمع: <span dir=\"ltr\">have</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم <span dir=\"ltr\">Present Perfect</span> بدل الماضي البسيط؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لما الوقت مش محدد أو الفعل مرتبط بالحاضر."
+ },
+ "practice": [
+  {
+   "q_html": "اختار الشكل الصح: <span dir=\"ltr\">I (studied / have studied) English since I was six.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">have studied</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The lesson (has explained / has been explained).</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">has been explained</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The museum (has visited / has been visited) by many tourists.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">has been visited</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">He has never saw snow.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He has never seen snow.</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">We has gone to the market.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">We have gone to the market.</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">She has supported by her friends.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She has been supported by her friends.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بـ <span dir=\"ltr\">since</span> أو <span dir=\"ltr\">for</span>: <span dir=\"ltr\">I have known him ______ 2020.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">since</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Present Perfect: have/has + past participle.",
+  "المبني للمجهول: have/has + been + past participle.",
+  "since مع نقطة زمنية، for مع فترة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ١٧): <span dir=\"ltr\">What three words describe your personality best? Why?</span></p>",
+ "upload_date": "2026-12-08T06:56:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

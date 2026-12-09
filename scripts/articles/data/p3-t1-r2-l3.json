@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 9,
+ "unit_title_en": "Review 2",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-r2-l3",
+ "video_id": "_UWdiolDI_k",
+ "title": "Review 2 The Story | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "Review 2 The Story",
+ "prev": "p3-t1-r2-l2",
+ "next": null,
+ "pages": "102",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Review 2، الدرس 3، الصفحة 102.",
+ "meta_description": "شرح Review 2 The Story للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة قصة الحديقة المدرسية وصفات القائد وكتابة قصة قصيرة من 100 إلى 110 كلمة.",
+ "goals": [
+  "هتقدر تفتكر شخصيات القصة وصفات القائد فيها.",
+  "هتقدر تجاوب أسئلة فهم عن القصة.",
+  "هتقدر تكتب قصة قصيرة بترتيب واضح وبداية ووسط ونهاية."
+ ],
+ "think_first": "قبل ما نراجع: إيه الصفات اللي تخلي حد قائد كويس في رأيك؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: القصة والشخصيات",
+   "explain_html": "القصة ص ٣٤ و٤٨ و٦٥ و٧٨. زينة بدأت مشروع حديقة المدرسة. المدرّسة هدى ساعدتها، ونانسي كانت كويسة مع الأدوات. اتعلمت زينة إن القائد المسؤول عن النجاح والغلط، وإنه ما يلومش حد. استخدم الفريق طرق صديقة للبيئة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: إيه اللي اتعلمته زينة عن القيادة؟ الإجابة: إن القائد مسؤول عن النجاح والغلط.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الفريق استخدم أسمدة إيه بدل المواد الضارة؟ (من القصة)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">natural fertilizers</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الماضي في حكاية القصة",
+   "explain_html": "القصة بتتحكي بالماضي البسيط: <span dir=\"ltr\">learned</span> و<span dir=\"ltr\">worked</span> و<span dir=\"ltr\">decided</span>. وبنستخدم كلمات ترتيب زي <span dir=\"ltr\">First</span> و<span dir=\"ltr\">Then</span> و<span dir=\"ltr\">Finally</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, they planted seeds. Then they watered them.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">______, the garden looked beautiful. (Finally / Tomorrow)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Finally</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: كتابة قصة قصيرة",
+   "explain_html": "التمرين ص ١٠٢ بيطلب قصة من ١٠٠ لـ١١٠ كلمة عن <span dir=\"ltr\">The Day I Learned to Balance Technology and Life</span>. خطّط: بداية (مين وفين؟)، وسط (المشكلة)، نهاية (الحل). استخدم الماضي البسيط وكلمات الترتيب، وابدأ بـ<span dir=\"ltr\">One day...</span> أو <span dir=\"ltr\">Finally...</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> قصة عن الرياضة: <span dir=\"ltr\">One day, I forgot my homework because I played football all afternoon.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة النهاية لقصتك تبدأ بـ<span dir=\"ltr\">Finally, ...</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة مناسبة لقصتك."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب القصة بدون ترتيب أو بدون نهاية.</p><p><b>إزاي تتجنبها:</b> بداية ووسط ونهاية، وكلمات ترتيب.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه القائد الصادق بيحقق نتيجة أحسن؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن الناس بتثق فيه وبتشتغل معاه بدون خوف."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What happens when a leader makes people feel confident and important?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي. مثلا: <span dir=\"ltr\">They feel proud and work together as a team.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What did Zeina understand about being honest as a leader?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي من القصة. مثلا: <span dir=\"ltr\">She understood that honesty helps people trust the leader.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Nancy enjoyed ______. (writing stories / drawing maps / growing food / painting walls)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">growing food</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Being ______ helped Zeina become a good leader. (strong / perfect / strict / honest)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">honest</span>"
+   }
+  },
+  {
+   "q_html": "اكتب من ١٠٠ لـ١١٠ كلمة: <span dir=\"ltr\">A Short Story: The Day I Learned to Balance Technology and Life</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع قصتك: بداية، وسط، نهاية، ماضي بسيط، وكلمات ترتيب."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Zeina ______ (decide) to build a garden.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">decided</span>"
+   }
+  },
+  {
+   "q_html": "رتّب: <span dir=\"ltr\">Finally / First / Then (start, middle, end)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">First - Then - Finally</span>"
+   }
+  }
+ ],
+ "summary": [
+  "القائد الكويس مسؤول وصادق.",
+  "القصة بتتحكي بالماضي وكلمات الترتيب.",
+  "القصة القصيرة ليها بداية ووسط ونهاية."
+ ],
+ "speaking_html": "<p>اتدرّب: احكي قصتك لزميلك في دقيقة واحدة.</p>",
+ "upload_date": "2026-12-07T19:34:34Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

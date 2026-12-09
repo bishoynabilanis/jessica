@@ -30,7 +30,7 @@ mut sentence-plain '<span dir="ltr" lang="en" class="ex">' '<span dir="ltr" lang
 mut no-lang-en '<span dir="ltr" lang="en">' '<span dir="ltr">'
 mut qrow-gone '<div class="qrow">' '<div>'
 mut order-swap '<h2>هتعرف إيه' '<h2>جرّب بنفسك'
-mut ai-line '<h2>الخلاصة' '<h2>الخلاصة AI'
+mut ai-line '<h2>الخلاصة' '<h2>الخلاصة written by AI'
 mut bad-canonical 'articles/fixture-lesson/">\n<link rel="icon"' 'articles/other/"><link rel="icon"'
 mut inline-script '<h2>الخلاصة' '<script>x()</script><h2>الخلاصة'
 mut no-meta-desc 'name="description" content="[^"]*"' 'name="description" content="قصير"'

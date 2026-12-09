@@ -1,0 +1,118 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "Communication with Family and Friends",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u2-l6",
+ "video_id": "A8u6wF6Jmt0",
+ "title": "Unit 2 Lesson 6 Staying Close | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Staying Close",
+ "prev": "p3-t1-u2-l5",
+ "next": "p3-t1-u2-l7",
+ "pages": "38",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 2: Communication with Family and Friends، الدرس 6، الصفحة 38.",
+ "meta_description": "شرح درس Staying Close للصف الثالث الإعدادي ترم أول (المنهج الجديد): كتابة فقرة رأي عن أهمية التواصل بالـ Third Conditional وكلمات communication وresolve.",
+ "goals": [
+  "هتقدر تكتب فقرة رأي عن أهمية التواصل.",
+  "هتقدر تستخدم <span dir=\"ltr\">Third Conditional</span> في جمل.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من قائمة الدرس."
+ ],
+ "think_first": "قبل ما نكتب: إيه اللي بيخلي الناس تفضل قريبة من بعض؟ وإيه التجربة اللي عليها رأيك؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: خطة فقرة الرأي",
+   "explain_html": "نصايح ص ٣٨: افتتاحية بتذكر التجربة أو الموضوع، بعدين شرح باختصار اللي حصل، بعدين مشاعرك وأفكارك، بعدين الدرس اللي اتعلمته، وفي الآخر جملة ختام تقول ليه التجربة مهمة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Good communication is important in every family.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب افتتاحية فقرتك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي افتتاحية واضحة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: Third Conditional في الكتابة",
+   "explain_html": "الجملة المستهدفة: <span dir=\"ltr\">If she had eaten her breakfast, she wouldn't have been hungry.</span> استخدم <span dir=\"ltr\">if + had + past participle, would have + past participle</span> للندم أو الاحتمالات الضايعة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If we had talked, we would have solved the problem.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بنفس الشكل عن صديق.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة بالشكل الصحيح."
+   }
+  },
+  {
+   "title": "الخطوة ٣: الكلمات المطلوبة",
+   "explain_html": "استخدم ٦ كلمات على الأقل من: <span dir=\"ltr\">communication, connection, face-to-face, calm, misunderstand, honest, distant, supportive, resolve, courage, meaningful, determination</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Honest communication helps us resolve problems.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بكلمتين من القائمة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">If she would have eaten</span> في الـ third conditional.</p><p><b>إزاي تتجنبها:</b> فعل الشرط <span dir=\"ltr\">had eaten</span>، والنتيجة <span dir=\"ltr\">would have + past participle</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه التواصل وش لوش بيقلل سوء الفهم؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن نبرة الصوت وتعبيرات الوش بتوضح المعنى والمشاعر."
+ },
+ "practice": [
+  {
+   "q_html": "اكتب فقرة رأي حوالي ١١٠ كلمة عن أهمية التواصل.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: افتتاحية، شرح، مشاعر، درس، ختام، ٦ كلمات من القائمة."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If we had talked, we ______ (avoid) the misunderstanding.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have avoided</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">If I had known, I would helped.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">If I had known, I would have helped.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">distant</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "فقرة الرأي: افتتاحية، شرح، مشاعر، درس، ختام.",
+  "Third Conditional: if + had + p.p. ثم would have + p.p.",
+  "استخدم ٦ كلمات من القائمة."
+ ],
+ "speaking_html": "<p>احكي لزميلك رأيك في جملتين بالـ third conditional.</p>",
+ "upload_date": "2026-12-07T08:45:16Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

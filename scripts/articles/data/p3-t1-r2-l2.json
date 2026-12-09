@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 9,
+ "unit_title_en": "Review 2",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-r2-l2",
+ "video_id": "ytorXxCd2qk",
+ "title": "Review 2 Lesson 2 | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Review 2 Lesson 2",
+ "prev": "p3-t1-r2-l1",
+ "next": "p3-t1-r2-l3",
+ "pages": "101-102",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Review 2، الدرس 2، الصفحتان 101-102.",
+ "meta_description": "شرح Review 2 Lesson 2 للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة السوابق واللواحق والأفعال must وmustn't والاختيار من متعدد مع تدريبات.",
+ "goals": [
+  "هتقدر تستخدم السوابق واللواحق زي <span dir=\"ltr\">un-</span> و<span dir=\"ltr\">-ful</span> لمعرفة معنى الكلمة.",
+  "هتقدر تفرّق بين <span dir=\"ltr\">must</span> و<span dir=\"ltr\">mustn't</span> و<span dir=\"ltr\">should</span>.",
+  "هتقدر تختار الكلمة الصح من معنى الجملة."
+ ],
+ "think_first": "قبل ما نراجع: الكلمة <span dir=\"ltr\">careful</span> معناها إيه؟ وإيه اللي بيتغير لما نضيف <span dir=\"ltr\">-less</span>؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: السوابق واللواحق",
+   "explain_html": "السابقة بتتحط قبل الكلمة وبتغيّر المعنى، زي <span dir=\"ltr\">un-</span> و<span dir=\"ltr\">dis-</span>: بتعكس المعنى. واللاحقة بتتحط بعد الكلمة: <span dir=\"ltr\">-ful</span> معناها مليان بـ، و<span dir=\"ltr\">-less</span> معناها من غير.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">happy → unhappy</span> و<span dir=\"ltr\">hope → hopeful</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">end + less</span> = من غير نهاية؟ اكتب الكلمة: <span dir=\"ltr\">end______</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">endless</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: must وmustn't وshould",
+   "explain_html": "<span dir=\"ltr\">must</span> معناها لازم. <span dir=\"ltr\">mustn't</span> معناها ممنوع. <span dir=\"ltr\">should</span> معناها نصيحة. الأفعال دي بعدها فعل في الشكل الأساسي من غير <span dir=\"ltr\">to</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">You must wear a seat belt.</span> و<span dir=\"ltr\">You mustn't run in the corridor.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">You ______ drink more water. (should / mustn't)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">should</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: كلمات من الاختيار من متعدد",
+   "explain_html": "لما الاختيارات كلها كلمات، اقرا الجملة واسأل: إيه المعنى اللي ناقص؟ استبعد الاختيارات اللي معناها عكس الجملة. بعد كده تأكد إن الكلمة تركّب نحويًا.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">A person who works hard shows ______. (laziness / effort)</span> → <span dir=\"ltr\">effort</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Doctors are ______ in medicine. (experts / strangers)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">experts</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">to</span> بعد <span dir=\"ltr\">must</span>.</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">must</span> فعل أساسي بدون <span dir=\"ltr\">to</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين <span dir=\"ltr\">must</span> و<span dir=\"ltr\">mustn't</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "<span dir=\"ltr\">must</span> لازم، و<span dir=\"ltr\">mustn't</span> ممنوع."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Students who show great ______ can overcome difficult challenges. (dishonesty / determination / irresponsibility / greed)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">determination</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The opposite of \"fair\" is ______. (confident / unfair / honest / practical)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">unfair</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The suffix \"-ful\" in \"helpful\" means ______. (without / full of / not / together)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">full of</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Many ______ believe that technology can improve education. (experts / projects / notifications / perspectives)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">experts</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">You ______ turn off your phone during exams. (must / can / shouldn't / mustn't)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٠٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">must</span>"
+   }
+  },
+  {
+   "q_html": "اكتب عكس: <span dir=\"ltr\">kind (use un-)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">unkind</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">You (must / mustn't) cheat in an exam.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mustn't</span>"
+   }
+  }
+ ],
+ "summary": [
+  "السابقة قبل الكلمة، واللاحقة بعدها.",
+  "must لازم، mustn't ممنوع، should نصيحة.",
+  "الكلمة الصح بتتحدد من المعنى والنحو."
+ ],
+ "speaking_html": "<p>اتدرّب: قول ٣ قواعد للفصل بـ<span dir=\"ltr\">must</span> و<span dir=\"ltr\">mustn't</span>.</p>",
+ "upload_date": "2026-12-07T19:16:31Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

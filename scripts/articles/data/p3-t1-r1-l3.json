@@ -1,0 +1,136 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 8,
+ "unit_title_en": "Review 1",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-r1-l3",
+ "video_id": "tUWTADcLZKA",
+ "title": "Review 1 The Story | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "Review 1 The Story",
+ "prev": "p3-t1-r1-l2",
+ "next": null,
+ "pages": "58",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Review 1، الدرس 3، الصفحة 58.",
+ "meta_description": "شرح Review 1 The Story للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة قصة الحديقة المدرسية لزينة والماضي البسيط وأسئلة الفهم مع تدريبات.",
+ "goals": [
+  "هتقدر تفتكر أحداث قصة <span dir=\"ltr\">The School Garden Project</span> وأبطالها.",
+  "هتقدر تستخدم الماضي البسيط وجملة فيها <span dir=\"ltr\">had + past participle</span> في حكاية القصة.",
+  "هتقدر تجاوب أسئلة فهم عن القصة بجمل كاملة."
+ ],
+ "think_first": "قبل ما نراجع القصة: افتكر مين زينة وإيه كانت فكرتها؟ وإيه المشاكل اللي قابلتها؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: تذكّر القصة",
+   "explain_html": "القصة ص ٣٤ و٣٥ و٤٨ و٤٩. زينة طالبة جديدة عندها فكرة تعمل حديقة وراء المدرسة. كتبت اقتراح وعرضته على مجلس الطلبة، وبعض الطلاب ضحكوا. الفريق احتاج فلوس، وبعد كده المطر نزل أسبوعين ومات جزء من النباتات، فغيّروا الخطة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: مين ساعد زينة؟ الإجابة: المدرّسة الأحياء، الأستاذة هدى، ساعدتها تتكلم مع طلاب مختلفين.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> زينة كتبت إيه قبل ما تروح المجلس؟ (من القصة)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a simple proposal</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الماضي البسيط و had + p.p.",
+   "explain_html": "القصة بتحكي حاجات حصلت في الماضي فبنستخدم الماضي البسيط: <span dir=\"ltr\">felt</span> و<span dir=\"ltr\">wrote</span> و<span dir=\"ltr\">built</span>. ولما حاجة تحصل قبل حاجة تانية في الماضي بنقول <span dir=\"ltr\">had + past participle</span>: <span dir=\"ltr\">The team felt proud because they had solved the problems.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">She felt happy because she had finished her work.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">He was late because he ______ (miss) the bus.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had missed</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: أسئلة الفهم",
+   "explain_html": "السؤال بيبدأ بـ<span dir=\"ltr\">Why</span> أو <span dir=\"ltr\">How</span> أو <span dir=\"ltr\">What</span>. جاوب بجملة كاملة من النص، وابدأ بنفس كلمة السؤال. لو السؤال <span dir=\"ltr\">Why is it important</span>، قول رأيك وسببه.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: <span dir=\"ltr\">Why did Zeina speak at the meeting?</span> الإجابة: <span dir=\"ltr\">Because she wanted to build a garden.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> جاوب: <span dir=\"ltr\">What did Ms. Hoda do?</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She helped Zeina speak to different students.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب أحداث القصة بالمضارع.</p><p><b>إزاي تتجنبها:</b> القصة اتحكت في الماضي، فاستخدم الماضي البسيط.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه أحداث القصة بتتحكي بالماضي؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن الأحداث حصلت وخلصت قبل ما نحكيها."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Zeina felt ______ when students laughed at her. (happy / tired / hurt / ignored)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">hurt</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The team could build a better watering ______. (system / fence / garden / tools)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">system</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How did Zeina try to get money for the project?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She asked the local community for donations.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">Why is it important to respect all opinions in a team?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي. مثلا: <span dir=\"ltr\">Because everyone has useful ideas, so the team works better.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Nancy ______ (be) good with tools.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">was</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The plants died because it ______ (rain) for two weeks.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had rained</span>"
+   }
+  }
+ ],
+ "summary": [
+  "القصة بتتحكي بالماضي البسيط.",
+  "had + p.p. لحاجة حصلت قبل حاجة تانية.",
+  "جاوب بجملة كاملة من النص."
+ ],
+ "speaking_html": "<p>اتدرّب: احكي القصة لزميلك في ٣ جمل بالماضي.</p>",
+ "upload_date": "2026-12-07T20:02:27Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

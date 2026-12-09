@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Why Do We Like Stories?",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u6-l6",
+ "video_id": "lwyRTyZoy4k",
+ "title": "Unit 6 Lesson 6 My Own Story | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "My Own Story",
+ "prev": "p3-t1-u6-l5",
+ "next": null,
+ "pages": "96-97",
+ "meta_description": "شرح درس My Own Story للصف الثالث الإعدادي ترم أول (المنهج الجديد): كتابة قصة قصيرة بكلمات الترتيب وخطوات تخطيط القصة وقصة The Dog and his Shadow مع تدريبات.",
+ "goals": [
+  "هتقدر تخطط قصة: بداية ووسط ونهاية.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">point of view</span>, <span dir=\"ltr\">conflict</span>, <span dir=\"ltr\">aware</span>, <span dir=\"ltr\">respond</span>, <span dir=\"ltr\">calm</span> في كتابتك.",
+  "هتقدر تكتب قصة حوالي ١١٠ كلمة بكلمات الترتيب وعبرة واضحة."
+ ],
+ "think_first": "قبل ما نكتب: إيه القصة اللي نفسك تحكيها؟ مين الشخصيات وفين وإيه المشكلة؟ (فكّر ٣٠ ثانية.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: خطط قصتك",
+   "explain_html": "نصايح الكتاب ص ٩٦ لكتابة قصة: اختار عنوان مشوق. الخطة: البداية (المكان والشخصيات)، الوسط (المشكلة أو الأحداث المثيرة)، النهاية (حل المشكلة ونهاية واضحة). استخدم لغة بسيطة، وكلمات الترتيب <span dir=\"ltr\">First, then, after that, finally</span>، وأضف عبرة، وراجع الإملاء والقواعد.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> بداية: ولد في الحديقة. وسط: ضاعت صافرته. نهاية: لقاها وفهم إنه لازم يهتم بحاجاته.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب بداية ووسط ونهاية لقصة من عندك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي خطة من ٣ أجزاء واضحة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: لغة الكتابة",
+   "explain_html": "من الأمثلة في الكتاب: <span dir=\"ltr\">Omar said it was an interesting story.</span> و<span dir=\"ltr\">Ali told Omar that stories could teach him more than he expected.</span> استخدم ٦ كلمات على الأقل من: <span dir=\"ltr\">point of view، conflict، critically، aware، various، respond، calm</span>. وللبداية استخدم: <span dir=\"ltr\">Once upon a time, there was ...</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Once upon a time, there was a calm lake. One day, something strange happened.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملتين من قصتك بكلمتين من الكلمات.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملتين صحيحتين فيهم كلمتين من القائمة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اكتب وراجع",
+   "explain_html": "اكتب قصتك حوالي ١١٠ كلمة. استخدم عبارات من الكتاب: <span dir=\"ltr\">One day, something strange happened ...</span> و<span dir=\"ltr\">Finally, everything changed ...</span> وبعد ما تخلص راجع: العنوان، الترتيب، العبرة، الإملاء.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, Dina found an old map. Then, she followed it. Finally, she learned to share what she found.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب خاتمة لقصتك فيها عبرة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I learned that kindness is always the best choice.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب أحداث كتير من غير مشكلة ولا نهاية واضحة.</p><p><b>إزاي تتجنبها:</b> ابدأ بالمكان والشخصيات، بعدين المشكلة، وخلّي النهاية تحل المشكلة وتدّي عبرة.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين وسط القصة ونهايتها؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الوسط فيه المشكلة والأحداث المثيرة. النهاية فيها الحل ونهاية واضحة."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">bridge - bone - greedy - mouth - barked - stream</span>): <span dir=\"ltr\">A hungry dog was lucky to find a tasty (1) ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">bone</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">He proudly carried it in his (2) ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mouth</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">... walking across a wooden (3) ______ over a sparkling (4) ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">(3) bridge, (4) stream</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Being (5) ______, he wanted the other bone. He (6) ______ to frighten the other dog.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">(5) greedy, (6) barked</span>"
+   }
+  },
+  {
+   "q_html": "اكتب قصتك حوالي ١١٠ كلمة بنصايح الكتابة.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: عنوان، بداية ووسط ونهاية، كلمات ترتيب، ٦ كلمات من القائمة، عبرة."
+   }
+  },
+  {
+   "q_html": "رتّب: <span dir=\"ltr\">Finally / First / Then (put in story order)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">First, Then, Finally</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">calm</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "القصة: عنوان وبداية ووسط ونهاية وعبرة.",
+  "استخدم كلمات الترتيب ولغة بسيطة.",
+  "راجع الإملاء والقواعد قبل ما تسلم."
+ ],
+ "speaking_html": "<p>احكي قصتك لزميلك بكلمات الترتيب، وهو يسألك: <span dir=\"ltr\">What is the lesson of your story?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 6: Why Do We Like Stories?، الدرس 6، الصفحتان 96-97.",
+ "upload_date": "2026-12-07T18:27:29Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

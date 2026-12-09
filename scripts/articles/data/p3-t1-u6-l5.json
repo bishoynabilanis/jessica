@@ -1,0 +1,136 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Why Do We Like Stories?",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u6-l5",
+ "video_id": "iexg606L0B8",
+ "title": "Unit 6 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p3-t1-u6-l4",
+ "next": "p3-t1-u6-l6",
+ "pages": "94-95",
+ "meta_description": "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجديد): حوار The Power of Stories وأفعال النقل says وhas told وأسئلة النقاش ولعبة Pass the Mic.",
+ "goals": [
+  "هتقدر تتابع حوار عن قوة القصص وتفهم النقاط الأساسية.",
+  "هتقدر تنقل كلام الناس بأفعال زي <span dir=\"ltr\">says</span>, <span dir=\"ltr\">has told</span>, <span dir=\"ltr\">has mentioned</span>, <span dir=\"ltr\">explains</span>.",
+  "هتقدر تتناقش في القصص وتدّي مثال من تجربتك."
+ ],
+ "think_first": "قبل ما نقرا: إيه اللي بيخلي القصة ممتعة ليك: الشخصيات ولا المكان ولا الرسالة؟ وهل القصص تعلّمنا حاجة مهمة؟ (<span dir=\"ltr\">Before you read</span> ص ٩٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الحوار",
+   "explain_html": "الحوار ص ٩٤ بين صديقين عن ليه بنحب القصص. بيقولوا إن القصص بتخلينا نشوف العالم من وجهات نظر مختلفة، وإن القصة الكويسة فيها صراع وحل واضح، وإن القراءة بتخلينا نفكر بشكل نقدي، وإن حتى القصص الخيالية ممكن تحمل رسائل عميقة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو سألنا: ليه القصة الكويسة محتاجة صراع؟ نقول: لأن الصراع بيخلي الأحداث مشوقة.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الحوار بيقول إن القصص بتفضل معانا وبتساعدنا نعمل إيه؟ (آخر جملة)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">help us grow</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: لغة النقل في الحوار",
+   "explain_html": "لاحظ في الحوار: <span dir=\"ltr\">She says that ...</span> و<span dir=\"ltr\">has told me that ...</span> و<span dir=\"ltr\">has mentioned that ...</span> لما الفعل اللي بينقل الكلام في المضارع أو المضارع التام، بنفضل المضارع بعده زي ما هو في الحوار: <span dir=\"ltr\">She says that stories help us see the world from various points of view.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My teacher says that reading helps us learn.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل بجملة منك: <span dir=\"ltr\">My friend has told me that ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة، زي: <span dir=\"ltr\">My friend has told me that this book is interesting.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: لعبة Pass the Microphone",
+   "explain_html": "ص ٩٥: المدرس بيسأل سؤال عن قصة <span dir=\"ltr\">The Clever Fox</span> وكل طالب بيجاوب بالدور وبيمرر الدور لزميله. نصيحة الكتاب: شارك تجربة شخصية أو مثال، عشان الكلام يبقى أحلى، واسمع كويس لوجهة نظر اللي بيحكي.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">In my opinion, stories help us because they show different points of view.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> قول رأيك وأضف مثال: <span dir=\"ltr\">For example, ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي مثال شخصي قصير."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نرجّع الفعل للماضي بعد <span dir=\"ltr\">says</span> أو <span dir=\"ltr\">has told</span> من غير ما نلاحظ إن الحوار بيستخدم المضارع.</p><p><b>إزاي تتجنبها:</b> بص على الفعل اللي بينقل الكلام: لو مضارع أو مضارع تام، المضارع بعده بيفضل زي ما هو.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه القصص بتقعد معانا وبتساعدنا نكبر؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "لأن رسايلها بتفضل في بالنا وبنفتكرها في مواقف حقيقية."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What did the teacher say about why we enjoy stories?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She says that stories help us see the world from various points of view.</span>"
+   }
+  },
+  {
+   "q_html": "رأيك: <span dir=\"ltr\">In your opinion, how can stories help us understand different points of view?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي. مثلا: <span dir=\"ltr\">They let us see events through the eyes of other characters.</span>"
+   }
+  },
+  {
+   "q_html": "رأيك: <span dir=\"ltr\">Do you think that conflicts and solutions are important in a story? Why or why not?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي. مثلا: <span dir=\"ltr\">Yes, because they make the story exciting and give it a clear ending.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Every week, my teacher ______ that stories teach us life lessons. (says / said)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">says</span>"
+   }
+  },
+  {
+   "q_html": "رتّب الكلمات: <span dir=\"ltr\">that / has / My brother / told me / stories are fun</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">My brother has told me that stories are fun.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">has mentioned that</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الحوار بيقول إن القصص بتدّينا وجهات نظر مختلفة وبتعلّمنا عبرة.",
+  "بعد says وhas told بنفضل في المضارع في الحوار.",
+  "شارك مثال شخصي في النقاش."
+ ],
+ "speaking_html": "<p>العبوا <span dir=\"ltr\">Pass the Microphone</span> بالقصة اللي اتعلمناها: كل واحد يجاوب وبعدين يمرر الدور.</p>",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 6: Why Do We Like Stories?، الدرس 5، الصفحتان 94-95.",
+ "upload_date": "2026-12-07T17:52:38Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

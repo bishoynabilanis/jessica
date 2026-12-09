@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Screen Time",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u4-l2",
+ "video_id": "ST5rzJaLaBg",
+ "title": "Unit 4 Lesson 2 Egypt's Smart Future | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Egypt's Smart Future",
+ "prev": "p3-t1-u4-l1",
+ "next": null,
+ "pages": "62-63",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 4: Screen Time، الدرس 2، الصفحتان 62-63. (الاستماع من Audioscripts، الدرس ٢.)",
+ "meta_description": "شرح درس Egypt's Smart Future للصف الثالث الإعدادي ترم أول (المنهج الجديد): استماع Smart Habits وكلمات smart وfocused وmodals وconnectors مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم كلمات <span dir=\"ltr\">smart</span>, <span dir=\"ltr\">focused</span>, <span dir=\"ltr\">modern</span>, <span dir=\"ltr\">distraction</span>.",
+  "هتقدر تستخدم <span dir=\"ltr\">must</span>, <span dir=\"ltr\">mustn't</span>, <span dir=\"ltr\">can</span>, <span dir=\"ltr\">should</span> للإلزام والمنع والنصيحة.",
+  "هتقدر تستخدم connectors للتناقض."
+ ],
+ "think_first": "قبل ما نسمع: فيه مدن ذكية في مصر؟ والتكنولوجيا في التعلم مهمة؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٦٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الاستماع",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">smart</span></td><td>ذكي: بيستخدم التكنولوجيا</td><td><span dir=\"ltr\">A smart phone helps us learn.</span></td></tr><tr><td><span dir=\"ltr\">focused</span></td><td>مركّز: مش بيتشتت بسهولة</td><td><span dir=\"ltr\">She stayed focused during the lesson.</span></td></tr><tr><td><span dir=\"ltr\">modern</span></td><td>حديث ومتقدم</td><td><span dir=\"ltr\">This is a modern building.</span></td></tr><tr><td><span dir=\"ltr\">distraction</span></td><td>حاجة بتشتت الانتباه</td><td><span dir=\"ltr\">Noise is a distraction.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Phones can be a distraction in class.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">focused</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I stay focused when I turn off notifications.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الـ modals (ص ٦٣)",
+   "explain_html": "الكتاب بيشرح: <span dir=\"ltr\">must</span> للإلزام، و<span dir=\"ltr\">can / can't</span> للسماح، و<span dir=\"ltr\">mustn't</span> للمنع، و<span dir=\"ltr\">should / shouldn't</span> للنصيحة. مثال: <span dir=\"ltr\">You should limit your screen time.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">You mustn't share your password.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب نصيحة بـ should عن النوم.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">You should sleep early.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الـ connectors",
+   "explain_html": "للتناقض: <span dir=\"ltr\">While / Although / Even though</span>. وللموازنة: <span dir=\"ltr\">On one hand / On the other hand</span>. مثال: <span dir=\"ltr\">Although he is rich, he isn't happy.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Although I was tired, I finished my homework.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بـ <span dir=\"ltr\">On one hand ... On the other hand ...</span> عن الإنترنت.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">On one hand, the internet helps me learn. On the other hand, it can waste time.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم <span dir=\"ltr\">Although</span> بعدها <span dir=\"ltr\">but</span>: <span dir=\"ltr\">Although it was late, but I studied.</span></p><p><b>إزاي تتجنبها:</b> واحد بس: <span dir=\"ltr\">Although it was late, I studied.</span></p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم <span dir=\"ltr\">must</span> وإمتى <span dir=\"ltr\">should</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "must للإلزام (لازم)، should للنصيحة (يُفضّل)."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">smart</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">uses technology</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">focused</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">not easily distracted</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">modern</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">something new and advanced</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">distraction</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">something that takes attention away</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بـ modal: <span dir=\"ltr\">You ______ make noise in the library.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">mustn't</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بـ connector مناسب: <span dir=\"ltr\">______, technology helps us. On the other hand, it causes distractions.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">On one hand</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">You (must / mustn't) follow safety rules.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">must</span>"
+   }
+  }
+ ],
+ "summary": [
+  "smart وmodern وfocused وdistraction كلمات الاستماع.",
+  "must للإلزام، mustn't للمنع، should للنصيحة.",
+  "Although وEven though وWhile للتناقض."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٦٢): <span dir=\"ltr\">What great projects are achieved in Egypt now?</span> وبعدين اتكلموا: هل مصر بتبني طرق حديثة؟ ليه ده مهم؟</p>",
+ "upload_date": "2026-12-06T09:20:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

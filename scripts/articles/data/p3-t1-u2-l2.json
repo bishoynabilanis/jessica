@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "Communication with Family and Friends",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u2-l2",
+ "video_id": "u7nhmTDJe2k",
+ "title": "Unit 2 Lesson 2 Communication, Challenges and Solutions | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Communication, Challenges and Solutions",
+ "prev": "p3-t1-u2-l1",
+ "next": "p3-t1-u2-l3",
+ "pages": "30-31",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 2: Communication with Family and Friends، الدرس 2، الصفحتان 30-31. (الاستماع من Audioscripts، الدرس ٢.)",
+ "meta_description": "شرح درس Communication, Challenges and Solutions للصف الثالث الإعدادي ترم أول (المنهج الجديد): استماع قصة مريم والـ Third Conditional مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم كلمات استماع عن سوء الفهم وحل المشاكل.",
+  "هتقدر تكوّن جمل <span dir=\"ltr\">Third Conditional</span>.",
+  "هتقدر تعبّر عن الندم والفرص الضايعة."
+ ],
+ "think_first": "قبل ما نسمع: حصل لك سوء فهم مع حد قبل كده؟ حليته إزاي؟ وليه ناس بتفضل الرسايل على الكلام عن مشاعرها؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٣٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع",
+   "explain_html": "الاستماع ص ٣٠ عن مريم ومشكلة مع صاحبتها بسبب سوء فهم. بنسمع مرتين: في الأولى نخمّن معاني الكلمات زي <span dir=\"ltr\">face-to-face</span> ونستخدمها في جمل من عندنا، وفي التانية نجاوب أسئلة الاختيار وصح وغلط.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">We solved the problem by talking face-to-face.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">face-to-face</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I prefer face-to-face meetings.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الـ Third Conditional",
+   "explain_html": "ص ٣١: <span dir=\"ltr\">The Third Conditional</span> بيتكلم عن مواقف خيالية في الماضي. الشكل: <span dir=\"ltr\">If + past perfect (had + past participle)</span> + <span dir=\"ltr\">would have + past participle</span>. بنستخدمه للندم وللفرص اللي فاتت وللأعذار. مثال: <span dir=\"ltr\">If I had gone, I would have met her.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If we had left earlier, we would have caught the bus.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">If I had studied more, I ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have passed the exam.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: ندم وأعذار",
+   "explain_html": "استخدم <span dir=\"ltr\">Third Conditional</span> للندم: <span dir=\"ltr\">If I had called her, we wouldn't have argued.</span> وللأعذار: <span dir=\"ltr\">If he had told me, I would have helped.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If she had listened, she would have understood.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ندم عن حاجة حصلت لك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة بالشكل الصح."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">If I have studied</span> بدل <span dir=\"ltr\">If I had studied</span>.</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">If</span> استخدم <span dir=\"ltr\">had + past participle</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم الـ <span dir=\"ltr\">Third Conditional</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لمواقف خيالية في الماضي: ندم أو فرص فاتت أو أعذار."
+ },
+ "practice": [
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">If I have studied hard, I'd have passed the exam.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">If I had studied hard, I'd have passed the exam.</span>"
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">If she had left early, she would have catch the train.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">If she had left early, she would have caught the train.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If I had brought my umbrella, I ______ (not / get) wet.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">wouldn't have gotten</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If we had left earlier, we ______ (catch) the bus.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have caught</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">If he had driven carefully, he ______ the accident. a. would avoid b. would have avoided c. had avoided d. will avoid</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. would have avoided</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">If we had gone to the museum, we ______ the new exhibition. a. would see b. saw c. would have seen d. see</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. would have seen</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If it had rained, we ______ (not / go) out.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">wouldn't have gone</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Third Conditional: if + had + past participle، ثم would have + past participle.",
+  "بنستخدمه للندم والفرص الضايعة والأعذار.",
+  "سوء الفهم بيتحل بالاستماع والصدق والهدوء."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٣٠): <span dir=\"ltr\">What problem did you face? How did you solve it? What did you learn?</span></p>",
+ "upload_date": "2026-12-07T08:55:44Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}
