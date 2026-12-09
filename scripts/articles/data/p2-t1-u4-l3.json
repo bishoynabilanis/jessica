@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l3",
+ "video_id": "tRWFz8QN5hQ",
+ "lesson": 3,
+ "topic_en": "An article about an Artist",
+ "prev": "p2-t1-u4-l2",
+ "next": "p2-t1-u4-l4",
+ "pages": "63-64",
+ "meta_description": "شرح درس An article about an Artist للصف الثاني الإعدادي الترم الأول: نص النحات محمود مختار وكلمات sculptor وrecognition مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص عن النحات <span dir=\"ltr\">Mahmoud Mokhtar</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">sculptor</span>, <span dir=\"ltr\">promote</span>, <span dir=\"ltr\">participate</span>, <span dir=\"ltr\">recognition</span>.",
+  "هتقدر تجاوب أسئلة عن تواريخ وأماكن من النص."
+ ],
+ "think_first": "قبل ما نقرا: تعرف كلمة <span dir=\"ltr\">sculptor</span>؟ لو هتعمل رمز لمصر، هيبقى إيه وليه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٦٣.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">sculptor</span></td><td>نحّات</td><td><span dir=\"ltr\">The sculptor works with stone.</span></td></tr><tr><td><span dir=\"ltr\">national</span></td><td>وطني</td><td><span dir=\"ltr\">The national team won the match.</span></td></tr><tr><td><span dir=\"ltr\">promote</span></td><td>يشجّع وينشر</td><td><span dir=\"ltr\">We promote reading at school.</span></td></tr><tr><td><span dir=\"ltr\">participate</span></td><td>يشارك</td><td><span dir=\"ltr\">Everyone can participate in the show.</span></td></tr><tr><td><span dir=\"ltr\">recognition</span></td><td>تقدير واعتراف</td><td><span dir=\"ltr\">The writer got recognition for her book.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">He will participate in the school fair.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">promote</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Posters promote the school play.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة النص",
+   "explain_html": "النص ص ٦٣ عن <span dir=\"ltr\">Mahmoud Mokhtar</span>، نحّات مصري مشهور مزج الفن المصري القديم بالأساليب الأوروبية الحديثة. اتعلم النحت وهو صغير، ودخل مدارس فنون في مصر وباريس. أشهر أعماله تمثال نهضة مصر، ووُضع في ميدان عام في القاهرة. وبعد وفاته اتفتح له متحف في القاهرة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه اللي مزجه مختار في فنه؟ الفن المصري القديم مع الأساليب الأوروبية الحديثة.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> في أنهي مدينة اتحط تمثال نهضة مصر؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "في القاهرة <span dir=\"ltr\">Cairo</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: تدوّر على تواريخ وأماكن",
+   "explain_html": "الأسئلة اللي بتسأل <span dir=\"ltr\">When</span> أو <span dir=\"ltr\">Where</span> أو <span dir=\"ltr\">What year</span> بتتجاوب بالـ <span dir=\"ltr\">scanning</span> اللي اتعلمناه في الدرس الأول: دوّر على رقم أو اسم مكان.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه السنة اللي اتحط فيها التمثال؟ دوّر على رقم جنب <span dir=\"ltr\">public square</span>، هتلاقي <span dir=\"ltr\">1928</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الكتاب مذكور فيه معرض في أنهي مدينة أوروبية؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Paris</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط بين <span dir=\"ltr\">sculptor</span> (النحّات، الشخص) و<span dir=\"ltr\">sculpture</span> (المنحوتة، الشغل).</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">sculptor</span> هو اللي بيعمل، و<span dir=\"ltr\">sculpture</span> هو اللي اتعمل.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه تمثال نهضة مصر بقى رمز لمصر؟ (الكتاب بيقول إيه بيمثل التمثال؟)</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنه بيعبّر عن تاريخ مصر وزراعتها، فبقى رمز كبير لها."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">When was Mahmoud Mokhtar born? a. 1891 b. 1991 c. 1881 d. 1189</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a. 1891</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What does al-Khamaseen sculpture show? a. His trip to Paris b. The opening of the art school c. A woman and a storm d. Meeting a famous singer</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. A woman and a storm. (النص: a peasant woman battling sandstorms)</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What kind of art did Mokhtar mix together? a. Old Roman and Greek art b. Ancient Egyptian and modern European art c. African and Asian art d. Only modern European art</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Ancient Egyptian and modern European art</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Where did Mahmoud Mokhtar go to art schools?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He went to art schools in Egypt and Paris.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">When did Mahmoud Mokhtar die?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He died in 1934.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">promote - national - recognition - participate - sculptor</span>): <span dir=\"ltr\">The artist received ______ for his work after it was displayed in a famous gallery.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">recognition</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">sculptor</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "محمود مختار نحّات مصري مزج الفن المصري القديم بالأوروبي الحديث.",
+  "أشهر أعماله تمثال نهضة مصر، رمز لتاريخ مصر وزراعتها.",
+  "السؤال عن تاريخ أو مكان بتجاوبه بالـ scanning."
+ ],
+ "speaking_html": "<p>احكي لزميلك عن فنان أو معلم في مصر تحبه في ٣ جمل، واستخدم <span dir=\"ltr\">national</span> أو <span dir=\"ltr\">recognition</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 3، الصفحتان 63-64.",
+ "upload_date": "2026-12-05T17:16:15Z",
+ "title": "Unit 4 Lesson 3 An article about an Artist | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

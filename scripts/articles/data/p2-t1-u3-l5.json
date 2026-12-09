@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l5",
+ "video_id": "DZs3zLFPcyI",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p2-t1-u3-l4",
+ "next": "p2-t1-u3-l6",
+ "pages": "50-51",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: حوار Hany وSamy عن التحدي وروابط because وso وalthough مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم حوار <span dir=\"ltr\">Hany</span> و<span dir=\"ltr\">Samy</span> عن مواجهة التحدي.",
+  "هتقدر تربط أفكارك بـ <span dir=\"ltr\">because</span> و<span dir=\"ltr\">so</span> و<span dir=\"ltr\">although</span>.",
+  "هتقدر تحكي تجربة بتعبيرات <span dir=\"ltr\">To be honest</span> و<span dir=\"ltr\">Really?</span>."
+ ],
+ "think_first": "قبل ما نقرا: هل كويس إنك تستسلم لما تواجه مشكلة؟ ليه أو ليه لأ؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٥٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: افهم حوار Hany",
+   "explain_html": "<span dir=\"ltr\">Hany</span> ألقى كلمة قصيرة قدام الفصل عن مواجهة المشاكل، وكان التحدي كبير. كان عصبي أول الأمر، وحسّ بإحباط لما غلط وهو بيتكلم. بس قال لنفسه يهدى وكان واثق إنه يقدر. وفي سؤال ما كانش متأكد من إجابته، فقال بصراحة إنه مش متأكد وهيبحث أكتر.",
+   "worked_html": "<p><b>مثال محلول:</b> ليه Hany فرحان؟ لأنه ألقى الكلمة وكان تحدي كبير (النص).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي عمله لما سُئل سؤال مش متأكد منه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "قال بصراحة إنه مش متأكد وهيبحث أكتر."
+   }
+  },
+  {
+   "title": "الخطوة ٢: الروابط because وso وalthough",
+   "explain_html": "الكتاب: استخدم <span dir=\"ltr\">because</span> و<span dir=\"ltr\">so</span> و<span dir=\"ltr\">although</span> عشان توضّح أفكارك. مثال الكتاب: <span dir=\"ltr\">I felt discouraged because I made a mistake.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I studied hard, so I passed the test.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">Although it was difficult, ...</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Although it was difficult, I kept trying.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: تعبيرات حقيقية للحكي",
+   "explain_html": "في الـ <span dir=\"ltr\">Real Talk Tip</span>: <span dir=\"ltr\">To be honest ...</span> و<span dir=\"ltr\">I didn't expect that, but ...</span>. بتخلّي كلامك طبيعي.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">To be honest, I forgot my homework.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> قول جملة بـ <span dir=\"ltr\">I didn't expect that, but ...</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I didn't expect that, but I enjoyed it.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم <span dir=\"ltr\">although</span> و<span dir=\"ltr\">but</span> مع بعض في نفس الجملة. غلط: <span dir=\"ltr\">Although it was hard, but I tried.</span>. صح: <span dir=\"ltr\">Although it was hard, I tried.</span></p><p><b>إزاي تتجنبها:</b> رابط واحد في الجملة.</p>",
+ "self_explain_html": "<p>بكلماتك: إزاي أظهر <span dir=\"ltr\">Hany</span> الإصرار؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "قال لنفسه يهدى وكان واثق إنه يقدر، وكمّل رغم الغلطة (من الحوار)."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: ليه حسّ <span dir=\"ltr\">Hany</span> بالإحباط وهو بيلقي الكلمة؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "لأنه غلط وهو بيتكلم (<span dir=\"ltr\">I made a mistake while I was speaking</span>)."
+   }
+  },
+  {
+   "q_html": "جاوب: إزاي أظهر <span dir=\"ltr\">Hany</span> الإصرار؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "قال لنفسه يهدى، وكان واثق إنه يقدر (<span dir=\"ltr\">I was sure I could do it</span>)."
+   }
+  },
+  {
+   "q_html": "كمّل من الصندوق: <span dir=\"ltr\">______, Dad. I have to stand in front of the whole class tomorrow, and I'm really nervous.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">To be honest</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">______? Just take a deep breath and try to relax.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Really</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">______, that's not easy. But I'm proud of how you're handling everything.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">I agree</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">______ it was difficult, I kept trying.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Although</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Hany ثابر رغم الغلط.",
+  "الروابط: because وso وalthough.",
+  "للحكي: To be honest / I didn't expect that, but."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٥٠): اسأل <span dir=\"ltr\">What was Hany's challenge? How did he handle it?</span> و<span dir=\"ltr\">How can students use determination to overcome obstacles?</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 5، الصفحتان 50-51.",
+ "upload_date": "2026-12-05T16:10:16Z",
+ "title": "Unit 3 Lesson 5 خلينا نتكلم Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l2",
+ "video_id": "GMywgOP3gvg",
+ "lesson": 2,
+ "topic_en": "A Tour Around Cairo",
+ "prev": "p2-t1-u5-l1",
+ "next": "p2-t1-u5-l3",
+ "pages": "75-76",
+ "meta_description": "شرح درس A Tour Around Cairo للصف الثاني الإعدادي الترم الأول: جولة في القاهرة بالاستماع والمقارنة comparatives وsuperlatives مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم جولة سياحية في القاهرة بالاستماع.",
+  "هتقدر تستخدم الصفات بصيغة المقارنة <span dir=\"ltr\">comparative</span> والتفضيل <span dir=\"ltr\">superlative</span>.",
+  "هتقدر تتكلم عن زيارة مكان زي الأقصر."
+ ],
+ "think_first": "قبل ما نسمع: المرشد السياحي بيقول أو بيعمل إيه عادةً؟ وروحت جولة مع مرشد قبل كده؟ (<span dir=\"ltr\">Before you start</span> ص ٧٥.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الجولة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">treasure</span></td><td>كنز</td><td><span dir=\"ltr\">The museum has many treasures.</span></td></tr><tr><td><span dir=\"ltr\">souvenir</span></td><td>هدية تفتكر بيها الرحلة</td><td><span dir=\"ltr\">I bought a small souvenir.</span></td></tr><tr><td><span dir=\"ltr\">mysterious</span></td><td>غامض</td><td><span dir=\"ltr\">The old house looks mysterious.</span></td></tr><tr><td><span dir=\"ltr\">mask</span></td><td>قناع</td><td><span dir=\"ltr\">He wore a mask at the party.</span></td></tr><tr><td><span dir=\"ltr\">mummy</span></td><td>مومياء</td><td><span dir=\"ltr\">We saw a mummy at the museum.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">A souvenir reminds you of a trip.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">treasure</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">The box was full of treasure.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الاستماع للمرشد",
+   "explain_html": "النص (من Audioscripts، الدرس ٢ ص ٧٥): المرشد <span dir=\"ltr\">Karim</span> بيزور الناس أماكن: أهرامات الجيزة (عمرها أكتر من ٤٥٠٠ سنة وأكبرها هرم خوفو)، وأبو الهول (جسم أسد ورأس إنسان)، والمتحف المصري الكبير جنب الأهرامات، والعاصمة الإدارية الجديدة، وخان الخليلي حيث بتشتري هدايا تذكارية. نصيحة الكتاب <span dir=\"ltr\">Tip</span>: ركّز على الحقائق المباشرة زي الأرقام والأسماء وإيه اللي المرشد بيطلبه.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه اللي ممكن تعمله في أبو الهول؟ تاخد صور <span dir=\"ltr\">take photos</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الأهرامات اتبنت عشان إيه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "كمقابر للفراعنة <span dir=\"ltr\">tombs for pharaohs</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: المقارنة والتفضيل",
+   "explain_html": "الكتاب <span dir=\"ltr\">Tip</span>: للمقارنة بين حاجتين بنستخدم <span dir=\"ltr\">adj + er + than</span> أو <span dir=\"ltr\">more + adj + than</span>. وللأحسن أو الأقل بين تلاتة أو أكتر بنستخدم <span dir=\"ltr\">the adj + est</span> أو <span dir=\"ltr\">the most</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The Nile is longer than this river.</span> و<span dir=\"ltr\">This is the most beautiful park in the city.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل بالشكل الصح: <span dir=\"ltr\">My bag is (heavy) than yours.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">heavier</span>. الصفة القصيرة بتاخد <span dir=\"ltr\">er</span>."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقول <span dir=\"ltr\">more</span> أو <span dir=\"ltr\">er</span> معاً. غلط: <span dir=\"ltr\">more taller</span>.</p><p><b>إزاي تتجنبها:</b> صيغة واحدة بس: <span dir=\"ltr\">taller</span> أو <span dir=\"ltr\">more interesting</span></p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم <span dir=\"ltr\">-er than</span> وإمتى <span dir=\"ltr\">the most</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "<span dir=\"ltr\">-er / more ... than</span> لمقارنة حاجتين. <span dir=\"ltr\">the -est</span> أو <span dir=\"ltr\">the most</span> لأحسن واحد بين تلاتة أو أكتر."
+ },
+ "practice": [
+  {
+   "q_html": "اختار (استماع): <span dir=\"ltr\">Where is the Grand Egyptian Museum located? a. In the New Administrative Capital b. Near the Pyramids of Giza c. In Khan El-Khalili Bazaar d. In Tahrir Square</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Near the Pyramids of Giza</span>"
+   }
+  },
+  {
+   "q_html": "اختار (استماع): <span dir=\"ltr\">What can visitors do at Khan El-Khalili Bazaar? a. See ancient mummies b. Take photos of the Sphinx c. Buy souvenirs d. Visit government offices</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Buy souvenirs</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">How old are the Pyramids of Giza?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They are over 4500 years old.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Cairo is the bigger / biggest city in Egypt.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">biggest</span>. لأن المقارنة مع كل مدن مصر."
+   }
+  },
+  {
+   "q_html": "كمّل بالصيغة الصح: <span dir=\"ltr\">My hometown is ______ (quiet) than Cairo.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">quieter</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بالصيغة الصح: <span dir=\"ltr\">July is usually the ______ (hot) month of the year in Egypt.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">hottest</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة مقارنة فيها <span dir=\"ltr\">more interesting than</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "المرشد ذكر أهرامات الجيزة وأبو الهول والمتحف الكبير وخان الخليلي.",
+  "-er/more ... than لحاجتين، وthe -est/the most لأحسن واحد بين كتير.",
+  "ركّز في الاستماع على الأرقام والأسماء."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٧٦، <span dir=\"ltr\">Think-Pair-Share</span>): <span dir=\"ltr\">Have you ever visited Luxor?</span> <span dir=\"ltr\">What can you see in Luxor?</span> <span dir=\"ltr\">What can you do there?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 2، الصفحتان 75-76. (الاستماع من Audioscripts، الدرس ٢ ص ٧٥.)",
+ "upload_date": "2026-12-05T09:15:52Z",
+ "title": "Unit 5 Lesson 2 A Tour Around Cairo | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

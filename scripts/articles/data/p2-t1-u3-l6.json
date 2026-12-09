@@ -1,0 +1,118 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l6",
+ "video_id": "8jo5gdoENZ0",
+ "lesson": 6,
+ "topic_en": "The Power of Facing Challenges",
+ "prev": "p2-t1-u3-l5",
+ "next": null,
+ "pages": "52",
+ "meta_description": "شرح درس The Power of Facing Challenges للصف الثاني الإعدادي الترم الأول: كتابة فقرة من ٩٠ لـ ١٠٠ كلمة بجملة موضوع وتفاصيل وخاتمة.",
+ "goals": [
+  "هتقدر تحدد جملة الموضوع والجمل الداعمة والخاتمة في فقرة.",
+  "هتقدر تكتب فقرة من ٩٠ لـ ١٠٠ كلمة عن تحدي واجهته.",
+  "هتقدر تستخدم ٦ كلمات من كلمات الدرس على الأقل."
+ ],
+ "think_first": "قبل ما نكتب: إيه التحدي اللي واجهته وتغلبت عليه؟ فكّر في ٣ حاجات حصلت.",
+ "steps": [
+  {
+   "title": "الخطوة ١: أجزاء الفقرة",
+   "explain_html": "الكتاب (ص ٥٢) بيقول الفقرة فيها: جملة موضوع (توضّح الفكرة)، و٢ لـ ٤ جمل داعمة (تفاصيل وأمثلة وأسباب بروابط زي <span dir=\"ltr\">because</span> و<span dir=\"ltr\">for example</span> و<span dir=\"ltr\">then</span> و<span dir=\"ltr\">also</span>)، وجملة ختام (تلخّص أو تقول رأيك).",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Reading every day is a good habit.</span> <span dir=\"ltr\">It improves my vocabulary, and it relaxes me.</span> <span dir=\"ltr\">In short, reading makes me happier.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه جملة الموضوع في المثال اللي فوق؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Reading every day is a good habit.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الجمل المساعدة والكلمات",
+   "explain_html": "الجمل المساعدة في الكتاب: <span dir=\"ltr\">Samir bought a bicycle yesterday.</span> و<span dir=\"ltr\">Basma was watching TV at 6 yesterday.</span> و<span dir=\"ltr\">While they were playing online games, the lights went out.</span>. وكلمات الدرس: <span dir=\"ltr\">challenge</span>, <span dir=\"ltr\">courage</span>, <span dir=\"ltr\">discouraged</span>, <span dir=\"ltr\">determination</span>, <span dir=\"ltr\">obstacle</span>, <span dir=\"ltr\">stressed</span>, <span dir=\"ltr\">creativity</span>, <span dir=\"ltr\">inspired</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">While I was practicing, I felt discouraged.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">courage</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اكتب وراجع",
+   "explain_html": "موضوعك: <span dir=\"ltr\">A challenge you faced and overcame</span> من ٩٠ لـ ١٠٠ كلمة. ابدأ بجملة موضوع، ادعمها بتفاصيل، واختم. ركّز على فكرة واحدة، وجمل بسيطة، وراجع الإملاء وعلامات الترقيم.",
+   "worked_html": "<p><b>مثال محلول:</b> ابدأ كده: <span dir=\"ltr\">Last year, I faced a big challenge in math.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة موضوع للتحدي بتاعك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة واضحة عن تحديك."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب فقرة من غير جملة موضوع واضحة أو من غير ختام، أو نخلط أكتر من فكرة.</p><p><b>إزاي تتجنبها:</b> فكرة واحدة، جملة موضوع، ٢ لـ ٤ دعم، جملة ختام.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الفقرة محتاجة جملة ختام؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان تلخّص الفكرة أو تقول رأيك وتقفل الفقرة."
+ },
+ "practice": [
+  {
+   "q_html": "إيه <span dir=\"ltr\">the topic sentence</span> في فقرة الكتاب؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Facing challenges helps us grow stronger and more confident.</span>"
+   }
+  },
+  {
+   "q_html": "اذكر جملتين داعمتين من الفقرة.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">When we deal with problems, we learn new skills.</span> و <span dir=\"ltr\">Even when it feels hard, not giving up makes us braver.</span>"
+   }
+  },
+  {
+   "q_html": "إيه <span dir=\"ltr\">the concluding sentence</span>؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">In the end, facing challenges makes us better prepared for the future.</span>"
+   }
+  },
+  {
+   "q_html": "حوّل لجملة بـ <span dir=\"ltr\">while</span>: <span dir=\"ltr\">I was cooking. The phone rang.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">While I was cooking, the phone rang.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الفقرة: جملة موضوع + دعم + ختام.",
+  "الكتابة: ٩٠ لـ ١٠٠ كلمة و٦ كلمات من الدرس.",
+  "راجع الإملاء وعلامات الترقيم."
+ ],
+ "speaking_html": "<p>احكي لزميلك تحدي واجهته في ٣ جمل.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 6، الصفحة 52.",
+ "upload_date": "2026-12-05T16:13:42Z",
+ "title": "Unit 3 Lesson 6 قوة مواجهة التحديات The Power of Facing Challenges | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l6",
+ "video_id": "_PLTBk7yYFM",
+ "lesson": 6,
+ "topic_en": "Come Explore with Us!",
+ "prev": "p2-t1-u5-l5",
+ "next": null,
+ "pages": "83-84",
+ "meta_description": "شرح درس Come Explore with Us! للصف الثاني الإعدادي الترم الأول: كتابة بوست سوشيال ميديا عن بلد تحب تزورها بالمقارنة والتفضيل مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تكتب بوست سوشيال ميديا من ٩٠ لـ ١٠٠ كلمة عن بلد تحب تزورها.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من الصندوق.",
+  "هتقدر تستخدم المقارنة والتفضيل في البوست."
+ ],
+ "think_first": "قبل ما نكتب: أنهي بلد نفسك تزورها وليه؟ وإيه اللي مميز فيها؟ (من جزء <span dir=\"ltr\">Let's Get Ready</span> ص ٨٣.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات البوست",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">culture</span></td><td>ثقافة</td><td><span dir=\"ltr\">Every country has its own culture.</span></td></tr><tr><td><span dir=\"ltr\">landmark</span></td><td>معلم مشهور</td><td><span dir=\"ltr\">A landmark can be old or modern.</span></td></tr><tr><td><span dir=\"ltr\">traditional</span></td><td>تقليدي</td><td><span dir=\"ltr\">We ate traditional food.</span></td></tr><tr><td><span dir=\"ltr\">curious</span></td><td>فضولي</td><td><span dir=\"ltr\">I am curious about new places.</span></td></tr><tr><td><span dir=\"ltr\">organized</span></td><td>منظم</td><td><span dir=\"ltr\">The trip was well organized.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">I am curious about Japan.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">culture</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I love learning about other cultures.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: شكل البوست",
+   "explain_html": "نصايح الكتاب ص ٨٤: ابدأ بمقدمة تشد الانتباه، استخدم جمل قصيرة وواضحة، حط إيموجي من غير زيادة، كن إيجابي ولطيف، وراجع الإملاء والقواعد. المطلوب ٩٠ لـ ١٠٠ كلمة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Ready for an adventure? I want to visit Japan one day! Tokyo is more crowded than Cairo, but it is very organized.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب مقدمة جذابة لبوستك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Have you ever dreamed of visiting Italy?</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: المقارنة في البوست",
+   "explain_html": "جمل الكتاب ص ٨٣: <span dir=\"ltr\">Cairo is more crowded than Tanta.</span> و<span dir=\"ltr\">Mona is the most intelligent girl in her classroom.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">This beach is cleaner than that one.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تفضيل (<span dir=\"ltr\">the most</span>) عن بلدك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Egypt has the most famous pyramids.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب بوست أقل أو أكتر من ٩٠-١٠٠ كلمة، أو نكتر الإيموجي.</p><p><b>إزاي تتجنبها:</b> عُد كلماتك، واستخدم ٦ كلمات من الصندوق، وإيموجي قليل بس.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه عناصر بوست سوشيال ميديا كويس؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "مقدمة جذابة، جمل قصيرة، إيموجي قليل، أسلوب إيجابي، ومراجعة الإملاء."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل البوست (<span dir=\"ltr\">culture - landmark - souvenirs - traditional - impressive - treasures - organized - curious - trading city - ceremony - population</span>): <span dir=\"ltr\">My trip was well ______ by a local travel agency.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">organized</span>"
+   }
+  },
+  {
+   "q_html": "كمّل البوست: <span dir=\"ltr\">I also learned so much about the rich history and lively ______ of the country.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">culture</span>"
+   }
+  },
+  {
+   "q_html": "كمّل البوست: <span dir=\"ltr\">I even watched a beautiful marriage ______ during my stay.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">ceremony</span>"
+   }
+  },
+  {
+   "q_html": "كمّل البوست: <span dir=\"ltr\">... exploring the Khan El-Khalili market and buying some ______ and traditional handicrafts.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">souvenirs</span>"
+   }
+  },
+  {
+   "q_html": "كمّل البوست: <span dir=\"ltr\">... a deeper appreciation for its people and Egypt's hidden ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">treasures</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Alexandria is (cooler / the coolest) than Cairo in summer.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">cooler</span> لأن فيه <span dir=\"ltr\">than</span>."
+   }
+  },
+  {
+   "q_html": "اكتب جملة تفضيل عن بلد بتحبها.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">This is the most beautiful city I have seen.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "البوست: مقدمة جذابة، جمل قصيرة، إيموجي قليل.",
+  "المطلوب ٩٠ لـ ١٠٠ كلمة وفيها ٦ كلمات من الصندوق.",
+  "استخدم المقارنة والتفضيل."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول ٣ جمل عن بلد نفسه يزورها، والتاني يسأله ليه.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 6، الصفحتان 83-84.",
+ "upload_date": "2026-12-05T21:13:39Z",
+ "title": "Unit 5 Lesson 6 Come Explore with Us! | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

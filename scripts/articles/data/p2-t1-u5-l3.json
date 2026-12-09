@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l3",
+ "video_id": "WSmhgkdaS8Q",
+ "lesson": 3,
+ "topic_en": "Around the World in Four Amazing Places",
+ "prev": "p2-t1-u5-l2",
+ "next": "p2-t1-u5-l4",
+ "pages": "77-78",
+ "meta_description": "شرح درس Around the World in Four Amazing Places للصف الثاني الإعدادي الترم الأول: بترا وماتشو بيتشو وريكيافيك وشفشاون مع كلمات وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم دليل سياحي عن أربع أماكن مدهشة.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">destinations</span>, <span dir=\"ltr\">memories</span>, <span dir=\"ltr\">carved</span>, <span dir=\"ltr\">trail</span>.",
+  "هتقدر تتكلم عن بلد: أكل وتقاليد ومعالم."
+ ],
+ "think_first": "قبل ما نقرا: السفر لبلد تاني ممتع ليه؟ وتحب تزور أنهي بلد وليه؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٧٧.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">destination</span></td><td>وجهة سفر</td><td><span dir=\"ltr\">Dubai is a popular destination.</span></td></tr><tr><td><span dir=\"ltr\">memories</span></td><td>ذكريات</td><td><span dir=\"ltr\">Photos keep our memories.</span></td></tr><tr><td><span dir=\"ltr\">carved</span></td><td>منحوت</td><td><span dir=\"ltr\">The face was carved in stone.</span></td></tr><tr><td><span dir=\"ltr\">trail</span></td><td>مسار للمشي</td><td><span dir=\"ltr\">We walked on a mountain trail.</span></td></tr><tr><td><span dir=\"ltr\">glacier</span></td><td>نهر جليدي</td><td><span dir=\"ltr\">A glacier moves very slowly.</span></td></tr><tr><td><span dir=\"ltr\">charm</span></td><td>سحر وجاذبية</td><td><span dir=\"ltr\">The old town has a lot of charm.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">This trail is long and quiet.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">destination</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Egypt is a great destination.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الأماكن الأربعة",
+   "explain_html": "النص ص ٧٧: الدليل بيقدّم أربع أماكن: <span dir=\"ltr\">Petra</span> مدينة منحوتة في صخور حمرا عمرها أكتر من ٢٠٠٠ سنة وفيها الخزنة. <span dir=\"ltr\">Machu Picchu</span> مدينة إنكا قديمة في جبال الأنديز عمرها أكتر من ٥٠٠ سنة. <span dir=\"ltr\">Reykjavik</span> عاصمة آيسلندا وأقصى عاصمة شمالية في العالم، ومنها تقدر تزور البحيرة الزرقاء. <span dir=\"ltr\">Chefchaouen</span> مدينة صغيرة في شمال المغرب مشهورة بشوارعها وبيوتها الزرقاء.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> أنهي مكان اتقال إنه في جبال الأنديز؟ <span dir=\"ltr\">Machu Picchu</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> بترا في أنهي بلد؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "في الأردن <span dir=\"ltr\">Jordan</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: اتكلم عن بلد",
+   "explain_html": "الكتاب ص ٧٨ بيدّيك جدول: اختار بلد وسجّل أكل، تقاليد، معالم، حقائق. بعدين اتكلموا: إيه الحاجة المميزة في الأكل؟ وأنهي تقليد نفسك تجربه؟ وزرت البلد قبل كده؟",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> بلد: مصر. أكل: <span dir=\"ltr\">koshari</span>. معلم: <span dir=\"ltr\">the Pyramids</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب أكل وتقليد لبلد تحبه.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إجابة صحيحة عن بلد حقيقي."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط بين <span dir=\"ltr\">lagoon</span> (البحيرة الزرقاء) و<span dir=\"ltr\">glacier</span> (نهر جليدي).</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">lagoon</span> ميّه قرب البحر، و<span dir=\"ltr\">glacier</span> تلج كبير بيتحرك ببطء.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه اللي بيخلي مكان مناسب يبقى وجهة سفر مميزة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "تاريخه أو طبيعته أو ألوانه أو تقاليده، زي الشوارع الزرقاء في شفشاون."
+ },
+ "practice": [
+  {
+   "q_html": "<span dir=\"ltr\">How can visitors reach Machu Picchu?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">By train or by hiking the famous Inca Trail.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Why is the city of Chefchaouen special?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">It is famous for its blue streets and houses.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">memories - Lagoon - carved - trading - destinations</span>): <span dir=\"ltr\">The ancient statue was ______ from a single piece of stone.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">carved</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق: <span dir=\"ltr\">Long ago, this city became rich by ______ spices and silk.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">trading</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">glacier</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a large mass of ice that moves slowly</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">charm</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a special beauty or attraction</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة عن مكان نفسك تزوره، فيها <span dir=\"ltr\">destination</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "بترا وماتشو بيتشو وريكيافيك وشفشاون أماكن مميزة في الدليل.",
+  "كل مكان له حاجة مميزة: عمر، موقع، أو لون.",
+  "في الكلام اتكلم عن أكل وتقاليد ومعالم."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٧٨): اختار بلد مع زميلك وكمّلوا الجدول، وبعدين اسألوا: <span dir=\"ltr\">What's something special about the food in this country?</span> <span dir=\"ltr\">What tradition would you like to try?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 3، الصفحتان 77-78.",
+ "upload_date": "2026-12-05T19:55:41Z",
+ "title": "Unit 5 Lesson 3 Around the World in Four Amazing Places | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

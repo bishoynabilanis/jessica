@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l4",
+ "video_id": "gRB_CxcgUZ8",
+ "lesson": 4,
+ "topic_en": "Story Time",
+ "prev": "p2-t1-u4-l3",
+ "next": "p2-t1-u4-l5",
+ "pages": "65-66",
+ "meta_description": "شرح درس Story Time للصف الثاني الإعدادي الترم الأول: قصة The Adventure of the Hidden Island وكلمات explore وfreedom وappreciate مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم قصة <span dir=\"ltr\">The Adventure of the Hidden Island</span>.",
+  "هتقدر تخمّن معنى كلمات من السياق: <span dir=\"ltr\">explore</span>, <span dir=\"ltr\">freedom</span>, <span dir=\"ltr\">compass</span>, <span dir=\"ltr\">appreciate</span>.",
+  "هتقدر تقول رأيك ليه الأصحاب اتفقوا إن مفيش حد هو الرئيس."
+ ],
+ "think_first": "قبل ما نقرا: احكي للفصل عن مغامرة قريتها أو شفتها في التلفزيون. (سؤال <span dir=\"ltr\">Before you read</span> ص ٦٥.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات القصة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">explore</span></td><td>يستكشف</td><td><span dir=\"ltr\">We explore the park every weekend.</span></td></tr><tr><td><span dir=\"ltr\">freedom</span></td><td>حرية</td><td><span dir=\"ltr\">Birds have the freedom to fly.</span></td></tr><tr><td><span dir=\"ltr\">compass</span></td><td>بوصلة بتدّيك الاتجاه</td><td><span dir=\"ltr\">A compass shows north.</span></td></tr><tr><td><span dir=\"ltr\">appreciate</span></td><td>يقدّر ويستمتع بـ</td><td><span dir=\"ltr\">I appreciate good music.</span></td></tr><tr><td><span dir=\"ltr\">sky</span></td><td>سما</td><td><span dir=\"ltr\">The sky is blue today.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">We want to explore the old city.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">freedom</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Children need freedom to play.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: القصة",
+   "explain_html": "القصة ص ٦٥: أربع أصحاب (<span dir=\"ltr\">Hany, Faris, Malik, and Sami</span>) في بلدة ساحلية لقوا خريطة قديمة لـ \"جزيرة مخفية\". اتفقوا إنهم يستكشفوا مع احترام الطبيعة وبعض، وإن مفيش حد هو الرئيس. ركبوا المركب، وغنّوا، واستمتعوا بجمال البحر والطيور. <span dir=\"ltr\">Malik</span> كان بيرسم المنظر، و<span dir=\"ltr\">Sami</span> الخجول حس إنه حر يقول أفكاره لأول مرة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> مين اللي قال <span dir=\"ltr\">Let's go on an adventure!</span>؟ <span dir=\"ltr\">Hany</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه الحاجات اللي حطوها في شنطهم؟ (من النص).</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">food, water, a compass, and notebooks</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: خمّن الكلمة من السياق",
+   "explain_html": "لو كلمة جديدة قابلتك، بُص على الجمل اللي حواليها. مثلا <span dir=\"ltr\">sketched the scenery</span>: لما تشوف <span dir=\"ltr\">scenery</span>، بتفهم إن <span dir=\"ltr\">sketched</span> حاجة بتتعمل في <span dir=\"ltr\">a scene</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">sketched the scenery</span> يعني بيرسم صورة سريعة للمنظر.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">They respected each other's thoughts.</span>: كلمة <span dir=\"ltr\">respected</span> بتعبّر عن إيه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "احترموا أفكار بعض."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقف عند كل كلمة صعبة ونسيب القصة.</p><p><b>إزاي تتجنبها:</b> كمّل القراءة وبص على الجمل اللي حوالين الكلمة، ومعظم الوقت هتفهمها من السياق.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الأصحاب اتفقوا إن <span dir=\"ltr\">no one is the boss</span>؟ (سؤال <span dir=\"ltr\">Critical Thinking</span> ص ٦٦.)</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "عشان كل واحد يسمع للتاني ويشارك بأفكاره، والكل يحس إن رأيه مهم."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The friends found an old map that showed a \"Hidden Island\" across the ______. a. mountain b. forest c. river d. sea</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. sea</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Before they left, the friends agreed that no one was the boss, and they would ______ together. a. argue b. work c. eat d. race</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. work</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Malik enjoyed ______ the scenery as they sailed to the island. a. singing b. eating c. drawing d. sleeping</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. drawing</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Although they were all different, the friends ______ each other's thoughts. a. ignored b. criticized c. respected d. forgot</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. respected</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What did the group of friends find one sunny morning?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They found an old map that showed a \"Hidden Island\" across the sea.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">explore</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "أصحاب لقوا خريطة لجزيرة مخفية واتفقوا يشتغلوا مع بعض من غير رئيس.",
+  "كل واحد عبّر عن نفسه واحترموا أفكار بعض.",
+  "الكلمة الجديدة بتتفهم من السياق."
+ ],
+ "speaking_html": "<p>احكي لزميلك مغامرة تحب تعملها في ٣ جمل، واستخدم <span dir=\"ltr\">explore</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 4، الصفحتان 65-66.",
+ "upload_date": "2026-12-05T17:49:48Z",
+ "title": "Unit 4 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

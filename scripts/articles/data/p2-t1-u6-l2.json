@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Young Innovators",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u6-l2",
+ "video_id": "rhYSUb5f6J0",
+ "lesson": 2,
+ "topic_en": "Inspiring Innovators",
+ "prev": "p2-t1-u6-l1",
+ "next": "p2-t1-u6-l3",
+ "pages": "90-91",
+ "meta_description": "شرح درس Inspiring Innovators للصف الثاني الإعدادي الترم الأول: سيرة أحمد زويل بالاستماع والـ first وsecond conditional مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم سيرة أحمد زويل من الاستماع وتلتقط نبرة المتكلم.",
+  "هتقدر تفرّق بين الـ <span dir=\"ltr\">first conditional</span> والـ <span dir=\"ltr\">second conditional</span>.",
+  "هتقدر تتكلم عن لو كان معاك آلة زمن."
+ ],
+ "think_first": "قبل ما نسمع: هل الشغل الجاد مهم؟ وليه زويل قدوة؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٩٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع لسيرة زويل",
+   "explain_html": "السيرة (من Audioscripts، الدرس ٢ ص ٩٠): <span dir=\"ltr\">Ahmed Zewail</span> اتولد في دمنهور سنة ١٩٤٦ وكبر في الإسكندرية، ودرس في جامعة الإسكندرية، واشتغل أستاذ كيمياء في معهد كاليفورنيا للتكنولوجيا. أشهر اكتشافاته الفيمتوثانية. كسب جايزة نوبل في الكيمياء سنة ١٩٩٩، وكان أول مصري وعربي ياخدها في المجال ده. نصيحة الكتاب <span dir=\"ltr\">Listening Tip</span>: لاحظ النبرة والإحساس وراء كلام المتكلم.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه نصيحة زويل للشباب؟ يشتغلوا بجد ويقروا أكتر ومايستسلموش (من الصوت).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي كان عايزه زويل للشباب المصري؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "يثقوا في نفسهم ويعرفوا إنهم يقدروا ينجحوا زيه."
+   }
+  },
+  {
+   "title": "الخطوة ٢: الـ first conditional",
+   "explain_html": "الكتاب: <span dir=\"ltr\">First conditional</span> = <span dir=\"ltr\">If + present simple, will + infinitive</span>. بنستخدمه لمواقف حقيقية أو ممكنة في المستقبل. مثال الكتاب: <span dir=\"ltr\">If it rains, we will stay home.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If I study tonight, I will pass the quiz.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">If you run, you ______ (be) on time.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will be</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الـ second conditional",
+   "explain_html": "الكتاب: <span dir=\"ltr\">Second conditional</span> = <span dir=\"ltr\">If + past simple, would + infinitive</span>. بنستخدمه لمواقف خيالية أو غير حقيقية في الحاضر أو المستقبل. مثال الكتاب: <span dir=\"ltr\">If I had wings, I would fly.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If I had a time machine, I would visit ancient Egypt.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">If I were a doctor, I ______ (help) sick children.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would help</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نحط <span dir=\"ltr\">will</span> بعد <span dir=\"ltr\">if</span>. غلط: <span dir=\"ltr\">If it will rain, we will stay.</span>. صح: <span dir=\"ltr\">If it rains, we will stay.</span></p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">if</span> في الـ first conditional استخدم المضارع البسيط.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين الـ first والـ second conditional؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الأول لمواقف ممكنة (present + will). التاني لمواقف خيالية (past + would)."
+ },
+ "practice": [
+  {
+   "q_html": "اختار (استماع): <span dir=\"ltr\">Ahmed Zewail was born in ______. a. Cairo b. Alexandria c. Damanhur d. Giza</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Damanhur</span>"
+   }
+  },
+  {
+   "q_html": "اختار (استماع): <span dir=\"ltr\">Zewail became a professor of chemistry at ______. a. Harvard University b. Cairo University c. Oxford University d. California Institute of Technology</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. California Institute of Technology</span>"
+   }
+  },
+  {
+   "q_html": "صح أو غلط: <span dir=\"ltr\">He studied first at Alexandria University.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">T (True)</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">In which year did Zewail win the Nobel Prize?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">In 1999.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بالشكل الصح: <span dir=\"ltr\">If you study, you ______ (pass) the test.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will pass</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بالشكل الصح: <span dir=\"ltr\">If I ______ (have) a plane, I would fly around the world.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had</span>"
+   }
+  },
+  {
+   "q_html": "صحّح الغلط: <span dir=\"ltr\">If it will rain tomorrow, we will cancel the picnic.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">If it rains tomorrow, we will cancel the picnic.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "زويل كسب نوبل في الكيمياء سنة 1999.",
+  "<span dir=\"ltr\">First conditional</span> مواقف ممكنة، <span dir=\"ltr\">second conditional</span> مواقف خيالية.",
+  "زويل نصح الشباب يشتغلوا بجد ويثقوا في نفسهم."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٩١، <span dir=\"ltr\">Think-Pair-Share</span>): <span dir=\"ltr\">What would you do if you had a time machine?</span> وكمّل: <span dir=\"ltr\">Who would you help?</span> <span dir=\"ltr\">Why would you do that?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 6: Young Innovators، الدرس 2، الصفحتان 90-91. (الاستماع من Audioscripts، الدرس ٢ ص ٩٠.)",
+ "upload_date": "2026-12-05T22:52:13Z",
+ "title": "Unit 6 Lesson 2 Inspiring Innovators | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

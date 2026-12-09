@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Young Innovators",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u6-l5",
+ "video_id": "Rs6QPO6wZyo",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p2-t1-u6-l4",
+ "next": "p2-t1-u6-l6",
+ "pages": "95-96",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: حوار Zeina وLina عن مسابقة المخترعين الصغار والـ if sentences ولعب الأدوار مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم حوار عن مسابقة المخترعين الصغار.",
+  "هتقدر تستخدم جمل <span dir=\"ltr\">if</span> عشان تشارك أفكارك.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">brainstorm</span>, <span dir=\"ltr\">feedback</span>, <span dir=\"ltr\">deadline</span>, <span dir=\"ltr\">make a difference</span>."
+ ],
+ "think_first": "قبل ما نقرا: يعني إيه تبقى مبتكر؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٩٥.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الحوار",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">brainstorm</span></td><td>عصف ذهني</td><td><span dir=\"ltr\">Let's brainstorm new ideas.</span></td></tr><tr><td><span dir=\"ltr\">feedback</span></td><td>تعليقات وملاحظات</td><td><span dir=\"ltr\">Feedback helps us improve.</span></td></tr><tr><td><span dir=\"ltr\">deadline</span></td><td>موعد التسليم</td><td><span dir=\"ltr\">The deadline is on Monday.</span></td></tr><tr><td><span dir=\"ltr\">come up with</span></td><td>يفكر في / يطلع بفكرة</td><td><span dir=\"ltr\">She came up with a good plan.</span></td></tr><tr><td><span dir=\"ltr\">make a difference</span></td><td>يعمل فرق</td><td><span dir=\"ltr\">Small actions can make a difference.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">We need feedback before the final test.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">deadline</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">The deadline is tomorrow.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الحوار",
+   "explain_html": "الحوار ص ٩٥: <span dir=\"ltr\">Zeina</span> و<span dir=\"ltr\">Lina</span> بيتكلموا عن مسابقة للمخترعين الصغار. اتكلموا عن طالبة اخترعت جهاز لتوفير المية وكان له تأثير كبير على بلدها. <span dir=\"ltr\">Lina</span> قالت لو عندها وقت أكتر هتصمم شنطة تعمل بالطاقة الشمسية، واتفقوا يبنوا نموذج بسيط ويختبروه ويحصلوا على ملاحظات صريحة، وإن الابتكار مش لازم يبقى مثالي من الأول.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه اللي هيعملوه عشان يعرفوا يحسّنوا؟ ياخدوا ملاحظات صريحة <span dir=\"ltr\">honest feedback</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه نوع الاختراع اللي الطالبة السابقة عملته؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "جهاز لتوفير المية <span dir=\"ltr\">a water-saving device</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: جمل if في الحوار",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Conversation Tip</span>: استخدم <span dir=\"ltr\">if</span> عشان تشارك أفكارك بوضوح وبشكل لطيف. مثال الكتاب: <span dir=\"ltr\">If we got good feedback, we might win the competition.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If we had more time, we could test more designs.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة <span dir=\"ltr\">if</span> عن فكرة اختراع عندك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">If I had a robot, I would clean my room.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن الاختراع لازم يبقى مثالي من أول مرة.</p><p><b>إزاي تتجنبها:</b> الحوار بيقول إن الابتكار لازم بس يحل مشكلة حقيقية، وبنحسّنه بالملاحظات.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الملاحظات (<span dir=\"ltr\">feedback</span>) مهمة لما تختبر نموذج؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان نعرف إيه اللي محتاج تحسين."
+ },
+ "practice": [
+  {
+   "q_html": "<span dir=\"ltr\">Why does Lina say it's important to brainstorm?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Because if they brainstormed together, they might come up with a great idea.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What kind of innovation helped a town in the past?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">A water-saving device.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Why is feedback important when testing a model?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Because honest feedback shows them how to improve it.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من الحوار (<span dir=\"ltr\">come up with / deadline / feedback / make a difference / solar-powered / water saving</span>): <span dir=\"ltr\">I'm designing a ______ water pump for farms in dry areas.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">solar-powered</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">I want to ______ by saving both water and energy.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">make a difference</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If you don't manage your time carefully, you may miss the ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">deadline</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة <span dir=\"ltr\">if</span> عن اختراع تحلم بيه.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">If I had a flying bike, I would go to school faster.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Zeina وLina بيستعدوا لمسابقة مخترعين.",
+  "الملاحظات الصريحة بتساعد تحسّن الاختراع.",
+  "جمل if بتشارك أفكارك بلطف."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٩٦، <span dir=\"ltr\">Role-Play</span>): اتبادلوا أدوار الطالبين وتكلموا عن خطوات اختراع باستخدام جمل <span dir=\"ltr\">if</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 6: Young Innovators، الدرس 5، الصفحتان 95-96.",
+ "upload_date": "2026-12-06T00:14:51Z",
+ "title": "Unit 6 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

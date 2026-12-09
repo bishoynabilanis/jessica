@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l3",
+ "video_id": "hIgLHzjDj_0",
+ "lesson": 3,
+ "topic_en": "Facing Traffic Challenges",
+ "prev": "p2-t1-u3-l2",
+ "next": "p2-t1-u3-l4",
+ "pages": "46-47",
+ "meta_description": "شرح درس Facing Traffic Challenges للصف الثاني الإعدادي الترم الأول: نص مشاكل المرور في القاهرة وحلولها وكلماته مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص مشاكل المرور في القاهرة وحلولها.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">flyover</span>, <span dir=\"ltr\">monorail</span>, <span dir=\"ltr\">move around</span>, <span dir=\"ltr\">stressed</span>, <span dir=\"ltr\">traffic jam</span>, <span dir=\"ltr\">tunnel</span> في جمل.",
+  "هتقدر تقترح أفكار لتقليل الزحام."
+ ],
+ "think_first": "قبل ما نقرا: إيه مشاكل المرور اللي بتشوفها في مدينتك؟ وبتأثر على الناس إزاي؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٤٦.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">flyover</span></td><td>كوبري علوي</td><td><span dir=\"ltr\">A flyover helps cars cross the road.</span></td></tr><tr><td><span dir=\"ltr\">monorail</span></td><td>قطار على سكة واحدة</td><td><span dir=\"ltr\">The monorail runs above the streets.</span></td></tr><tr><td><span dir=\"ltr\">move around</span></td><td>يتنقل من مكان لمكان</td><td><span dir=\"ltr\">It is easy to move around by metro.</span></td></tr><tr><td><span dir=\"ltr\">stressed</span></td><td>متوتر</td><td><span dir=\"ltr\">I feel stressed before exams.</span></td></tr><tr><td><span dir=\"ltr\">traffic jam</span></td><td>زحمة مرور</td><td><span dir=\"ltr\">We were stuck in a traffic jam.</span></td></tr><tr><td><span dir=\"ltr\">tunnel</span></td><td>نفق</td><td><span dir=\"ltr\">The train goes through a tunnel.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The bus stopped in a tunnel.</span> فيها <span dir=\"ltr\">tunnel</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">stressed</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: المشكلة والتأثير",
+   "explain_html": "النص ص ٤٦ بيقول إن القاهرة مدينة مزدحمة جداً، وكل يوم في زحمة كبيرة على الشوارع والطرق السريعة. ناس كتير بتسوق عربيات والطرق بتتسدّ. ده بيسبب تلوث (الهوا بيتسخ) وبيخلّي الناس متوترة وتعبانة من الانتظار.",
+   "worked_html": "<p><b>مثال محلول:</b> إيه نتيجة زحمة المرور حسب النص؟ تلوث، والناس بتتوتر وتتعب.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي بيحصل للهوا بسبب الزحمة؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "بيتسخ بسبب التلوث."
+   }
+  },
+  {
+   "title": "الخطوة ٣: الحلول",
+   "explain_html": "مصر بتحاول تحل المشكلة: بنت خطوط مترو جديدة (الخط ٣ والخط ٤)، ومشاريع زي كوبري تحيا مصر وكوبري ٦ أكتوبر بتساعد العربيات تتحرك أسرع، وبتبني قطار كهربا ومونوريل، وعملت كباري علوية وأنفاق. دلوقتي المرور أحسن شوية والناس بتستخدم المواصلات العامة أكتر.",
+   "worked_html": "<p><b>مثال محلول:</b> إيه المشروعين اللي ذكرهم النص من الكباري؟ <span dir=\"ltr\">Tahya Misr Bridge</span> و<span dir=\"ltr\">6th of October Bridge</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه وسائل المواصلات الجديدة اللي بتتبني؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "قطار كهربا (<span dir=\"ltr\">electric train</span>) ومونوريل (<span dir=\"ltr\">monorail</span>)."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط <span dir=\"ltr\">flyover</span> (كوبري علوي) بـ <span dir=\"ltr\">tunnel</span> (نفق).</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">flyover</span> فوق، و<span dir=\"ltr\">tunnel</span> تحت الأرض أو الجبل.</p>",
+ "self_explain_html": "<p>بكلماتك: إزاي الكباري والأنفاق بتقلل الزحام؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "بتخلّي العربيات تتحرك أسرع وتعدّي من فوق أو من تحت الطرق المزدحمة."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is one result of traffic jams in Cairo? a. Clean air b. Less travel c. Pollution d. Empty streets</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Pollution</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Which one of these bridges helps solve traffic problems? a. Nile River Bridge b. Tahya Misr Bridge c. Peace Bridge d. Freedom Bridge</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Tahya Misr Bridge</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What public transport projects are being built in Egypt now? ... c. Electric train and monorail ...</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٦",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Electric train and monorail</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Why does Egypt want more metro lines and roads? ... b. To make travel easier and cleaner ...</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. To make travel easier and cleaner</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من الصندوق: <span dir=\"ltr\">I was late for school because we got stuck in a ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">traffic jam</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">A ______ was built to help cars cross the busy road below.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">flyover</span>"
+   }
+  }
+ ],
+ "summary": [
+  "زحمة القاهرة بتسبب تلوث وتوتر.",
+  "الحلول: مترو وكباري وأنفاق وقطار كهربا ومونوريل.",
+  "المواصلات العامة بتتحسن وبتزيد."
+ ],
+ "speaking_html": "<p>اتدرّب: اقترح فكرة لتقليل الزحام بـ <span dir=\"ltr\">I suggest ...</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 3، الصفحتان 46-47.",
+ "upload_date": "2026-12-05T15:36:19Z",
+ "title": "Unit 3 Lesson 3 مواجهة تحديات المرور Facing Traffic Challenges | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Young Innovators",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u6-l6",
+ "video_id": "-MAA4Q9yRfQ",
+ "lesson": 6,
+ "topic_en": "A biography about Ahmed Idris",
+ "prev": "p2-t1-u6-l5",
+ "next": null,
+ "pages": "97",
+ "meta_description": "شرح درس A biography about Ahmed Idris للصف الثاني الإعدادي الترم الأول: كتابة سيرة شخصية قدوة من ٩٠ لـ ١٠٠ كلمة بالكلمات المطلوبة مع تدريبات.",
+ "goals": [
+  "هتقدر تفهم سيرة أحمد إدريس.",
+  "هتقدر تكتب سيرة شخص قدوة من ٩٠ لـ ١٠٠ كلمة.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من الصندوق."
+ ],
+ "think_first": "قبل ما نكتب: مين قدوتك؟ وإيه اللي عمله؟ (من جزء <span dir=\"ltr\">Let's Get Ready</span> ص ٩٧.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الكلمات المطلوبة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">victory</span></td><td>نصر</td><td><span dir=\"ltr\">The team celebrated the victory.</span></td></tr><tr><td><span dir=\"ltr\">enemy</span></td><td>عدو</td><td><span dir=\"ltr\">The enemy could not enter.</span></td></tr><tr><td><span dir=\"ltr\">honored</span></td><td>كُرِّم</td><td><span dir=\"ltr\">He was honored for his work.</span></td></tr><tr><td><span dir=\"ltr\">army</span></td><td>جيش</td><td><span dir=\"ltr\">He served in the army.</span></td></tr><tr><td><span dir=\"ltr\">secretly</span></td><td>سرًا</td><td><span dir=\"ltr\">They secretly planned a surprise.</span></td></tr><tr><td><span dir=\"ltr\">smart</span></td><td>ذكي</td><td><span dir=\"ltr\">It was a smart idea.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The army protects the country.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">honored</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">The teacher was honored.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: شكل السيرة الشخصية",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Tip</span>: السيرة بتقول مين الشخص، وعمل إيه، وليه ده مهم. المطلوب ٩٠ لـ ١٠٠ كلمة عن قدوتك، باستخدام كلمات وقواعد الوحدة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Dr. Magdy Yacoub is a famous Egyptian heart surgeon. He saved many lives, and he built a hospital for free treatment.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تعرّف بقدوتك: مين هو وبيشتغل إيه.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">My role model is my teacher. She teaches science.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: ترتيب السيرة",
+   "explain_html": "رتّب الأفكار: مقدمة (مين هو)، أهم حاجة عملها، تأثيرها، وخاتمة بسيطة. راجع الإملاء وأزمنة الماضي.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">He was born in Aswan. He worked hard. Because of his work, many people were helped.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ختام لسيرة قدوتك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I admire him because he never gave up.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب سيرة أقل أو أكتر من ٩٠-١٠٠ كلمة، أو نبعد عن موضوع القدوة.</p><p><b>إزاي تتجنبها:</b> عُد كلماتك، واستخدم ٦ كلمات من الصندوق، ورتّب الأفكار.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه أجزاء السيرة الشخصية؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "مين هو، وعمل إيه، وليه مهم، وخاتمة."
+ },
+ "practice": [
+  {
+   "q_html": "اقرا سيرة أحمد إدريس وكمّل: <span dir=\"ltr\">Ahmed Idris was a brave Nubian soldier in the Egyptian ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">army</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">His idea was very ______ because the Nubian language was only known by Nubian people.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">smart</span> (من الصندوق)"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The ______ could not understand it.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">enemy</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">In 2017, President Abdel Fattah El-Sisi officially ______ Idris with the Order of the Sinai Star.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">honored</span>"
+   }
+  },
+  {
+   "q_html": "رتّب أجزاء السيرة: (خاتمة / مين هو / تأثيره / أهم حاجة عملها)",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مين هو، أهم حاجة عملها، تأثيره، خاتمة."
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">victory</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "السيرة: مين هو، عمل إيه، ليه مهم.",
+  "المطلوب ٩٠ لـ ١٠٠ كلمة وفيها ٦ كلمات من الصندوق.",
+  "راجع الإملاء وأزمنة الماضي."
+ ],
+ "speaking_html": "<p>احكي لزميلك عن قدوتك في ٣ جمل، والتاني يسألك سؤال.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 6: Young Innovators، الدرس 6، الصفحة 97.",
+ "upload_date": "2026-12-06T00:32:58Z",
+ "title": "Unit 6 Lesson 6 A biography about Ahmed Idris | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
