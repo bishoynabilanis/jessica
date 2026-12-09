@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l2",
+ "video_id": "pV4HAodBwHM",
+ "lesson": 2,
+ "topic_en": "Exploring Art",
+ "prev": "p2-t1-u4-l1",
+ "next": "p2-t1-u4-l3",
+ "pages": "61-62",
+ "meta_description": "شرح درس Exploring Art للصف الثاني الإعدادي الترم الأول: حوار Youssef الفنان وكلمات الاستماع وأدوات الربط because وso وbut وalthough مع تدريبات.",
+ "goals": [
+  "هتقدر تفهم حوار مع الفنان <span dir=\"ltr\">Youssef</span> وتسمع التفاصيل.",
+  "هتقدر تستخدم <span dir=\"ltr\">because</span>, <span dir=\"ltr\">so</span>, <span dir=\"ltr\">but</span>, <span dir=\"ltr\">although</span> في جمل.",
+  "هتقدر تتكلم عن لوحة بتحبها وتقول ليه."
+ ],
+ "think_first": "قبل ما نسمع: تخيل لوحة لمدينة زحمة. إيه الألوان والناس والمباني اللي ممكن تكون فيها؟ (<span dir=\"ltr\">Before you start</span> ص ٦١.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الاستماع",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">colorful</span></td><td>ملوّن</td><td><span dir=\"ltr\">The market is colorful.</span></td></tr><tr><td><span dir=\"ltr\">clay</span></td><td>طين بيتعمل منه فخار ومنحوتات</td><td><span dir=\"ltr\">He made a small bowl from clay.</span></td></tr><tr><td><span dir=\"ltr\">incredible</span></td><td>مدهش</td><td><span dir=\"ltr\">The view was incredible.</span></td></tr><tr><td><span dir=\"ltr\">interactive</span></td><td>تفاعلي: الناس بتشارك فيه</td><td><span dir=\"ltr\">Kids love interactive games.</span></td></tr><tr><td><span dir=\"ltr\">engage with</span></td><td>تشارك أو تنخرط في</td><td><span dir=\"ltr\">Students engage with the lesson.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Her room is colorful.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">interactive</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">This is an interactive museum.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الاستماع لحوار Youssef",
+   "explain_html": "الحوار (من Audioscripts، الدرس ٢ ص ٦١): الفنان <span dir=\"ltr\">Youssef</span> بيقول إن خياله هو المفتاح، وإن كل عمل فني لازم يشيل رسالة واضحة. بيجرّب مواد كتير، والطين والمعدن صعبين بس بيدّوا أشكال قوية، وبيحب الألوان لأنها بتطلّع مشاعر مختلفة. وبيقول إن الفن لازم يتفاعل مع الناس.",
+   "worked_html": "<p><b>مثال محلول:</b> إيه اللي بيطلّع إحساس مختلف في شغله؟ الألوان <span dir=\"ltr\">colorful paints</span> (من الصوت).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه المواد الصعبة اللي بيستخدمها؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">clay and metal</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: أدوات الربط",
+   "explain_html": "الكتاب ص ٦٢: <span dir=\"ltr\">because</span> للسبب، و<span dir=\"ltr\">so</span> للنتيجة، و<span dir=\"ltr\">although</span> أو <span dir=\"ltr\">but</span> للتناقض. <span dir=\"ltr\">Although</span> بتيجي في أول الجملة أو في النص.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I was happy because I won.</span> و<span dir=\"ltr\">I was tired, but I kept working.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بـ <span dir=\"ltr\">so</span> عن يومك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">It was cold, so I wore a coat.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم <span dir=\"ltr\">although</span> و<span dir=\"ltr\">but</span> مع بعض في جملة واحدة. غلط: <span dir=\"ltr\">Although I was tired, but I kept trying.</span>.</p><p><b>إزاي تتجنبها:</b> اختار واحد بس: <span dir=\"ltr\">Although I was tired, I kept trying.</span> أو <span dir=\"ltr\">I was tired, but I kept trying.</span></p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم <span dir=\"ltr\">because</span> وإمتى <span dir=\"ltr\">so</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "<span dir=\"ltr\">because</span> بتجيب السبب (ليه حصل). <span dir=\"ltr\">so</span> بتجيب النتيجة (إيه اللي حصل بعد كده)."
+ },
+ "practice": [
+  {
+   "q_html": "اربط (استماع): <span dir=\"ltr\">clay</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a material used for making pottery and sculptures</span>"
+   }
+  },
+  {
+   "q_html": "اربط (استماع): <span dir=\"ltr\">interactive</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">allowing people to take part or respond directly</span>"
+   }
+  },
+  {
+   "q_html": "صح أو غلط: <span dir=\"ltr\">Youssef believes every artwork should have a clear and strong message.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">T (True)</span>"
+   }
+  },
+  {
+   "q_html": "صح أو غلط: <span dir=\"ltr\">Youssef only works with clay for his sculptures.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">F (False). He works with various materials.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Rahma was smiling ______ she wasn't feeling well. a. although b. and c. so d. because</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a. although</span>"
+   }
+  },
+  {
+   "q_html": "اربط الجملتين: <span dir=\"ltr\">They were nervous. They behaved quietly. (but)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They were nervous, but they behaved quietly.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بـ <span dir=\"ltr\">because</span> أو <span dir=\"ltr\">so</span>: <span dir=\"ltr\">I was hungry, ______ I ate lunch.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">so</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Youssef بيقول إن كل عمل فني لازم يشيل رسالة واضحة.",
+  "<span dir=\"ltr\">because</span> للسبب و<span dir=\"ltr\">so</span> للنتيجة.",
+  "<span dir=\"ltr\">but</span> و<span dir=\"ltr\">although</span> للتناقض."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٦٢، <span dir=\"ltr\">Think-Pair-Share</span>): <span dir=\"ltr\">What is your favorite painting?</span> وكمّل: <span dir=\"ltr\">What is the painting about?</span> <span dir=\"ltr\">What colors are there?</span> <span dir=\"ltr\">How does it make you feel?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 2، الصفحتان 61-62. (الاستماع من Audioscripts، الدرس ٢ ص ٦١.)",
+ "upload_date": "2026-12-05T09:09:34Z",
+ "title": "Unit 4 Lesson 2 Exploring Art | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l2",
+ "video_id": "0rO4032wK54",
+ "lesson": 2,
+ "topic_en": "Advice for Facing Challenges",
+ "prev": "p2-t1-u3-l1",
+ "next": "p2-t1-u3-l3",
+ "pages": "44-45",
+ "meta_description": "شرح درس Advice for Facing Challenges للصف الثاني الإعدادي الترم الأول: قصة Laila والماضي البسيط والماضي المستمر مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم قصة <span dir=\"ltr\">Laila</span> من الاستماع وتحس بنبرة المتكلم.",
+  "هتقدر تفرّق بين <span dir=\"ltr\">past simple</span> و<span dir=\"ltr\">past continuous</span>.",
+  "هتقدر تكتب جمل بـ <span dir=\"ltr\">while</span> و<span dir=\"ltr\">when</span>."
+ ],
+ "think_first": "قبل ما نسمع: إيه أصعب حاجة واجهتها؟ وإيه اللي ساعدك تفضل قوي؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٤٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع وقصة Laila",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Listening Tip</span>: اهتم بالنبرة والإحساس، لأن طريقة الكلام بتقولك على إحساس المتكلم أكتر من الكلمات. القصة (من Audioscripts ص ١٠٥): <span dir=\"ltr\">Laila</span> اتدرّبت ٦ شهور على سباق، وكانت بتجري كل صباح في الحديقة. يوم السباق كانت متحمسة وعصبية شوية. في نص السباق وقعت وركبتها نزفت وحسّت إنها ضعيفة وزعلانة، بس كملت وقالت: <span dir=\"ltr\">I won against my fear</span>.",
+   "worked_html": "<p><b>مثال محلول:</b> إزاي حضّرت <span dir=\"ltr\">Laila</span> للسباق؟ جرت كل صباح، وتدرّبت على التنفس، وحاولت تاكل أكل صحي (من الصوت).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي حصل في نص السباق؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "وقعت على مطب صغير وركبتها بدأت تنزف."
+   }
+  },
+  {
+   "title": "الخطوة ٢: الماضي البسيط والماضي المستمر",
+   "explain_html": "الكتاب: <span dir=\"ltr\">Past Simple</span> للأحداث اللي بدأت وخلصت في الماضي، مثال <span dir=\"ltr\">She fell during the race.</span>. و<span dir=\"ltr\">Past Continuous</span> للحدث اللي كان شغال في لحظة معينة في الماضي أو اتقاطع، مثال <span dir=\"ltr\">She was running when she fell.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I was reading when my friend called.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اختار: <span dir=\"ltr\">While I (walked / was walking) home, I (saw / was seeing) a cat.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">was walking</span> و<span dir=\"ltr\">saw</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: while وwhen",
+   "explain_html": "<span dir=\"ltr\">While</span> بيجي غالباً مع الحدث الطويل المستمر، والحدث القصير اللي قاطعه بيبقى ماضي بسيط. مثال الكتاب: <span dir=\"ltr\">While she was running, she fell down.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">We were eating when the lights went out.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بـ <span dir=\"ltr\">while</span> عن حاجة حصلت وإنت بتذاكر.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">While I was studying, my brother came in.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم الماضي المستمر للحدث القصير اللي قاطع. غلط: <span dir=\"ltr\">I was seeing my friend while I walked.</span>. صح: <span dir=\"ltr\">I saw my friend while I was walking.</span></p><p><b>إزاي تتجنبها:</b> الحدث الطويل <span dir=\"ltr\">was/were + ing</span> والقصير ماضي بسيط.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه في جملة <span dir=\"ltr\">She was running when she fell.</span> ما قلناش <span dir=\"ltr\">was falling</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن الوقوع حدث قصير قاطع، فبيستخدم ماضي بسيط، والجري هو الحدث المستمر."
+ },
+ "practice": [
+  {
+   "q_html": "اختار من الاستماع: <span dir=\"ltr\">Why was Laila proud after the race? a. She lost the race. b. She won the race. c. She won against her fear. d. She forgot to train.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. She won against her fear</span>. الصوت: <span dir=\"ltr\">I won against my fear</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Laila felt ______ when she fell down. a. upset b. strong c. excited d. confused</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a. upset</span>. الصوت: <span dir=\"ltr\">she felt weak and upset</span>"
+   }
+  },
+  {
+   "q_html": "اختار الفعل: <span dir=\"ltr\">While I (walked / was walking) to school, I (saw / was seeing) my friend.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">was walking</span> و <span dir=\"ltr\">saw</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">My brother (arrived / was arriving) while I (did / was doing) my homework.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">arrived</span> و <span dir=\"ltr\">was doing</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The students (worked / were working) quietly when the teacher (came / was coming) in.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">were working</span> و <span dir=\"ltr\">came</span>"
+   }
+  },
+  {
+   "q_html": "اكمل: <span dir=\"ltr\">I ______ (watch) TV when the phone rang.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">was watching</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الاستماع: لاحظ النبرة والإحساس.",
+  "Past Simple: حدث بدأ وخلص. Past Continuous: حدث مستمر في لحظة معينة.",
+  "while مع الحدث الطويل، والحدث القصير القاطع ماضي بسيط."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٤٥): اسأله <span dir=\"ltr\">Do you think English is a difficult subject?</span> و<span dir=\"ltr\">What skills should you practice well?</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 2، الصفحتان 44-45 (والصوت من Audioscripts آخر الكتاب).",
+ "upload_date": "2026-12-05T15:31:56Z",
+ "title": "Unit 3 Lesson 2 Advice for Facing Challenges | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

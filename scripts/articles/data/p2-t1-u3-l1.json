@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l1",
+ "video_id": "Y-_75hVnRc4",
+ "lesson": 1,
+ "topic_en": "Overcoming Challenges",
+ "prev": "p2-t1-u2-l6",
+ "next": "p2-t1-u3-l2",
+ "pages": "42-43",
+ "meta_description": "شرح درس Overcoming Challenges للصف الثاني الإعدادي الترم الأول: قصة Soha وكلمات التحدي والإصرار والعقبة مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي قصة <span dir=\"ltr\">Soha</span>: إيه التحدي وإزاي تغلبت عليه.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">courage</span>, <span dir=\"ltr\">challenge</span>, <span dir=\"ltr\">determination</span>, <span dir=\"ltr\">obstacle</span> في جمل.",
+  "هتقدر تستخدم تعبيرات الترتيب <span dir=\"ltr\">after that</span>, <span dir=\"ltr\">then</span>, <span dir=\"ltr\">finally</span>."
+ ],
+ "think_first": "قبل ما نقرا: إيه التحدي اللي واجهته قريب؟ وحسّيت بإيه قبل وبعد؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٤٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">challenge</span></td><td>تحدي: موقف أو مهمة صعبة</td><td><span dir=\"ltr\">Learning to swim was a challenge for me.</span></td></tr><tr><td><span dir=\"ltr\">courage</span></td><td>شجاعة</td><td><span dir=\"ltr\">It takes courage to speak in class.</span></td></tr><tr><td><span dir=\"ltr\">determination</span></td><td>إصرار: ما تستسلمش بسهولة</td><td><span dir=\"ltr\">Her determination helped her finish.</span></td></tr><tr><td><span dir=\"ltr\">obstacle</span></td><td>عقبة: حاجة بتقف في طريقك</td><td><span dir=\"ltr\">A broken bike was an obstacle.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">He showed courage.</span> فيها <span dir=\"ltr\">courage</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">determination</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">I will work with determination.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: قصة Soha",
+   "explain_html": "النص ص ٤٢: <span dir=\"ltr\">Soha</span> بتحب الإنجليزي، بس السنة دي القواعد بقت صعبة، خصوصا الـ <span dir=\"ltr\">passive voice</span>. بعد ما سقطت في اختبار حسّت بإحباط. بس بدل ما تستسلم، أظهرت إصرار. مدرسها قال لها تاخد الموضوع خطوة خطوة وما تخافش تطلب مساعدة. اشتغلت أكتر: شاهدت فيديوهات، وتمرنت مع صاحبتها، وعملت بوسترات قواعد. بالتدريج اتحسنت، ونجحت في الاختبار اللي بعده، وكانت فخورة بنفسها.",
+   "worked_html": "<p><b>مثال محلول:</b> إزاي أظهرت <span dir=\"ltr\">Soha</span> الإصرار؟ استمرت تشتغل رغم الصعوبة (من النص).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه نصيحة المدرس لها؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Take it step by step. Focus on one rule at a time.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: كلمات ترتيب الأحداث",
+   "explain_html": "الكتاب بيقول إن <span dir=\"ltr\">time expressions</span> بتساعدك تفهم ترتيب الأحداث في القصة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, I studied. After that, I took a break. Finally, I took the quiz.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">then</span> عن يومك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I ate breakfast, then I went to school.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن <span dir=\"ltr\">challenge</span> هي نفس <span dir=\"ltr\">obstacle</span>. الأولى هي الصعوبة، والتانية هي اللي بتقف في طريقك.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">challenge</span> موقف أو مهمة، و<span dir=\"ltr\">obstacle</span> حاجة بتعطلك.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الدرس اللي نتعلمه من تجربة <span dir=\"ltr\">Soha</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "إننا نكمّل ونطلب مساعدة ونشتغل خطوة خطوة بدل ما نستسلم."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Which word best describes Soha's feeling after passing the quiz? a. Lazy b. Determined c. Sorry d. Proud</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. Proud</span>. النص: <span dir=\"ltr\">felt proud of herself</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What was the main problem Soha faced? a. Speaking English with others b. Understanding grammar rules c. Finding English videos d. Remembering vocabulary</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Understanding grammar rules</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What helped Soha overcome her challenge? ... c. Practicing regularly and asking for help ...</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Practicing regularly and asking for help</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">courage</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">being brave when facing difficulties</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">obstacle</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">something that blocks your path</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">challenge</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "Soha واجهت صعوبة في القواعد وما استسلمتش.",
+  "courage وdetermination بيساعدوا في التغلب على الـ obstacle.",
+  "after that / then / finally بيرتبوا الأحداث."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٤٣): قول مشكلتك بـ <span dir=\"ltr\">It's difficult to ...</span> أو <span dir=\"ltr\">I have trouble with ...</span> أو <span dir=\"ltr\">The problem is ...</span>، وزميلك يقترح حل بـ <span dir=\"ltr\">It might be a good idea to ...</span> أو <span dir=\"ltr\">How about ...?</span> أو <span dir=\"ltr\">Maybe we should ...</span> أو <span dir=\"ltr\">I suggest ...</span>.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 1، الصفحتان 42-43.",
+ "upload_date": "2026-12-05T15:20:16Z",
+ "title": "Unit 3 Lesson 1 مواجهة التحديات Overcoming Challenges | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

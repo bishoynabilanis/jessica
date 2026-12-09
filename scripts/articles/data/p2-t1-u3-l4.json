@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Facing Challenges",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u3-l4",
+ "video_id": "-QaHaohL9PI",
+ "lesson": 4,
+ "topic_en": "The Little Inventor, Chapter Three",
+ "prev": "p2-t1-u3-l3",
+ "next": "p2-t1-u3-l5",
+ "pages": "48-49",
+ "meta_description": "شرح درس Story Time للصف الثاني الإعدادي الترم الأول: الفصل الثالث من قصة The Little Inventor وكلماته الخمس مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي الفصل التالت من قصة <span dir=\"ltr\">The Little Inventor</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">creativity</span>, <span dir=\"ltr\">display</span>, <span dir=\"ltr\">honestly</span>, <span dir=\"ltr\">inspire</span>, <span dir=\"ltr\">determination</span>.",
+  "هتقدر تشرح ليه حسّت أمل بالفخر."
+ ],
+ "think_first": "قبل ما نقرا: تفتكر أمل هتكسب المسابقة؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٤٨.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الفصل",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">creativity</span></td><td>إبداع</td><td><span dir=\"ltr\">Her creativity makes her drawings special.</span></td></tr><tr><td><span dir=\"ltr\">display</span></td><td>يعرض</td><td><span dir=\"ltr\">We display our work in class.</span></td></tr><tr><td><span dir=\"ltr\">honestly</span></td><td>بصراحة وأمانة</td><td><span dir=\"ltr\">He answered honestly.</span></td></tr><tr><td><span dir=\"ltr\">inspire</span></td><td>يلهم</td><td><span dir=\"ltr\">Good teachers inspire students.</span></td></tr><tr><td><span dir=\"ltr\">determination</span></td><td>إصرار</td><td><span dir=\"ltr\">Determination helps you reach goals.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">They display photos on the wall.</span> فيها <span dir=\"ltr\">display</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">inspire</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث يوم المعرض",
+   "explain_html": "يوم المعرض كل الأطفال عرضوا أعمالهم. أمل وقفت بفخر مع روبوتها. لما قدّمته قال لها: <span dir=\"ltr\">\"Be yourself. Never give up!\"</span> الكل صفّق. الأطفال اللي كانوا بيضحكوا عليها بقوا يحترموا مجهودها وإبداعها. المعلمة قالت لها إنها أظهرت إصرار وأمانة.",
+   "worked_html": "<p><b>مثال محلول:</b> إيه اللي عمله الروبوت لما قدّمته أمل؟ اتكلم.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه رد فعل الأطفال؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "الكل صفّق وبقوا يقدّروا مجهودها."
+   }
+  },
+  {
+   "title": "الخطوة ٣: ليه فخورة؟",
+   "explain_html": "أمل فخورة مش لأنها كسبت جايزة، لكن لأنها عبّرت عن نفسها بصدق، واستخدمت الأدوات الرقمية بمسؤولية، وأظهرت تعاطف مع غيرها. ومن يومها ألهمت غيرها يتبعوا أحلامهم.",
+   "worked_html": "<p><b>مثال محلول:</b> هل فخرها كان بسبب جايزة؟ لأ، بسبب إنها عبّرت عن نفسها بصدق.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي ألهمت أمل الناس يعملوه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "يتبعوا أحلامهم ويعبّروا عن نفسهم ويساعدوا بعض."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن أمل فخورة لأنها كسبت. النص بيقول لأ، فخرها من إنها كانت صادقة ومسؤولة.</p><p><b>إزاي تتجنبها:</b> ارجع للجملة <span dir=\"ltr\">not because she won a prize</span> في النص.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه اللي غيّر رأي الأطفال في أمل؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "شافوا مجهودها وإبداعها وإنها ما استسلمتش."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">... the robot ______. a. sang a song b. made a noise c. spoke d. fell over</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. spoke</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The children who once laughed at Amal now ______ her hard work and creativity. a. ignored b. questioned c. admired d. criticized</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. admired</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The teacher told Amal she showed determination and ______. a. a bad attitude b. sadness c. great humor d. honesty</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. honesty</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">... and showed ______ to others. a. anger b. indifference c. empathy d. fear</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. empathy</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: إيه الرسالة اللي قالها الروبوت في المعرض؟",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Be yourself. Never give up!</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">creativity</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "أمل عرضت روبوتها والروبوت قال: Be yourself. Never give up!",
+  "الأطفال بقوا يقدّروها.",
+  "فخرها من الصدق والمسؤولية والتعاطف."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: اسأله إيه اللي غيّر رأي الأطفال في أمل؟</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 3: Facing Challenges، الدرس 4، الصفحتان 48-49.",
+ "upload_date": "2026-12-05T15:41:18Z",
+ "title": "Unit 3 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

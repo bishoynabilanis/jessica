@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l1",
+ "video_id": "WRrQqHV99wU",
+ "lesson": 1,
+ "topic_en": "Have You Ever Explored the World?",
+ "prev": "p2-t1-u4-l6",
+ "next": "p2-t1-u5-l2",
+ "pages": "73-74",
+ "meta_description": "شرح درس Have You Ever Explored the World? للصف الثاني الإعدادي الترم الأول: مدونة Rokaya عن اليابان والمغرب والحقائق والآراء مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم مدونة <span dir=\"ltr\">Rokaya</span> عن اليابان والمغرب.",
+  "هتقدر تفرّق بين الحقيقة <span dir=\"ltr\">fact</span> والرأي <span dir=\"ltr\">opinion</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">continent</span>, <span dir=\"ltr\">capital</span>, <span dir=\"ltr\">landmark</span>, <span dir=\"ltr\">tradition</span>."
+ ],
+ "think_first": "قبل ما نقرا: اليابان في أنهي قارة؟ والمغرب؟ وسافرت أو نفسك تسافر أنهي بلد وليه؟ (<span dir=\"ltr\">Before you start</span> ص ٧٣.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">continent</span></td><td>قارة</td><td><span dir=\"ltr\">Africa is a continent.</span></td></tr><tr><td><span dir=\"ltr\">capital</span></td><td>عاصمة</td><td><span dir=\"ltr\">Cairo is the capital of Egypt.</span></td></tr><tr><td><span dir=\"ltr\">landmark</span></td><td>معلم مشهور</td><td><span dir=\"ltr\">The Pyramids are a famous landmark.</span></td></tr><tr><td><span dir=\"ltr\">population</span></td><td>عدد السكان</td><td><span dir=\"ltr\">The population of the city is large.</span></td></tr><tr><td><span dir=\"ltr\">tradition</span></td><td>تقليد وعادة</td><td><span dir=\"ltr\">Eating together is a family tradition.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Asia is the biggest continent.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">tradition</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Tea is a tradition in my family.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة المدونة",
+   "explain_html": "المدونة ص ٧٣: <span dir=\"ltr\">Rokaya</span> مدونة سفر، زارت اليابان (آسيا) والمغرب (أفريقيا). في طوكيو شافت مدينة منظمة والناس مؤدبين، وحضرت حفل شاي. في مراكش شافت مدينة ملونة وأسواق قديمة وأكلت أكل تقليدي. وقالت إن كل بلد ليه معلم مشهور، جبل فوجي في اليابان ومعلم مشهور في المغرب.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه اللي زاره في مراكش؟ المعلم المشهور في مراكش.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللغتين اللي الناس بتتكلم بيهم في مراكش حسب المدونة؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "العربي والفرنساوي <span dir=\"ltr\">Arabic and French</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: حقيقة ولا رأي؟ واستنتاج",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Reading Tips</span>: الحقيقة بتتقال مباشرة في النص وتقدر تشاور عليها. الرأي هو اللي حد بيفكره أو بيحسه وغالباً فيه حكم. والاستنتاج <span dir=\"ltr\">(inference)</span> إنك تربط تلميحات النص بمعلوماتك عشان تفهم حاجة المؤلف ما قالهاش مباشرة.",
+   "worked_html": "<p><b>مثال محلول (من الكتاب):</b> <span dir=\"ltr\">Rokaya visited Japan.</span> حقيقة. و<span dir=\"ltr\">Tokyo is one of the most organized places.</span> رأي.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حقيقة ولا رأي: <span dir=\"ltr\">Marrakech is a colorful city.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي، لأن <span dir=\"ltr\">colorful</span> كلمة حكم شخصي."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر أي جملة فيها وصف حقيقة.</p><p><b>إزاي تتجنبها:</b> اسأل نفسك: أقدر أشاور على الجملة في النص كمعلومة؟ يبقى حقيقة. لو بتعبّر عن إحساس أو حكم، يبقى رأي.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين الحقيقة والرأي؟ وإيه معنى الاستنتاج؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الحقيقة معلومة مذكورة وتتأكد منها. الرأي إحساس أو حكم شخصي. الاستنتاج إنك تفهم حاجة من التلميحات."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Rokaya said the people of Tokyo are ______. a. noisy b. impolite c. lazy d. respectful</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. respectful</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What traditional food did Rokaya have in Morocco? a. Sushi b. Tagine c. Ramen d. Pizza</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. Tagine</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Which city has more population, Tokyo or Marrakech?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Tokyo. (النص: the population is smaller in Marrakech than Tokyo's)</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What does Rokaya think of Mount Fuji?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She thinks it is quiet, powerful, and more impressive than any mountain she has visited.</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">tradition</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a custom that people do regularly</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">population</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the number of people living in a place</span>"
+   }
+  },
+  {
+   "q_html": "حقيقة ولا رأي؟ <span dir=\"ltr\">Cairo is the capital of Egypt.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "حقيقة."
+   }
+  }
+ ],
+ "summary": [
+  "Rokaya زارت اليابان والمغرب وقارنت بينهم.",
+  "الحقيقة تتقال مباشرة في النص، والرأي فيه حكم شخصي.",
+  "الاستنتاج إنك تفهم من التلميحات."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٧٤، <span dir=\"ltr\">Think-Pair-Share</span>): اسأل زميلك: <span dir=\"ltr\">What country did you visit before?</span> <span dir=\"ltr\">When did you visit it?</span> <span dir=\"ltr\">What about the weather, food, people there?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 1، الصفحتان 73-74.",
+ "upload_date": "2026-12-05T19:11:26Z",
+ "title": "Unit 5 Lesson 1 Have You Ever Explored the World? | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l1",
+ "video_id": "odlLxm_7Bp8",
+ "lesson": 1,
+ "topic_en": "A Journey Through Art!",
+ "prev": "p2-t1-u3-l6",
+ "next": "p2-t1-u4-l2",
+ "pages": "59-60",
+ "meta_description": "شرح درس A Journey Through Art! للصف الثاني الإعدادي الترم الأول: نص A World of Imagination وكلمات الفن وطريقة الـ scanning مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص <span dir=\"ltr\">A World of Imagination!</span> وتعرف الفكرة الرئيسية للعمل الفني.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">artwork</span>, <span dir=\"ltr\">sculpture</span>, <span dir=\"ltr\">valuable</span>, <span dir=\"ltr\">original</span> في جمل.",
+  "هتقدر تدوّر على معلومة محددة بطريقة <span dir=\"ltr\">scanning</span>."
+ ],
+ "think_first": "قبل ما نقرا: هل أي حد يقدر يبقى فنان؟ وليه الفن بيتقال عليه لغة عالمية؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٥٩.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">artwork</span></td><td>عمل فني: حاجة الفنان بيعملها</td><td><span dir=\"ltr\">This artwork shows a quiet village.</span></td></tr><tr><td><span dir=\"ltr\">sculpture</span></td><td>منحوتة: شكل من حجر أو معدن</td><td><span dir=\"ltr\">The sculpture in the park is very big.</span></td></tr><tr><td><span dir=\"ltr\">valuable</span></td><td>غالي أو مهم جدًا</td><td><span dir=\"ltr\">Time is valuable for students.</span></td></tr><tr><td><span dir=\"ltr\">original</span></td><td>أصلي: أول نسخة أو فكرة جديدة</td><td><span dir=\"ltr\">She had an original idea for the poster.</span></td></tr><tr><td><span dir=\"ltr\">express</span></td><td>يعبّر</td><td><span dir=\"ltr\">Music helps me express my feelings.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">A sculpture can be made from stone.</span> فيها <span dir=\"ltr\">sculpture</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">valuable</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة زي <span dir=\"ltr\">A good friend is valuable.</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة النص",
+   "explain_html": "النص ص ٥٩ بيقول إن العمل الفني هو أي حاجة الفنان بيعملها عشان يعبّر عن أفكاره ومشاعره. ممكن يبقى لوحات ملونة أو منحوتات من مواد زي الحجر والمعدن. وبيقول إن الإبداع <span dir=\"ltr\">creativity</span> مهارة مهمة في الحياة لأنها بتساعدنا نحل مشاكل ونفكر بطريقة جديدة. وفي الـ <span dir=\"ltr\">gallery</span> كل عمل فني ليه رسالة من الفنان.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو النص قال <span dir=\"ltr\">a hidden story</span>، فالفكرة إن الفنان بيقول حاجة بشكل مش مباشر.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> النص بيقول إن الأماكن اللي فيها أعمال فنية مش لوحات بس. ذكر إيه تاني؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أداءات حية ومثيرة <span dir=\"ltr\">exciting performances</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: نصيحة الـ scanning",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Reading Tip</span>: عرف إنت بتدوّر على إيه (اسم أو تاريخ أو معلومة)، حرّك عينك بسرعة على الصفحة، ولما تلاقي الكلمة وقف واقرا حواليها بس. ما تقراش كل حاجة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> السؤال: إيه المادتين اللي بيتقال إن المنحوتات بتتعمل منهم؟ دوّر على <span dir=\"ltr\">sculptures</span>، هتلاقي <span dir=\"ltr\">smooth stone or shiny metal</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> دوّر في النص على كلمة <span dir=\"ltr\">creativity</span>. جملتها بتقول إيه عن الإبداع؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Creativity is not only important for art, it is also a valuable life skill.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقرا النص كله من الأول للآخر عشان نجاوب سؤال عن معلومة واحدة.</p><p><b>إزاي تتجنبها:</b> استخدم الـ <span dir=\"ltr\">scanning</span>: دوّر على الكلمة الأساسية في السؤال وبعدين اقرا الجملة اللي حواليها بس.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه الفن بيتقال عليه لغة عالمية؟ (الكتاب بيدّيك فكرة في بالونة الحوار ص ٦٠.)</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "لأنه بيعبّر عن مشاعر وأفكار يفهمها أي حد من غير كلمات."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Which of the following best describes the main goal of an artwork? a. To match the colors in a room b. To express personal thoughts and feelings c. To follow artistic traditions and styles d. To copy other famous artists' works</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. To express personal thoughts and feelings</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What message does the passage suggest every artwork carries? a. A copy of the artist's previous work b. Instructions on how to make artwork c. A hidden story or emotional meaning d. A historical fact or date</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. A hidden story or emotional meaning</span>"
+   }
+  },
+  {
+   "q_html": "لماذا يُعتبر الإبداع مهارة حياة مهمة؟ (<span dir=\"ltr\">Why is creativity considered an important life skill?</span>)",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">It helps us solve problems, think in new and original ways, and express ourselves.</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">sculpture</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">objects made by shaping materials like stone, wood, etc.</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">valuable</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">worth a lot of money</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">imagination - gallery - amazing - materials</span>): <span dir=\"ltr\">We went to the ______ to see the new paintings.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">gallery</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">original</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "العمل الفني بيعبّر عن أفكار ومشاعر الفنان.",
+  "الإبداع مهارة حياة بتساعدنا نحل مشاكل ونفكر بشكل جديد.",
+  "الـ scanning معناه تدوّر على معلومة محددة من غير ما تقرا كل النص."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٦٠، <span dir=\"ltr\">Think-Pair-Share</span>): <span dir=\"ltr\">What kind of art do you like?</span>. وبعدين اتكلموا: هل الفن مهم في حياتنا؟ إيه اللي نتعلمه منه؟</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 1، الصفحتان 59-60.",
+ "upload_date": "2026-12-05T16:39:18Z",
+ "title": "Unit 4 Lesson 1 رحلة عبر الفن A Journey Through Art! | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

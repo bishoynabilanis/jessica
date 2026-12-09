@@ -1,0 +1,118 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l6",
+ "video_id": "An0lHRHFLps",
+ "lesson": 6,
+ "topic_en": "My Performance Review",
+ "prev": "p2-t1-u4-l5",
+ "next": null,
+ "pages": "69",
+ "meta_description": "شرح درس My Performance Review للصف الثاني الإعدادي الترم الأول: كتابة إيميل لصديق عن نوع فن بتحبه باستخدام الكلمات وأدوات الربط مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تكتب إيميل لصديق من ٩٠ لـ ١٠٠ كلمة عن نوع فن بتحبه.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من وحدة الفن في الإيميل.",
+  "هتقدر تربط جملك بـ <span dir=\"ltr\">so</span>, <span dir=\"ltr\">because</span>, <span dir=\"ltr\">although</span>, <span dir=\"ltr\">but</span>."
+ ],
+ "think_first": "قبل ما نكتب: إيه نوع الفن اللي بتحبه أكتر؟ وليه؟ (من جزء <span dir=\"ltr\">Let's Get Ready</span> ص ٦٩.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الكلمات المطلوبة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">artist</span></td><td>فنان</td><td><span dir=\"ltr\">An artist uses colors.</span></td></tr><tr><td><span dir=\"ltr\">symbol</span></td><td>رمز</td><td><span dir=\"ltr\">The pyramid is a symbol of Egypt.</span></td></tr><tr><td><span dir=\"ltr\">amazing</span></td><td>مدهش</td><td><span dir=\"ltr\">It was an amazing painting.</span></td></tr><tr><td><span dir=\"ltr\">imagination</span></td><td>خيال</td><td><span dir=\"ltr\">Imagination helps writers.</span></td></tr><tr><td><span dir=\"ltr\">original</span></td><td>أصلي وجديد</td><td><span dir=\"ltr\">I like original ideas.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Art starts with imagination.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">symbol</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">The sphinx is a symbol of history.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: شكل الإيميل",
+   "explain_html": "نصايح الكتاب <span dir=\"ltr\">Helpful Hints</span>: ابدأ بـ <span dir=\"ltr\">Hi [friend's name].</span>، قول ليه بتكتب، استخدم جمل قصيرة وبسيطة، واختم بجملة زي <span dir=\"ltr\">Write back soon!</span> أو <span dir=\"ltr\">Talk to you later!</span>. المطلوب ٩٠ لـ ١٠٠ كلمة، وفيها ٦ كلمات على الأقل من الصندوق.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Hi Nour, How are you? I am writing to tell you about my favorite art. I love drawing because it helps me relax. Write back soon!</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة افتتاحية لإيميل لصديقك <span dir=\"ltr\">Sara</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Hi Sara, How are you? I want to tell you about my favorite kind of art.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: ربط الجمل",
+   "explain_html": "جمل الكتاب ص ٦٩: <span dir=\"ltr\">The exam was so easy, so all students succeeded.</span>، <span dir=\"ltr\">I didn't go out because I was studying my lessons.</span>، <span dir=\"ltr\">Although Omar is rich, he's wearing old clothes.</span>، <span dir=\"ltr\">It's too hot, but I'll spend the day out.</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I like painting because it is relaxing, but I don't have much time.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة عن فنك المفضل بـ <span dir=\"ltr\">because</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I like music because it makes me happy.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب إيميل أقل أو أكتر من ٩٠-١٠٠ كلمة، أو ننسى الجملة الختامية.</p><p><b>إزاي تتجنبها:</b> عُد كلماتك، وتأكد إن فيه تحية، وسبب الكتابة، و٦ كلمات من الصندوق، وجملة ختام.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه أجزاء الإيميل اللي المفروض تكتبها بالترتيب؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "تحية، سبب الكتابة، الجسم (النوع اللي بتحبه وليه)، جملة ختام."
+ },
+ "practice": [
+  {
+   "q_html": "رتّب أجزاء الإيميل: (الختام / التحية / سبب الكتابة)",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "التحية، سبب الكتابة، الختام."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">I like drawing ______ it is relaxing. (because / although)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">because</span>"
+   }
+  },
+  {
+   "q_html": "اربط الجملتين بـ <span dir=\"ltr\">although</span>: <span dir=\"ltr\">It was hard. I finished the painting.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Although it was hard, I finished the painting.</span>"
+   }
+  },
+  {
+   "q_html": "اختار جملة ختام مناسبة لإيميل لصديق: <span dir=\"ltr\">a. Write back soon! b. Dear Sir, c. Goodbye madam.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a. Write back soon!</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الإيميل لصديق: تحية، سبب الكتابة، المحتوى، ختام.",
+  "المطلوب ٩٠ لـ ١٠٠ كلمة وفيها ٦ كلمات على الأقل من وحدة الفن.",
+  "استخدم جمل قصيرة وأدوات ربط."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول ٣ جمل عن نوع الفن اللي بيحبه، والتاني يسأله سؤال.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 6، الصفحة 69.",
+ "upload_date": "2026-12-05T18:46:41Z",
+ "title": "Unit 4 Lesson 6 تقييم أدائي My Performance Review | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

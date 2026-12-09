@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Young Innovators",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u6-l3",
+ "video_id": "ySN83mokZrs",
+ "lesson": 3,
+ "topic_en": "A Man of Impact",
+ "prev": "p2-t1-u6-l2",
+ "next": "p2-t1-u6-l4",
+ "pages": "92",
+ "meta_description": "شرح درس A Man of Impact للصف الثاني الإعدادي الترم الأول: نص المهندس هاني عازر وكلمات biomedical وsensors وتخمين المعنى من السياق مع تدريبات.",
+ "goals": [
+  "هتقدر تفهم نص عن المهندس <span dir=\"ltr\">Hany Azer</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">chief</span>, <span dir=\"ltr\">biomedical</span>, <span dir=\"ltr\">sensors</span>, <span dir=\"ltr\">inventors</span>.",
+  "هتقدر تخمّن معنى كلمة من السياق."
+ ],
+ "think_first": "قبل ما نقرا: سمعت عن هاني عازر؟ مشهور بإيه؟ (سؤال <span dir=\"ltr\">Before you start</span> ص ٩٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">chief</span></td><td>رئيس</td><td><span dir=\"ltr\">The chief engineer led the team.</span></td></tr><tr><td><span dir=\"ltr\">biomedical</span></td><td>طبي حيوي</td><td><span dir=\"ltr\">Biomedical engineers help doctors.</span></td></tr><tr><td><span dir=\"ltr\">sensor</span></td><td>حساس</td><td><span dir=\"ltr\">A sensor measures heat.</span></td></tr><tr><td><span dir=\"ltr\">engineer</span></td><td>مهندس</td><td><span dir=\"ltr\">An engineer designs buildings.</span></td></tr><tr><td><span dir=\"ltr\">role model</span></td><td>قدوة</td><td><span dir=\"ltr\">My teacher is a role model.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">A sensor can measure temperature.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">role model</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">She is a role model for students.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة النص",
+   "explain_html": "النص ص ٩٢: <span dir=\"ltr\">Hany Azer</span> مهندس مصري مشهور اتولد في طنطا واتنقل لألمانيا، واشتغل كبير مهندسين محطة برلين الرئيسية، من أكبر محطات القطارات في أوروبا. هو وقريبه المهندس الطبي الحيوي بيؤمنوا بالعلم والتكنولوجيا لتحسين حياة الناس. بيدعم العلم والمخترعين الشباب وبقى قدوة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> اتولد فين؟ في طنطا، مصر.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي بيستخدمه المهندسين الطبيين لمساعدة المرضى؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أدوات خاصة زي الحساسات <span dir=\"ltr\">sensors</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: نصيحة Context Clues",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Context Clues</span>: تقدر تخمّن معنى كلمة جديدة من الجمل اللي قبلها وبعدها.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The doctor helped him recover from the illness.</span>: كلمة <span dir=\"ltr\">recover</span> هنا يعني يتحسن.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Sensors can help people with poor hearing.</span>: يعني إيه <span dir=\"ltr\">poor hearing</span>؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "سمع ضعيف."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقف عند الكلمة الصعبة زي <span dir=\"ltr\">biomedical</span> ونتوقف عن القراءة.</p><p><b>إزاي تتجنبها:</b> كمّل الجملة واستخدم الكلمات اللي حواليها، وخمّن المعنى.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه هاني عازر بيتعتبر قدوة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنه ناجح في الهندسة وبيدعم العلم والمخترعين الشباب."
+ },
+ "practice": [
+  {
+   "q_html": "<span dir=\"ltr\">What big project did Hany Azer work on in Germany?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He worked as the chief engineer for the Berlin Main Station.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What do Hany Azer and his relative believe in?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Using science and technology to help people live better lives.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Why is Hany Azer considered a role model?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Because he supports science and young inventors and made a great impact.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">chief - biomedical - engineer - sensors - inventors</span>): <span dir=\"ltr\">Hany Azer is a famous Egyptian ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">engineer</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Biomedical engineers use tools like ______ to help patients.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">sensors</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Hany Azer is a role model because he supports young ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٩٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">inventors</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">chief</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "هاني عازر مهندس مصري كان كبير مهندسين محطة برلين الرئيسية.",
+  "المهندسين الطبيين بيستخدموا الحساسات لمساعدة المرضى.",
+  "بيدعم العلم والمخترعين الشباب وبقى قدوة."
+ ],
+ "speaking_html": "<p>احكي لزميلك عن شخص في مصر هو قدوة بالنسبة لك في ٣ جمل.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 6: Young Innovators، الدرس 3، الصفحة 92.",
+ "upload_date": "2026-12-05T23:15:20Z",
+ "title": "Unit 6 Lesson 3 A Man of Impact | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l5",
+ "video_id": "QHo0MNEWC3g",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p2-t1-u5-l4",
+ "next": "p2-t1-u5-l6",
+ "pages": "81-82",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: حوار Nada وNoura عن السفر وإيطاليا والمقارنة والـ present perfect مع كلمات وتدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم حوار عن السفر والمعالم.",
+  "هتقدر تستخدم المقارنة والتفضيل والـ <span dir=\"ltr\">present perfect</span> في كلامك.",
+  "هتقدر تتكلم عن مكان زرته وهدية جبتها منه."
+ ],
+ "think_first": "قبل ما نقرا: زرت مكان فيه تقاليد مميزة أو معلم مشهور؟ كان عامل إزاي؟ (<span dir=\"ltr\">Before you read</span> ص ٨١.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الحوار",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">impressive</span></td><td>مبهر</td><td><span dir=\"ltr\">The castle is impressive.</span></td></tr><tr><td><span dir=\"ltr\">carved</span></td><td>منحوت</td><td><span dir=\"ltr\">The wood was carved by hand.</span></td></tr><tr><td><span dir=\"ltr\">local</span></td><td>محلي</td><td><span dir=\"ltr\">We ate local food.</span></td></tr><tr><td><span dir=\"ltr\">peace</span></td><td>سلام وهدوء</td><td><span dir=\"ltr\">I felt peace by the sea.</span></td></tr><tr><td><span dir=\"ltr\">memory</span></td><td>ذكرى</td><td><span dir=\"ltr\">This photo is a happy memory.</span></td></tr><tr><td><span dir=\"ltr\">souvenir</span></td><td>هدية تذكارية</td><td><span dir=\"ltr\">She bought a souvenir.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The view is impressive.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">local</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I like local markets.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الحوار",
+   "explain_html": "الحوار ص ٨١: <span dir=\"ltr\">Nada</span> و<span dir=\"ltr\">Noura</span> اتقابلوا بعد وقت. <span dir=\"ltr\">Noura</span> زارت أوروبا وإيطاليا الصيف اللي فات، وشافت الكولوسيوم، وقالت إنه من أقدم المعالم اللي شافتها. <span dir=\"ltr\">Nada</span> زارت لندن وشايفة إن بيج بن أكتر إبهارًا. وبعدين اتكلموا عن الهدايا التذكارية وإن السفر من أحسن الطرق عشان نتعلم عن العالم.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه اللي اشترته <span dir=\"ltr\">Nada</span>؟ قلادة (من الحوار).</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> زارت <span dir=\"ltr\">Nada</span> أنهي مدينة في لندن؟ أنهي معلم؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "زارت لندن وشافت <span dir=\"ltr\">Big Ben</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: نصيحة Real Talk",
+   "explain_html": "الكتاب <span dir=\"ltr\">Real Talk Tip</span>: بنخلط الأزمنة في الكلام. الـ <span dir=\"ltr\">present perfect</span> للتجارب (<span dir=\"ltr\">I've seen the Citadel in Cairo.</span>)، والماضي البسيط للتفاصيل التاريخية (<span dir=\"ltr\">It was built in 1176.</span>).",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I've visited Aswan.</span> و<span dir=\"ltr\">The temple was built a long time ago.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اختار: <span dir=\"ltr\">I (have seen / saw) the Pyramids last year.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">saw</span> لأن فيه <span dir=\"ltr\">last year</span>."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم الـ <span dir=\"ltr\">present perfect</span> مع وقت محدد. غلط: <span dir=\"ltr\">I have visited Italy last summer.</span>.</p><p><b>إزاي تتجنبها:</b> مع وقت محدد استخدم الماضي البسيط: <span dir=\"ltr\">I visited Italy last summer.</span></p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم <span dir=\"ltr\">present perfect</span> وإمتى الماضي البسيط؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "<span dir=\"ltr\">Present perfect</span> للتجارب من غير وقت محدد. الماضي البسيط لوقت محدد أو حقيقة تاريخية."
+ },
+ "practice": [
+  {
+   "q_html": "<span dir=\"ltr\">What continent has Noura visited?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She has visited Europe.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What is the most impressive landmark Noura has seen?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The Colosseum. (Noura says it is one of the oldest landmarks she has seen.)</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">How is travel helpful for learning about different cultures?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Travel helps us learn about the world and local traditions.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من الحوار (<span dir=\"ltr\">carved - colorful - impressive - local - memory - peace - souvenir - a while</span>): <span dir=\"ltr\">I bought a small statue as a ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">souvenir</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Honestly, I had a sense of ______. It was so calm and quiet inside.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">peace</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">This is (the best / better) souvenir I've ever bought.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the best</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة بالـ <span dir=\"ltr\">present perfect</span> عن مكان زرته.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I have visited Alexandria.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "Noura زارت إيطاليا وشافت الكولوسيوم، وNada زارت لندن.",
+  "الـ present perfect للتجارب، والماضي البسيط لوقت محدد.",
+  "السفر طريقة كويسة نتعلم بيها عن الثقافات."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٨٢، <span dir=\"ltr\">Role-Play</span>): اتبادلوا الأدوار في حوار عن معلم زرتوه، وابدأوا بـ <span dir=\"ltr\">Have you ever seen a famous landmark?</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 5، الصفحتان 81-82.",
+ "upload_date": "2026-12-05T20:34:18Z",
+ "title": "Unit 5 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

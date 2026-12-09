@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 4,
+ "unit_title_en": "Art and Expression",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u4-l5",
+ "video_id": "knXawtIoD8s",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p2-t1-u4-l4",
+ "next": "p2-t1-u4-l6",
+ "pages": "67-68",
+ "meta_description": "شرح درس Let's Talk للصف الثاني الإعدادي الترم الأول: حوار في متحف الفن وكلمات original وdeserves وrecognition ولعب الأدوار مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم حوار في متحف فن حديث.",
+  "هتقدر تقول رأيك وتسأل زميلك عن رأيه.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">original</span>, <span dir=\"ltr\">creativity</span>, <span dir=\"ltr\">recognition</span>, <span dir=\"ltr\">deserves</span> في حوار."
+ ],
+ "think_first": "قبل ما نقرا: ليه الناس بتستمتع بالفن؟ وإزاي بيستخدموه يعبّروا عن مشاعرهم وأفكارهم؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٦٧.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الحوار",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">amazing</span></td><td>مدهش</td><td><span dir=\"ltr\">The show was amazing.</span></td></tr><tr><td><span dir=\"ltr\">original</span></td><td>أصلي وجديد</td><td><span dir=\"ltr\">Her idea is original.</span></td></tr><tr><td><span dir=\"ltr\">creativity</span></td><td>إبداع</td><td><span dir=\"ltr\">Creativity helps us solve problems.</span></td></tr><tr><td><span dir=\"ltr\">recognition</span></td><td>تقدير</td><td><span dir=\"ltr\">He wants recognition for his work.</span></td></tr><tr><td><span dir=\"ltr\">deserves</span></td><td>يستحق</td><td><span dir=\"ltr\">She deserves a prize.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">My teacher deserves our thanks.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">recognition</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Good work needs recognition.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: الحوار",
+   "explain_html": "الحوار ص ٦٧: سايح بيزور قسم الفن الحديث في المتحف، ومدرس الفن بيرد عليه. السايح شاف منحوتة من ورق ومعدن وحس إنها مميزة جدًا، وقال إن الفنانين بيستخدموا خيالهم يعبّروا بطرق جديدة. المدرس قال إن بعض الشغل مش مشهور لسه بس جميل ومعبّر، وإن التقدير ساعات بييجي متأخر.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> إيه رأي السايح في الفن البسيط؟ إنه ممكن يبقى له رسالة قوية.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> ليه بعض الفن ممكن ما ياخدش تقدير على طول؟ (من كلام المدرس).</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "لأن الناس محتاجة وقت عشان تفهم أسلوب الفنان <span dir=\"ltr\">it can take time</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: شارك رأيك واسأل",
+   "explain_html": "نصيحة الكتاب <span dir=\"ltr\">Conversation Tip</span>: قول رأيك واسأل زميلك رأيه عشان الحوار يبقى أحلى. مثال الكتاب: <span dir=\"ltr\">This piece is so special. Do you like this style of art?</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I love this photo. Do you like it too?</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تقول فيها رأيك في لوحة وتسأل زميلك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">This painting is bright. What do you think?</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نقول <span dir=\"ltr\">recognize</span> مكان <span dir=\"ltr\">recognition</span>. <span dir=\"ltr\">Recognition</span> اسم (تقدير)، و<span dir=\"ltr\">recognize</span> فعل (يتعرّف على).</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">deserves</span> بتيجي كلمة اسم زي <span dir=\"ltr\">recognition</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفايدة لما نسأل اللي بنكلمه عن رأيه؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "بيخلي الحوار أحلى، وبنتعلم وجهات نظر مختلفة."
+ },
+ "practice": [
+  {
+   "q_html": "<span dir=\"ltr\">What kind of materials did the artist use to make the special sculpture?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The artist used paper and metal.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Why doesn't all art receive recognition immediately?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Because it can take time for people to connect with an artist's style.</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">What does the tourist believe about simple art?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Even simple art can have a powerful message.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل من الحوار (<span dir=\"ltr\">deserves - fabric - creativity - materials - original - recognition - amazing</span>): <span dir=\"ltr\">He used a lot of imagination and ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٦٨",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">creativity</span>"
+   }
+  },
+  {
+   "q_html": "اكتب سؤال تسأله زميلك عن لوحة أعجبتك.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Do you like this style of art?</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">She worked hard, so she ______ a prize. (deserves / deserve)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">deserves</span> لأن الفاعل مفرد."
+   }
+  }
+ ],
+ "summary": [
+  "السايح والمدرس اتكلموا عن فن حديث مبتكر.",
+  "التقدير ممكن ييجي متأخر، والفن البسيط ممكن يبقى له رسالة قوية.",
+  "شارك رأيك واسأل زميلك عشان الحوار يبقى أحلى."
+ ],
+ "speaking_html": "<p>اتدرّب (ص ٦٨، <span dir=\"ltr\">Role-Play</span>): اتبادلوا دور مدرس الفن والطالب، واعملوا حوار من عندكم بالكلمات الغامقة.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 4: Art and Expression، الدرس 5، الصفحتان 67-68.",
+ "upload_date": "2026-12-05T18:20:48Z",
+ "title": "Unit 4 Lesson 5 خلينا نتكلم Let's Talk | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}

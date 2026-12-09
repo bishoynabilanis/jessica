@@ -1,0 +1,136 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Around the World",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p2-t1-u5-l4",
+ "video_id": "mRDEP2wCrYU",
+ "lesson": 4,
+ "topic_en": "Story Time",
+ "prev": "p2-t1-u5-l3",
+ "next": "p2-t1-u5-l5",
+ "pages": "79-80",
+ "meta_description": "شرح درس Story Time للصف الثاني الإعدادي الترم الأول: الفصل الثاني من The Adventure of the Hidden Island عن الحرية والصداقة مع كلمات وتدريبات.",
+ "goals": [
+  "هتقدر تفهم الفصل التاني من قصة <span dir=\"ltr\">The Adventure of the Hidden Island</span>.",
+  "هتقدر تخمّن معنى الكلمات الغامقة من السياق.",
+  "هتقدر تفهم إن الحرية معناها احترام وتعاون."
+ ],
+ "think_first": "قبل ما نقرا: إيه اللي ممكن تلاقيه على جزيرة مخفية؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٧٩.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات من القصة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">strange</span></td><td>غريب</td><td><span dir=\"ltr\">I saw a strange bird.</span></td></tr><tr><td><span dir=\"ltr\">mysterious</span></td><td>غامض</td><td><span dir=\"ltr\">The cave was dark and mysterious.</span></td></tr><tr><td><span dir=\"ltr\">discover</span></td><td>يكتشف</td><td><span dir=\"ltr\">We discover new things every day.</span></td></tr><tr><td><span dir=\"ltr\">split into pairs</span></td><td>يتقسموا لاتنين لاتنين</td><td><span dir=\"ltr\">Let's split into pairs.</span></td></tr><tr><td><span dir=\"ltr\">creativity</span></td><td>إبداع</td><td><span dir=\"ltr\">Creativity makes work fun.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">They discover a small door.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">strange</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">It was a strange sound.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث الفصل",
+   "explain_html": "القصة ص ٧٩: وصلوا الجزيرة ولقوا نباتات غريبة وطيور ملونة وكهوف غامضة. <span dir=\"ltr\">Hany</span> اقترح يتقسموا لاتنين لاتنين ويفضلوا قريبين وآمنين. اكتشفوا أصداف وأحجار وشلال. <span dir=\"ltr\">Faris</span> قاد مجموعته بحذر، و<span dir=\"ltr\">Malik</span> رسم خرايط، و<span dir=\"ltr\">Sami</span> لقى كهف مخفي. وفي الآخر فهموا إن الحرية مش إنك تعمل أي حاجة، لكنها احترام وتعاون.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> مين اللي قاد مجموعته بحذر؟ <span dir=\"ltr\">Faris</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه اللي اكتشفه <span dir=\"ltr\">Sami</span>؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "كهف مخفي <span dir=\"ltr\">a hidden cave</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: الكلمات الغامقة",
+   "explain_html": "الكتاب بيطلب تخمّن معنى الكلمات الغامقة. استخدم السياق: بُص على اللي قبلها وبعدها.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Let's gather near the tent.</span>: كلمة <span dir=\"ltr\">gather</span> هنا يعني يتجمعوا معًا.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">He drew maps.</span>: يعني إيه <span dir=\"ltr\">maps</span>؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "خرايط."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن الحرية معناها نعمل أي حاجة نحبها.</p><p><b>إزاي تتجنبها:</b> القصة بتقول إن الحرية احترام للتاني وتعاون.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه معنى الحرية في القصة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "إنك تحترم التاني وتسمعه وتشتغلوا مع بعض."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">When they reached the Hidden Island, they found strange plants, colorful birds, and mysterious ______. a. houses b. cars c. caves d. schools</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. caves</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Hany suggested they split into pairs to explore, but told them to stay close and ______. a. quiet b. safe c. fast d. noisy</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. safe</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Malik used his creativity to ______ maps of the island. a. buy b. tear c. draw d. read</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. draw</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Sami said he felt free to ______ when they sat by the water. a. leave b. be himself c. argue d. eat more</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. be himself</span>"
+   }
+  },
+  {
+   "q_html": "<span dir=\"ltr\">Where did the friends find strange plants and mysterious caves?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">On the Hidden Island.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">discover</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الأصحاب اكتشفوا الجزيرة في مجموعات صغيرة آمنة.",
+  "كل واحد استخدم موهبته: قيادة ورسم واكتشاف.",
+  "الحرية احترام وتعاون."
+ ],
+ "speaking_html": "<p>احكي لزميلك إيه اللي كنت تحب تكتشفه على جزيرة مخفية في ٣ جمل.</p>",
+ "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 5: Around the World، الدرس 4، الصفحتان 79-80.",
+ "upload_date": "2026-12-05T20:07:20Z",
+ "title": "Unit 5 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
