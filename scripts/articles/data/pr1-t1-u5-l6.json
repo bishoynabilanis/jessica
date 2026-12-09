@@ -1,0 +1,136 @@
+{
+ "grade": "أولى إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Future Dreams",
+ "book": "English Language, Preparatory 1, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "pr1-t1-u5-l6",
+ "video_id": "PfDAzyPtXEY",
+ "title": "Unit 5 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Team-Project Roundtable",
+ "prev": "pr1-t1-u5-l5",
+ "next": null,
+ "pages": "84",
+ "source_html": "كتاب الوزارة، الصف الأول الإعدادي، الترم الأول، Unit 5: Future Dreams، الدرس 6، الصفحة 84.",
+ "meta_description": "شرح درس Team-Project Roundtable للصف الأول الإعدادي الترم الأول: نقاش وظيفة الأحلام ورسم mind map بجمل going to وعرضه على المجموعة والفصل.",
+ "goals": [
+  "هتقدر تناقش وظيفة أحلامك والمهارات اللي محتاجها.",
+  "هتقدر تعمل mind map بجمل <span dir=\"ltr\">going to</span>.",
+  "هتقدر تعرض شغلك على المجموعة والفصل."
+ ],
+ "think_first": "قبل ما نناقش: إيه وظيفة أحلامك، ومين بيلهمك؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: الدايرة والنقاش",
+   "explain_html": "النشاط الأول ص ٨٤: اقعدوا مجموعات وراجعوا اللي اتعلمتوه. النشاط التاني: ناقشوا ٤ أسئلة: وظيفة أحلامك وليه؟ المهارات اللازمة؟ هتعمل إيه عشان توصل؟ مين بيلهمك؟",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I want to be a teacher because I like helping people.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">I need the skill of ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي مهارة مناسبة."
+   }
+  },
+  {
+   "title": "الخطوة ٢: الـ mind map",
+   "explain_html": "النشاط التالت: اكتب وظيفة أحلامك في نص الصفحة، وارسم فروع: <span dir=\"ltr\">Plans</span> و<span dir=\"ltr\">Predictions / Wants</span> و<span dir=\"ltr\">Skills and Talents</span> و<span dir=\"ltr\">Ambitions</span>. استخدم كلمات الدرس، واكتب ٣ جمل على الأقل بـ<span dir=\"ltr\">going to</span>، وضيف رسومات وألوان.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I am going to learn first aid.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة لفرع <span dir=\"ltr\">Plans</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي خطة بـgoing to."
+   }
+  },
+  {
+   "title": "الخطوة ٣: العرض",
+   "explain_html": "قبل العرض، اتدرّب: اعرض الـmind map على مجموعتك الأول، وبعدين على الفصل. اتكلم بصوت واضح، وقول جملة عن كل فرع.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">This branch is about my skills.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تفتتح بيها العرض: <span dir=\"ltr\">Today I am going to talk about ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي موضوع مناسب."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الـmind map كله بجمل طويلة.</p><p><b>إزاي تتجنبها:</b> كلمات قصيرة في الفروع، والجمل في العرض.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفروع الأربعة في الـmind map؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "خطط، توقعات أو رغبات، مهارات وموهبة، وطموحات."
+ },
+ "practice": [
+  {
+   "q_html": "ناقش: <span dir=\"ltr\">What is your dream job? Why do you want it?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي حر، مثلا: عايز أبقى مدرس عشان بحب أساعد."
+   }
+  },
+  {
+   "q_html": "ناقش: <span dir=\"ltr\">What are you going to do to reach this goal?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي حر بجمل going to."
+   }
+  },
+  {
+   "q_html": "ناقش: <span dir=\"ltr\">Who inspires you to follow this dream?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي حر."
+   }
+  },
+  {
+   "q_html": "اعمل mind map لوظيفة أحلامك: ٤ فروع و٣ جمل going to",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع الفروع الأربعة و٣ جمل going to."
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">I ______ (learn) English next year.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">am going to learn</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة <span dir=\"ltr\">going to</span> عن صاحبك.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "اتناقش بجمل كاملة.",
+  "الـmind map ليه ٤ فروع.",
+  "اتدرّب على العرض."
+ ],
+ "speaking_html": "<p>اتدرّب: اعرض الـmind map على زميل في دقيقة.</p>",
+ "upload_date": "2026-12-06T10:52:22Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الأول الإعدادي",
+  "all": "كل المقالات"
+ }
+}
