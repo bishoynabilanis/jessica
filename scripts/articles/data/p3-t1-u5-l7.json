@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Design Thinking",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u5-l7",
+ "video_id": "-Jr6AHkAVk8",
+ "title": "Unit 5 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 7,
+ "topic_en": "Assessment Corner",
+ "prev": "p3-t1-u5-l6",
+ "next": null,
+ "pages": "83",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 7، الصفحة 83.",
+ "meta_description": "شرح Unit 5 Assessment Corner للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة كلمات define وpractical وpoint of view وأوامر Don't وSave وكتابة فقرة.",
+ "goals": [
+  "هتقدر تراجع كلمات وحدة التصميم.",
+  "هتقدر تختار جملة الأمر الصح.",
+  "هتقدر تكتب فقرة عن حل مشكلة بخطوات."
+ ],
+ "think_first": "قبل ما تبدأ: افتكر كلمات <span dir=\"ltr\">define</span> و<span dir=\"ltr\">practical</span> و<span dir=\"ltr\">point of view</span>.",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الوحدة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">define</span></td><td>يحدد ويوضح</td><td><span dir=\"ltr\">We define the problem first.</span></td></tr><tr><td><span dir=\"ltr\">practical</span></td><td>عملي</td><td><span dir=\"ltr\">This is a practical solution.</span></td></tr><tr><td><span dir=\"ltr\">point of view</span></td><td>وجهة نظر</td><td><span dir=\"ltr\">From my point of view, it is easy.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">Let's define the problem clearly.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">practical</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">A practical idea is easy to use.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: جمل الأمر",
+   "explain_html": "تذكر: الأمر بالفعل الأصلي. النفي بـ <span dir=\"ltr\">Don't</span> أو <span dir=\"ltr\">Never</span>. مثال <span dir=\"ltr\">Never give up.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Don't be late.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب أمر إيجابي لزميلك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Listen carefully.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الفقرة",
+   "explain_html": "للفقرة (حوالي ١١٠ كلمة): اتبع خطوات التصميم بكلمات الترتيب: <span dir=\"ltr\">First, Next, Then, Finally</span>. اذكر المشكلة ثم الفكرة ثم الاختبار ثم التحسين.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">First, I defined the problem. Next, I made a prototype.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ختام للفقرة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة تقول النتيجة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم الفعل بـ -ing بعد <span dir=\"ltr\">Don't</span>: <span dir=\"ltr\">Don't waiting.</span></p><p><b>إزاي تتجنبها:</b> الأمر بفعل أصلي: <span dir=\"ltr\">Don't wait.</span></p>",
+ "self_explain_html": "<p>بكلماتك: ليه كلمات الترتيب مفيدة في الكتابة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنها بتنظم الأفكار وبتخلي القارئ يفهم الخطوات."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">define - practical - view</span>): <span dir=\"ltr\">In my point of ______, Egypt is the best.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">view</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Ali's solutions were ______. He could solve the problem.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">practical</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">To ______ means to clearly state the problem you want to solve.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">define</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">______ hesitate. Trust your abilities. a. Aren't b. Doesn't c. Isn't d. Don't</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. Don't</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">______ your time and effort. a. Saving b. To save c. Saves d. Save</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. Save</span>"
+   }
+  },
+  {
+   "q_html": "اكتب فقرة حوالي ١١٠ كلمة عن استخدام الـ design thinking لحل مشكلة بكلمات الترتيب.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: كلمات ترتيب، مشكلة، فكرة، اختبار، تحسين."
+   }
+  },
+  {
+   "q_html": "صحّح: <span dir=\"ltr\">Don't being late.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Don't be late.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "define يعني تحدد المشكلة بوضوح.",
+  "الأمر بفعل أصلي، والنفي بـ Don't.",
+  "الفقرة بكلمات ترتيب وخطوات واضحة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول ٣ أوامر مفيدة للمذاكرة.</p>",
+ "upload_date": "2026-12-07T14:57:26Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

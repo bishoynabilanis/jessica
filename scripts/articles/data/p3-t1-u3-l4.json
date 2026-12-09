@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Artificial Intelligence",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u3-l4",
+ "video_id": "Y2A68MXz7kg",
+ "title": "Unit 3 Lesson 4 Facing Problems with Determination | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 4,
+ "topic_en": "Facing Problems with Determination",
+ "prev": null,
+ "next": "p3-t1-u3-l5",
+ "pages": "48-49",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 3: Artificial Intelligence، الدرس 4، الصفحتان 48-49.",
+ "meta_description": "شرح درس Facing Problems with Determination للصف الثالث الإعدادي ترم أول (المنهج الجديد): الفصل الثالث من مشروع الحديقة وكلمات initiative وclimate مع تدريبات.",
+ "goals": [
+  "هتقدر تحكي المشاكل اللي واجهت فريق الحديقة وإزاي اتحلت.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">initiative</span>, <span dir=\"ltr\">donations</span>, <span dir=\"ltr\">quit</span>, <span dir=\"ltr\">climate</span>, <span dir=\"ltr\">disappointed</span>.",
+  "هتقدر تشرح إزاي الإصرار بيحل المشاكل."
+ ],
+ "think_first": "قبل ما نقرا: إيه المشاكل اللي ممكن تواجه مشروع حديقة مدرسة؟ وتحس بإيه لما خططك ما تمشيش؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٤٨.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الفصل",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">initiative</span></td><td>مبادرة: تتحرك من غير ما تستنى حد</td><td><span dir=\"ltr\">She showed initiative and started the club.</span></td></tr><tr><td><span dir=\"ltr\">donations</span></td><td>تبرعات</td><td><span dir=\"ltr\">The school collected donations for books.</span></td></tr><tr><td><span dir=\"ltr\">quit</span></td><td>يستسلم ويترك</td><td><span dir=\"ltr\">Don't quit when it is hard.</span></td></tr><tr><td><span dir=\"ltr\">climate</span></td><td>مناخ</td><td><span dir=\"ltr\">The climate in Egypt is hot.</span></td></tr><tr><td><span dir=\"ltr\">disappointed</span></td><td>محبط</td><td><span dir=\"ltr\">He felt disappointed after the match.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The class collected donations for a new library.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">initiative</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I took the initiative and cleaned the room.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: المشاكل والحلول",
+   "explain_html": "النص ص ٤٨: المشكلة الأولى كانت الفلوس لشراء بذور وأدوات وتربة، وزينة طلبت تبرعات من المجتمع. بعدين المطر نزل أسبوعين وبعض النباتات ماتت. أمل اتضايقت وقالت يمكن نسيب المشروع، وزينة ما استسلمتش وكانت متفهمة. الفريق غيّر الخطة: بحثوا عن النباتات المناسبة للمناخ وعملوا نظام ري أحسن.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو فريقك خسر مباراة، ممكن تدرسوا الأخطاء وتغيروا الخطة بدل ما تستسلموا.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الفريق عمل إيه عشان يحل مشكلة المطر؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They researched which plants grow best in their climate and built a better watering system.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: التفكير الناقد",
+   "explain_html": "أسئلة ص ٤٩ بتطلب رأيك: إزاي الفشل بيعلمك؟ وإنت مكان زينة هتعمل نفس الشيء؟ جاوب برأي + سبب + مثال.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Failure can teach me because I learn what does not work.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I would do the same because ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي سبب مقنع."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نخلط بين <span dir=\"ltr\">initiative</span> و<span dir=\"ltr\">donations</span>.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">initiative</span> معناها تبادر بالفعل، و<span dir=\"ltr\">donations</span> تبرعات فلوس أو حاجات.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه الفرق بين رد فعل أمل ورد فعل زينة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "أمل اتضايقت وقالت نسيب المشروع، وزينة فهمت إحساسها بس أصرّت تكمل."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">initiative</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">taking action without waiting for others</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">donations</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">money or gifts given to help a project</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">climate</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the usual weather in a place</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">When the project ran into trouble, Zeina showed ______. a. donation b. climate c. initiative d. sadness</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. initiative</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How did Zeina try to get money for the project?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She asked the local community for donations.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What happened after it rained for two weeks?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٤٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Some of their first plants died.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">determination</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الفريق واجه مشاكل: فلوس ومطر وموت نباتات.",
+  "زينة اتصرفت بإصرار ومبادرة.",
+  "الفريق غيّر الخطة وحل المشاكل مع بعض."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يحكي مشكلة واجهته وإزاي حلّها.</p>",
+ "upload_date": "2026-12-07T08:26:16Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

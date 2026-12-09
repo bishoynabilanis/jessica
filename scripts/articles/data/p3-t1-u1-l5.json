@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Personal Identity",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u1-l5",
+ "video_id": "GM-7C_R0VfI",
+ "title": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 5 | Let's Talk",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p3-t1-u1-l4",
+ "next": "p3-t1-u1-l6",
+ "pages": "22-23",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 1: Personal Identity، الدرس 5، الصفحتان 22-23.",
+ "meta_description": "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجديد): حوار Respecting Personal Identity وPresent Perfect ونصايح المحادثة مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تتابع حوار عن احترام الهوية الشخصية.",
+  "هتقدر تستخدم <span dir=\"ltr\">Present Perfect</span> في الكلام.",
+  "هتقدر تستخدم عبارات ودية في المحادثة."
+ ],
+ "think_first": "قبل ما نقرا: ما القيمة اللي المفروض نتبعها لما نختلف مع حد؟ وهل مواجهة التحديات بإيجابية مهمة؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٢٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الحوار",
+   "explain_html": "الحوار ص ٢٢ بين هالة وعمر. بيتكلموا عن إن الكل مختلف ومميز، وإن الاكتشاف الذاتي بيدّي ثقة، وإن احترام الذات اتحسن لما اتقبّلوا نفسهم. وبيقولوا إن اللي واجه التحديات بإيجابية أظهر قوة، وإن الصدق والتقبل بيزودوا الثقة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I have learned that everyone is different.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الحوار بيقول إن الثقة بتكبر لما إيه؟ (من الحوار)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">When people feel accepted, their confidence grows.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: Present Perfect في الحوار",
+   "explain_html": "لاحظ: <span dir=\"ltr\">I have learned</span> و<span dir=\"ltr\">I've noticed</span> و<span dir=\"ltr\">has shown</span>. للمبني للمجهول: <span dir=\"ltr\">Many students have been helped by teachers.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">She has stayed true to herself.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I have ______ (learn) a new skill.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">learned</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: نصايح المحادثة",
+   "explain_html": "نصيحة ص ٢٢: استخدم لغة جسم إيجابية زي التواصل البصري والإيماء. ونصيحة ص ٢٣: استخدم عبارات ودية زي <span dir=\"ltr\">That's cool!</span> أو <span dir=\"ltr\">I can see that.</span> أو <span dir=\"ltr\">I'm super happy for you!</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> A: <span dir=\"ltr\">I passed the test!</span> B: <span dir=\"ltr\">I'm super happy for you!</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب رد ودي على: <span dir=\"ltr\">I finished my project.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">That's cool!</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">I have seen him yesterday</span> مع حدث خلص في وقت محدد.</p><p><b>إزاي تتجنبها:</b> مع وقت محدد استخدم الماضي: <span dir=\"ltr\">I saw him yesterday</span></p>",
+ "self_explain_html": "<p>بكلماتك: ليه لغة الجسم الإيجابية مهمة وقت الاستماع؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنها بتخلّي اللي بيتكلم يحس إنه مسموع ومقدَّر."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What have Hala and Omar learned about personal identity?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They have learned that everyone is different and special in their own way.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">Can you give an example of how someone showed respect for your identity?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. مثلا: <span dir=\"ltr\">My teacher listened to my idea.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How can schools help students build self-respect and feel more accepted?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "رأي. مثلا: <span dir=\"ltr\">By supporting every student and respecting differences.</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">I ______ (learn) something new about myself.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">have learned</span>"
+   }
+  },
+  {
+   "q_html": "حوّل لمبني للمجهول: <span dir=\"ltr\">Teachers have helped many students.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Many students have been helped by teachers.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">She (has / have) shown a lot of strength.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">has</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">self-respect</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الحوار عن احترام الهوية الشخصية وتقبل الآخرين.",
+  "Present Perfect بنستخدمه في الحوار للتجارب.",
+  "لغة الجسم الإيجابية والعبارات الودية تحسّن المحادثة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٢٣): اقرا حوار <span dir=\"ltr\">Role-Play</span> بالدور وبدّلوا الأدوار.</p>",
+ "upload_date": "2026-12-08T07:03:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Personal Identity",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u1-l4",
+ "video_id": "jznoSYLPIZw",
+ "title": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 4 | The School Garden Project, Chapter One",
+ "lesson": 4,
+ "topic_en": "The School Garden Project, Chapter One",
+ "prev": "p3-t1-u1-l3",
+ "next": "p3-t1-u1-l5",
+ "pages": "20-21",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 1: Personal Identity، الدرس 4، الصفحتان 20-21.",
+ "meta_description": "شرح درس The School Garden Project Chapter One للصف الثالث الإعدادي ترم أول (المنهج الجديد): تحدي زينة الجديد وكلمات worth وproud وdepressing وhonest مع تدريبات.",
+ "goals": [
+  "هتقدر تحكي بداية مشروع حديقة المدرسة.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">worth</span>, <span dir=\"ltr\">proud</span>, <span dir=\"ltr\">depressing</span>, <span dir=\"ltr\">honest</span>.",
+  "هتقدر تشرح ليه فكرة زينة مش سهلة."
+ ],
+ "think_first": "قبل ما نقرا: إيه اللي بتشوفه في ملعب مدرستك؟ تحب تغيّره؟ وإيه فوائد حديقة مدرسية؟ (٣ أسئلة <span dir=\"ltr\">Before you read</span> ص ٢٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الفصل",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">worth</span></td><td>يستحق الوقت والمجهود</td><td><span dir=\"ltr\">The trip is worth the money.</span></td></tr><tr><td><span dir=\"ltr\">proud</span></td><td>فخور</td><td><span dir=\"ltr\">I am proud of my team.</span></td></tr><tr><td><span dir=\"ltr\">depressing</span></td><td>محبط ومحزن</td><td><span dir=\"ltr\">The gray room was depressing.</span></td></tr><tr><td><span dir=\"ltr\">honest</span></td><td>صادق</td><td><span dir=\"ltr\">An honest friend tells the truth.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">It is worth the effort.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">proud</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I felt proud after the show.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث الفصل",
+   "explain_html": "زينة طالبة جديدة فضولية. شافت الملعب كبير بس فاضي ورمادي والخرسانة في كل مكان ومقاعد قديمة، والطلبة بيرموا الزبالة. فكرت: ممكن يبقى أحسن. على الغدا قالت لصاحبتها نانسي: ماذا لو زرعنا حديقة؟ نانسي اتفاجأت وسألت لو تعرف تزرع، وزينة قالت بصدق إنها لسه ما تعرفش بس عايزة تتعلم. فهمت إن الفكرة مش سهلة وهتحتاج وقت وشغل ومساعدة، لكنها تستحق.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو قررت تحسّن مكان في مدرستك، ابدأ بإنك تتكلم مع صاحبك.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> ليه زينة ما كانتش متأكدة إن حد هيسمعها؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She was a new student.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: التفكير الناقد",
+   "explain_html": "أسئلة ص ٢١: ليه عايزة تحسّن الملعب؟ وإزاي أفكار صغيرة ممكن توصل لتغيير كبير؟ جاوب برأي + سبب + مثال.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Small ideas can lead to big changes because people join in.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب فكرة صغيرة لتحسين مدرستك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي فكرة عملية."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">worth</span> بمعنى فخور بدل <span dir=\"ltr\">proud</span>.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">worth</span> معناها يستحق، و<span dir=\"ltr\">proud</span> معناها فخور.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه كانت فكرة الحديقة تستحق المجهود؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "لأنها ممكن تجمّع المدرسة وتحسّن المكان وتخلي الطلبة فخورين."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">worth</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">good enough to deserve the time, effort, or money</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">proud</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">feeling good about success</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">depressing</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">something that makes you feel sad</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">honest</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">always telling the truth</span>"
+   }
+  },
+  {
+   "q_html": "صح أو غلط: <span dir=\"ltr\">Zeina felt that the school playground was full of life.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">F (False)</span>"
+   }
+  },
+  {
+   "q_html": "صح أو غلط: <span dir=\"ltr\">Zeina wanted to plant a garden although she didn't know much about planting.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">T (True)</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How did Zeina show honesty?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٢١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">She admitted she did not know how to grow plants.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "زينة شافت الملعب فاضي ورمادي وفكرت في حديقة.",
+  "نانسي اتفاجأت وزينة اعترفت بصدق إنها ما تعرفش تزرع.",
+  "الفكرة مش سهلة لكنها تستحق."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول تغيير بسيط في مدرسته وليه.</p>",
+ "upload_date": "2026-12-08T07:08:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

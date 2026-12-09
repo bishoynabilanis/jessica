@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 8,
+ "unit_title_en": "Review 1",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-r1-l2",
+ "video_id": "htqjI6lwMuQ",
+ "title": "Review 1 Lesson 2 | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "Review 1 Lesson 2",
+ "prev": "p3-t1-r1-l1",
+ "next": "p3-t1-r1-l3",
+ "pages": "57-58",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Review 1، الدرس 2، الصفحتان 57-58.",
+ "meta_description": "شرح Review 1 Lesson 2 للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة الشرط الثالث والمبني للمجهول وأسئلة الاختيار من متعدد مع تدريبات.",
+ "goals": [
+  "هتقدر تكمّل جملة الشرط الثالث بـ<span dir=\"ltr\">had + past participle</span>.",
+  "هتقدر تكوّن المبني للمجهول في المستقبل والـ<span dir=\"ltr\">Present Perfect</span>.",
+  "هتقدر تختار الإجابة الصح في أسئلة الاختيار من متعدد."
+ ],
+ "think_first": "قبل ما نراجع: افتكر قاعدة واحدة من الوحدات اللي فاتت عن <span dir=\"ltr\">if</span> أو المبني للمجهول، وقولها بكلماتك.",
+ "steps": [
+  {
+   "title": "الخطوة ١: الشرط الثالث",
+   "explain_html": "الشرط الثالث للكلام عن حاجة كان ممكن تحصل في الماضي ومحصلتش. الشكل: <span dir=\"ltr\">If + had + past participle</span> ، <span dir=\"ltr\">would have + past participle</span>. مثال: لو كان ذاكر أكتر، كان نجح.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If he had trained more, he would have won.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">If we had left earlier, we ______ (arrive) on time.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have arrived</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: المبني للمجهول",
+   "explain_html": "في المستقبل: <span dir=\"ltr\">will be</span> + التصريف التالت. في الـ<span dir=\"ltr\">Present Perfect</span>: <span dir=\"ltr\">have / has been</span> + التصريف التالت. المعنى إن الفعل بيحصل على الفاعل، مش هو اللي بيعمله.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The results will be announced tomorrow.</span> و<span dir=\"ltr\">Many photos have been taken.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The new bridge ______ (build) next year.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will be built</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الاختيار من متعدد",
+   "explain_html": "اقرا الجملة كلها وشوف الدلالات: لو فيها <span dir=\"ltr\">if ... would have</span> فاختار <span dir=\"ltr\">had + p.p.</span>. لو الفراغ بعد <span dir=\"ltr\">have / has</span> فاختار التصريف التالت. ولو الاختيارات كلمات، اختار حسب المعنى. وبادئة <span dir=\"ltr\">dis-</span> معناها عكس الكلمة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">She felt ______ when she heard the good news. (happy / sad)</span> → <span dir=\"ltr\">happy</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The prefix \"un-\" in \"unhappy\" means ______. (not / again)</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">not</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب <span dir=\"ltr\">If I would have known</span> في الشرط الثالث.</p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">if</span> استخدم <span dir=\"ltr\">had + past participle</span>: <span dir=\"ltr\">If I had known</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم الشرط الثالث؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لما نتكلم عن حاجة كان ممكن تحصل في الماضي ومحصلتش."
+ },
+ "practice": [
+  {
+   "q_html": "اكتب الفعل بالشكل الصح: <span dir=\"ltr\">If she had studied harder, she ______ (pass) the exam.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have passed</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الفعل بالشكل الصح: <span dir=\"ltr\">The new library ______ (build) next year.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will be built</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">If he ______ his limits, he wouldn't have got injured. (knew / had known / knows / has known)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had known</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The message ______ to everyone next week. (will send / will be sent / has sent / sent)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will be sent</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">She has always been ______ about new technology. She always wants to learn more. (frustrated / curious / disappointed / confusing)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">curious</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The letters have ______ (send) already.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">been sent</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If it had rained, we ______ (stay) home.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have stayed</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الشرط الثالث: if + had + p.p. وبعدها would have + p.p.",
+  "المبني للمجهول: will be / have been + التصريف التالت.",
+  "في الاختيار من متعدد اقرا الجملة كلها قبل ما تختار."
+ ],
+ "speaking_html": "<p>اتدرّب: قول جملة شرط تالت عن حاجة كان نفسك تعملها الأسبوع اللي فات.</p>",
+ "upload_date": "2026-12-07T19:55:44Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

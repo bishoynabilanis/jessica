@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Personal Identity",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u1-l3",
+ "video_id": "uGjT1ivfUW4",
+ "title": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 3 | The Mirror Moment",
+ "lesson": 3,
+ "topic_en": "The Mirror Moment",
+ "prev": "p3-t1-u1-l2",
+ "next": "p3-t1-u1-l4",
+ "pages": "18-19",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 1: Personal Identity، الدرس 3، الصفحتان 18-19.",
+ "meta_description": "شرح درس The Mirror Moment للصف الثالث الإعدادي ترم أول (المنهج الجديد): قصة نور ومشروع Identity Map وكلمات curious وvalues وadjusting مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحكي قصة <span dir=\"ltr\">The Mirror Moment</span> بالترتيب.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">curious</span>, <span dir=\"ltr\">values</span>, <span dir=\"ltr\">adjusting</span>, <span dir=\"ltr\">confident</span>, <span dir=\"ltr\">strong</span>.",
+  "هتقدر تجاوب أسئلة اختيار وأسئلة فهم من النص."
+ ],
+ "think_first": "قبل ما نقرا: يعني إيه <span dir=\"ltr\">identity</span> بالنسبة لك؟ والأهم: تندمج ولا تبقى مختلف؟ ليه؟ (٣ أسئلة <span dir=\"ltr\">Before you start</span> ص ١٨.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات القصة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">curious</span></td><td>فضولي</td><td><span dir=\"ltr\">The child was curious about the toy.</span></td></tr><tr><td><span dir=\"ltr\">values</span></td><td>قيم: مبادئ بتوجّه حياتنا</td><td><span dir=\"ltr\">My family's values are honesty and respect.</span></td></tr><tr><td><span dir=\"ltr\">adjusting</span></td><td>بيظبط ويعدّل</td><td><span dir=\"ltr\">He was adjusting his tie.</span></td></tr><tr><td><span dir=\"ltr\">confident</span></td><td>واثق</td><td><span dir=\"ltr\">A confident speaker looks at the audience.</span></td></tr><tr><td><span dir=\"ltr\">strong</span></td><td>قوي</td><td><span dir=\"ltr\">She stayed strong after the exam.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">I am adjusting my backpack.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">values</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Kindness is one of my values.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث القصة",
+   "explain_html": "في أول يوم في الصف التاسع، نور واقفة قدام المرايا بتظبط البليزر وتتمنى تندمج. في المدرسة كانت هادية ومرتاحة بس في كراسة الرسم، وبتحب ترسم وجوه حقيقية. المعلمة هنان طلبت من الفصل يعملوا <span dir=\"ltr\">Identity Map</span> يوضح أحلامهم وقيمهم وتحدياتهم. نور اتوترت، ثم قررت ترسم نفسها بنظارتها وشعرها المجعد وكتبت: قوية، مبدعة، فضولية. الفصل صقّف، وليلى رفعت إبهامها، والمعلمة قالت إن الاختلاف قوة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو حاسس إنك مختلف، ممكن تعرض اللي بتحبه بثقة زي نور.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> نور كتبت إيه حوالين وشها في اللوحة؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Strong. Creative. Curious.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: فهم الشخصية",
+   "explain_html": "نور كانت بتحاول تندمج لكنها اكتشفت إن اللي بتحبه ورسمته حقيقي هو قوتها. اسأل نفسك: إيه موهبتك اللي ممكن تعرضها؟ (أسئلة ص ١٩).",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I like football because it makes me feel strong.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">When I felt unsure, ______ helped me.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إجابة صادقة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نختار إجابة بتتشابه في كلمة مع النص من غير ما نراجع السؤال.</p><p><b>إزاي تتجنبها:</b> دوّر في النص عن الجملة اللي تجاوب السؤال.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه رسمت نور نفسها بالتفاصيل؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأنها فهمت إن اختلافها وحقيقتها هما قوتها."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Nour loved drawing ______. a. perfect faces b. real faces c. animals d. flowers</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. real faces</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">curious</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">interested in discovering new things</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">values</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">the beliefs and principles that guide how we live</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">adjusting</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">changing something a little to make it better</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The child was ______ about how the toys work. (strong - adjust - curious)</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">curious</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">After failing the exam, she stayed ______ and studied harder.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">strong</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What assignment did Ms. Hanan give the class?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">To create an Identity Map showing their dreams, values, and challenges.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "نور حاولت تندمج ثم اكتشفت إن اختلافها قوتها.",
+  "Identity Map يوضح الأحلام والقيم والتحديات.",
+  "الثقة بتيجي من إنك تكون حقيقي."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يحكي موقف حس فيه إنه مختلف وإزاي اتصرف.</p>",
+ "upload_date": "2026-12-08T07:00:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

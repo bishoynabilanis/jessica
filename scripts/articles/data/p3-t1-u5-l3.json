@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Design Thinking",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u5-l3",
+ "video_id": "OPaTbh9ZPok",
+ "title": "Unit 5 Lesson 3 See through Their Eyes | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "See through Their Eyes",
+ "prev": "p3-t1-u5-l2",
+ "next": "p3-t1-u5-l4",
+ "pages": "77",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 3، الصفحة 77.",
+ "meta_description": "شرح درس See through Their Eyes للصف الثالث الإعدادي ترم أول (المنهج الجديد): قصة عمر وكريم وإزاي التصميم يبدأ بفهم مشاعر الناس مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تحدد الفكرة الرئيسية لقصة <span dir=\"ltr\">See through Their Eyes</span>.",
+  "هتقدر تحكي أحداث القصة بالترتيب.",
+  "هتقدر تجاوب أسئلة اختيار من متعدد من النص."
+ ],
+ "think_first": "قبل ما نقرا: جربت مرة تفهم إحساس حد تاني؟ وإيه اللي يخلّي طالب جديد يحس إنه مرحّب بيه؟ (سؤالين <span dir=\"ltr\">Before you read</span> ص ٧٧.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الأحداث بالترتيب",
+   "explain_html": "المعلمة اداّت الفصل تحدي: إزاي نسهّل الحياة على الطلبة الجدد؟ قالت لعمر يبدأ بإنه يشوف من عيونهم. عمر قضى يوم مع طالب جديد وراقبه. بعدين المجموعة سجلت اللي لاحظته وفكرت في أفكار وعملت خطة وجرّبتها.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> نرتّبها: <span dir=\"ltr\">First, he spent a day with a new student. Then, the group wrote notes. Finally, they tested the plan.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> بعد ما سجلوا ملاحظاتهم، عملوا إيه؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">They brainstormed ideas.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: التعاطف أول خطوة في التصميم",
+   "explain_html": "الدرس إن التصميم الكويس بيبدأ بالناس الحقيقيين ومشاعرهم. قبل ما نقترح حل، لازم نلاحظ ونسأل ونحس بالمشكلة من وجهة نظر اللي عنده المشكلة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> قبل ما تصمم كرسي لجدك، اقعد معاه يوم وشوف بيتعب في إيه.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> قبل ما تساعد صاحبك في مشكلة، تعمل إيه الأول؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "تسمعه وتفهم إحساسه <span dir=\"ltr\">listen and understand how he feels</span>."
+   }
+  },
+  {
+   "title": "الخطوة ٣: الفكرة الرئيسية",
+   "explain_html": "الفكرة الرئيسية بتتلخص في جملة واحدة بتقول الدرس. في هذا النص بتتعرف عليها من آخر جملة: Omar learned something important. اكتب فكرتك بكلماتك بعد ما تقرا الجملة الأخيرة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> نص عن بنت اتعلمت تساعد أخوها: الفكرة الرئيسية إن المساعدة بتبدأ بالفهم.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب فكرة رئيسية لقصة من عندك في جملة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة تلخّص الدرس."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نختار إجابة مشابهة لكلمة في النص من غير ما نتأكد من السؤال.</p><p><b>إزاي تتجنبها:</b> دوّر في النص على الجملة اللي بتجاوب السؤال حرفيًا، وبعدين اختار.</p>",
+ "self_explain_html": "<p>بكلماتك: ليه عمر قضى يوم مع كريم قبل ما يصمم؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "عشان يفهم إحساسه واحتياجاته الحقيقية قبل ما يقترح حل."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What was Omar's challenge? a. To make the break time longer b. To help new students feel welcome c. To draw a school map d. To ask new students questions</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. To help new students feel welcome</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What did Omar do first? a. He started designing solutions b. He spent time with a new student c. He asked the teacher d. He started talking to his friends</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. He spent time with a new student</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">How did Karim feel? a. Excited b. Confident c. Nervous and confused d. Angry and curious</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Nervous and confused</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What did Omar learn at the end? a. Design is hard for some people b. People don't want help c. Good design starts with real people d. We can't design solutions</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Good design starts with real people</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What did Omar do to understand Karim better?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٧",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He spent a day with Karim and watched him closely.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">The group made a school map for new students. (True / False)</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">True</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">confused</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "عمر راقب كريم يوم كامل وفهم إحساسه.",
+  "المجموعة سجلت ملاحظاتها وفكرت في أفكار وجرّبتها.",
+  "التصميم الكويس بيبدأ بالناس الحقيقيين."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: قول فكرتين تساعد بيهم طالب جديد في الفسحة.</p>",
+ "upload_date": "2026-12-07T13:41:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

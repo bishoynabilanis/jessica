@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Artificial Intelligence",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u3-l6",
+ "video_id": "ySdzhUezXX4",
+ "title": "Unit 3 Lesson 6 Smart Robots | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 6,
+ "topic_en": "Smart Robots",
+ "prev": "p3-t1-u3-l5",
+ "next": null,
+ "pages": "52",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 3: Artificial Intelligence، الدرس 6، الصفحة 52.",
+ "meta_description": "شرح درس Smart Robots للصف الثالث الإعدادي ترم أول (المنهج الجديد): كتابة إيميل لصديق عن فوائد الذكاء الاصطناعي (AI) بالمبني للمجهول المستقبلي.",
+ "goals": [
+  "هتقدر تكتب إيميل لصديق عن فوائد الذكاء الاصطناعي (AI).",
+  "هتقدر تستخدم المبني للمجهول في المستقبل <span dir=\"ltr\">will be + past participle</span>.",
+  "هتقدر تستخدم ٦ كلمات على الأقل من قائمة الدرس."
+ ],
+ "think_first": "قبل ما نكتب: إيه أهم فايدة للذكاء الاصطناعي في رأيك؟",
+ "steps": [
+  {
+   "title": "الخطوة ١: شكل الإيميل",
+   "explain_html": "نصايح ص ٥٢: ابدأ بـ <span dir=\"ltr\">Hi</span> واكتب اسم صديقك. قول ليه بتكتب. استخدم جمل قصيرة وبسيطة. وانهي بجملة ختام زي <span dir=\"ltr\">Write back soon!</span> أو <span dir=\"ltr\">Talk to you later!</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Hi Nour, I am writing to tell you about robots.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب افتتاحية إيميل لصديقك.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي افتتاحية فيها تحية وسبب."
+   }
+  },
+  {
+   "title": "الخطوة ٢: المبني للمجهول في المستقبل",
+   "explain_html": "الجمل المستهدفة: <span dir=\"ltr\">Robots will be used in many fields of life.</span> و<span dir=\"ltr\">Schoolwork will be checked by teacher robots.</span> القاعدة: <span dir=\"ltr\">will</span> + <span dir=\"ltr\">be</span> + التصريف التالت.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Homework will be checked by a smart program.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل: <span dir=\"ltr\">Robots will do dangerous jobs.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Dangerous jobs will be done by robots.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الكلمات المطلوبة",
+   "explain_html": "استخدم ٦ كلمات على الأقل من: <span dir=\"ltr\">Artificial Intelligence, robots, care, check, programs, instant, surgeries, assist, creativity, humans, technology</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Robots will assist doctors in surgeries.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة بكلمتين من القائمة.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الفعل الأصلي بعد <span dir=\"ltr\">will be</span>.</p><p><b>مثال غلط:</b> <span dir=\"ltr\">Cars will be drive by computers</span></p><p><b>الصح:</b> <span dir=\"ltr\">Cars will be driven by computers</span></p>",
+ "self_explain_html": "<p>بكلماتك: ليه بنستخدم المبني للمجهول لما الفاعل مش مهم؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لأن المهم هو الحاجة اللي هتحصل مش مين هيعملها."
+ },
+ "practice": [
+  {
+   "q_html": "كمّل بالمبني للمجهول: <span dir=\"ltr\">Cars will ______ (drive) by computers.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">be driven</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">New medicines will ______ (discover) by AI.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">be discovered</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Information will ______ (protect) by special programs.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">be protected</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Rules will ______ (create) so AI is used safely.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">be created</span>"
+   }
+  },
+  {
+   "q_html": "اكتب إيميل لصديقك حوالي ١١٠ كلمة عن فوائد AI في المستقبل.",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٢",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. راجع: تحية، سبب الكتابة، جمل قصيرة، ٦ كلمات من القائمة، جملة ختام."
+   }
+  },
+  {
+   "q_html": "حوّل لمبني للمجهول: <span dir=\"ltr\">Robots will check our homework.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Our homework will be checked by robots.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب جملة فيها <span dir=\"ltr\">assist</span>.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "summary": [
+  "الإيميل: تحية، سبب، جمل قصيرة، ختام.",
+  "المبني للمجهول المستقبلي: will be + التصريف التالت.",
+  "استخدم ٦ كلمات من القائمة."
+ ],
+ "speaking_html": "<p>احكي لزميلك فكرتين من إيميلك بالمبني للمجهول.</p>",
+ "upload_date": "2026-12-07T08:40:59Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

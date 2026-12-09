@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 3,
+ "unit_title_en": "Artificial Intelligence",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u3-l5",
+ "video_id": "5o64OVzHuZM",
+ "title": "Unit 3 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 5,
+ "topic_en": "Let's Talk",
+ "prev": "p3-t1-u3-l4",
+ "next": "p3-t1-u3-l6",
+ "pages": "50-51",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 3: Artificial Intelligence، الدرس 5، الصفحتان 50-51.",
+ "meta_description": "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجديد): حوار عن الذكاء الاصطناعي (AI) والمستقبل مع will والمبني للمجهول وأسئلة مفتوحة.",
+ "goals": [
+  "هتقدر تتابع حوار عن الذكاء الاصطناعي (AI) في المستقبل.",
+  "هتقدر تستخدم <span dir=\"ltr\">will + verb</span> للمستقبل.",
+  "هتقدر تسأل أسئلة مفتوحة بـ <span dir=\"ltr\">how</span>, <span dir=\"ltr\">why</span>, <span dir=\"ltr\">what</span>."
+ ],
+ "think_first": "قبل ما نقرا: إزاي تتخيل إن الذكاء الاصطناعي هيساعد الناس في المستقبل؟ (سؤال <span dir=\"ltr\">Before you read</span> ص ٥٠.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: الحوار",
+   "explain_html": "الحوار ص ٥٠ بين إيمان وعلي عن الذكاء الاصطناعي (AI): بيتوقعوا إن الروبوتات هتعمل حاجات جديدة وهتتخصص لمساعدة الناس. مش متأكدين إن AI هيفهم المشاعر زي البشر، وبيقولوا إنه ليه حدود. AI هيتستخدم في المدارس والمستشفيات والبيت، وهيتحكم فيه البشر عشان كله يبقى آمن.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Robots will help doctors in hospitals.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> الحوار بيقول إن مين هيتحكم في AI؟</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Humans will control it.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: المستقبل البسيط",
+   "explain_html": "في الحوار: <span dir=\"ltr\">Robots will be able to do many new things.</span> و<span dir=\"ltr\">AI will be used in schools.</span> للمبني للمجهول في المستقبل: <span dir=\"ltr\">will</span> + <span dir=\"ltr\">be</span> + التصريف التالت: <span dir=\"ltr\">AI will be controlled by humans.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">People will learn from AI.</span> و<span dir=\"ltr\">Many jobs will be changed by AI.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل لمبني للمجهول: <span dir=\"ltr\">Teachers will use robots.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Robots will be used by teachers.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: أسئلة مفتوحة",
+   "explain_html": "نصيحة ص ٥٠: اسأل أسئلة مفتوحة بـ <span dir=\"ltr\">how, why, what</span> بدل أسئلة yes/no. مثال: <span dir=\"ltr\">How do you think AI will help us in the future?</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Why is it important to learn about AI?</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب سؤال مفتوح عن الروبوتات.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">What will robots do in schools?</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نكتب الفعل الأصلي بعد <span dir=\"ltr\">will be</span> في المبني للمجهول.</p><p><b>مثال غلط:</b> <span dir=\"ltr\">AI will be control by humans</span></p><p><b>الصح:</b> <span dir=\"ltr\">AI will be controlled by humans</span></p>",
+ "self_explain_html": "<p>بكلماتك: ليه لازم الناس يفتكروا حدود AI؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية (رأي)",
+  "answer_html": "عشان نستخدمه بحذر ونفضل متحكمين فيه عشان الكل يبقى آمن."
+ },
+ "practice": [
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What does \"AI will be customized\" mean?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "معناها إن الذكاء الاصطناعي هيتعدّل ويتخصص لمساعدة الناس بطرق مختلفة (من الحوار)."
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How will AI be used in the future, according to Ali and Eman?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">AI will be used in schools, hospitals, and even at home to make life easier.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">Can you think of other places or jobs where AI will be used? Name them.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥٠",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "إجابة حرة. مثلا: <span dir=\"ltr\">factories, banks, farms</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بالمستقبل البسيط: <span dir=\"ltr\">Have you thought about how AI ______ (change) our lives in the future?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will change</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">AI ______ (be) more advanced soon and do many jobs.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will be</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">Do you think AI ______ (learn) to understand feelings like people?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٥١",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">will learn</span>"
+   }
+  },
+  {
+   "q_html": "حوّل لمبني للمجهول: <span dir=\"ltr\">Robots will clean the streets.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">The streets will be cleaned by robots.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الحوار بيتكلم عن مستقبل AI وحدوده.",
+  "المبني للمجهول في المستقبل: will be + التصريف التالت.",
+  "الأسئلة المفتوحة بـ how وwhy وwhat بتخلي الحوار أغنى."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٥٠-٥١): اقرا الحوار بالدور وبعدين بدّلوا الأدوار.</p>",
+ "upload_date": "2026-12-07T08:38:48Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

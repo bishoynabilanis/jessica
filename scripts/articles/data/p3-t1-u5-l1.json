@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 5,
+ "unit_title_en": "Design Thinking",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u5-l1",
+ "video_id": "DrKC4HZAakI",
+ "title": "Unit 5 Lesson 1 Think Like a Designer | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 1,
+ "topic_en": "Think Like a Designer",
+ "prev": null,
+ "next": "p3-t1-u5-l2",
+ "pages": "73-74",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 1، الصفحتان 73-74.",
+ "meta_description": "شرح درس Think Like a Designer للصف الثالث الإعدادي ترم أول (المنهج الجديد): مهارات المصمم والـ prototype وكلمات stylish وschedule وcomfort مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تفهم نص <span dir=\"ltr\">Think Like a Designer</span> وتحدد مهارات المصمم.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">stylish</span>, <span dir=\"ltr\">creativity</span>, <span dir=\"ltr\">prototype</span>, <span dir=\"ltr\">schedule</span>, <span dir=\"ltr\">comfort</span>.",
+  "هتقدر تشرح يعني إيه <span dir=\"ltr\">design thinking</span>."
+ ],
+ "think_first": "قبل ما نقرا: إيه الشغل الأساسي للمصمم في رأيك؟ وإيه حاجات من حياتك اليومية متصممة كويس؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٧٣.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">stylish</span></td><td>أنيق وعصري</td><td><span dir=\"ltr\">She wore a stylish jacket.</span></td></tr><tr><td><span dir=\"ltr\">creativity</span></td><td>الإبداع: قدرة على أفكار جديدة</td><td><span dir=\"ltr\">Creativity helps us solve problems.</span></td></tr><tr><td><span dir=\"ltr\">prototype</span></td><td>نموذج بسيط بنجرب بيه الفكرة</td><td><span dir=\"ltr\">The team built a prototype of the app.</span></td></tr><tr><td><span dir=\"ltr\">schedule</span></td><td>جدول مخطط للأنشطة</td><td><span dir=\"ltr\">My study schedule is on the wall.</span></td></tr><tr><td><span dir=\"ltr\">comfort</span></td><td>راحة</td><td><span dir=\"ltr\">A good chair gives comfort.</span></td></tr><tr><td><span dir=\"ltr\">relationship</span></td><td>علاقة</td><td><span dir=\"ltr\">A good relationship needs trust.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">We made a paper prototype of the game.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">schedule</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I changed my weekly schedule.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: المصمم بيشتغل إزاي",
+   "explain_html": "النص ص ٧٣ بيقول إن المصممين بيحلوا مشاكل الناس ويعملوا حاجات مفيدة وسهلة وممتعة. المصمم بيسأل: مين هيستخدمها؟ هما محتاجين إيه؟ إزاي أخليها أحسن؟ وبيشوف الفكرة من وجهات نظر مختلفة وبيجرب نماذج بسيطة اسمها <span dir=\"ltr\">prototypes</span>. من المهارات المهمة: الإبداع والاستماع والفضول.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> مصمم لعبة للأطفال بيسأل: مين هيلعب بيها؟ وبيعمل نموذج ورق يجرّبه معاهم.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> مصمم شنطة مدرسة بيفكر في إيه غير الشكل؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">comfort, weight, space, and safety</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: معنى design thinking",
+   "explain_html": "الخلاصة ص ٧٤: <span dir=\"ltr\">design thinking</span> يعني إنك تهتم بالناس وتتخيل حلول أحسن، وأي حد ممكن يبقى مصمم لو عنده عقل مبدع ورغبة يحسّن اللي حواليه. بنجاوب في <span dir=\"ltr\">Think-Pair-Share</span> بأسباب: <span dir=\"ltr\">Designers help people because they ...</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Thinking like a designer helps people because it makes things easier to use.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I can think like a designer when I ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي مثال صحيح من حياتك."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن المصمم بيرسم أو بيعمل حاجات شكلها حلو بس.</p><p><b>إزاي تتجنبها:</b> فكّر في الوظيفة والناس اللي هتستخدم الحاجة، مش الشكل بس.</p>",
+ "self_explain_html": "<p>بكلماتك: يعني إيه <span dir=\"ltr\">design thinking</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "إنك تهتم بالناس وتتخيل حلول أحسن لمشاكلهم."
+ },
+ "practice": [
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">Attractive in a fashionable way: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">stylish</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">A simple model of a design: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">prototype</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">stylish - comfort - relationship - schedule</span>): <span dir=\"ltr\">I value a strong ______ with my family.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">relationship</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">We need to check the train ______ before we leave.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">schedule</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">The old chair offered surprising ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">comfort</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What is a prototype?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٧٤",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">A simple model of a design.</span>"
+   }
+  },
+  {
+   "q_html": "اكتب سؤالين يسألهم المصمم قبل ما يصمم حاجة.",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">Who will use it? What do they need?</span>"
+   }
+  }
+ ],
+ "summary": [
+  "المصمم بيحل مشاكل الناس بحاجات مفيدة وسهلة.",
+  "الإبداع والاستماع والفضول مهارات تصميم مهمة.",
+  "الـ prototype نموذج بسيط بنجرب بيه الفكرة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ٧٤): <span dir=\"ltr\">What does it mean to think like a designer?</span> وبعدين اتكلموا: إزاي التفكير زي المصمم بيساعد الناس؟</p>",
+ "upload_date": "2026-12-07T12:56:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

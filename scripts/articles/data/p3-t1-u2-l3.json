@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "Communication with Family and Friends",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u2-l3",
+ "video_id": "QHqpTvBlWq4",
+ "title": "Unit 2 Lesson 3 The Silent Dinner | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 3,
+ "topic_en": "The Silent Dinner",
+ "prev": "p3-t1-u2-l2",
+ "next": "p3-t1-u2-l4",
+ "pages": "32-33",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 2: Communication with Family and Friends، الدرس 3، الصفحتان 32-33.",
+ "meta_description": "شرح درس The Silent Dinner للصف الثالث الإعدادي ترم أول (المنهج الجديد): قصة عمر وأهله وإزاي كلمة صادقة كسرت الصمت وكلمات gesture وreconnect مع تدريبات.",
+ "goals": [
+  "هتقدر تحكي أحداث قصة <span dir=\"ltr\">The Silent Dinner</span>.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">silence</span>, <span dir=\"ltr\">frustrated</span>, <span dir=\"ltr\">gesture</span>, <span dir=\"ltr\">meaningful</span>, <span dir=\"ltr\">reconnect</span>, <span dir=\"ltr\">distraction</span>.",
+  "هتقدر تستخرج درس من القصة."
+ ],
+ "think_first": "قبل ما نقرا: رجعت تتواصل مع حد بعد خلاف؟ إيه اللي ساعد؟ وبتتكلم مع أهلك كل يوم؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٣٢.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات القصة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">silence</span></td><td>صمت: غياب الصوت</td><td><span dir=\"ltr\">The room was in silence.</span></td></tr><tr><td><span dir=\"ltr\">frustrated</span></td><td>متضايق ومحبط</td><td><span dir=\"ltr\">He felt frustrated with the homework.</span></td></tr><tr><td><span dir=\"ltr\">gesture</span></td><td>حركة تعبّر عن إحساس</td><td><span dir=\"ltr\">A smile is a kind gesture.</span></td></tr><tr><td><span dir=\"ltr\">meaningful</span></td><td>له معنى وأهمية</td><td><span dir=\"ltr\">She gave a meaningful speech.</span></td></tr><tr><td><span dir=\"ltr\">reconnect</span></td><td>يرجّع العلاقة</td><td><span dir=\"ltr\">They reconnected after years.</span></td></tr><tr><td><span dir=\"ltr\">distraction</span></td><td>شيء بيشتت الانتباه</td><td><span dir=\"ltr\">Phones are a distraction at dinner.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">A hug is a meaningful gesture.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">reconnect</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">I want to reconnect with my cousin.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: أحداث القصة",
+   "explain_html": "عمر قاعد على سفرة العشا وأهله ساكتين والجو ثقيل. من سنة كانوا بيضحكوا، لكن بسبب ضغط المدرسة وتشتت الموبايلات والخناقات الصغيرة، التواصل اختفى. في ليلة قرر عمر يتكلم وقال إنه وحشه الكلام زي زمان. أمه وأبوه فهموه واتفقوا يصلحوا ده. جملة صادقة بسيطة كسرت الصمت وبعدها رجعت الضحكة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو حسيت بتوتر في البيت، ممكن تبدأ بجملة بسيطة صادقة بدل الصمت.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> إيه أسباب ابتعاد عمر وأهله؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">school stress, phone distractions, and arguments over small things</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الدرس",
+   "explain_html": "الدرس إن التواصل مش لازم يبقى خطب طويلة أو رسايل كتير، ممكن كلمة صادقة وحاجة بسيطة ومعبرة. وفي الآخر بنكتب الدرس بكلماتنا.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">The lesson is that honest words can fix a lot.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة تبدأ بـ <span dir=\"ltr\">This story teaches us that ...</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة تلخّص الدرس."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نختار عنوان من كلمة واحدة في النص من غير ما نراجع الفكرة كلها.</p><p><b>إزاي تتجنبها:</b> اسأل: العنوان ده بيلخّص القصة كلها ولا جزء منها؟</p>",
+ "self_explain_html": "<p>بكلماتك: إيه اللي كسر الصمت في القصة؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "جملة صادقة وبسيطة من عمر عن إنه وحشه الكلام مع أهله."
+ },
+ "practice": [
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What is the best title of the passage? a. Food traditions b. Family discipline c. Reconnecting d. School stress</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. Reconnecting</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Why did Omar and his parents become distant? a. They were spending too much money b. They moved to a new house c. They were busy and distracted d. They didn't enjoy meals anymore</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. They were busy and distracted</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">What helped Omar's family start talking again? a. A big family meeting b. An honest and simple sentence c. A written letter d. A holiday trip</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. An honest and simple sentence</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">A movement or action that shows emotion: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">gesture</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">Feeling annoyed or upset: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">frustrated</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">The absence of sound: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">silence</span>"
+   }
+  },
+  {
+   "q_html": "اكتب الكلمة: <span dir=\"ltr\">To build a relationship again after distance: ______</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٣",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">reconnect</span>"
+   }
+  }
+ ],
+ "summary": [
+  "التواصل اختفى بسبب الضغط والموبايلات والخناقات.",
+  "جملة صادقة بسيطة كسرت الصمت.",
+  "الاستماع والكلام الصادق بيرجّعوا العلاقة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول إزاي ممكن العيلة تحافظ على التواصل.</p>",
+ "upload_date": "2026-12-07T10:45:46Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

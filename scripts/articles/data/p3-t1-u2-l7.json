@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 2,
+ "unit_title_en": "Communication with Family and Friends",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u2-l7",
+ "video_id": "TfmzrQoH8JM",
+ "title": "Unit 2 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 7,
+ "topic_en": "Assessment Corner",
+ "prev": "p3-t1-u2-l6",
+ "next": null,
+ "pages": "39",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 2: Communication with Family and Friends، الدرس 7، الصفحة 39.",
+ "meta_description": "شرح Unit 2 Assessment Corner للصف الثالث الإعدادي ترم أول (المنهج الجديد): مراجعة كلمات awkward وgesture وتمارين الـ Third Conditional وفقرة عن التواصل.",
+ "goals": [
+  "هتقدر تراجع كلمات وحدة التواصل.",
+  "هتقدر تكمّل جمل بالـ Third Conditional.",
+  "هتقدر تكتب فقرة عن التواصل."
+ ],
+ "think_first": "قبل ما تبدأ: افتكر كلمات <span dir=\"ltr\">awkward</span> و<span dir=\"ltr\">gesture</span> و<span dir=\"ltr\">reconnect</span>.",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الوحدة",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">awkward</span></td><td>محرج ومش مريح</td><td><span dir=\"ltr\">The silence felt awkward.</span></td></tr><tr><td><span dir=\"ltr\">gesture</span></td><td>حركة تعبّر عن إحساس</td><td><span dir=\"ltr\">A smile is a kind gesture.</span></td></tr><tr><td><span dir=\"ltr\">reconnect</span></td><td>يرجّع العلاقة</td><td><span dir=\"ltr\">We reconnected after the holiday.</span></td></tr><tr><td><span dir=\"ltr\">frustrated</span></td><td>متضايق</td><td><span dir=\"ltr\">He felt frustrated.</span></td></tr><tr><td><span dir=\"ltr\">meaningful</span></td><td>له معنى وأهمية</td><td><span dir=\"ltr\">It was a meaningful talk.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">The meeting started with an awkward pause.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">meaningful</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">She gave me a meaningful gift.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: Third Conditional",
+   "explain_html": "الشكل: <span dir=\"ltr\">If + had + past participle, would have + past participle</span>. مثال من عندنا: <span dir=\"ltr\">If I had left earlier, I would have caught the bus.</span>",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">If she had called, we would have met.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">If we had practiced, we ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">would have won.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: الفقرة",
+   "explain_html": "للفقرة (حوالي ١١٠ كلمة) عن التواصل: افتتاحية، شرح، رأي، ختام. استخدم كلمات الوحدة وجملتين على الأقل بالـ third conditional.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Communication keeps families close.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة ختام عن التواصل.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي جملة صحيحة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نستخدم الماضي البسيط بدل <span dir=\"ltr\">had + p.p.</span> بعد <span dir=\"ltr\">if</span>.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">If I had known</span> هو الشكل الصحيح.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى بنستخدم الـ third conditional؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "لمواقف خيالية في الماضي: ندم أو فرص فاتت."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">awkward</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">feeling uncomfortable or strange</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">gesture</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">a sign or action that shows feeling or intent</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">reconnect</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">to build a relationship again</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">frustrated</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">feeling upset due to difficulty</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">meaningful</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">full of importance or feeling</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بالـ Third Conditional: <span dir=\"ltr\">If she ______ (know) about the test, she ______ (study) harder.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had known / would have studied</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">If we ______ (bring) a map, we ______ (not get) lost.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٣٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">had brought / wouldn't have gotten</span>"
+   }
+  }
+ ],
+ "summary": [
+  "راجع كلمات الوحدة: awkward وgesture وreconnect.",
+  "Third Conditional: if + had + p.p. ثم would have + p.p.",
+  "الفقرة: افتتاحية وشرح ورأي وختام."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول جملة بالـ third conditional.</p>",
+ "upload_date": "2026-12-07T08:53:47Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

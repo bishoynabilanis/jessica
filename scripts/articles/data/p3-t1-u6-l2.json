@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 6,
+ "unit_title_en": "Why Do We Like Stories?",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u6-l2",
+ "video_id": "ePe7et7Q4eY",
+ "title": "Unit 6 Lesson 2 The Story That Helped Me | شرح إنجليزي تالتة إعدادي ترم 1",
+ "lesson": 2,
+ "topic_en": "The Story That Helped Me",
+ "prev": "p3-t1-u6-l1",
+ "next": "p3-t1-u6-l3",
+ "pages": "88-89",
+ "meta_description": "شرح درس The Story That Helped Me للصف الثالث الإعدادي ترم أول (المنهج الجديد): حوار علي وعمر وقاعدة الـ reported statements وتغيير الضمائر والزمن مع تدريبات.",
+ "goals": [
+  "هتقدر تتابع حوار عن قصة ساعدت صاحبها يفضل هادي في نقاش.",
+  "هتقدر تحوّل جملة مباشرة لـ <span dir=\"ltr\">reported speech</span>.",
+  "هتقدر تغيّر الضمائر والزمن والكلمات الدالة على الوقت صح."
+ ],
+ "think_first": "قبل ما نسمع: فاكر قصة قريتها؟ كانت عن إيه؟ وإيه العبرة اللي اتعلمتها منها؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ٨٨.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الاستماع",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">honestly</span></td><td>بصراحة</td><td><span dir=\"ltr\">Honestly, I did not like the ending.</span></td></tr><tr><td><span dir=\"ltr\">unfair</span></td><td>ظالم: مش عادل</td><td><span dir=\"ltr\">It is unfair to judge people quickly.</span></td></tr><tr><td><span dir=\"ltr\">stuck</span></td><td>عالق: مش قادر تكمّل</td><td><span dir=\"ltr\">I was stuck on the last question.</span></td></tr><tr><td><span dir=\"ltr\">debate</span></td><td>مناظرة: نقاش بحجج</td><td><span dir=\"ltr\">Our class had a debate about school uniforms.</span></td></tr><tr><td><span dir=\"ltr\">recommendations</span></td><td>نصايح واقتراحات</td><td><span dir=\"ltr\">She gave me good book recommendations.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">We had a debate about reading books.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">stuck</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">The car got stuck in the sand.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: القاعدة: Reported statements",
+   "explain_html": "لما ننقل كلام حد من غير كلامه بالنص، بنستخدم <span dir=\"ltr\">reported speech</span>. الكتاب ص ٨٩ بيقول: الضمائر بتتغير حسب مين بيتكلم ومع مين. الجمل المضارعة بتتحول للماضي. وكلمات الوقت بتتغير: <span dir=\"ltr\">today > that day، yesterday > the day before، tomorrow > the following day، now > then، here > there</span>.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Mona said, \"I like reading stories.\"</span> ← <span dir=\"ltr\">Mona said that she liked reading stories.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل: <span dir=\"ltr\">Karim said, \"I am tired now.\"</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Karim said that he was tired then.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: خطوات التحويل",
+   "explain_html": "١) غيّر الضمير. ٢) رجّع الفعل خطوة للماضي (<span dir=\"ltr\">play</span> ← <span dir=\"ltr\">played</span>). ٣) غيّر كلمة الوقت أو المكان. ٤) استخدم <span dir=\"ltr\">said</span> أو <span dir=\"ltr\">told</span>. ملحوظة: <span dir=\"ltr\">said</span> ما بتجيش بعدها مفعول، لكن <span dir=\"ltr\">told</span> بيجي بعدها الشخص.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Sara said, \"We are playing here.\"</span> ← <span dir=\"ltr\">Sara said that they were playing there.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> حوّل: <span dir=\"ltr\">Hany said, \"I will call you tomorrow.\"</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Hany said that he would call me the following day.</span>"
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نسيب الفعل في المضارع بعد <span dir=\"ltr\">said</span>، زي <span dir=\"ltr\">Hana said that she is studying science.</span></p><p><b>إزاي تتجنبها:</b> رجّع الفعل خطوة للماضي: <span dir=\"ltr\">Hana said that she was studying science.</span></p>",
+ "self_explain_html": "<p>بكلماتك: إيه اللي بيتغير لما نحوّل جملة مباشرة لـ <span dir=\"ltr\">reported speech</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "الضمير، والفعل (خطوة للماضي)، وكلمات الوقت والمكان."
+ },
+ "practice": [
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">\"I played football yesterday\", said Omar.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Omar said that he had played football the day before.</span>"
+   }
+  },
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">My friend said, \"We are going to the park today.\"</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">My friend said that they were going to the park that day.</span>"
+   }
+  },
+  {
+   "q_html": "لاقي الغلطة وصحّحها: <span dir=\"ltr\">Hana said that she is studying science then.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Hana said that she was studying science then.</span>"
+   }
+  },
+  {
+   "q_html": "اختار: <span dir=\"ltr\">Abdulrahman said his father would buy a bike for ______. a. he b. his c. him d. himself</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ٨٩",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. him</span>"
+   }
+  },
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">Nada said, \"I am reading a story now.\"</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Nada said that she was reading a story then.</span>"
+   }
+  },
+  {
+   "q_html": "اختار <span dir=\"ltr\">said</span> أو <span dir=\"ltr\">told</span>: <span dir=\"ltr\">Ali ______ me that he liked the book.</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">told</span>"
+   }
+  },
+  {
+   "q_html": "حوّل: <span dir=\"ltr\">Sami said, \"I will visit my uncle tomorrow.\"</span>",
+   "origin": "own",
+   "origin_label": "من تأليفنا",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Sami said that he would visit his uncle the following day.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الضمير بيتغير حسب مين بيتكلم ومع مين.",
+  "الفعل بيرجع خطوة للماضي.",
+  "كلمات الوقت والمكان بتتغير: today ← that day، here ← there."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك: كل واحد يقول جملة، والتاني ينقلها بـ <span dir=\"ltr\">He said that ...</span></p>",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 6: Why Do We Like Stories?، الدرس 2، الصفحتان 88-89. (الاستماع من Audioscripts، الدرس ٢.)",
+ "upload_date": "2026-12-07T15:59:16Z",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}

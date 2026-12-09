@@ -1,0 +1,145 @@
+{
+ "grade": "تالتة إعدادي",
+ "term": 1,
+ "unit": 1,
+ "unit_title_en": "Personal Identity",
+ "book": "English Language, Preparatory 3, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "Producer/YouTube upload time",
+ "slug": "p3-t1-u1-l1",
+ "video_id": "_97qn0LHAtw",
+ "title": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 1 | Beyond My Looks",
+ "lesson": 1,
+ "topic_en": "Beyond My Looks",
+ "prev": null,
+ "next": "p3-t1-u1-l2",
+ "pages": "14-15",
+ "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 1: Personal Identity، الدرس 1، الصفحتان 14-15.",
+ "meta_description": "شرح درس Beyond My Looks للصف الثالث الإعدادي ترم أول (المنهج الجديد): نص Who I Am Beyond My Looks وكلمات identity وbackground وself-discovery مع تدريبات.",
+ "goals": [
+  "هتقدر تفهم نص <span dir=\"ltr\">Who I Am Beyond My Looks</span> وتحدد رسالته.",
+  "هتقدر تستخدم كلمات <span dir=\"ltr\">identity</span>, <span dir=\"ltr\">background</span>, <span dir=\"ltr\">self-discovery</span>, <span dir=\"ltr\">value</span>, <span dir=\"ltr\">confidence</span>.",
+  "هتقدر تتكلم عن هويتك بجمل بسيطة."
+ ],
+ "think_first": "قبل ما نقرا: إيه الأهم: شكلك ولا اللي جواك؟ ليه؟ وإيه اللي بيخليك مختلف عن غيرك؟ (سؤالين <span dir=\"ltr\">Before you start</span> ص ١٤.)",
+ "steps": [
+  {
+   "title": "الخطوة ١: كلمات الدرس",
+   "explain_html": "<table><thead><tr><th>الكلمة</th><th>بالمصري</th><th>جملة من عندنا</th></tr></thead><tbody><tr><td><span dir=\"ltr\">identity</span></td><td>هوية: إنت مين</td><td><span dir=\"ltr\">My identity includes my family and my hobbies.</span></td></tr><tr><td><span dir=\"ltr\">background</span></td><td>خلفية: جاي منين</td><td><span dir=\"ltr\">Her background is simple.</span></td></tr><tr><td><span dir=\"ltr\">self-discovery</span></td><td>اكتشاف الذات</td><td><span dir=\"ltr\">Self-discovery helps us know our strengths.</span></td></tr><tr><td><span dir=\"ltr\">value</span></td><td>يقدّر / قيمة</td><td><span dir=\"ltr\">I value honesty.</span></td></tr><tr><td><span dir=\"ltr\">confidence</span></td><td>ثقة بالنفس</td><td><span dir=\"ltr\">Practice builds confidence.</span></td></tr><tr><td><span dir=\"ltr\">stressed</span></td><td>متوتر</td><td><span dir=\"ltr\">Exams make me feel stressed.</span></td></tr></tbody></table>",
+   "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">I value my family's support.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">identity</span>.</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "مثلا: <span dir=\"ltr\">My hobbies are part of my identity.</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٢: فكرة النص",
+   "explain_html": "أحمد عنده ١٥ سنة وعايش في الجيزة، وبيقول إن هويته مش اللي الناس بتشوفه، لكن اللي هو عليه من جوه. عيلته بتقدّر الشغل الجاد واللطف، وده بيشكّل شخصيته. أحيانًا بيتوتر من السوشيال ميديا عشان يغيّر طريقته أو لبسه، لكنه بيفتكر إن إنك تكون حقيقي أهم من إنك تكون مشهور. وبالاكتشاف الذاتي لقى ثقة أكتر.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> لو صاحبك لبس زي الموضة وهو مش مرتاح، الفكرة إنه يختار اللي يمثله.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> أحمد بيقول إن الأهم من إنك تكون مشهور إيه؟ (من النص)</p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">being real</span>"
+   }
+  },
+  {
+   "title": "الخطوة ٣: اتكلم عن هويتك",
+   "explain_html": "في <span dir=\"ltr\">Think-Pair-Share</span> (ص ١٥) بنفكر ونسأل زميلنا: إزاي آراء الناس بتأثر فيك؟ وبتحس بإيه لما تسمع آراء سلبية؟ اجاوب بجمل كاملة وأسباب.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">I value hard work because it shapes my future.</span></p>",
+   "complete_html": "<p><b>كمّل إنت:</b> كمّل: <span dir=\"ltr\">I feel confident when ______.</span></p>",
+   "complete_answer": {
+    "summary": "الإجابة",
+    "answer_html": "أي إجابة صادقة."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن الهوية هي الشكل بس.</p><p><b>إزاي تتجنبها:</b> الهوية = القيم والخلفية والاهتمامات وشخصيتك.</p>",
+ "self_explain_html": "<p>بكلماتك: إيه معنى <span dir=\"ltr\">identity</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "إنت مين: قيمك وخلفيتك وشخصيتك مش شكلك بس."
+ },
+ "practice": [
+  {
+   "q_html": "اربط: <span dir=\"ltr\">background</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">where someone comes from</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">identity</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">who a person is</span>"
+   }
+  },
+  {
+   "q_html": "اربط: <span dir=\"ltr\">self-discovery</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">learning more about who you are</span>"
+   }
+  },
+  {
+   "q_html": "كمّل بكلمة من الصندوق (<span dir=\"ltr\">confidence - value - strength - stressed</span>): <span dir=\"ltr\">So much homework usually makes students feel ______.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">stressed</span>"
+   }
+  },
+  {
+   "q_html": "كمّل: <span dir=\"ltr\">His ______ grew after he scored three goals in the final match.</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">confidence</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">How does Ahmed feel about social media?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">He feels stressed because of pressure to change how he acts or dresses.</span>"
+   }
+  },
+  {
+   "q_html": "جاوب: <span dir=\"ltr\">What values does Ahmed mention?</span>",
+   "origin": "book",
+   "origin_label": "من الكتاب ص ١٥",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">Hard work and kindness.</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الهوية هي إنت مين من جوه مش شكلك بس.",
+  "القيم والخلفية بتشكّل شخصيتنا.",
+  "الاكتشاف الذاتي بيدّي ثقة."
+ ],
+ "speaking_html": "<p>اتدرّب مع زميلك (ص ١٥): <span dir=\"ltr\">How does other people's opinion affect you?</span></p>",
+ "upload_date": "2026-12-08T06:54:00+00:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثالث الإعدادي",
+  "all": "كل المقالات"
+ }
+}
