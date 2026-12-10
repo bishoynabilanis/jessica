@@ -43,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          verdict=$(scripts/seo-fresh.sh duplicate) || rc=$?
+          verdict=$(bash scripts/seo-fresh.sh duplicate) || rc=$?
           echo "freshness verdict: $verdict"
           if [ "$verdict" = FRESH ]; then
             echo "skip=1" >> "$GITHUB_OUTPUT"

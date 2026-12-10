@@ -82,7 +82,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          verdict=$(scripts/seo-fresh.sh recovery) || true
+          verdict=$(bash scripts/seo-fresh.sh recovery) || true
           case "$verdict" in
             STALE) decision=dispatch; reason="stale" ;;
             *) decision=skip; reason="$verdict" ;;
