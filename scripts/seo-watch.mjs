@@ -6,12 +6,17 @@
  * pings IndexNow, and — when a Google service account is configured — reports
  * the Search Console sitemap status and the index status of the key pages.
  *
- * No secrets are required for the health checks. The Google part is optional:
- * add the `GSC_SERVICE_ACCOUNT` repository secret (JSON key) and the
- * `GSC_SITE_URL` repository variable to turn it on.
+ * No secrets are required for the health checks. The Google part is optional
+ * and keyless: it uses the OIDC access token from the workflow's
+ * google-github-actions auth step, scoped by the provider's attribute
+ * condition to this repository, the protected main branch and this workflow.
+ * No long-lived service account JSON key is read anywhere.
  */
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import { changedSince, lastRealScan, pingIndexNow } from './seo-lib.mjs'
+
+const SCAN_STARTED_AT = new Date()
 
 const SITE = (process.env.SITE_URL || 'https://bishoynabilanis.github.io/jessica').replace(/\/+$/, '')
 const SITE_URL = (process.env.GSC_SITE_URL || `${SITE}/`).replace(/\/?$/, '/')
@@ -65,32 +70,6 @@ function canonicalOf(html) {
 /* ------------------------------- health ------------------------------- */
 
 const lastmods = new Map()
-
-/* Time of the last successful run of this workflow, or null when it cannot be read. */
-async function lastSuccessTime() {
-  const repo = process.env.GITHUB_REPOSITORY
-  const token = process.env.GITHUB_TOKEN
-  if (!repo || !token) return null
-  try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/seo-watch.yml/runs?status=success&per_page=1`, {
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
-      signal: AbortSignal.timeout(15000),
-    })
-    if (!res.ok) return null
-    const data = await res.json()
-    const at = data.workflow_runs?.[0]?.created_at
-    return at ? new Date(at) : null
-  } catch {
-    return null
-  }
-}
-
-/* Only URLs whose sitemap lastmod is on or after the day of the last successful run. */
-export function changedSince(urls, mods, since) {
-  if (!since) return urls
-  const day = since.toISOString().slice(0, 10)
-  return urls.filter((url) => (mods.get(url) || '').slice(0, 10) >= day && mods.has(url))
-}
 
 async function checkSitemap() {
   try {
@@ -207,34 +186,7 @@ async function checkTitleDrift(urls) {
   return drift
 }
 
-async function pingIndexNow(urls) {
-  if (!urls.length) {
-    record('IndexNow ping', true, 'skipped · no changed URLs since the last successful run')
-    return
-  }
-  try {
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({
-        host: new URL(SITE).host,
-        key: INDEXNOW_KEY,
-        keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
-        urlList: urls,
-      }),
-      signal: AbortSignal.timeout(20000),
-    })
-    record('IndexNow ping', res.status === 200 || res.status === 202, `HTTP ${res.status} · ${urls.length} changed URLs`)
-  } catch (error) {
-    record('IndexNow ping', false, error.message)
-  }
-}
-
 /* --------------------------- Search Console --------------------------- */
-
-function base64url(input) {
-  return Buffer.from(input).toString('base64url')
-}
 
 async function searchAnalytics(token, dimension, rowLimit) {
   const fmt = (date) => date.toISOString().slice(0, 10)
@@ -263,34 +215,6 @@ async function searchAnalytics(token, dimension, rowLimit) {
     ctr: row.ctr || 0,
     position: row.position || 0,
   }))
-}
-
-async function googleToken(raw) {
-  const { client_email, private_key } = JSON.parse(raw)
-  const now = Math.floor(Date.now() / 1000)
-  const header = base64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))
-  const claim = base64url(
-    JSON.stringify({
-      iss: client_email,
-      scope: 'https://www.googleapis.com/auth/webmasters.readonly',
-      aud: 'https://oauth2.googleapis.com/token',
-      iat: now,
-      exp: now + 3600,
-    }),
-  )
-  const signature = base64url(crypto.createSign('RSA-SHA256').update(`${header}.${claim}`).sign(private_key))
-  const res = await fetch('https://oauth2.googleapis.com/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-      assertion: `${header}.${claim}.${signature}`,
-    }),
-    signal: AbortSignal.timeout(20000),
-  })
-  const data = await res.json()
-  if (!res.ok) throw new Error(data.error_description || data.error || `token HTTP ${res.status}`)
-  return data.access_token
 }
 
 async function gscReport(token) {
@@ -429,7 +353,7 @@ function markdown(report) {
       }
     }
   } else {
-    lines.push('', '## Search Console', '', 'Not configured. Add the `GSC_SERVICE_ACCOUNT` secret and `GSC_SITE_URL` variable to include index status.', '', 'See `marketing/growth/automation-ar.md` for the 10-minute setup.')
+    lines.push('', '## Search Console', '', 'Not configured. The repaired watch job carries no Google identity; Search Console diagnostics stay out until a separate, owner-approved step restores them after the IAM boundary is verified.', '', 'See `marketing/growth/automation-ar.md` for the 10-minute setup.')
   }
 
   lines.push('', '## What to do', '', problems.length ? problems.map((item) => `- ${item}`).join('\n') : '- Everything looks healthy. Indexing changes can take a few days.')
@@ -456,11 +380,27 @@ async function notify(text) {
 const urls = await checkSitemap()
 const badUrls = await checkUrls(urls.length ? urls : KEY_PAGES)
 await checkTitleDrift(urls)
-await pingIndexNow(urls.length ? changedSince(urls, lastmods, await lastSuccessTime()) : KEY_PAGES)
+// The watermark is the scan start recorded in the completion marker of the
+// last proven run, never the run's creation time. No marker (missing or
+// expired) means marker loss, not a planned skip, and submits every URL.
+const proven = await lastRealScan({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN })
+record(
+  'IndexNow watermark',
+  true,
+  proven
+    ? `scan ${proven.scanStartedAt.toISOString()} · run ${proven.runId} attempt ${proven.attempt}`
+    : 'no completion marker found (missing or expired, not a planned skip) · submitting all URLs',
+)
+const indexNowOk = await pingIndexNow({
+  site: SITE,
+  key: INDEXNOW_KEY,
+  urls: urls.length ? changedSince(urls, lastmods, proven?.scanStartedAt || null) : KEY_PAGES,
+  record,
+})
 
 let report = null
 try {
-  const token = process.env.GSC_ACCESS_TOKEN || (process.env.GSC_SERVICE_ACCOUNT ? await googleToken(process.env.GSC_SERVICE_ACCOUNT) : '')
+  const token = process.env.GSC_ACCESS_TOKEN || ''
   if (token && process.env.SITEMAP_RESET === '1') {
     await repairSitemaps(token)
   }
@@ -474,4 +414,15 @@ console.log(text)
 fs.writeFileSync('seo-report.md', `${text}\n`)
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`)
 await notify(text)
-if (badUrls > 0 || problems.some((item) => item.startsWith('Sitemap:'))) process.exitCode = 1
+// The completion marker is written only when the scan itself finished and the
+// IndexNow submission succeeded. It means "scan completed", never "indexed".
+// A skipped or failed run leaves no marker, so the freshness rule and the
+// IndexNow watermark never advance past an incomplete run.
+const scanComplete = badUrls === 0 && indexNowOk && !problems.some((item) => item.startsWith('Sitemap:'))
+if (scanComplete) {
+  fs.writeFileSync(
+    'seo-scan-ok.json',
+    `${JSON.stringify({ marker: 'seo-scan-ok', run: process.env.GITHUB_RUN_ID || null, attempt: Number(process.env.GITHUB_RUN_ATTEMPT || 1), scan_started_at: SCAN_STARTED_AT.toISOString(), completed_at: new Date().toISOString() })}\n`,
+  )
+}
+if (!scanComplete) process.exitCode = 1
