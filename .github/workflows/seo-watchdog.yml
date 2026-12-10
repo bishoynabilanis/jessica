@@ -1,58 +1,109 @@
 name: SEO watchdog
 
-# Dispatches the SEO watch workflow when it has not run successfully
-# recently. The SEO watch cron ('37 5 * * *' and '11 6 * * *') is skipped
-# or delayed by GitHub for hours at a time; this watchdog gives the miss
-# many independent chances a day to be caught.
+# Dispatches the SEO watch workflow when no real scan has succeeded within
+# the freshness window. The SEO watch cron ('37 5 * * *' and '11 6 * * *') is
+# skipped or delayed by GitHub for hours at a time; this watchdog gives the
+# miss many independent chances a day to be caught. Every decision uses the
+# one shared rule in scripts/seo-fresh.sh, so the watchdog and the guard in
+# seo-watch.yml cannot drift.
 #
 # Free tools only: ubuntu-latest runner, the preinstalled gh CLI and the
 # workflow's own GITHUB_TOKEN. No personal tokens, no external services.
+#
+# Trust boundaries:
+# - Only events from the protected main branch count, enforced as job-level
+#   conditions (never shell-interpolated): pushes to main, and completion of
+#   the exact production Deploy workflow on this repository's main branch
+#   with a success conclusion. The triggering run's head is never checked
+#   out and its artifacts are never consumed; evaluation always reads the
+#   fixed main ref.
+# - Manual dispatch runs only on main (job-level gate).
+# - Least privilege per job: evaluate has actions:read only; actions:write
+#   exists only on the dispatch job, which holds no checkout, no cloud
+#   identity and no secrets beyond GITHUB_TOKEN, and dispatches a fixed
+#   ref (main) with source=watchdog only; the sitemap reset stays with
+#   whoever can dispatch manually.
+# - Concurrency serializes watchdog runs; it does not guarantee delivery of
+#   every queued run, which is fine because every evaluation is a fresh read.
 
 on:
   schedule:
     # Every 2 hours at :23, off the congested top-of-hour slot.
     - cron: '23 */2 * * *'
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Deploy Jessica to GitHub Pages']
+    types: [completed]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the freshness inputs and decision without dispatching
+        type: boolean
+        default: false
 
-permissions:
-  contents: read
-  actions: write # needed for gh workflow run (workflow_dispatch)
+permissions: {}
+
+concurrency:
+  group: seo-watchdog
+  cancel-in-progress: false
 
 jobs:
-  watchdog:
+  evaluate:
     runs-on: ubuntu-latest
+    # Bind the trusted shape of every trigger at the job level. A
+    # workflow_run event counts only when it is the exact production Deploy
+    # workflow, from this repository (not a fork), on main, succeeded.
+    # Manual dispatch counts only on main.
+    if: >-
+      ${{
+        (github.event_name != 'workflow_run' || (
+          github.event.workflow_run.name == 'Deploy Jessica to GitHub Pages' &&
+          github.event.workflow_run.path == '.github/workflows/deploy.yml' &&
+          github.event.workflow_run.head_repository.full_name == github.repository &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.conclusion == 'success'
+        )) &&
+        (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+      }}
+    permissions:
+      contents: read # checkout of the fixed main ref
+      actions: read  # read run and artifact state
+    outputs:
+      decision: ${{ steps.eval.outputs.decision }}
+      reason: ${{ steps.eval.outputs.reason }}
     steps:
-      - name: Dispatch SEO watch if it has not succeeded in 18 hours
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - id: eval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          verdict=$(scripts/seo-fresh.sh recovery) || true
+          case "$verdict" in
+            STALE) decision=dispatch; reason="stale" ;;
+            *) decision=skip; reason="$verdict" ;;
+          esac
+          if [ "${{ inputs.dry_run || false }}" = "true" ] && [ "$decision" = dispatch ]; then
+            decision=dry-run
+            reason="would-dispatch:$reason"
+          fi
+          echo "decision=$decision" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          echo "watchdog decision: $decision ($reason)" >> "$GITHUB_STEP_SUMMARY"
+
+  dispatch:
+    needs: evaluate
+    if: needs.evaluate.outputs.decision == 'dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # only for gh workflow run, fixed main ref
+    steps:
+      - name: Dispatch SEO watch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-
-          now=$(date -u +%s)
-
-          # Skip if a SEO watch run is already queued or running.
-          active=$(gh api "repos/$REPO/actions/workflows/seo-watch.yml/runs?per_page=5" \
-            --jq '[.workflow_runs[] | select(.status == "queued" or .status == "in_progress" or .status == "waiting")] | length')
-          if [ "$active" -gt 0 ]; then
-            echo "A SEO watch run is already active; nothing to do."
-            exit 0
-          fi
-
-          # Age of the last successful SEO watch run (any trigger).
-          last=$(gh api "repos/$REPO/actions/workflows/seo-watch.yml/runs?per_page=5&status=success" \
-            --jq '.workflow_runs[0].created_at // empty')
-          if [ -z "$last" ]; then
-            age=999999
-          else
-            age=$(( now - $(date -u -d "$last" +%s) ))
-          fi
-
-          # 18h covers the daily 05:37 UTC slot plus GitHub's multi-hour
-          # cron delays without double-firing on a healthy day.
-          if [ "$age" -gt 64800 ]; then
-            echo "Last successful SEO watch was ${age}s ago; dispatching."
-            gh workflow run seo-watch.yml --repo "$REPO" --ref main
-          else
-            echo "Last successful SEO watch was ${age}s ago; OK."
-          fi
+        run: gh workflow run seo-watch.yml --repo "$REPO" --ref main -f source=watchdog
