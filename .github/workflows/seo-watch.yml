@@ -7,56 +7,99 @@ on:
     - cron: '11 6 * * *'
   workflow_dispatch:
     inputs:
-      reset_sitemap:
-        description: Remove and re-submit the sitemap
-        type: boolean
-        default: false
+      source:
+        description: Who dispatched this run (manual or watchdog)
+        type: string
+        default: manual
+
+# Serializes runs so a queued recovery cannot race a scheduled run that
+# finishes first; the guard below re-checks freshness before any SEO work.
+concurrency:
+  group: seo-watch
+  cancel-in-progress: false
 
 permissions:
   contents: read
-  id-token: write
   actions: read
 
 jobs:
   watch:
+    # This workflow may only ever run from the protected main branch,
+    # however it was triggered (schedule, watchdog or manual dispatch).
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      # Skip duplicate scheduled/watchdog runs when a real scan already
+      # succeeded for this slot. The marker-aware rule lives in one script
+      # shared with the watchdog. Manual dispatch always runs. The guard
+      # only ever decides SKIP; it uses the duplicate mode, which checks
+      # freshness only: this run itself is already in progress, so an
+      # active-run or backoff check here would be meaningless. UNKNOWN
+      # freshness never skips: doing the work is the safe default here.
+      - id: guard
+        if: github.event_name == 'schedule' || inputs.source == 'watchdog'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          verdict=$(bash scripts/seo-fresh.sh duplicate) || rc=$?
+          echo "freshness verdict: $verdict"
+          if [ "$verdict" = FRESH ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            echo "Duplicate run skipped: a completed scan already covers this slot." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != '1'
         with:
           node-version: 20
 
-      # Keyless Google auth (Workload Identity Federation). If it is not
-      # configured yet the step is skipped and the health checks still run.
-      - id: google
-        continue-on-error: true
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: projects/941077287263/locations/global/workloadIdentityPools/github/providers/jessica
-          service_account: jessica-watch@hermes-youtube-513013.iam.gserviceaccount.com
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/webmasters
+      # Search Console is intentionally NOT part of this repaired workflow:
+      # no Google auth step, no identity token, no Google identity of any
+      # kind. The scheduling repair ships without a production identity
+      # surface; GSC diagnostics can return later as a separate,
+      # owner-approved step once the IAM boundary is verified.
 
-      - name: Check the site, sitemap and Search Console
+      - name: Check the site and sitemap
+        if: steps.guard.outputs.skip != '1'
         env:
           SITE_URL: https://bishoynabilanis.github.io/jessica
           # The 06:11 UTC backup slot notifies only on failure, so the phone gets one success message a day.
           NOTIFY_ON_SUCCESS: ${{ github.event.schedule != '11 6 * * *' && '1' || '' }}
-          GSC_SITE_URL: ${{ vars.GSC_SITE_URL || 'https://bishoynabilanis.github.io/jessica/' }}
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
           INDEXNOW_KEY: 8f3c1d7a9b2e6f405a1c8d3e7b9f2a64
-          GSC_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
-          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
-          SITEMAP_RESET: ${{ inputs.reset_sitemap && '1' || '' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/seo-watch.mjs
 
-      - name: Upload the report
-        if: always()
+      # The completion marker is required: the scan writes seo-scan-ok.json
+      # only after the site checks and the IndexNow submission succeed, and
+      # the upload errors out when it is missing, so a half-finished run can
+      # never look like a real success. The attempt number is part of the
+      # artifact name, so the freshness rule (scripts/seo-fresh.sh) and the
+      # IndexNow watermark can match the exact run AND attempt on the
+      # documented run-level artifacts endpoint.
+      - name: Upload the completion marker
+        if: success() && steps.guard.outputs.skip != '1'
         uses: actions/upload-artifact@v4
         with:
-          name: seo-report
+          name: seo-scan-ok-attempt-${{ github.run_attempt }}
+          path: seo-scan-ok.json
+          retention-days: 30
+          if-no-files-found: error
+
+      # The diagnostic report stays separate and best-effort in fact: its
+      # name is per-attempt so a rerun cannot collide with attempt 1, and a
+      # failed upload never turns a good scan red. It is for humans, never
+      # counted as proof of a completed scan.
+      - name: Upload the report
+        if: always() && steps.guard.outputs.skip != '1'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-report-attempt-${{ github.run_attempt }}
           path: seo-report.md
           retention-days: 30
           if-no-files-found: ignore
