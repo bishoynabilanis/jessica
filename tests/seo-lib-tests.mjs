@@ -1,5 +1,8 @@
 // Isolated tests for scripts/seo-lib.mjs. fetch is stubbed: no network, no
 // credentials, no live endpoints. Run: node tests/seo-lib-tests.mjs
+import { Buffer } from 'node:buffer'
+import console from 'node:console'
+import process from 'node:process'
 import zlib from 'node:zlib'
 import { changedSince, lastRealScan, pingIndexNow, unzipEntry, validateMarker } from '../scripts/seo-lib.mjs'
 
