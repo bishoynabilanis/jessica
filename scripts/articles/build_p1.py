@@ -96,6 +96,13 @@ def make(d):
     h1=f"شرح {d['te']}: {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} | الدرس {d['n']}"
     b=f'<p class="box"><b>الخلاصة:</b> {d["summary"]} الدرس في كتاب الوزارة {d["pages"]}.</p>'
     b+='<h2>1) الكلمات الجديدة (من الكتاب)</h2>'+tbl([[a,r] for a,r in d['vocab']],['الكلمة','المعنى'])
+    if slug == 'p1-t1-u3-l3':
+        b += '''<figure style="margin:1rem 0;text-align:center">
+  <img src="./1-numbers-one-to-five-counting-chart.webp" width="960" height="420"
+       style="max-width:100%;height:auto" loading="lazy" decoding="async"
+       alt="الأرقام من ١ إلى ٥ بالإنجليزي: one, two, three, four, five. تحت كل رقم نفس العدد من النقط البرتقالية.">
+  <figcaption>عدّ النقط في كل خانة واقرا الرقم بالإنجليزي.</figcaption>
+</figure>'''
     if d['pats']:
         b+='<h2>2) الجمل اللي في الدرس</h2>'+tbl([[a,r] for a,r in d['pats']],['الجملة','معناها'])
     if d['dialog']:
