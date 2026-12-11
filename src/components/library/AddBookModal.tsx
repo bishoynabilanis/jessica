@@ -9,6 +9,9 @@ import {
   importPdfFile,
   detectFromFilename,
   matchCatalog,
+  matchOfficialFilename,
+  catalogChoices,
+  requiresCatalogChoice,
   titleFromFile,
   SUBJECTS,
 } from '@/lib/importBook'
@@ -33,6 +36,7 @@ export function AddBookModal({
   const addCustomBook = useApp((s) => s.addCustomBook)
   const defaultGrade = useApp((s) => s.settings.gradeLevel)
   const customBooks = useApp((s) => s.customBooks)
+  const [choice, setChoice] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [subject, setSubject] = useState<Subject>('English')
   const [term, setTerm] = useState<'Term 1' | 'Term 2'>('Term 1')
@@ -44,15 +48,23 @@ export function AddBookModal({
   useEffect(() => {
     if (!file) return
     const detected = detectFromFilename(file.name)
-    const matched = matchCatalog(detected)
+    const matched = matchOfficialFilename(file.name) ?? matchCatalog(detected, file.name)
+    setChoice(null)
     setTitle(catalog ? catalog.title : matched?.title || titleFromFile(file.name))
-    setSubject(catalog ? catalog.subject : detected.subject || 'English')
-    setTerm(catalog ? catalog.term : detected.term || 'Term 1')
-    setGrade(catalog ? catalog.grade : detected.grade || defaultGrade)
+    setSubject(catalog ? catalog.subject : matched?.subject || detected.subject || 'English')
+    setTerm(catalog ? catalog.term : matched?.term || detected.term || 'Term 1')
+    setGrade(catalog ? catalog.grade : matched?.grade || detected.grade || defaultGrade)
     setError('')
     setBusy(false)
     setProgress({ page: 0, total: 0 })
   }, [file, catalog, defaultGrade])
+
+  const meta = { grade, subject, term }
+  const matchingTracks = catalogChoices(meta)
+  const showTrackChoice = !catalog && requiresCatalogChoice(meta)
+  const explicitTrack = matchingTracks.find((entry) => entry.id === choice)
+  const inferredTrack = matchCatalog(meta, file?.name)
+  const selectedTrack = catalog ?? (choice === '' ? undefined : explicitTrack ?? inferredTrack)
 
   const sizeMb = file ? file.size / (1024 * 1024) : 0
   const percent = progress.total ? Math.round((progress.page / progress.total) * 100) : 0
@@ -71,7 +83,7 @@ export function AddBookModal({
     setBusy(true)
     setError('')
     try {
-      const autoCatalog = catalog || matchCatalog({ grade, subject, term }) || null
+      const autoCatalog = selectedTrack ?? null
       if (autoCatalog && customBooks.some((b) => b.catalogId === autoCatalog.id)) {
         setError(tr('This book is already in your library. Delete it first to import a new copy.'))
         return
@@ -148,7 +160,7 @@ export function AddBookModal({
               <span className="label mb-1 block">{tr('Grade')}</span>
               <select
                 value={grade}
-                onChange={(e) => setGrade(Number(e.target.value) as GradeLevel)}
+                onChange={(e) => { setGrade(Number(e.target.value) as GradeLevel); setChoice(null) }}
                 className="field text-sm"
                 disabled={busy}
               >
@@ -163,7 +175,7 @@ export function AddBookModal({
               <span className="label mb-1 block">{tr('Subject')}</span>
               <select
                 value={subject}
-                onChange={(e) => setSubject(e.target.value as Subject)}
+                onChange={(e) => { setSubject(e.target.value as Subject); setChoice(null) }}
                 className="field text-sm"
                 disabled={busy}
               >
@@ -178,7 +190,7 @@ export function AddBookModal({
               <span className="label mb-1 block">{tr('Term')}</span>
               <select
                 value={term}
-                onChange={(e) => setTerm(e.target.value as 'Term 1' | 'Term 2')}
+                onChange={(e) => { setTerm(e.target.value as 'Term 1' | 'Term 2'); setChoice(null) }}
                 className="field text-sm"
                 disabled={busy}
               >
@@ -187,6 +199,26 @@ export function AddBookModal({
               </select>
             </label>
           </div>
+        )}
+
+        {showTrackChoice && (
+          <label className="block min-w-0">
+            <span className="label mb-1 block">{tr('Official book track')}</span>
+            <select
+              value={selectedTrack?.id ?? ''}
+              onChange={(e) => {
+                const id = e.target.value
+                const picked = matchingTracks.find((entry) => entry.id === id)
+                setChoice(id)
+                setTitle(picked?.title ?? titleFromFile(file?.name ?? ''))
+              }}
+              className="field w-full min-w-0 truncate text-sm"
+              disabled={busy}
+            >
+              <option value="">{tr('Keep as a personal PDF')}</option>
+              {matchingTracks.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
+            </select>
+          </label>
         )}
 
         <p className="rounded-xl border border-line bg-card-2 p-2.5 text-[10px] leading-relaxed text-muted">
