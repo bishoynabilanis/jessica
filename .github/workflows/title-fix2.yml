@@ -1,4 +1,4 @@
-name: title-fix2
+name: title-fix3
 on:
   push:
     branches: [run/title-fix2]
@@ -11,63 +11,22 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: fix/title-alignment-37
-      - name: Apply verified title propagation
+      - name: Settle U1L6 on k0o4-tM1FrU with pipe title
         run: |
           python3 <<'PYEOF'
-          import json, glob
-          pairs = [
-           [
-            "Unit 5 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 5 Lesson 5 Let&#x27;s Talk"
-           ],
-           [
-            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 5 | Let's Talk",
-            "Unit 1 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
-           ],
-           [
-            "Unit 6 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 6 Lesson 5 Let&#x27;s Talk"
-           ],
-           [
-            "Unit 1 Lesson 6 This Is Me | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 This Is Me"
-           ],
-           [
-            "Unit 6 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 6 Assessment Corner"
-           ],
-           [
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 | This Is Me",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 This Is Me"
-           ],
-           [
-            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 2 Lesson 5 | Let&#x27;s Talk",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 2 Lesson 5 | Let&#x27;s Talk"
-           ],
-           [
-            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 5 | Let&#x27;s Talk",
-            "Unit 1 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1"
-           ],
-           [
-            "Unit 3 Lesson 4 Facing Problems with Determination | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 3 Lesson 4 | Story Time: The School Garden Project"
-           ],
-           [
-            "Unit 3 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
-            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 3 Lesson 5 Let&#x27;s Talk"
-           ]
-          ]
-          exp = set()
-          for old, new in pairs:
-              exp.add((old, new))
-              exp.add((old.replace("'", "&#x27;"), new.replace("'", "&#x27;")))
-          exp = sorted(exp)
+          import glob
+          OLD_T = "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 This Is Me"
+          NEW_T = "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 | This Is Me"
+          OLD_V = "Ygyh7eQ1qyE"
+          NEW_V = "k0o4-tM1FrU"
+          exp = [(OLD_T, NEW_T), (OLD_V, NEW_V)]
           files = set()
           for pat in ['public/**/*.html', 'scripts/**/*.json', 'public/**/*.xml', 'public/**/*.txt']:
               files.update(glob.glob(pat, recursive=True))
           total = 0
+          per = {}
           for f in sorted(files):
-              s = open(f).read()
+              s = open(f, encoding='utf-8').read()
               n = 0
               for old, new in exp:
                   c = s.count(old)
@@ -75,20 +34,39 @@ jobs:
                       s = s.replace(old, new)
                       n += c
               if n:
-                  open(f, 'w').write(s)
+                  open(f, 'w', encoding='utf-8').write(s)
+                  per[f] = n
                   print(f, n)
                   total += n
           print('TOTAL', total)
-          assert total == 49, f'expected 49 replacements, got {total}'
+          want = {
+            'public/articles/p3-t1-u1-l6/index.html': 7,
+            'public/articles/grade-9/index.html': 1,
+            'public/articles/review-t1-prep-3/index.html': 1,
+            'scripts/articles/review_t1.json': 1,
+            'public/articles/p3-t1-u1-l5/index.html': 1,
+            'scripts/articles/data/p3-t1-u1-l6.json': 1,
+            'scripts/learn/p3_videos.json': 2,
+            'public/learn/prep3-english-t1/index.html': 2,
+          }
+          assert per == want, f'per-file mismatch: {per}'
+          assert total == 16, f'expected 16 replacements, got {total}'
           left = 0
-          for pat in ['public/**/*.html', 'scripts/**/*.json', 'public/**/*.xml']:
+          for pat in ['public/**/*.html', 'scripts/**/*.json', 'public/**/*.xml', 'public/**/*.txt']:
               for f in glob.glob(pat, recursive=True):
-                  s = open(f).read()
+                  s = open(f, encoding='utf-8').read()
                   for old, new in exp:
                       if old in s:
                           print('LEFTOVER', f, old[:50])
                           left += 1
           assert left == 0, f'{left} leftovers'
+          pipe = "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 | This Is Me"
+          import json as J
+          for v in J.load(open('scripts/learn/p3_videos.json', encoding='utf-8')):
+              if v['lesson'] == 6 and v['unit'] == 1:
+                  assert v['video_id'] == 'k0o4-tM1FrU' and v['title'] == pipe, v
+          d = J.load(open('scripts/articles/data/p3-t1-u1-l6.json', encoding='utf-8'))
+          assert d['video_id'] == 'k0o4-tM1FrU' and d['title'] == pipe, d.get('title')
           print('VERIFY OK')
           PYEOF
       - name: Commit and push
@@ -96,5 +74,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "articles: complete title propagation for prep-3 (Ibrahim FIX on #173)"
+          git commit -m "articles: settle U1L6 on k0o4-tM1FrU with pipe title (Ibrahim FIX on #173)"
           git push origin HEAD:fix/title-alignment-37
