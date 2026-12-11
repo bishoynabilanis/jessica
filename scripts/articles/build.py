@@ -40,7 +40,7 @@ def bidi(h):
         else:
             out.append(p if skip else LAT.sub(lambda m:'<bdi dir="ltr">'+m.group(0)+'</bdi>',p))
     return ''.join(out)
-def page(slug,title,h1,meta,badge,body,url):
+def page(slug,title,h1,meta,badge,body,url,navigation=''):
     body=bidi(body); h1=h1
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ def page(slug,title,h1,meta,badge,body,url):
 <meta property="og:title" content="{escq(title)}"><meta property="og:description" content="{escq(meta)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article">
 <meta property="og:image" content="{ogimg(slug)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}"><style>{CSS}</style></head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">
-<nav><a href="{APP}">كل الدروس في تطبيق جيسيكا</a></nav>
+<nav><a href="{APP}">كل الدروس في تطبيق جيسيكا</a>{navigation}</nav>
 <span class="tag">{esc(badge)}</span><h1>{bidi(esc(h1))}</h1>
 <p><button type="button" class="printbtn">اطبع المقال</button></p>
 {vlink(slug)}{body}{cta(h1,url)}
