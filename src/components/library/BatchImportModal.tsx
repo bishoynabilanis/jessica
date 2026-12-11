@@ -7,6 +7,7 @@ import {
   detectFromFilename,
   importPdfFile,
   matchCatalog,
+  matchOfficialFilename,
   titleFromFile,
   type ImportMeta,
 } from '@/lib/importBook'
@@ -43,7 +44,7 @@ export function BatchImportModal({
       for (let i = 0; i < files.length; i++) {
         const file = files[i]
         const detected = detectFromFilename(file.name)
-        const catalog = matchCatalog(detected)
+        const catalog = matchOfficialFilename(file.name) ?? matchCatalog(detected, file.name)
         const meta: ImportMeta = {
           title: catalog?.title || titleFromFile(file.name),
           subject: catalog?.subject || detected.subject || 'English',
