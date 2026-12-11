@@ -16,6 +16,7 @@ import { VIDEOS } from './watch-videos-data.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
+const UNAVAILABLE_TEMPLATE = fs.readFileSync('scripts/watch-unavailable-template.html', 'utf8')
 const SITEMAP = 'public/sitemap.xml'
 
 // id and youtubeId go unescaped into URLs, uploadDate raw into JSON-LD/XML:
@@ -24,6 +25,12 @@ const SAFE_ID = /^[A-Za-z0-9_-]+$/
 const ISO_TZ = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/
 function validateVideo(v) {
   if (!SAFE_ID.test(v.id)) throw new Error(`generate-watch: unsafe id ${JSON.stringify(v.id)}`)
+  // A lesson with no published Jessica video keeps a placeholder page instead
+  // of embedding an unverified video: no iframe, no VideoObject, no metadata.
+  if (v.unavailable) {
+    if (!v.titleAr) throw new Error(`generate-watch: unavailable ${v.id} needs titleAr`)
+    return
+  }
   if (!SAFE_ID.test(v.youtubeId)) throw new Error(`generate-watch: unsafe youtubeId for ${v.id}`)
   if (!ISO_TZ.test(v.uploadDate)) throw new Error(`generate-watch: uploadDate must be ISO 8601 with timezone for ${v.id}`)
   if (Number.isNaN(Date.parse(v.uploadDate))) throw new Error(`generate-watch: uploadDate is not a real date for ${v.id}`)
@@ -87,15 +94,43 @@ function shortSummary(full, max = 155) {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`
 }
 
-function renderTemplate(map) {
-  return TEMPLATE.replace(/\{\{[^}]*\}\}/g, (token) => {
+function renderTemplate(map, template = TEMPLATE) {
+  return template.replace(/\{\{[^}]*\}\}/g, (token) => {
     const key = token.slice(2, -2)
     if (key in map) return map[key]
     throw new Error(`generate-watch: no value for ${token}`)
   })
 }
 
+function renderUnavailablePage(video, index) {
+  const prev = VIDEOS[index - 1]
+  const next = VIDEOS[index + 1]
+  const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
+  const title = String(video.titleAr)
+  const summary = String(video.summaryAr ?? '')
+  const nav = []
+  if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
+  if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
+  nav.push('<a href="../">كل الدروس</a>')
+  const articleP = fs.existsSync(path.join('public/articles', video.id, 'index.html'))
+    ? `<p><a href="${BASE}/articles/${video.id}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
+    : ''
+  return renderTemplate({
+    ID: video.id,
+    GRADE_AR_TEXT: escText(gradeAr),
+    GRADE_AR_ATTR: escAttr(gradeAr),
+    UNIT: String(video.unit),
+    TITLE_AR_TEXT: escText(title),
+    TITLE_AR_ATTR: escAttr(title),
+    SUMMARY_FULL_TEXT: escText(summary),
+    SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
+    NAV_LINKS: nav.join(' | '),
+    ARTICLE_P: articleP,
+  }, UNAVAILABLE_TEMPLATE)
+}
+
 function renderPage(video, index) {
+  if (video.unavailable) return renderUnavailablePage(video, index)
   const sec = mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) ?? video.durationSec
   if (!sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
   const prev = VIDEOS[index - 1]
@@ -146,7 +181,7 @@ function renderIndex() {
       ([label, items]) => `  <section>
     <h2>${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a></li>`).join('\n')}
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${v.unavailable ? ' (الفيديو لسه بيتجهز)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -189,6 +224,7 @@ function sitemapEntries() {
 </url>`,
   ]
   for (const v of VIDEOS) {
+    if (v.unavailable) continue
     const sec = mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) ?? v.durationSec
     const date = v.uploadDate.slice(0, 10)
     blocks.push(`<url>
