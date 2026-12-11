@@ -47,7 +47,7 @@ export function ministryEntryFor(book: Pick<Book, 'catalogId' | 'sourceUrl' | 'g
   if (book.subject === 'ICT' && same.length > 1) return undefined
   // A renamed personal file without an official selection is not proof of a track.
   const sameLanguage = same.filter((entry) => entry.language === book.language)
-  if (book.subject === 'English' && sameLanguage.length > 1) return undefined
+  if (book.subject === 'English' && book.term === 'Term 1' && (book.grade === 7 || book.grade === 8)) return undefined
   return sameLanguage[0] || same[0]
 }
 
