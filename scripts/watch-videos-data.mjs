@@ -7,7 +7,9 @@
  * uploader supplies youtubeId, titleAr and uploadDate right after publish).
  *
  * Fields:
- *   id          lesson id, matches public/grammar/<id>.mp4 (e.g. "p1-t1-u1-l1")
+ *   id          lesson id (e.g. "p1-t1-u1-l1"); NOTE: the grammar notebook
+ *               owns public/grammar/<id>.* and its p3-t1-* ids are Primary 3,
+ *               so a watch id can coincide with an unrelated notebook file
  *   youtubeId   the public YouTube video id
  *   grade       1-6 primary, 7-9 preparatory
  *   unit        unit number
@@ -16,7 +18,13 @@
  *   summaryAr   full Arabic summary (page body + video:description); the
  *               <=155-char meta description is derived from it on a word break
  *   uploadDate  ISO 8601 with timezone, e.g. "2026-12-02T10:10:00+04:00"
- *   durationSec optional fallback; normally read from public/grammar/<id>.mp4
+ *   durationSec duration in seconds; required for YouTube-backed entries,
+ *               which never probe local files (namespace collision above)
+ *   local       true only for notebook-native media entries: their duration
+ *               is probed from public/grammar/<id>.mp4 when durationSec is
+ *               absent
+ *   unavailable true when no public Jessica video exists yet: placeholder
+ *               page, no iframe, no VideoObject, excluded from video sitemap
  *
  * Order in this array is the lesson order: prev/next links follow it.
  */
