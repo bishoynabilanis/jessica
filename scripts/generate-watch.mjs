@@ -10,8 +10,13 @@ import { VIDEOS } from './watch-videos-data.mjs'
  *
  * Pages come from scripts/watch-template.html with {{PLACEHOLDER}} filling.
  * Everything the template needs is derived from one entry in
- * scripts/watch-videos-data.mjs; the duration is read from the lesson mp4 in
- * public/grammar (mvhd box) with the entry's durationSec as fallback.
+ * scripts/watch-videos-data.mjs; the duration comes from the entry's
+ * durationSec. Only entries marked local probe their notebook mp4 (mvhd box)
+ * as a fallback — YouTube-backed entries never look up local files, because
+ * public/grammar/<id>.* belongs to the grammar notebook, whose p3-t1-* ids
+ * are Primary 3 while the watch p3-t1-* ids are Prep 3. Entries marked
+ * unavailable render scripts/watch-unavailable-template.html instead (no
+ * iframe, no VideoObject) and are excluded from the video sitemap.
  */
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
