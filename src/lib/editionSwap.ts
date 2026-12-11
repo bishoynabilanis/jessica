@@ -1,6 +1,6 @@
 import type { Book, BookUnit } from '@/types'
 import { deleteChapterCache, getPdfBytes, savePdfBytes } from '@/lib/db'
-import { detectFromFilename } from '@/lib/importBook'
+import { detectFromFilename, hasPinnedOfficialEdition, verifiedImportCatalog } from '@/lib/importBook'
 import { ministryEntryFor } from '@/lib/bookCheck'
 import { detectUnits } from '@/lib/units'
 
@@ -56,12 +56,20 @@ export function swapProblem(book: Book, file: File): 'not-pdf' | 'too-big' | 'ot
   return null
 }
 
+export class OfficialEditionMismatch extends Error {}
+
 export async function swapBookFile(
   book: Book,
   file: File,
   lastPage: number,
   onProgress?: (page: number, total: number) => void,
 ): Promise<SwapResult> {
+  const entry = ministryEntryFor(book)
+  // Check before reading or altering saved bytes, progress, or chapter cache.
+  if (hasPinnedOfficialEdition(book.catalogId ?? (book.sourceUrl === entry?.url ? entry?.id : undefined))
+    && (!entry || !(await verifiedImportCatalog(file, entry)))) {
+    throw new OfficialEditionMismatch()
+  }
   const previous = await getPdfBytes(book.id)
   try {
     const bytes = new Uint8Array(await file.arrayBuffer())
@@ -71,7 +79,6 @@ export async function swapBookFile(
     const chapter = await extractChapterFromBytes(bytes, book.id, onProgress)
     const pageCount = chapter.pages.length
     const mapped = mapUnitIds(book.units || [], detectUnits(chapter.pages, pageCount))
-    const entry = ministryEntryFor(book)
     const next: Book = {
       ...book,
       pageCount,

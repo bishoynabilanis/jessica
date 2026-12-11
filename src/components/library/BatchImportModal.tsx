@@ -7,6 +7,8 @@ import {
   detectFromFilename,
   importPdfFile,
   matchCatalog,
+  matchOfficialFilename,
+  verifiedImportCatalog,
   titleFromFile,
   type ImportMeta,
 } from '@/lib/importBook'
@@ -43,13 +45,21 @@ export function BatchImportModal({
       for (let i = 0; i < files.length; i++) {
         const file = files[i]
         const detected = detectFromFilename(file.name)
-        const catalog = matchCatalog(detected)
+        const suggested = matchOfficialFilename(file.name) ?? matchCatalog(detected, file.name)
+        if (!suggested && detected.subject === 'ICT' && (detected.grade || defaultGrade) === 8 && detected.term === 'Term 1' && !detected.ictMedium) {
+          setEntries((list) => list.map((e, index) => index === i
+            ? { ...e, status: 'skipped', message: tr('Open this PDF by itself to choose its language.') }
+            : e))
+          continue
+        }
+        const catalog = await verifiedImportCatalog(file, suggested)
         const meta: ImportMeta = {
           title: catalog?.title || titleFromFile(file.name),
-          subject: catalog?.subject || detected.subject || 'English',
-          term: catalog?.term || detected.term,
-          grade: catalog?.grade || detected.grade || defaultGrade,
+          subject: suggested?.subject || detected.subject || 'English',
+          term: suggested?.term || detected.term,
+          grade: suggested?.grade || detected.grade || defaultGrade,
           catalog,
+          personalLanguage: suggested?.language || detected.ictMedium,
         }
         if (catalog && existing.has(catalog.id)) {
           setEntries((list) =>

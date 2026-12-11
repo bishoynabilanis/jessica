@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 
 import { officialBooks } from '../../src/data/officialBooks'
+import { ministryEntryFor } from '../../src/lib/bookCheck'
 
 const entry = officialBooks.find((b) => b.id === 'off-p1-english-t1')!
 const ENTRY_URL = entry.url
@@ -119,3 +120,14 @@ test('the check reads fine in Arabic on a phone width', async ({ page }) => {
   await page.waitForTimeout(700)
   await page.screenshot({ path: 'test-results/book-check-ar-390.png' })
 })
+
+
+for (const grade of [7, 8] as const) {
+  test(`personal Prep ${grade - 6} English is not assumed official even with only standard English in the catalog`, () => {
+    const standard = officialBooks.find(book => book.id === `off-g${grade - 6}-english-t1`)!
+    const personal = { grade, subject: 'English', language: 'en', term: 'Term 1' } as const
+    expect(ministryEntryFor(personal, [standard])).toBeUndefined()
+    expect(ministryEntryFor({ ...personal, catalogId: standard.id }, [standard])?.id).toBe(standard.id)
+    expect(ministryEntryFor({ ...personal, sourceUrl: standard.url }, [standard])?.id).toBe(standard.id)
+  })
+}

@@ -35,14 +35,20 @@ export function editionYear(url?: string) {
   return match ? `${match[1]}/${match[2]}` : ''
 }
 
-export function ministryEntryFor(book: Pick<Book, 'catalogId' | 'grade' | 'subject' | 'term' | 'language'>, list: OfficialBook[] = officialBooks) {
+export function ministryEntryFor(book: Pick<Book, 'catalogId' | 'sourceUrl' | 'grade' | 'subject' | 'term' | 'language'>, list: OfficialBook[] = officialBooks) {
   const byId = book.catalogId ? list.find((entry) => entry.id === book.catalogId) : undefined
   if (byId) return byId
   if (!book.grade) return undefined
   const same = list.filter(
     (entry) => entry.grade === book.grade && entry.subject === book.subject && entry.term === book.term,
   )
-  return same.find((entry) => entry.language === book.language) || same[0]
+  const byUrl = book.sourceUrl ? same.find((entry) => entry.url === book.sourceUrl) : undefined
+  if (byUrl) return byUrl
+  if (book.subject === 'ICT' && same.length > 1) return undefined
+  // A renamed personal file without an official selection is not proof of a track.
+  const sameLanguage = same.filter((entry) => entry.language === book.language)
+  if (book.subject === 'English' && book.term === 'Term 1' && (book.grade === 7 || book.grade === 8)) return undefined
+  return sameLanguage[0] || same[0]
 }
 
 export function checkBook(
