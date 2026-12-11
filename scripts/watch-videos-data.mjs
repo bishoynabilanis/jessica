@@ -18,11 +18,14 @@
  *   summaryAr   full Arabic summary (page body + video:description); the
  *               <=155-char meta description is derived from it on a word break
  *   uploadDate  ISO 8601 with timezone, e.g. "2026-12-02T10:10:00+04:00"
- *   durationSec duration in seconds; required for YouTube-backed entries,
+ *   label       optional heading prefix for a full lesson instead of a grammar entry
+ *   articleId   override article slug, or false to suppress a colliding article
+ *   durationSec verified duration in seconds; optional for YouTube-backed entries,
  *               which never probe local files (namespace collision above)
  *   local       true only for notebook-native media entries: their duration
  *               is probed from public/grammar/<id>.mp4 when durationSec is
  *               absent
+ *   standalone index/sitemap entry outside the sequential prev/next chain
  *   unavailable true when no public Jessica video exists yet: placeholder
  *               page, no iframe, no VideoObject, excluded from video sitemap
  *
@@ -209,6 +212,7 @@ export const VIDEOS = [
     id: "p2-t1-u3-l2",
     youtubeId: "OgWmdxmfRZQ",
     local: true,
+    articleId: false,
     grade: 2,
     unit: 3,
     lesson: 2,
@@ -1258,5 +1262,18 @@ export const VIDEOS = [
     summaryAr: "Quick Review + Self-Assessment: مراجعة سريعة على الوحدة 5 كلها، وأسئلة تقييم ذاتي تعرف بيها مستواك قبل الامتحان.",
     uploadDate: "2026-12-11T09:29:57+00:00",
     durationSec: 375,
+  },
+  {
+    id: "prep-2-t1-u3-l2-advice",
+    youtubeId: "0rO4032wK54",
+    articleId: "p2-t1-u3-l2",
+    label: "شرح درس إنجليزي",
+    grade: 8,
+    unit: 3,
+    lesson: 2,
+    titleAr: "نصائح لمواجهة التحديات",
+    summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
+    uploadDate: "2026-12-05T15:31:56Z",
+    standalone: true,
   },
 ];

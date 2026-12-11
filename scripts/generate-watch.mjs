@@ -32,6 +32,13 @@ function validateVideo(v) {
   if (!SAFE_ID.test(v.id)) throw new Error(`generate-watch: unsafe id ${JSON.stringify(v.id)}`)
   // A lesson with no published Jessica video keeps a placeholder page instead
   // of embedding an unverified video: no iframe, no VideoObject, no metadata.
+  if (v.articleId !== undefined && v.articleId !== false &&
+      (typeof v.articleId !== 'string' || !SAFE_ID.test(v.articleId))) {
+    throw new Error(`generate-watch: invalid articleId for ${v.id}`)
+  }
+  if (v.durationSec !== undefined && (!Number.isInteger(v.durationSec) || v.durationSec <= 0)) {
+    throw new Error(`generate-watch: invalid durationSec for ${v.id}`)
+  }
   if (v.unavailable) {
     if (!v.titleAr) throw new Error(`generate-watch: unavailable ${v.id} needs titleAr`)
     return
@@ -107,9 +114,24 @@ function renderTemplate(map, template = TEMPLATE) {
   })
 }
 
-function renderUnavailablePage(video, index) {
-  const prev = VIDEOS[index - 1]
-  const next = VIDEOS[index + 1]
+function renderArticleLink(video, title) {
+  if (video.articleId === false) return ''
+  const articleId = video.articleId ?? video.id
+  if (fs.existsSync(path.join('public/articles', articleId, 'index.html'))) {
+    return `<p><a href="${BASE}/articles/${articleId}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
+  }
+  if (video.articleId !== undefined) throw new Error(`generate-watch: missing explicit article ${articleId}`)
+  return ''
+}
+
+const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
+function neighbors(video) {
+  const index = SEQUENTIAL_VIDEOS.indexOf(video)
+  return index < 0 ? [] : [SEQUENTIAL_VIDEOS[index - 1], SEQUENTIAL_VIDEOS[index + 1]]
+}
+
+function renderUnavailablePage(video) {
+  const [prev, next] = neighbors(video)
   const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
   const title = String(video.titleAr)
   const summary = String(video.summaryAr ?? '')
@@ -117,9 +139,7 @@ function renderUnavailablePage(video, index) {
   if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
   nav.push('<a href="../">كل الدروس</a>')
-  const articleP = fs.existsSync(path.join('public/articles', video.id, 'index.html'))
-    ? `<p><a href="${BASE}/articles/${video.id}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
-    : ''
+  const articleP = renderArticleLink(video, title)
   return renderTemplate({
     ID: video.id,
     GRADE_AR_TEXT: escText(gradeAr),
@@ -134,16 +154,15 @@ function renderUnavailablePage(video, index) {
   }, UNAVAILABLE_TEMPLATE)
 }
 
-function renderPage(video, index) {
-  if (video.unavailable) return renderUnavailablePage(video, index)
+function renderPage(video) {
+  if (video.unavailable) return renderUnavailablePage(video)
   // A YouTube-backed entry uses its declared durationSec and never probes a
   // local file by coincidentally matching id: the grammar notebook owns
   // public/grammar/<id>.mp4 and its p3-t1-* ids are Primary 3, not Prep 3.
   // Only entries explicitly marked local (notebook-native media) may probe.
   const sec = video.durationSec ?? (video.local ? mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) : null)
-  if (!sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
-  const prev = VIDEOS[index - 1]
-  const next = VIDEOS[index + 1]
+  if (video.local && !sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
+  const [prev, next] = neighbors(video)
   const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
   const title = String(video.titleAr)
   const summary = String(video.summaryAr)
@@ -154,9 +173,7 @@ function renderPage(video, index) {
   nav.push('<a href="../">كل الدروس</a>')
   // When a written article exists for this same lesson id, link it: the
   // written explanation helps readers and cross-links the two sections.
-  const articleP = fs.existsSync(path.join('public/articles', video.id, 'index.html'))
-    ? `<p><a href="${BASE}/articles/${video.id}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
-    : ''
+  const articleP = renderArticleLink(video, title)
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
@@ -167,12 +184,13 @@ function renderPage(video, index) {
     LESSON: String(video.lesson),
     TITLE_AR_TEXT: escText(title),
     TITLE_AR_ATTR: escAttr(title),
-    NAME_JSON: escJson(`شرح قواعد إنجليزي | ${gradeAr} | الوحدة ${video.unit} | ${title}`),
+    LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
+    NAME_JSON: escJson(`${video.label ?? 'شرح قواعد إنجليزي'} | ${gradeAr} | الوحدة ${video.unit} | ${title}`),
     DESCRIPTION_JSON: escJson(summary),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
-    ISO_DURATION: isoDuration(sec),
+    DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
   })
@@ -242,11 +260,10 @@ function sitemapEntries() {
   <lastmod>${date}</lastmod>
   <video:video>
     <video:thumbnail_loc>https://i.ytimg.com/vi/${escXml(v.youtubeId)}/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح قواعد إنجليزي | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | الوحدة ${v.unit} | ${escXml(v.titleAr)}</video:title>
+    <video:title>${escXml(v.label ?? 'شرح قواعد إنجليزي')} | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | الوحدة ${v.unit} | ${escXml(v.titleAr)}</video:title>
     <video:description>${escXml(v.summaryAr)}</video:description>
     <video:player_loc>https://www.youtube.com/embed/${escXml(v.youtubeId)}</video:player_loc>
-    <video:duration>${sec}</video:duration>
-    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>
+${sec ? `    <video:duration>${sec}</video:duration>\n` : ''}    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>`)
@@ -270,11 +287,16 @@ function updateSitemap() {
 }
 
 fs.mkdirSync('public/watch', { recursive: true })
-for (const video of VIDEOS) validateVideo(video)
-for (const [index, video] of VIDEOS.entries()) {
+const usedIds = new Set()
+for (const video of VIDEOS) {
+  validateVideo(video)
+  if (usedIds.has(video.id)) throw new Error(`generate-watch: duplicate watch slug ${video.id}`)
+  usedIds.add(video.id)
+}
+for (const video of VIDEOS) {
   const dir = path.join('public/watch', video.id)
   fs.mkdirSync(dir, { recursive: true })
-  fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video, index))
+  fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video))
 }
 fs.writeFileSync('public/watch/index.html', renderIndex())
 updateSitemap()
