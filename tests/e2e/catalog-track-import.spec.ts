@@ -29,7 +29,7 @@ async function setup(page: Page, grade: number, books = [saved]) {
 
 const cards = (page: Page) => page.getByTestId('catalog-card')
 async function savedBooks(page: Page) {
-  return page.evaluate(() => (JSON.parse(localStorage.getItem('jessica-profile-v1')!).state.customBooks as Array<{ id: string; catalogId?: string; language?: string; title: string }>))
+  return page.evaluate(() => (JSON.parse(localStorage.getItem('jessica-profile-v1')!).state.customBooks as Array<{ id: string; catalogId?: string; language?: string; title: string; sourceUrl?: string }>))
 }
 
 test('English tracks and ICT media are matched without taking over saved or renamed books', () => {
@@ -49,11 +49,13 @@ test('English tracks and ICT media are matched without taking over saved or rena
   expect(officialFor(9, 'Term 1', 'English').map(b => b.id)).not.toContain(second)
   expect(matchOfficialFilename('ICT_EN_Prp2_Tr1.pdf')).toMatchObject({ id: ict, language: 'en' })
   expect(matchOfficialFilename('ICT_ARABIC_Prp2_TR1.pdf')).toMatchObject({ language: 'ar' })
+  expect(detectFromFilename('Renamed_ICT_ARABIC_Prp2_TR1.pdf')).toMatchObject({ grade: 8, subject: 'ICT', ictMedium: 'ar' })
+  expect(ministryEntryFor({ grade: 8, term: 'Term 1', subject: 'ICT', language: 'en' })).toBeUndefined()
   expect(matchOfficialFilename('ICT_FR_Prp2_TR1.pdf')).toMatchObject({ language: 'fr' })
   expect(matchCatalog(detectFromFilename('English_Prim1_t1.pdf'))?.id).toBe('off-p1-english-t1')
 })
 
-test('renamed English PDF allows an explicit track and coexists with saved standard English', async ({ page }) => {
+test('an explicit classification on a renamed PDF stays personal and coexists with saved standard English', async ({ page }) => {
   await setup(page, 8)
   await expect(cards(page).filter({ hasText: entry(second).title }).getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', entry(second).url)
   await expect(cards(page).filter({ hasText: entry(ict).title }).getByRole('link', { name: 'Download PDF' })).toHaveAttribute('href', entry(ict).url)
@@ -63,21 +65,64 @@ test('renamed English PDF allows an explicit track and coexists with saved stand
   await expect(track).toHaveValue('')
   await track.selectOption(second)
   await page.getByRole('button', { name: 'Add to library' }).click()
-  await expect.poll(async () => (await savedBooks(page)).map(book => book.catalogId).sort()).toEqual([second, core])
+  await expect.poll(async () => (await savedBooks(page)).length).toBe(2)
+  const books = await savedBooks(page)
+  expect(books.find(book => book.id === core)?.catalogId).toBe(core)
+  const personal = books.find(book => book.id !== core)!
+  expect(personal.id).toMatch(/^local-/)
+  expect(personal.catalogId).toBeUndefined()
+  expect(personal.sourceUrl).toBeUndefined()
 })
 
-test('official card selection wins over seed filename and batch matching keeps renamed files personal', async ({ page }) => {
+test('same-name PDF and explicit card cannot create a false duplicate in manual import', async ({ page }) => {
   await setup(page, 8)
+  const input = page.locator('input[type=file][multiple]')
+  await page.getByRole('button', { name: 'Add your own PDF' }).click()
+  await input.setInputFiles(fixture(entry(core).url.split('/').at(-1)!))
+  await expect(page.getByLabel('Official book track')).toHaveValue(core)
+  await page.getByRole('button', { name: 'Add to library' }).click()
+  await expect.poll(async () => (await savedBooks(page)).length).toBe(2)
   const card = cards(page).filter({ hasText: entry(second).title })
   await card.getByRole('button', { name: 'Import' }).click()
-  await page.locator('input[type=file][multiple]').setInputFiles(fixture(entry(core).url.split('/').at(-1)!))
+  await input.setInputFiles(fixture(entry(core).url.split('/').at(-1)!))
   await expect(page.getByRole('dialog').getByLabel('Book title')).toHaveValue(entry(second).title)
   await page.getByRole('button', { name: 'Add to library' }).click()
-  await expect.poll(async () => (await savedBooks(page)).map(book => book.catalogId).sort()).toEqual([second, core])
-  await page.getByRole('button', { name: 'Add your own PDF' }).click()
-  await page.locator('input[type=file][multiple]').setInputFiles([fixture('ICT_EN_Prp2_Tr1.pdf'), fixture('Renamed_English_prep2_t1.pdf')])
-  await expect.poll(async () => (await savedBooks(page)).length).toBe(4)
+  await expect.poll(async () => (await savedBooks(page)).length).toBe(3)
   const books = await savedBooks(page)
-  expect(books.find(book => book.catalogId === ict)?.language).toBe('en')
-  expect(books.find(book => book.title === 'Renamed English prep2 t1')?.id).toMatch(/^local-/)
+  expect(books.filter(book => book.catalogId).map(book => book.catalogId)).toEqual([core])
+  expect(books.filter(book => book.id.startsWith('local-')).every(book => !book.sourceUrl)).toBe(true)
+})
+
+test('batch keeps same-name impostors personal, preserving ICT medium without claiming an official match', async ({ page }) => {
+  await setup(page, 8)
+  await page.getByRole('button', { name: 'Add your own PDF' }).click()
+  await page.locator('input[type=file][multiple]').setInputFiles([
+    fixture('ICT_EN_Prp2_Tr1.pdf'), fixture('Renamed_ICT_FR_Prp2_TR1.pdf'), fixture('Renamed_ICT_ARABIC_Prp2_TR1.pdf'),
+    fixture('Unclear_ICT_Prp2_Tr1.pdf'),
+    fixture(entry(core).url.split('/').at(-1)!), fixture('English_sec_lang_prep2_t1.pdf'),
+  ])
+  await expect.poll(async () => (await savedBooks(page)).length).toBe(6)
+  const books = await savedBooks(page)
+  expect(books.filter(book => book.catalogId).map(book => book.catalogId)).toEqual([core])
+  expect(books.find(book => book.title === 'ICT EN Prp2 Tr1')?.language).toBe('en')
+  expect(books.find(book => book.title === 'Renamed ICT FR Prp2 TR1')?.language).toBe('fr')
+  expect(books.find(book => book.title === 'Renamed ICT ARABIC Prp2 TR1')?.language).toBe('ar')
+  expect(books.some(book => book.title.startsWith('Unclear ICT'))).toBe(false)
+  expect(books.filter(book => book.id.startsWith('local-')).every(book => !book.sourceUrl)).toBe(true)
+})
+
+
+test('personal ICT with no language hint requires a deliberate medium', async ({ page }) => {
+  await setup(page, 8)
+  await page.getByRole('button', { name: 'Add your own PDF' }).click()
+  await page.locator('input[type=file][multiple]').setInputFiles(fixture('Renamed_ICT_Prp2_Tr1.pdf'))
+  const save = page.getByRole('button', { name: 'Add to library' })
+  await expect(save).toBeDisabled()
+  await page.getByLabel('Book language').selectOption('fr')
+  await save.click()
+  await expect.poll(async () => (await savedBooks(page)).length).toBe(2)
+  const book = (await savedBooks(page)).find(book => book.id.startsWith('local-'))!
+  expect(book.language).toBe('fr')
+  expect(book.catalogId).toBeUndefined()
+  expect(book.sourceUrl).toBeUndefined()
 })
