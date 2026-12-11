@@ -22,7 +22,6 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
       - run: npm run content
       - run: npm run check:sitemap
       - run: npm run check:birthday
@@ -30,6 +29,7 @@ jobs:
       - run: npm run build
       - run: npm run audit:seo
       - run: npm run check:seo-watch
+      - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()
