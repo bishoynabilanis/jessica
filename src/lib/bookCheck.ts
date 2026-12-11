@@ -42,12 +42,12 @@ export function ministryEntryFor(book: Pick<Book, 'catalogId' | 'sourceUrl' | 'g
   const same = list.filter(
     (entry) => entry.grade === book.grade && entry.subject === book.subject && entry.term === book.term,
   )
+  if (book.subject === 'ICT' && same.length > 1) return undefined
   const byUrl = book.sourceUrl ? same.find((entry) => entry.url === book.sourceUrl) : undefined
   if (byUrl) return byUrl
   // A renamed personal file without an official selection is not proof of a track.
   const sameLanguage = same.filter((entry) => entry.language === book.language)
   if (book.subject === 'English' && sameLanguage.length > 1) return undefined
-  if (book.subject === 'ICT' && same.length > 1 && !sameLanguage.length) return undefined
   return sameLanguage[0] || same[0]
 }
 
