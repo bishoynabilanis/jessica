@@ -34,6 +34,7 @@ export function AddBookModal({
   onAdded?: (book: Book) => void
 }) {
   const addCustomBook = useApp((s) => s.addCustomBook)
+  const arabic = useApp((s) => s.settings.language === 'ar')
   const defaultGrade = useApp((s) => s.settings.gradeLevel)
   const customBooks = useApp((s) => s.customBooks)
   const [choice, setChoice] = useState<string | null>(null)
@@ -203,7 +204,7 @@ export function AddBookModal({
 
         {showTrackChoice && (
           <label className="block min-w-0">
-            <span className="label mb-1 block">{tr('Official book track')}</span>
+            <span className="label mb-1 block">{arabic ? 'مسار كتاب الوزارة' : 'Official book track'}</span>
             <select
               value={selectedTrack?.id ?? ''}
               onChange={(e) => {
@@ -215,7 +216,7 @@ export function AddBookModal({
               className="field w-full min-w-0 truncate text-sm"
               disabled={busy}
             >
-              <option value="">{tr('Keep as a personal PDF')}</option>
+              <option value="">{arabic ? 'احفظه كملف PDF شخصي' : 'Keep as a personal PDF'}</option>
               {matchingTracks.map((entry) => <option key={entry.id} value={entry.id}>{entry.title}</option>)}
             </select>
           </label>
