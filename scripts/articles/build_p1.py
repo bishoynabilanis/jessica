@@ -3,6 +3,7 @@ src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os
 exec(src)
 SRC1='كتاب اللغة الإنجليزية، الصف الأول الابتدائي، الترم الأول (وزارة التربية والتعليم)'
 G='الصف الأول الابتدائي'
+HUB='primary-1'
 L=[]
 def lesson(slug,u,n,ti_en,ti_ar,pages,summary,vocab,pats,dialog,dpage,acts,tips):
     L.append(dict(slug=slug,u=u,n=n,te=ti_en,ta=ti_ar,pages=pages,summary=summary,vocab=vocab,pats=pats,dialog=dialog,dpage=dpage,acts=acts,tips=tips))
@@ -104,7 +105,9 @@ def make(d):
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl=f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
     meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
-    return page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url)
-for d in L:
-    open(d['slug']+'.html','w',encoding='utf-8').write(make(d))
-print(len(L),'pages')
+    return page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
+                navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
+if __name__ == '__main__':
+    for d in L:
+        open(d['slug']+'.html','w',encoding='utf-8').write(make(d) + '\n')
+    print(len(L),'pages')
