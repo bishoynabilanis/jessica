@@ -1,0 +1,35 @@
+name: acv2-watch
+on:
+  push:
+    branches: [run/acv2-watch]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add prep-3 U4 Assessment Corner watch entry
+        run: |
+          python3 <<'PYEOF'
+          import base64, json
+          anchor, entry = json.loads(base64.b64decode("WyIgIHtcbiAgICBpZDogXCJwMy10MS11NS1sMVwiLCIsICIgIHtcbiAgICBpZDogXCJwMy10MS11NC1sN1wiLFxuICAgIHlvdXR1YmVJZDogXCJkRVl4OTFsTEx2NFwiLFxuICAgIGdyYWRlOiA5LFxuICAgIHVuaXQ6IDQsXG4gICAgbGVzc29uOiA3LFxuICAgIHRpdGxlQXI6IFwi2LHZg9mGINin2YTYqtmC2YrZitmFXCIsXG4gICAgc3VtbWFyeUFyOiBcItix2YPZhiDYp9mE2KrZgtmK2YrZhSDZhNmE2YjYrdiv2KkgNDog2KrYr9ix2YrYqNin2Kog2YjYo9iz2KbZhNipINmF2LHYp9is2LnYqSDYudmE2Ykg2K/YsdmI2LMg2KfZhNmI2K3Yr9ipINmC2KjZhCDYp9mE2KfZhdiq2K3Yp9mGLlwiLFxuICAgIHVwbG9hZERhdGU6IFwiMjAyNi0xMi0xMVQwOTowMjo0OCswMDowMFwiLFxuICB9LFxuIl0=").decode('utf-8'))
+          path = 'scripts/watch-videos-data.mjs'
+          s = open(path, encoding='utf-8').read()
+          assert s.count(anchor) == 1, 'anchor not unique'
+          assert 'dEYx91lLLv4' not in s, 'entry already present'
+          s = s.replace(anchor, entry + anchor)
+          open(path, 'w', encoding='utf-8').write(s)
+          assert 'id: "p3-t1-u4-l7"' in s and s.count('dEYx91lLLv4') == 1
+          print('VERIFY OK')
+          PYEOF
+          node -e "import('./scripts/watch-videos-data.mjs').then(m=>console.log('entries:',m.VIDEOS.length))"
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "watch: add prep-3 Unit 4 Assessment Corner watch page data"
+          git push origin HEAD:fix/acv2-watch
