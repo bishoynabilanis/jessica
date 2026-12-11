@@ -14,7 +14,7 @@ SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
 REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','meta_description','goals','think_first','steps',
        'common_mistake_html','practice','self_explain_html','self_explain_answer','summary','speaking_html','source_html','link_labels','cta','prev','next','pages']
 MAX_PRACTICE = 7  # default is 3-5; up to 7 when the book's exercises warrant it (Ibrahim gate, Dec 6). Never raise past 7.
-GRADE_NUM = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+GRADE_NUM = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 ALLOWED = {'span','b','i','em','strong','p','ul','ol','li','br','table','thead','tbody','tr','th','td'}
 CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;background:#fffaf2;color:#222}"
  "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
@@ -169,7 +169,7 @@ def page(d, titles):
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
-GRADE_EN = {1: 'Primary 1', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
+GRADE_EN = {1: 'Primary 1', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
 SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
   '<label for="article-query">ابحث في المقالات <span lang="en" dir="ltr">/ Search articles</span></label>'
   '<input id="article-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="article-search-hint">'

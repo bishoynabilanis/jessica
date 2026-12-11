@@ -6,11 +6,11 @@ const entries = JSON.parse(readFileSync('public/articles/search-index.json', 'ut
 
 test('generated search index includes every published lesson once', () => {
   const published = readdirSync('public/articles', { withFileTypes: true })
-    .filter((dir) => dir.isDirectory() && /^(p1|pr1|p2|p3)-/.test(dir.name)).map((dir) => dir.name).sort()
+    .filter((dir) => dir.isDirectory() && /^(p1|p5|pr1|p2|p3)-/.test(dir.name)).map((dir) => dir.name).sort()
   expect(entries.map(({ slug }) => slug).sort()).toEqual(published)
   for (const { slug, title, grade, unit } of entries) {
     expect(title.trim()).not.toBe('')
-    expect(grade).toBe(slug.startsWith('p1-') ? 1 : slug.startsWith('pr1-') ? 7 : slug.startsWith('p2-') ? 8 : 9)
+    expect(grade).toBe(slug.startsWith('p1-') ? 1 : slug.startsWith('p5-') ? 5 : slug.startsWith('pr1-') ? 7 : slug.startsWith('p2-') ? 8 : 9)
     expect(Number.isInteger(unit) && unit > 0).toBe(true)
   }
 })
