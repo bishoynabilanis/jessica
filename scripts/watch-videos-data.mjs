@@ -1094,4 +1094,15 @@ export const VIDEOS = [
     uploadDate: "2026-12-11T09:05:17+00:00",
     durationSec: 164,
   },
+  {
+    id: "p5-t1-u5-l6",
+    youtubeId: "flGBNOq5vW8",
+    grade: 5,
+    unit: 5,
+    lesson: 6,
+    titleAr: "مراجعة وتقييم ذاتي",
+    summaryAr: "Quick Review + Self-Assessment: مراجعة سريعة على الوحدة 5 كلها، وأسئلة تقييم ذاتي تعرف بيها مستواك قبل الامتحان.",
+    uploadDate: "2026-12-11T09:29:57+00:00",
+    durationSec: 375,
+  },
 ];
