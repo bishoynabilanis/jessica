@@ -1,0 +1,170 @@
+{
+  "updatedAt": "2026-12-10T23:01:17.036Z",
+  "days": [
+    {
+      "date": "2026-11-15",
+      "opens": 484,
+      "installs": null,
+      "pwa": null
+    },
+    {
+      "date": "2026-11-16",
+      "opens": 1617,
+      "installs": null,
+      "pwa": null
+    },
+    {
+      "date": "2026-11-17",
+      "opens": 3250,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-18",
+      "opens": null,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-19",
+      "opens": 4474,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-20",
+      "opens": 4501,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-21",
+      "opens": null,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-22",
+      "opens": 4501,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-23",
+      "opens": 4502,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-24",
+      "opens": 6061,
+      "installs": null,
+      "pwa": 2
+    },
+    {
+      "date": "2026-11-25",
+      "opens": 7787,
+      "installs": null,
+      "browsers": 2824,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-11-26",
+      "opens": 8142,
+      "installs": 1,
+      "browsers": 4614,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-11-27",
+      "opens": 10461,
+      "installs": 1,
+      "browsers": 7740,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-11-28",
+      "opens": 17048,
+      "installs": 1,
+      "browsers": 15063,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-11-29",
+      "opens": 17341,
+      "installs": 1,
+      "browsers": 15376,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-11-30",
+      "opens": 17373,
+      "installs": 2,
+      "browsers": 15400,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-02",
+      "opens": 22373,
+      "installs": 9,
+      "browsers": 20706,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-03",
+      "opens": 25996,
+      "installs": 13,
+      "browsers": 24599,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-04",
+      "opens": 26925,
+      "installs": 14,
+      "browsers": 25525,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-05",
+      "opens": 27062,
+      "installs": 14,
+      "browsers": 25652,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-06",
+      "opens": 27201,
+      "installs": 16,
+      "browsers": 25781,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-07",
+      "opens": 32228,
+      "installs": 19,
+      "browsers": 32471,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-08",
+      "opens": 33017,
+      "installs": 21,
+      "browsers": 33464,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-09",
+      "opens": 33650,
+      "installs": 22,
+      "browsers": 34210,
+      "counterVersion": 2
+    },
+    {
+      "date": "2026-12-10",
+      "opens": 34468,
+      "installs": 22,
+      "browsers": 35260,
+      "counterVersion": 2
+    }
+  ]
+}
