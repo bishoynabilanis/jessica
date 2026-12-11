@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Generate the seasonal 'مراجعة الترم الأول' landing pages, one links-only hub
+per grade from scripts/articles/review_t1.json, grouped by unit, with the
+official exam-dates line on top. Every link text must equal the lesson's
+published title (the lesson data JSON, or build_p1.L for Primary 1): a drift
+fails the build instead of shipping a wrong label.
+Usage: build_review.py [--data FILE] [--out DIR]
+A custom --data requires an --out outside public/articles."""
+import argparse, glob, json, os, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_articles import CSS, BASE, e, jld
+import build_p1
+
+SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
+REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units']
+EXTRA_CSS = ('.exam{background:#ffe3a3;border-radius:10px;padding:10px 14px;font-weight:600}'
+ 'main>ul a,main>section a{display:inline-block;min-height:44px;line-height:44px}')
+
+def published_titles(data_dir):
+    """Lesson title as published on the lesson page: data JSON for prep grades, build_p1.L for Primary 1."""
+    t = {}
+    for fn in glob.glob(os.path.join(data_dir, '*.json')):
+        d = json.load(open(fn, encoding='utf-8'))
+        t[d['slug']] = d['title']
+    for d in build_p1.L:
+        t[d['slug']] = 'الوحدة %s، الدرس %s: %s' % (d['u'], d['n'], d['ta'])
+    return t
+
+def validate(p, titles, where):
+    miss = [k for k in REQ if k not in p]
+    if miss: raise SystemExit('%s: missing %s' % (where, miss))
+    if not SAFE.match(p['slug']): raise SystemExit('%s: unsafe slug' % where)
+    if not p['units']: raise SystemExit('%s: no units' % where)
+    seen = set()
+    for u in p['units']:
+        if not u.get('label') or not u.get('lessons'): raise SystemExit('%s: unit needs label and lessons' % where)
+        for l in u['lessons']:
+            s = l.get('slug', '')
+            if not SAFE.match(s): raise SystemExit('%s: unsafe lesson slug %r' % (where, s))
+            if s not in titles: raise SystemExit('%s: unknown lesson %r' % (where, s))
+            if s in seen: raise SystemExit('%s: duplicate lesson %r' % (where, s))
+            seen.add(s)
+            if l.get('text') != titles[s]:
+                raise SystemExit('%s: link text for %r does not equal the published title' % (where, s))
+
+def page(p):
+    slug = p['slug']
+    canon = '%s/articles/%s/' % (BASE, slug)
+    collection = {"@context": "https://schema.org", "@type": "CollectionPage", "name": p['title'],
+      "description": p['meta_description'], "url": canon, "inLanguage": "ar", "isAccessibleForFree": True,
+      "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": BASE + "/"}}
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Jessica جيسيكا", "item": BASE + "/"},
+      {"@type": "ListItem", "position": 2, "name": "كل المقالات", "item": BASE + "/articles/"},
+      {"@type": "ListItem", "position": 3, "name": p['title'], "item": canon}]}
+    units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
+        '<li><a href="../%s/">%s</a></li>' % (l['slug'], e(l['text'])) for l in u['lessons'])) for u in p['units'])
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
+      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'
+      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
+      '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
+      '<h1>%s</h1>\n<p class="exam">%s</p>\n%s\n'
+      '<p class="cta"><a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n</main></body></html>\n') % (
+      e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']))
+
+def main():
+    default_data = Path(__file__).resolve().parent / 'review_t1.json'
+    public = default_data.parents[2] / 'public' / 'articles'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data', type=Path, default=default_data)
+    parser.add_argument('--out', type=Path, default=public)
+    args = parser.parse_args()
+    dd, out = args.data.resolve(), args.out.resolve()
+    if dd != default_data and (out == public or public in out.parents):
+        parser.error('custom data requires an --out outside public/articles')
+    titles = published_titles(str(default_data.parent / 'data'))
+    doc = json.load(open(dd, encoding='utf-8'))
+    for p in doc['pages']:
+        validate(p, titles, dd.name + ':' + p.get('slug', '?'))
+        d = out / p['slug']
+        d.mkdir(parents=True, exist_ok=True)
+        (d / 'index.html').write_text(page(p), encoding='utf-8')
+        print('%s: %d lessons' % (p['slug'], sum(len(u['lessons']) for u in p['units'])))
+
+if __name__ == '__main__': main()
