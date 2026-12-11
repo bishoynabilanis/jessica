@@ -1,0 +1,692 @@
+{
+  "pages": [
+    {
+      "slug": "review-t1-primary-1",
+      "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الابتدائي",
+      "h1": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الابتدائي",
+      "meta_description": "كل دروس الترم الأول في مادة الإنجليزي لـالصف الأول الابتدائي مرتبة بالوحدات، شرح بالفيديو من جيسيكا.",
+      "exam_line": "امتحانات الترم الأول لصفوف النقل من ٩ إلى ١٤ يناير ٢٠٢٧ حسب الجدول المعلن من الوزارة. راجع درسًا درسًا قبل الامتحان.",
+      "grade_hub": "../primary-1/",
+      "grade_hub_label": "كل دروس الصف الأول الابتدائي",
+      "units": [
+        {
+          "label": "الوحدة 1",
+          "lessons": [
+            {
+              "slug": "p1-t1-u1-l1",
+              "text": "الوحدة 1، الدرس 1: التحية والتعارف"
+            },
+            {
+              "slug": "p1-t1-u1-l3",
+              "text": "الوحدة 1، الدرس 3: حواليّا في الفصل"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 2",
+          "lessons": [
+            {
+              "slug": "p1-t1-u2-l1",
+              "text": "الوحدة 2، الدرس 1: في الجنينة"
+            },
+            {
+              "slug": "p1-t1-u2-l3",
+              "text": "الوحدة 2، الدرس 3: الأشكال والألوان"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 3",
+          "lessons": [
+            {
+              "slug": "p1-t1-u3-l1",
+              "text": "الوحدة 3، الدرس 1: مين في عيلتي؟"
+            },
+            {
+              "slug": "p1-t1-u3-l3",
+              "text": "الوحدة 3، الدرس 3: الأرقام من 1 لـ 5"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 4",
+          "lessons": [
+            {
+              "slug": "p1-t1-u4-l1",
+              "text": "الوحدة 4، الدرس 1: من الراس للرجلين"
+            },
+            {
+              "slug": "p1-t1-u4-l3",
+              "text": "الوحدة 4، الدرس 3: حواسّي الخمسة"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 5",
+          "lessons": [
+            {
+              "slug": "p1-t1-u5-l1",
+              "text": "الوحدة 5، الدرس 1: أهلاً في المزرعة"
+            },
+            {
+              "slug": "p1-t1-u5-l3",
+              "text": "الوحدة 5، الدرس 3: الأرقام من 6 لـ 10"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 6",
+          "lessons": [
+            {
+              "slug": "p1-t1-u6-l1",
+              "text": "الوحدة 6، الدرس 1: أهلاً في الغابة"
+            },
+            {
+              "slug": "p1-t1-u6-l3",
+              "text": "الوحدة 6، الدرس 3: حيواناتي الأليفة"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "review-t1-prep-1",
+      "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الإعدادي",
+      "h1": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الإعدادي",
+      "meta_description": "كل دروس الترم الأول في مادة الإنجليزي لـالصف الأول الإعدادي مرتبة بالوحدات، شرح بالفيديو من جيسيكا.",
+      "exam_line": "امتحانات الترم الأول لصفوف النقل من ٩ إلى ١٤ يناير ٢٠٢٧ حسب الجدول المعلن من الوزارة. راجع درسًا درسًا قبل الامتحان.",
+      "grade_hub": "../grade-7/",
+      "grade_hub_label": "كل دروس الصف الأول الإعدادي",
+      "units": [
+        {
+          "label": "الوحدة 1",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u1-l1",
+              "text": "Unit 1 Lesson 1 A Day in my Digital Life | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u1-l2",
+              "text": "Unit 1 Lesson 2 How We Use Technology | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u1-l3",
+              "text": "Unit 1 Lesson 3 Digital Devices | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u1-l4",
+              "text": "Unit 1 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u1-l5",
+              "text": "Unit 1 Lesson 5 An Email to a Friend | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u1-l6",
+              "text": "Unit 1 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 2",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u2-l1",
+              "text": "Unit 2 Lesson 1 My Learning Journey | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u2-l2",
+              "text": "Unit 2 Lesson 2 Learning Challenges and Solutions | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u2-l3",
+              "text": "Unit 2 Lesson 3 Benefits of Learning Together | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u2-l4",
+              "text": "Unit 2 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u2-l5",
+              "text": "Unit 2 Lesson 5 My Learning Plan | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u2-l6",
+              "text": "Unit 2 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 3",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u3-l1",
+              "text": "Unit 3 Lesson 1 An Egyptian Hero | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u3-l2",
+              "text": "Unit 3 Lesson 2 Heroes and Role Models | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u3-l3",
+              "text": "Unit 3 Lesson 3 A Great Egyptian Thinker | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u3-l4",
+              "text": "Unit 3 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u3-l5",
+              "text": "Unit 3 Lesson 5 A Hero Who Made a Difference | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u3-l6",
+              "text": "Unit 3 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 4",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u4-l1",
+              "text": "Unit 4 Lesson 1 Think Before You Choose | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u4-l2",
+              "text": "Unit 4 Lesson 2 Decisions and Consequences | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u4-l3",
+              "text": "Unit 4 Lesson 3 An Interview with an Athlete | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u4-l4",
+              "text": "Unit 4 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u4-l5",
+              "text": "Unit 4 Lesson 5 Asking for and Giving Advice | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u4-l6",
+              "text": "Unit 4 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 5",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u5-l1",
+              "text": "Unit 5 Lesson 1 Discover Your Future! | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u5-l2",
+              "text": "Unit 5 Lesson 2 An Interview with a Scientist | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u5-l3",
+              "text": "Unit 5 Lesson 3 My plan for a future career | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u5-l4",
+              "text": "Unit 5 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u5-l5",
+              "text": "Unit 5 Lesson 5 My Dream Job! | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u5-l6",
+              "text": "Unit 5 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 6",
+          "lessons": [
+            {
+              "slug": "pr1-t1-u6-l1",
+              "text": "Unit 6 Lesson 1 Being a Global Citizen | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u6-l2",
+              "text": "Unit 6 Lesson 2 Global Citizen Talk | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u6-l3",
+              "text": "Unit 6 Lesson 3 Ocean Circle | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u6-l4",
+              "text": "Unit 6 Lesson 4 Story Time | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u6-l5",
+              "text": "Unit 6 Lesson 5 Let's Make a Difference | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-u6-l6",
+              "text": "Unit 6 Lesson 6 Team-Project Roundtable | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "المراجعة 1",
+          "lessons": [
+            {
+              "slug": "pr1-t1-r1-l1",
+              "text": "Review 1 Lesson 1 | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-r1-l2",
+              "text": "Review 1 Lesson 2 | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "المراجعة 2",
+          "lessons": [
+            {
+              "slug": "pr1-t1-r2-l1",
+              "text": "Review 2 Lesson 1 | شرح إنجليزي أولى إعدادي ترم 1"
+            },
+            {
+              "slug": "pr1-t1-r2-l2",
+              "text": "Review 2 Lesson 2 | شرح إنجليزي أولى إعدادي ترم 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "review-t1-prep-2",
+      "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثاني الإعدادي",
+      "h1": "مراجعة الترم الأول — شرح إنجليزي الصف الثاني الإعدادي",
+      "meta_description": "كل دروس الترم الأول في مادة الإنجليزي لـالصف الثاني الإعدادي مرتبة بالوحدات، شرح بالفيديو من جيسيكا.",
+      "exam_line": "امتحانات الترم الأول لصفوف النقل من ٩ إلى ١٤ يناير ٢٠٢٧ حسب الجدول المعلن من الوزارة. راجع درسًا درسًا قبل الامتحان.",
+      "grade_hub": "../grade-8/",
+      "grade_hub_label": "كل دروس الصف الثاني الإعدادي",
+      "units": [
+        {
+          "label": "الوحدة 1",
+          "lessons": [
+            {
+              "slug": "p2-t1-u1-l1",
+              "text": "Unit 1 Lesson 1 Meet Gen Alpha | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u1-l2",
+              "text": "Unit 1 Lesson 2 Gen Alpha's Digital Life | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u1-l3",
+              "text": "Unit 1 Lesson 3 The Digital Bridge | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u1-l4",
+              "text": "Unit 1 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u1-l5",
+              "text": "Unit 1 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u1-l6",
+              "text": "Unit 1 Lesson 6 Expressing Identity Online | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 2",
+          "lessons": [
+            {
+              "slug": "p2-t1-u2-l1",
+              "text": "Unit 2 Lesson 1 Protecting Your Privacy in the Digital Age | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u2-l2",
+              "text": "Unit 2 Lesson 2 Staying Safe Online | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u2-l3",
+              "text": "شرح قواعد إنجليزي | الصف التاني الإعدادي | الترم الأول | الوحدة 2 | Managing Your Online Data"
+            },
+            {
+              "slug": "p2-t1-u2-l4",
+              "text": "شرح قواعد إنجليزي | تانية إعدادي | الترم الأول | الوحدة 2 | المخترع الصغير The Little Inventor"
+            },
+            {
+              "slug": "p2-t1-u2-l5",
+              "text": "Unit 2 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u2-l6",
+              "text": "Unit 2 Lesson 6 Before You Write, Let's Get Ready | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 3",
+          "lessons": [
+            {
+              "slug": "p2-t1-u3-l1",
+              "text": "Unit 3 Lesson 1 مواجهة التحديات Overcoming Challenges | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u3-l2",
+              "text": "Unit 3 Lesson 2 Advice for Facing Challenges | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u3-l3",
+              "text": "Unit 3 Lesson 3 مواجهة تحديات المرور Facing Traffic Challenges | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u3-l4",
+              "text": "Unit 3 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u3-l5",
+              "text": "Unit 3 Lesson 5 خلينا نتكلم Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u3-l6",
+              "text": "Unit 3 Lesson 6 قوة مواجهة التحديات The Power of Facing Challenges | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 4",
+          "lessons": [
+            {
+              "slug": "p2-t1-u4-l1",
+              "text": "Unit 4 Lesson 1 رحلة عبر الفن A Journey Through Art! | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u4-l2",
+              "text": "Unit 4 Lesson 2 Exploring Art | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u4-l3",
+              "text": "Unit 4 Lesson 3 An article about an Artist | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u4-l4",
+              "text": "Unit 4 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u4-l5",
+              "text": "Unit 4 Lesson 5 خلينا نتكلم Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u4-l6",
+              "text": "Unit 4 Lesson 6 تقييم أدائي My Performance Review | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 5",
+          "lessons": [
+            {
+              "slug": "p2-t1-u5-l1",
+              "text": "Unit 5 Lesson 1 Have You Ever Explored the World? | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u5-l2",
+              "text": "Unit 5 Lesson 2 A Tour Around Cairo | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u5-l3",
+              "text": "Unit 5 Lesson 3 Around the World in Four Amazing Places | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u5-l4",
+              "text": "Unit 5 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u5-l5",
+              "text": "Unit 5 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u5-l6",
+              "text": "Unit 5 Lesson 6 Come Explore with Us! | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 6",
+          "lessons": [
+            {
+              "slug": "p2-t1-u6-l1",
+              "text": "Unit 6 Lesson 1 Making Your Ideas Happen | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u6-l2",
+              "text": "Unit 6 Lesson 2 Inspiring Innovators | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u6-l3",
+              "text": "Unit 6 Lesson 3 A Man of Impact | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u6-l4",
+              "text": "Unit 6 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u6-l5",
+              "text": "Unit 6 Lesson 5 Let's Talk | شرح إنجليزي تانية إعدادي ترم 1"
+            },
+            {
+              "slug": "p2-t1-u6-l6",
+              "text": "Unit 6 Lesson 6 A biography about Ahmed Idris | شرح إنجليزي تانية إعدادي ترم 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "review-t1-prep-3",
+      "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثالث الإعدادي",
+      "h1": "مراجعة الترم الأول — شرح إنجليزي الصف الثالث الإعدادي",
+      "meta_description": "كل دروس الترم الأول في مادة الإنجليزي لـالصف الثالث الإعدادي مرتبة بالوحدات، شرح بالفيديو من جيسيكا.",
+      "exam_line": "امتحانات الشهادة الإعدادية من ١٦ إلى ٢١ يناير ٢٠٢٧ حسب الجدول المعلن من الوزارة. راجع درسًا درسًا قبل الامتحان.",
+      "grade_hub": "../grade-9/",
+      "grade_hub_label": "كل دروس الصف الثالث الإعدادي",
+      "units": [
+        {
+          "label": "الوحدة 1",
+          "lessons": [
+            {
+              "slug": "p3-t1-u1-l1",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 1 | Beyond My Looks"
+            },
+            {
+              "slug": "p3-t1-u1-l2",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 2 | Self-Discovery"
+            },
+            {
+              "slug": "p3-t1-u1-l3",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 3 | The Mirror Moment"
+            },
+            {
+              "slug": "p3-t1-u1-l4",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 4 | The School Garden Project, Chapter One"
+            },
+            {
+              "slug": "p3-t1-u1-l5",
+              "text": "Unit 1 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u1-l6",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 6 | This Is Me"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 2",
+          "lessons": [
+            {
+              "slug": "p3-t1-u2-l1",
+              "text": "Unit 2 Lesson 1 Stay Connected | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u2-l2",
+              "text": "Unit 2 Lesson 2 Communication, Challenges and Solutions | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u2-l3",
+              "text": "Unit 2 Lesson 3 The Silent Dinner | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u2-l4",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 2 Lesson 4 | The School Garden Project, Chapter Two"
+            },
+            {
+              "slug": "p3-t1-u2-l5",
+              "text": "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 2 Lesson 5 | Let's Talk"
+            },
+            {
+              "slug": "p3-t1-u2-l6",
+              "text": "Unit 2 Lesson 6 Staying Close | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u2-l7",
+              "text": "Unit 2 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 3",
+          "lessons": [
+            {
+              "slug": "p3-t1-u3-l4",
+              "text": "Unit 3 Lesson 4 Facing Problems with Determination | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u3-l5",
+              "text": "Unit 3 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u3-l6",
+              "text": "Unit 3 Lesson 6 Smart Robots | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 4",
+          "lessons": [
+            {
+              "slug": "p3-t1-u4-l1",
+              "text": "Unit 4 Lesson 1 Screen Time | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u4-l2",
+              "text": "Unit 4 Lesson 2 Egypt's Smart Future | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u4-l5",
+              "text": "Unit 4 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 5",
+          "lessons": [
+            {
+              "slug": "p3-t1-u5-l1",
+              "text": "Unit 5 Lesson 1 Think Like a Designer | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l2",
+              "text": "Unit 5 Lesson 2 Dream It, Build It | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l3",
+              "text": "Unit 5 Lesson 3 See through Their Eyes | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l4",
+              "text": "Unit 5 Lesson 4 The School Garden Project, Chapter Five | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l5",
+              "text": "Unit 5 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l6",
+              "text": "Unit 5 Lesson 6 Try, Learn, and Improve | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u5-l7",
+              "text": "Unit 5 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "الوحدة 6",
+          "lessons": [
+            {
+              "slug": "p3-t1-u6-l1",
+              "text": "Unit 6 Lesson 1 The Power of Stories | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u6-l2",
+              "text": "Unit 6 Lesson 2 The Story That Helped Me | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u6-l3",
+              "text": "Unit 6 Lesson 3 Elements of a Story | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u6-l4",
+              "text": "Unit 6 Lesson 4 The School Garden Project, Chapter Six | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u6-l5",
+              "text": "Unit 6 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-u6-l6",
+              "text": "Unit 6 Lesson 6 My Own Story | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "المراجعة 1",
+          "lessons": [
+            {
+              "slug": "p3-t1-r1-l1",
+              "text": "Review 1 Lesson 1 | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-r1-l2",
+              "text": "Review 1 Lesson 2 | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-r1-l3",
+              "text": "Review 1 The Story | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        },
+        {
+          "label": "المراجعة 2",
+          "lessons": [
+            {
+              "slug": "p3-t1-r2-l1",
+              "text": "Review 2 Lesson 1 | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-r2-l2",
+              "text": "Review 2 Lesson 2 | شرح إنجليزي تالتة إعدادي ترم 1"
+            },
+            {
+              "slug": "p3-t1-r2-l3",
+              "text": "Review 2 The Story | شرح إنجليزي تالتة إعدادي ترم 1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
