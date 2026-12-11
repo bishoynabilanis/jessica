@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -36,16 +36,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Plain artifact so the deploy job can publish dist without
+      # actions/deploy-pages, which has been timing out on the Pages API.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+
+      # Publish the built site to the gh-pages branch. Pages serves from that
+      # branch (Settings > Pages > Deploy from a branch), bypassing
+      # actions/deploy-pages entirely.
+      - name: Publish dist to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
 
       # Tell Bing, Yandex and other IndexNow engines about every page in the
       # sitemap (not just the hand-picked ones). Google does not use IndexNow:
