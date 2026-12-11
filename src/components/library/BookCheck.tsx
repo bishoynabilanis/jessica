@@ -7,7 +7,7 @@ import { useUI } from '@/store/useUI'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { checkBook, type Finding } from '@/lib/bookCheck'
-import { swapBookFile, swapProblem } from '@/lib/editionSwap'
+import { OfficialEditionMismatch, swapBookFile, swapProblem } from '@/lib/editionSwap'
 import { cn } from '@/lib/utils'
 import { num, tr } from '@/i18n'
 
@@ -20,6 +20,7 @@ function useBookCheck(book: Book) {
 /** Verdict only, for lists. */
 export function BookCheckBadge({ book }: { book: Book }) {
   const check = useBookCheck(book)
+  const language = useApp((s) => s.settings.language)
   if (check.verdict === 'right') return null
   return (
     <span
@@ -98,6 +99,7 @@ function message(finding: Finding): { title: string; detail?: string } {
 
 export function BookCheckModal({ book, open, onClose }: { book: Book; open: boolean; onClose: () => void }) {
   const check = useBookCheck(book)
+  const language = useApp((s) => s.settings.language)
   const addCustomBook = useApp((s) => s.addCustomBook)
   const setBookProgress = useApp((s) => s.setBookProgress)
   const lastPage = useApp((s) => s.bookProgress[book.id]?.lastPage || 1)
@@ -138,8 +140,10 @@ export function BookCheckModal({ book, open, onClose }: { book: Book; open: bool
       setBookProgress(book.id, result.lastPage, result.pageCount)
       setDone({ pages: result.pageCount, kept: result.keptLessons, fresh: result.newLessons })
       pushToast({ title: tr('Book replaced. Your progress is kept.'), type: 'success' })
-    } catch {
-      setError(tr('Could not read this PDF. Your old file is still here.'))
+    } catch (error) {
+      setError(error instanceof OfficialEditionMismatch
+        ? (language === 'ar' ? 'الملف مش مطابق لنسخة الوزارة. نسختك الحالية لسه موجودة.' : 'This file does not match the official edition. Your current copy is unchanged.')
+        : tr('Could not read this PDF. Your old file is still here.'))
     } finally {
       setBusy(false)
       if (input.current) input.current.value = ''
