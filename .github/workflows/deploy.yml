@@ -78,7 +78,11 @@ jobs:
             LIVE=$(curl -sS --fail --connect-timeout 5 --max-time "$(( LEFT < 15 ? LEFT : 15 ))" \
               "https://bishoynabilanis.github.io/jessica/version.json?deploy=$EXPECTED" \
               | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || echo "")
-            if [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; break; fi
+            # Recompute after curl: the request itself may have consumed the
+            # remaining window, so a match past the deadline does not count.
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            if [ "$LEFT" -gt 0 ] && [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; break; fi
+            if [ "$LEFT" -le 0 ]; then break; fi
             if [ "$LEFT" -gt 20 ]; then sleep 20; else sleep "$LEFT"; fi
           done
           if [ "$LIVE" != "$EXPECTED" ]; then
