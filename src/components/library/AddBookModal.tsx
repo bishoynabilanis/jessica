@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { FileText, Loader2, Upload } from 'lucide-react'
-import type { Book, Subject } from '@/types'
+import type { Book, LanguageCode, Subject } from '@/types'
 import type { OfficialBook } from '@/data/officialBooks'
 import { useApp } from '@/store/useApp'
 import { Button } from '@/components/ui/Button'
@@ -12,6 +12,7 @@ import {
   matchOfficialFilename,
   catalogChoices,
   requiresCatalogChoice,
+  verifiedImportCatalog,
   titleFromFile,
   SUBJECTS,
 } from '@/lib/importBook'
@@ -37,6 +38,7 @@ export function AddBookModal({
   const arabic = useApp((s) => s.settings.language === 'ar')
   const defaultGrade = useApp((s) => s.settings.gradeLevel)
   const customBooks = useApp((s) => s.customBooks)
+  const [medium, setMedium] = useState<LanguageCode | ''>('')
   const [choice, setChoice] = useState<string | null>(null)
   const [title, setTitle] = useState('')
   const [subject, setSubject] = useState<Subject>('English')
@@ -51,6 +53,7 @@ export function AddBookModal({
     const detected = detectFromFilename(file.name)
     const matched = matchOfficialFilename(file.name) ?? matchCatalog(detected, file.name)
     setChoice(null)
+    setMedium(detected.ictMedium || '')
     setTitle(catalog ? catalog.title : matched?.title || titleFromFile(file.name))
     setSubject(catalog ? catalog.subject : matched?.subject || detected.subject || 'English')
     setTerm(catalog ? catalog.term : matched?.term || detected.term || 'Term 1')
@@ -67,11 +70,13 @@ export function AddBookModal({
   const inferredTrack = matchCatalog(meta, file?.name)
   const selectedTrack = catalog ?? (choice === '' ? undefined : explicitTrack ?? inferredTrack)
 
+  const chooseMedium = subject === 'ICT' && grade === 8 && term === 'Term 1' && !selectedTrack
+
   const sizeMb = file ? file.size / (1024 * 1024) : 0
   const percent = progress.total ? Math.round((progress.page / progress.total) * 100) : 0
 
   const save = async () => {
-    if (!file) return
+    if (!file || (chooseMedium && !medium)) return
     if (!title.trim()) {
       setError(tr('Give the book a title first.'))
       return
@@ -84,14 +89,17 @@ export function AddBookModal({
     setBusy(true)
     setError('')
     try {
-      const autoCatalog = selectedTrack ?? null
+      const autoCatalog = await verifiedImportCatalog(file, selectedTrack)
       if (autoCatalog && customBooks.some((b) => b.catalogId === autoCatalog.id)) {
         setError(tr('This book is already in your library. Delete it first to import a new copy.'))
         return
       }
       const book = await importPdfFile(
         file,
-        { title, subject, term, grade, catalog: autoCatalog },
+        {
+          title: !autoCatalog && selectedTrack && title === selectedTrack.title ? titleFromFile(file.name) : title,
+          subject, term, grade, catalog: autoCatalog, personalLanguage: selectedTrack?.language || medium || undefined,
+        },
         (page, total) => setProgress({ page, total }),
       )
       addCustomBook(book)
@@ -226,6 +234,25 @@ export function AddBookModal({
           {tr('Jessica reads and indexes every page on this device, so the tutor can answer from the real book. Big books can take a minute.')}
         </p>
 
+        {chooseMedium && (
+          <label className="block min-w-0">
+            <span className="label mb-1 block">{arabic ? 'لغة تدريس الكتاب' : 'Book language'}</span>
+            <select className="field w-full text-sm" value={medium} disabled={busy}
+              onChange={(e) => setMedium(e.target.value as LanguageCode | '')}>
+              <option value="">{arabic ? 'اختار اللغة' : 'Choose the language'}</option>
+              <option value="ar">{tr('Arabic')}</option>
+              <option value="en">{tr('English')}</option>
+              <option value="fr">{tr('French')}</option>
+            </select>
+          </label>
+        )}
+
+        {selectedTrack && (grade === 7 || grade === 8) && term === 'Term 1' && (subject === 'English' || subject === 'ICT') && (
+          <p className="text-[10px] text-muted">
+            {arabic ? 'لو الملف مش مطابق لنسخة الوزارة، هيتحفظ كنسخة شخصية منفصلة.' : 'If the PDF does not match the official edition, it will be saved as a separate personal copy.'}
+          </p>
+        )}
+
         {busy && (
           <div className="rounded-xl border border-aurora-400/25 bg-aurora-400/5 p-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold text-aurora-200">
@@ -246,7 +273,7 @@ export function AddBookModal({
           <Button variant="ghost" size="sm" onClick={onClose} disabled={busy}>
             {tr('Cancel')}
           </Button>
-          <Button size="sm" onClick={save} disabled={busy || !file}>
+          <Button size="sm" onClick={save} disabled={busy || !file || (chooseMedium && !medium)}>
             {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
             {busy ? tr('Indexing…') : tr('Add to library')}
           </Button>
