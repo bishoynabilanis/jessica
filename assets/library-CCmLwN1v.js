@@ -1,1 +1,0 @@
-import{bm as n,bn as o}from"./index-BofyUdbg.js";import{extractChapter as p}from"./pdf-3-dnOT4t.js";async function f(e){var i;const t=await n(e.id);if((i=t==null?void 0:t.text)!=null&&i.trim())return t;const r=await o(e.id);if(!r)return;const a=URL.createObjectURL(new Blob([r],{type:"application/pdf"}));try{return await p(a,e.id)}finally{URL.revokeObjectURL(a)}}export{f as o};
