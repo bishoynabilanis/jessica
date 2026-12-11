@@ -120,6 +120,10 @@ const officialTrackFiles: Record<string, readonly [number, string]> = {
   'off-g2-ict-en-t1': [17698085, '53da28a14b6eaf98ff136a1cdf5f7900cd54b7ca3f3ec551ba697c1039dfb98b'],
 }
 
+export function hasPinnedOfficialEdition(id?: string) {
+  return !!id && Object.prototype.hasOwnProperty.call(officialTrackFiles, id)
+}
+
 export async function verifiedImportCatalog(file: File, suggested?: OfficialBook | null) {
   if (!suggested || !protectedTrack(suggested)) return suggested ?? null
   const expected = officialTrackFiles[suggested.id]
