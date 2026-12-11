@@ -66,7 +66,8 @@ export async function swapBookFile(
 ): Promise<SwapResult> {
   const entry = ministryEntryFor(book)
   // Check before reading or altering saved bytes, progress, or chapter cache.
-  if (hasPinnedOfficialEdition(book.catalogId) && (!entry || !(await verifiedImportCatalog(file, entry)))) {
+  if (hasPinnedOfficialEdition(book.catalogId ?? (book.sourceUrl === entry?.url ? entry?.id : undefined))
+    && (!entry || !(await verifiedImportCatalog(file, entry)))) {
     throw new OfficialEditionMismatch()
   }
   const previous = await getPdfBytes(book.id)
