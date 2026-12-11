@@ -5,13 +5,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Read-only token: the gh-pages push authenticates with the SSH deploy key,
+# not GITHUB_TOKEN (pushes made by GITHUB_TOKEN do not trigger Pages builds).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Distinct from GitHub's branch-build "pages build and deployment" workflow,
+# which uses the reserved "pages" group; sharing it could cancel either run.
 concurrency:
-  group: pages
+  group: pages-deploy
   cancel-in-progress: true
 
 jobs:
@@ -33,32 +35,66 @@ jobs:
       - run: npm run check:birthday
       - run: npm run lint
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: site-dist
           path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+
+      # Publishes dist to the gh-pages branch, which Pages serves (Settings >
+      # Pages > Source: Deploy from a branch, gh-pages root). Authenticated
+      # with the repo deploy key; the private half lives in the
+      # GH_PAGES_DEPLOY_KEY Actions secret. The action adds .nojekyll itself.
+      - name: Publish dist to the gh-pages branch
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
+        with:
+          deploy_key: ${{ secrets.GH_PAGES_DEPLOY_KEY }}
+          publish_dir: ./dist
 
       # Tell Bing, Yandex and other IndexNow engines about every page in the
-      # sitemap (not just the hand-picked ones). Google does not use IndexNow:
-      # its sitemap is submitted once in Search Console.
-      - name: Ping IndexNow
+      # sitemap (not just the hand-picked ones), but only once this build is
+      # verifiably live: poll version.json until it matches, on a hard
+      # wall-clock deadline with each request capped by the time left. The
+      # submitted sitemap is the one built with this deploy (dist/sitemap.xml),
+      # not a possibly cached live copy. Google does not use IndexNow: its
+      # sitemap is submitted once in Search Console.
+      - name: Ping IndexNow after verified publish
         run: |
-          # The deploy job does not carry the build folder; read the live
-          # sitemap, with retries because Pages can take a minute to serve it.
-          curl -sS --retry 4 --retry-delay 10 \
-            "https://bishoynabilanis.github.io/jessica/sitemap.xml" -o /tmp/sitemap.xml
-          python3 - <<'PY' > /tmp/indexnow.json
+          EXPECTED=$(python3 -c "import json;print(json.load(open('dist/version.json'))['version'])")
+          echo "Expecting live version $EXPECTED"
+          DEADLINE=$(( $(date +%s) + 480 ))
+          LIVE=""
+          VERIFIED=""
+          while true; do
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            if [ "$LEFT" -le 0 ]; then break; fi
+            LIVE=$(curl -sS --fail --connect-timeout 5 --max-time "$(( LEFT < 15 ? LEFT : 15 ))" \
+              "https://bishoynabilanis.github.io/jessica/version.json?deploy=$EXPECTED" \
+              | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || echo "")
+            # Recompute after curl: the request itself may have consumed the
+            # remaining window, so a match past the deadline does not count.
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            if [ "$LEFT" -gt 0 ] && [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; VERIFIED=1; break; fi
+            if [ "$LEFT" -le 0 ]; then break; fi
+            if [ "$LEFT" -gt 20 ]; then sleep 20; else sleep "$LEFT"; fi
+          done
+          # Only an on-time verified match may ping: a late match must not slip
+          # through on the timeout break just because LIVE still holds the body.
+          if [ "$VERIFIED" != "1" ]; then
+            echo "::error::Live version did not become $EXPECTED within 8 minutes (last seen: ${LIVE:-none})"
+            exit 1
+          fi
+          python3 - <<'PYIN' > /tmp/indexnow.json
           import json, re
-          xml = open('/tmp/sitemap.xml', encoding='utf-8').read()
+          xml = open('dist/sitemap.xml', encoding='utf-8').read()
           urls = re.findall(r'<loc>(.*?)</loc>', xml)
           print(json.dumps({
               'host': 'bishoynabilanis.github.io',
@@ -66,7 +102,7 @@ jobs:
               'keyLocation': 'https://bishoynabilanis.github.io/jessica/8f3c1d7a9b2e6f405a1c8d3e7b9f2a64.txt',
               'urlList': urls,
           }))
-          PY
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+          PYIN
+          curl -sS --fail --connect-timeout 5 --max-time 30 -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
             --data @/tmp/indexnow.json || true
