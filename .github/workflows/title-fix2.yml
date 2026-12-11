@@ -1,0 +1,100 @@
+name: title-fix2
+on:
+  push:
+    branches: [run/title-fix2]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/title-alignment-37
+      - name: Apply verified title propagation
+        run: |
+          python3 <<'PYEOF'
+          import json, glob
+          pairs = [
+           [
+            "Unit 5 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 5 Lesson 5 Let&#x27;s Talk"
+           ],
+           [
+            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 5 | Let's Talk",
+            "Unit 1 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+           ],
+           [
+            "Unit 6 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 6 Lesson 5 Let&#x27;s Talk"
+           ],
+           [
+            "Unit 1 Lesson 6 This Is Me | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 This Is Me"
+           ],
+           [
+            "Unit 6 Assessment Corner | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 6 Assessment Corner"
+           ],
+           [
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 | This Is Me",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 1 Lesson 6 This Is Me"
+           ],
+           [
+            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 2 Lesson 5 | Let&#x27;s Talk",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 2 Lesson 5 | Let&#x27;s Talk"
+           ],
+           [
+            "شرح إنجليزي تالتة إعدادي ترم 1 | Unit 1 Lesson 5 | Let&#x27;s Talk",
+            "Unit 1 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1"
+           ],
+           [
+            "Unit 3 Lesson 4 Facing Problems with Determination | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 3 Lesson 4 | Story Time: The School Garden Project"
+           ],
+           [
+            "Unit 3 Lesson 5 Let&#x27;s Talk | شرح إنجليزي تالتة إعدادي ترم 1",
+            "شرح إنجليزي تالتة إعدادي الترم الأول | Unit 3 Lesson 5 Let&#x27;s Talk"
+           ]
+          ]
+          exp = set()
+          for old, new in pairs:
+              exp.add((old, new))
+              exp.add((old.replace("'", "&#x27;"), new.replace("'", "&#x27;")))
+          exp = sorted(exp)
+          files = set()
+          for pat in ['public/**/*.html', 'scripts/**/*.json', 'public/**/*.xml', 'public/**/*.txt']:
+              files.update(glob.glob(pat, recursive=True))
+          total = 0
+          for f in sorted(files):
+              s = open(f).read()
+              n = 0
+              for old, new in exp:
+                  c = s.count(old)
+                  if c:
+                      s = s.replace(old, new)
+                      n += c
+              if n:
+                  open(f, 'w').write(s)
+                  print(f, n)
+                  total += n
+          print('TOTAL', total)
+          assert total == 49, f'expected 49 replacements, got {total}'
+          left = 0
+          for pat in ['public/**/*.html', 'scripts/**/*.json', 'public/**/*.xml']:
+              for f in glob.glob(pat, recursive=True):
+                  s = open(f).read()
+                  for old, new in exp:
+                      if old in s:
+                          print('LEFTOVER', f, old[:50])
+                          left += 1
+          assert left == 0, f'{left} leftovers'
+          print('VERIFY OK')
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "articles: complete title propagation for prep-3 (Ibrahim FIX on #173)"
+          git push origin HEAD:fix/title-alignment-37
