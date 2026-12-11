@@ -44,3 +44,24 @@ test('unavailable watch page has no iframe and no VideoObject', async ({ page })
   expect(html).not.toContain('VideoObject')
   await expect(page.locator('body')).toContainText('مش متاح للمشاهدة هنا حاليًا')
 })
+
+// Sitemap coverage: the video sitemap must carry the declared YouTube duration
+// for the corrected entry (403s, not the notebook mp4's 135s) and must exclude
+// the unavailable placeholder page entirely.
+test('video sitemap carries declared duration and excludes unavailable pages', async ({ request }) => {
+  const res = await request.get('/sitemap.xml')
+  const xml = await res.text()
+  const u1l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u1-l1\/<\/loc>[\s\S]*?<\/url>/)
+  expect(u1l1).toBeTruthy()
+  expect(u1l1[0]).toContain('<video:duration>403</video:duration>')
+  expect(u1l1[0]).not.toContain('<video:duration>135</video:duration>')
+  expect(xml).not.toContain('watch/p3-t1-u3-l1/')
+})
+
+// Legacy fallback coverage: a local entry without declared durationSec keeps
+// its duration probed from its own notebook mp4 (p1-t1-u2-l3 = PT2M17S).
+test('local notebook entry still probes its own mp4 duration', async ({ page }) => {
+  await page.goto('/watch/p1-t1-u2-l3/')
+  const html = await page.content()
+  expect(html).toContain('PT2M17S')
+})
