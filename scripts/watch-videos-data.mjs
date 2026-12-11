@@ -432,6 +432,17 @@ export const VIDEOS = [
     uploadDate: "2026-12-02T11:08:53+00:00",
   },
   {
+    id: "p3-t1-u4-l7",
+    youtubeId: "dEYx91lLLv4",
+    grade: 9,
+    unit: 4,
+    lesson: 7,
+    titleAr: "ركن التقييم",
+    summaryAr: "ركن التقييم للوحدة 4: تدريبات وأسئلة مراجعة على دروس الوحدة قبل الامتحان.",
+    uploadDate: "2026-12-11T09:02:48+00:00",
+    durationSec: 303,
+  },
+  {
     id: "p3-t1-u5-l1",
     youtubeId: "bPrHq0AV1pQ",
     grade: 3,
