@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Match Pages: sitemap lastmod checks use source commit dates.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -21,6 +24,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run content
+      - run: npm run check:sitemap
+      - run: npm run check:birthday
+      - run: npm run lint
       - run: npm run build
       - run: npm run audit:seo
       - run: npm run check:seo-watch
