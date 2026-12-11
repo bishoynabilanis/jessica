@@ -8,6 +8,11 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'
 // The build injects the hashed entry bundles here (index.html references), so
 // a first visit can boot with no network even before any route is revisited.
 const ASSETS = Array.isArray(self.JESSICA_ASSETS) ? self.JESSICA_ASSETS : []
+const ARTICLE_SEARCH = ['./articles/', './articles/index.html', './articles/search.js', './articles/search-index.json']
+const ARTICLE_SEARCH_PATHS = new Set(ARTICLE_SEARCH.map((path) => new URL(path, self.registration.scope).pathname))
+// Only real app-shell responses may be written under the shell key; a hub or
+// lesson HTML must never become the offline fallback for the app root.
+const SHELL_PATHS = new Set(['./', './index.html'].map((path) => new URL(path, self.registration.scope).pathname))
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,7 +34,7 @@ self.addEventListener('install', (event) => {
       // Parallel with a hard timeout: addAll is atomic and a sequential loop
       // can stall install on a slow CDN, leaving the app with no shell at all.
       await Promise.allSettled(
-        [...CORE, ...ASSETS].map(async (url) => {
+        [...CORE, ...ASSETS, ...ARTICLE_SEARCH].map(async (url) => {
           const response = await fetch(url, { signal: AbortSignal.timeout(8000) })
           if (response.ok) await cache.put(url, response)
         }),
@@ -53,6 +58,28 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
+
+  // Keep these static resources under their own pathname, not the app shell.
+  // Exact path only, so query values never create new cache keys.
+  if (ARTICLE_SEARCH_PATHS.has(url.pathname)) {
+    const key = `${url.origin}${url.pathname}`
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(SHELL)
+        try {
+          const response = await fetch(key, { cache: 'no-cache' })
+          if (response.ok) {
+            await cache.put(key, response.clone()).catch(() => {})
+            return response
+          }
+          return (await cache.match(key)) || response
+        } catch {
+          return (await cache.match(key)) || Response.error()
+        }
+      })(),
+    )
+    return
+  }
 
   // Local textbook PDFs & fonts: cache-first for instant offline reading.
   if (url.pathname.includes('/books/') || /\.(woff2?|ttf|otf|png|jpg|jpeg|svg|webp|mjs)$/.test(url.pathname)) {
@@ -88,7 +115,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && SHELL_PATHS.has(url.pathname)) {
             const copy = res.clone()
             caches.open(SHELL).then((c) => c.put('./index.html', copy))
           }
