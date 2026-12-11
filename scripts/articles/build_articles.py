@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Generate /articles/<slug>/ pages from scripts/articles/data/<slug>.json
 (one file per lesson), plus /articles/ hub and grade hubs.
-Usage: build_articles.py [--data DIR] [--out DIR]   (defaults: data/ , public/articles)"""
-import json, glob, os, re, sys, html as H, subprocess
+Usage: build_articles.py [--data DIR] [--out DIR] [--hubs-only]
+Custom data requires an isolated --out. Full builds include the Primary 1 hub."""
+import argparse, json, glob, os, re, sys, html as H, subprocess
+from pathlib import Path
+
+import build_p1
 BASE = 'https://bishoynabilanis.github.io/jessica'
 FB = 'https://www.facebook.com/people/%D8%AC%D9%8A%D8%B3%D9%8A%D9%83%D8%A7-%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D9%83%D8%AA%D8%A8-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/61597390977074/'
 ISO_TZ = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$')
@@ -172,8 +176,17 @@ def hub(title, items, desc, canon, crumb_up):
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
       '<h1>%s</h1><p>%s</p><ul>%s</ul><p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS, e(title), e(desc), lis, crumb_up)
 def main():
-    a = sys.argv[1:]; dd = a[a.index('--data')+1] if '--data' in a else os.path.join(os.path.dirname(__file__), 'data')
-    out = a[a.index('--out')+1] if '--out' in a else 'public/articles'
+    default_data = Path(__file__).resolve().parent / 'data'
+    public = default_data.parents[2] / 'public' / 'articles'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--data', type=Path, default=default_data)
+    parser.add_argument('--out', type=Path, default=public)
+    parser.add_argument('--hubs-only', action='store_true')
+    args = parser.parse_args()
+    dd, out = args.data.resolve(), args.out.resolve()
+    complete = dd == default_data
+    if not complete and (out == public or public in out.parents):
+        parser.error('custom data requires an --out outside public/articles')
     lessons = []
     for fn in sorted(glob.glob(os.path.join(dd, '*.json'))):
         d = json.load(open(fn, encoding='utf-8')); validate(d, fn); d['_file'] = fn; lessons.append(d)
@@ -181,9 +194,10 @@ def main():
     for d in lessons:
         for k in ('prev', 'next'):
             if d[k] and d[k] not in titles: raise SystemExit('%s: %s points to unknown lesson %r' % (d['slug'], k, d[k]))
-    for d in lessons:
-        os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
-        open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(lang_en(page(d, titles)))
+    if not args.hubs_only:
+        for d in lessons:
+            os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
+            open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(lang_en(page(d, titles)))
     if not lessons: return
     grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
     for g, gar in grades:
@@ -191,6 +205,16 @@ def main():
         its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
         open(os.path.join(out, 'grade-%d' % g, 'index.html'), 'w', encoding='utf-8').write(hub('شرح إنجليزي %s: كل الدروس' % gar,
           its, 'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar, '%s/articles/grade-%d/' % (BASE, g), '../'))
+    links = [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades]
+    if complete:
+        slug, grade = build_p1.HUB, build_p1.G
+        lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n']))
+        items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}") for d in lessons_p1]
+        path = out / slug / 'index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
+          'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../'), encoding='utf-8')
+        links.insert(0, (slug + '/', 'دروس ' + grade))
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub('مقالات شرح الإنجليزي من جيسيكا',
-      [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades], 'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.', BASE + '/articles/', '../'))
+      links, 'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.', BASE + '/articles/', '../'))
 if __name__ == '__main__': main()
