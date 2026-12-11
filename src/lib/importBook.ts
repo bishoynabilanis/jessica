@@ -76,17 +76,40 @@ export function detectFromFilename(name: string) {
   else if (/(science|sci\b|علوم)/i.test(name)) subject = 'Science'
   else if (/(math|mtah|mathemat|رياض)/i.test(name)) subject = 'Mathematics'
   else if (/(social|studies|دراسات)/i.test(name)) subject = 'Social Studies'
+  else if (/\bict\b/i.test(clean)) subject = 'ICT'
 
   const term: 'Term 1' | 'Term 2' = /(term\s*2|tr\s*2|_t2|تاني|ثاني\s*ترم)/i.test(name) ? 'Term 2' : 'Term 1'
 
   return { grade, subject, term }
 }
 
-export function matchCatalog(meta: { grade?: GradeLevel; subject?: Subject; term?: 'Term 1' | 'Term 2' }) {
-  if (!meta.grade || !meta.subject) return undefined
-  return officialBooks.find(
+type CatalogMeta = { grade?: GradeLevel; subject?: Subject; term?: 'Term 1' | 'Term 2' }
+
+export function catalogChoices(meta: CatalogMeta) {
+  return officialBooks.filter(
     (book) => book.grade === meta.grade && book.subject === meta.subject && book.term === (meta.term || 'Term 1'),
   )
+}
+
+export function requiresCatalogChoice(meta: CatalogMeta) {
+  const separateTrack = (meta.subject === 'English' && (meta.grade === 7 || meta.grade === 8))
+    || (meta.subject === 'ICT' && meta.grade === 8)
+  return separateTrack && (meta.term || 'Term 1') === 'Term 1' && catalogChoices(meta).length > 1
+}
+
+export function matchOfficialFilename(name: string) {
+  const matches = officialBooks.filter((book) => {
+    const filename = book.url.split('/').at(-1)
+    return filename && decodeURIComponent(filename).toLowerCase() === name.toLowerCase()
+  })
+  return matches.length === 1 && requiresCatalogChoice(matches[0]) ? matches[0] : undefined
+}
+
+export function matchCatalog(meta: CatalogMeta, name?: string) {
+  const choices = catalogChoices(meta)
+  const exact = name ? matchOfficialFilename(name) : undefined
+  if (exact && choices.some((choice) => choice.id === exact.id)) return exact
+  return requiresCatalogChoice(meta) ? undefined : choices[0]
 }
 
 export interface ImportResult {
