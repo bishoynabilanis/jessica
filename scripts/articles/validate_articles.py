@@ -5,7 +5,7 @@ import sys, os, re, json, glob, html as H, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_articles import ex, lang_en, PRINT_JS, FB, word_count, reading_minutes
 TZ = r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:[+-]\d\d:\d\d|Z)$'
-GN = {'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+GN = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 def git_day(path):
     try:
         out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', path], capture_output=True, text=True).stdout.strip()
