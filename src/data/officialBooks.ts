@@ -668,6 +668,17 @@ export const officialBooks: OfficialBook[] = [
     language: 'ar',
   },
 
+  {
+    id: 'off-g1-english-second-lang-t1',
+    grade: 7,
+    subject: 'English',
+    term: 'Term 1',
+    title: 'English as a Second Language (2026-2027) — First Preparatory',
+    url: file('2026_2027/Prepratory/Prepratory1/Term1/StudentBook/English_sec_lang_prep1_t1.pdf'),
+    sizeMb: 11.4,
+    language: 'en',
+  },
+
   /* ------------------------------ Preparatory 2 (grade 8) ------------------------------ */
   {
     id: 'off-g2-english-t1',
@@ -790,6 +801,28 @@ export const officialBooks: OfficialBook[] = [
     url: file('2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_FR_Prp2_TR1.pdf'),
     sizeMb: 4.5,
     language: 'fr',
+  },
+
+  {
+    id: 'off-g2-english-second-lang-t1',
+    grade: 8,
+    subject: 'English',
+    term: 'Term 1',
+    title: 'English as a Second Language (2026-2027) — Second Preparatory',
+    url: file('2026_2027/Prepratory/Prepratory2/Term1/StudentBook/English_sec_lang_prep2_t1.pdf'),
+    sizeMb: 19.2,
+    language: 'en',
+  },
+
+  {
+    id: 'off-g2-ict-en-t1',
+    grade: 8,
+    subject: 'ICT',
+    term: 'Term 1',
+    title: 'ICT (English) (2026-2027) — Second Preparatory',
+    url: file('2026_2027/Prepratory/Prepratory2/Term1/StudentBook/ICT_EN_Prp2_Tr1.pdf'),
+    sizeMb: 16.9,
+    language: 'en',
   },
 
   /* ------------------------------ Preparatory 3 (grade 9) ------------------------------ */
