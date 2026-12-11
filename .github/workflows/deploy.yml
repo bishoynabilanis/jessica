@@ -61,27 +61,33 @@ jobs:
 
       # Tell Bing, Yandex and other IndexNow engines about every page in the
       # sitemap (not just the hand-picked ones), but only once this build is
-      # verifiably live: poll version.json until it matches. Google does not
-      # use IndexNow: its sitemap is submitted once in Search Console.
+      # verifiably live: poll version.json until it matches, on a hard
+      # wall-clock deadline with each request capped by the time left. The
+      # submitted sitemap is the one built with this deploy (dist/sitemap.xml),
+      # not a possibly cached live copy. Google does not use IndexNow: its
+      # sitemap is submitted once in Search Console.
       - name: Ping IndexNow after verified publish
         run: |
           EXPECTED=$(python3 -c "import json;print(json.load(open('dist/version.json'))['version'])")
           echo "Expecting live version $EXPECTED"
+          DEADLINE=$(( $(date +%s) + 480 ))
           LIVE=""
-          for i in $(seq 1 24); do
-            LIVE=$(curl -sS "https://bishoynabilanis.github.io/jessica/version.json?deploy=$EXPECTED" | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || echo "")
+          while true; do
+            LEFT=$(( DEADLINE - $(date +%s) ))
+            if [ "$LEFT" -le 0 ]; then break; fi
+            LIVE=$(curl -sS --fail --connect-timeout 5 --max-time "$(( LEFT < 15 ? LEFT : 15 ))" \
+              "https://bishoynabilanis.github.io/jessica/version.json?deploy=$EXPECTED" \
+              | python3 -c "import json,sys;print(json.load(sys.stdin).get('version',''))" 2>/dev/null || echo "")
             if [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; break; fi
-            sleep 20
+            if [ "$LEFT" -gt 20 ]; then sleep 20; else sleep "$LEFT"; fi
           done
           if [ "$LIVE" != "$EXPECTED" ]; then
-            echo "::error::Live version did not become $EXPECTED within 8 minutes (still $LIVE)"
+            echo "::error::Live version did not become $EXPECTED within 8 minutes (last seen: ${LIVE:-none})"
             exit 1
           fi
-          curl -sS --retry 4 --retry-delay 10 \
-            "https://bishoynabilanis.github.io/jessica/sitemap.xml" -o /tmp/sitemap.xml
-          python3 - <<'PY' > /tmp/indexnow.json
+          python3 - <<'PYIN' > /tmp/indexnow.json
           import json, re
-          xml = open('/tmp/sitemap.xml', encoding='utf-8').read()
+          xml = open('dist/sitemap.xml', encoding='utf-8').read()
           urls = re.findall(r'<loc>(.*?)</loc>', xml)
           print(json.dumps({
               'host': 'bishoynabilanis.github.io',
@@ -89,7 +95,7 @@ jobs:
               'keyLocation': 'https://bishoynabilanis.github.io/jessica/8f3c1d7a9b2e6f405a1c8d3e7b9f2a64.txt',
               'urlList': urls,
           }))
-          PY
-          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+          PYIN
+          curl -sS --fail --connect-timeout 5 --max-time 30 -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
             --data @/tmp/indexnow.json || true
