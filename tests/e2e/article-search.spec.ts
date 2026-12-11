@@ -1,0 +1,90 @@
+import { expect, test } from '@playwright/test'
+import { readdirSync, readFileSync } from 'node:fs'
+
+const entries = JSON.parse(readFileSync('public/articles/search-index.json', 'utf8')) as
+  { slug: string; title: string; grade: number; unit: number }[]
+
+test('generated search index includes every published lesson once', () => {
+  const published = readdirSync('public/articles', { withFileTypes: true })
+    .filter((dir) => dir.isDirectory() && /^(p1|pr1|p2|p3)-/.test(dir.name)).map((dir) => dir.name).sort()
+  expect(entries.map(({ slug }) => slug).sort()).toEqual(published)
+  for (const { slug, title, grade, unit } of entries) {
+    expect(title.trim()).not.toBe('')
+    expect(grade).toBe(slug.startsWith('p1-') ? 1 : slug.startsWith('pr1-') ? 7 : slug.startsWith('p2-') ? 8 : 9)
+    expect(Number.isInteger(unit) && unit > 0).toBe(true)
+  }
+})
+
+test('article search matches Arabic and English without sending query text', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  await page.goto('./articles/')
+  const search = page.getByRole('searchbox', { name: /Search articles/ })
+  const results = page.locator('#article-search-results')
+  await expect(search).toBeEnabled()
+  await search.fill('gReEtInGs')
+  await expect(results.getByRole('link', { name: /Greetings/ })).toHaveAttribute('href', /\/articles\/p1-t1-u1-l1\/$/)
+  await search.fill('التَّحِيَّة وَالتَّعَارُف')
+  await expect(results.getByRole('link', { name: /التحية والتعارف/ })).toBeVisible()
+  await search.fill('Prep 3 Mirror Moment')
+  await expect(results.getByRole('link')).toHaveCount(1)
+  await expect(results.getByRole('link')).toHaveAttribute('href', /\/articles\/p3-t1-u1-l3\/$/)
+  await search.fill('Primary 1 unit ١')
+  await expect(results.getByRole('link')).toHaveCount(2)
+  await search.fill('privacy-sentinel-84z')
+  await expect(page.getByRole('status')).toContainText('No matching articles')
+  await expect(page.getByRole('link', { name: 'دروس تالتة إعدادي' })).toBeVisible()
+  await search.fill('')
+  await expect(results).toBeHidden()
+  expect(new URL(page.url()).search).toBe('')
+  expect(requests.every((url) => new URL(url).origin === new URL(page.url()).origin)).toBe(true)
+  expect(requests.some((url) => url.includes('privacy-sentinel-84z'))).toBe(false)
+})
+
+test('first standalone article visit supports offline reload and search', async ({ page, context }) => {
+  await page.goto('./articles/')
+  const search = page.getByRole('searchbox', { name: /Search articles/ })
+  await expect(search).toBeEnabled()
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 20000 })
+  await context.setOffline(true)
+  await page.reload()
+  await expect(search).toBeEnabled()
+  await search.fill('Greetings')
+  await expect(page.locator('#article-search-results').getByRole('link', { name: /Greetings/ })).toBeVisible()
+})
+
+test('missing index leaves grade navigation usable', async ({ page, context }) => {
+  await context.route('**/articles/search-index.json', (route) => route.fulfill({ status: 503, body: 'Unavailable' }))
+  await page.goto('./articles/')
+  await expect(page.getByRole('status')).toContainText('Search is unavailable')
+  await expect(page.getByRole('searchbox')).toBeDisabled()
+  await expect(page.getByRole('link', { name: 'دروس تالتة إعدادي' })).toHaveAttribute('href', 'grade-9/')
+})
+
+test('article navigation never replaces the app shell cache', async ({ page, context }) => {
+  // Locally the root is the static server listing; in production it is the app.
+  // Either way, visiting a grade hub must not overwrite what offline root serves.
+  await page.goto('./articles/')
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 20000 })
+  await page.goto('./')
+  const rootOnline = await page.locator('body').innerText()
+  await page.goto('./articles/')
+  await page.getByRole('link', { name: 'دروس الصف الأول الابتدائي' }).click()
+  await expect(page).toHaveURL(/\/articles\/primary-1\/$/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('الصف الأول الابتدائي')
+  const shellBodies = await page.evaluate(async () => {
+    const bodies: string[] = []
+    for (const key of await caches.keys()) {
+      const cache = await caches.open(key)
+      const hit = await cache.match(new URL('index.html', (await navigator.serviceWorker.ready).scope).href)
+      if (hit) bodies.push(await hit.text())
+    }
+    return bodies
+  })
+  expect(shellBodies.length).toBeGreaterThan(0)
+  expect(shellBodies.every((body) => !body.includes('شرح إنجليزي الصف الأول'))).toBe(true)
+  await context.setOffline(true)
+  await page.goto('./')
+  await expect(page.locator('body')).toContainText(rootOnline.slice(0, 40))
+  await expect(page.locator('body')).not.toContainText('شرح إنجليزي الصف الأول')
+})
