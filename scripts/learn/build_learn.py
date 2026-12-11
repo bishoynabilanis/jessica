@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_articles import BASE, CSS, jld, e, lang_en
 # one page per (grade, subject, term) that has real articles. prefix = article slug prefix.
 PAGES = [
+ dict(slug='prim5-english-t1', prefix='p5-t1-', grade='خامسة ابتدائي', gnum=5, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الخامس الابتدائي'),
  dict(slug='prep1-english-t1', prefix='pr1-t1-', grade='أولى إعدادي', gnum=7, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الأول الإعدادي', hold=True),
  dict(slug='prep2-english-t1', prefix='p2-t1-', grade='تانية إعدادي', gnum=8, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثاني الإعدادي', hold=True),
  dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
