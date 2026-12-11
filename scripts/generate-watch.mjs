@@ -131,7 +131,11 @@ function renderUnavailablePage(video, index) {
 
 function renderPage(video, index) {
   if (video.unavailable) return renderUnavailablePage(video, index)
-  const sec = mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) ?? video.durationSec
+  // A YouTube-backed entry uses its declared durationSec and never probes a
+  // local file by coincidentally matching id: the grammar notebook owns
+  // public/grammar/<id>.mp4 and its p3-t1-* ids are Primary 3, not Prep 3.
+  // Only entries explicitly marked local (notebook-native media) may probe.
+  const sec = video.durationSec ?? (video.local ? mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) : null)
   if (!sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
   const prev = VIDEOS[index - 1]
   const next = VIDEOS[index + 1]
@@ -181,7 +185,7 @@ function renderIndex() {
       ([label, items]) => `  <section>
     <h2>${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${v.unavailable ? ' (الفيديو لسه بيتجهز)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -225,7 +229,8 @@ function sitemapEntries() {
   ]
   for (const v of VIDEOS) {
     if (v.unavailable) continue
-    const sec = mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) ?? v.durationSec
+    // Same rule as renderPage: declared durationSec wins; probing is for local entries only.
+    const sec = v.durationSec ?? (v.local ? mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) : null)
     const date = v.uploadDate.slice(0, 10)
     blocks.push(`<url>
   <loc>${BASE}/watch/${v.id}/</loc>
