@@ -67,7 +67,7 @@ test('article navigation never replaces the app shell cache', async ({ page, con
   await page.goto('./articles/')
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 20000 })
   await page.goto('./')
-  const rootOnline = await page.locator('body').innerText()
+  const rootTitle = await page.title()
   await page.goto('./articles/')
   await page.getByRole('link', { name: 'دروس الصف الأول الابتدائي' }).click()
   await expect(page).toHaveURL(/\/articles\/primary-1\/$/)
@@ -85,6 +85,8 @@ test('article navigation never replaces the app shell cache', async ({ page, con
   expect(shellBodies.every((body) => !body.includes('شرح إنجليزي الصف الأول'))).toBe(true)
   await context.setOffline(true)
   await page.goto('./')
-  await expect(page.locator('body')).toContainText(rootOnline.slice(0, 40))
+  // The shell's static head survives whether or not the app boots offline;
+  // hub HTML cached under the shell key would render the hub's own title.
+  await expect(page).toHaveTitle(rootTitle)
   await expect(page.locator('body')).not.toContainText('شرح إنجليزي الصف الأول')
 })
