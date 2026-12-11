@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate /articles/<slug>/ pages from scripts/articles/data/<slug>.json
 (one file per lesson), plus /articles/ hub and grade hubs.
-Usage: build_articles.py [--data DIR] [--out DIR] [--hubs-only]
+Usage: build_articles.py [--data DIR] [--out DIR] [--hubs-only | --index-only]
 Custom data requires an isolated --out. Full builds include the Primary 1 hub."""
 import argparse, json, glob, os, re, sys, html as H, subprocess
 from pathlib import Path
@@ -169,19 +169,45 @@ def page(d, titles):
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
-def hub(title, items, desc, canon, crumb_up):
+GRADE_EN = {1: 'Primary 1', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
+SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
+  '<label for="article-query">ابحث في المقالات <span lang="en" dir="ltr">/ Search articles</span></label>'
+  '<input id="article-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="article-search-hint">'
+  '<p id="article-search-hint">ابحث بالعنوان أو الصف أو الوحدة. <span lang="en" dir="ltr">Search by title, grade or unit.</span></p>'
+  '<p id="article-search-status" role="status" aria-live="polite"></p><ul id="article-search-results" hidden></ul></section>'
+  '<script src="search.js" defer></script>')
+SEARCH_CSS = ('#article-search{margin:20px 0;padding:12px 16px;border:1px solid #ded9cf;border-radius:10px;background:#fff}'
+  '#article-query{box-sizing:border-box;display:block;width:100%;min-height:44px;margin-top:6px;padding:6px 10px;font:inherit;border:1px solid #837f77;border-radius:6px}'
+  '#article-search label{font-weight:600}#article-search-hint{font-size:.9em;margin:6px 0}#article-search-status:empty{margin:0}'
+  '#article-search-results{padding-inline-start:20px;overflow-wrap:anywhere}')
+
+def article_index(out, lessons, lessons_p1, links):
+    entries = [dict(slug=d['slug'], title=f"{d['ta']} | {d['te']}", grade=1, grade_ar=build_p1.G,
+                    grade_en=GRADE_EN[1], unit=d['u']) for d in lessons_p1]
+    entries += [dict(slug=d['slug'], title=d['title'], grade=GRADE_NUM[d['grade']], grade_ar=d['grade'],
+                     grade_en=GRADE_EN[GRADE_NUM[d['grade']]], unit=d['unit']) for d in
+                sorted(lessons, key=lambda d: (GRADE_NUM[d['grade']], d['term'], d['unit'], d['lesson'], d['slug']))]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'search-index.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
+      'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
+      BASE + '/articles/', '../', search=True), encoding='utf-8')
+
+def hub(title, items, desc, canon, crumb_up, search=False):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul><p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS, e(title), e(desc), lis, crumb_up)
+      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=default_data)
     parser.add_argument('--out', type=Path, default=public)
-    parser.add_argument('--hubs-only', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--hubs-only', action='store_true')
+    mode.add_argument('--index-only', action='store_true')
     args = parser.parse_args()
     dd, out = args.data.resolve(), args.out.resolve()
     complete = dd == default_data
@@ -194,27 +220,30 @@ def main():
     for d in lessons:
         for k in ('prev', 'next'):
             if d[k] and d[k] not in titles: raise SystemExit('%s: %s points to unknown lesson %r' % (d['slug'], k, d[k]))
-    if not args.hubs_only:
+    if not (args.hubs_only or args.index_only):
         for d in lessons:
             os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
             open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(lang_en(page(d, titles)))
     if not lessons: return
     grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
-    for g, gar in grades:
-        os.makedirs(os.path.join(out, 'grade-%d' % g), exist_ok=True)
-        its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
-        open(os.path.join(out, 'grade-%d' % g, 'index.html'), 'w', encoding='utf-8').write(hub('شرح إنجليزي %s: كل الدروس' % gar,
-          its, 'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar, '%s/articles/grade-%d/' % (BASE, g), '../'))
     links = [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades]
+    lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n'])) if complete else []
     if complete:
-        slug, grade = build_p1.HUB, build_p1.G
-        lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n']))
-        items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}") for d in lessons_p1]
-        path = out / slug / 'index.html'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-          'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../'), encoding='utf-8')
-        links.insert(0, (slug + '/', 'دروس ' + grade))
-    open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(hub('مقالات شرح الإنجليزي من جيسيكا',
-      links, 'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.', BASE + '/articles/', '../'))
+        links.insert(0, (build_p1.HUB + '/', 'دروس ' + build_p1.G))
+    if not args.index_only:
+        for g, gar in grades:
+            path = out / ('grade-%d' % g) / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
+            path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
+              'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
+              url('grade-%d' % g), '../'), encoding='utf-8')
+        if complete:
+            slug, grade = build_p1.HUB, build_p1.G
+            items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}") for d in lessons_p1]
+            path = out / slug / 'index.html'
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../'), encoding='utf-8')
+    article_index(out, lessons, lessons_p1, links)
 if __name__ == '__main__': main()
