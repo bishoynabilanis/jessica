@@ -24,6 +24,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u1-l1",
     youtubeId: "LbBmIQUTChI",
+    local: true,
     grade: 1,
     unit: 1,
     lesson: 1,
@@ -34,6 +35,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u1-l3",
     youtubeId: "iFSsxZw9ZnA",
+    local: true,
     grade: 1,
     unit: 1,
     lesson: 3,
@@ -44,6 +46,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u2-l1",
     youtubeId: "jAUwEbWdQcI",
+    local: true,
     grade: 1,
     unit: 2,
     lesson: 1,
@@ -54,6 +57,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u2-l3",
     youtubeId: "pT1qK39vS3Y",
+    local: true,
     grade: 1,
     unit: 2,
     lesson: 3,
@@ -64,6 +68,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u3-l1",
     youtubeId: "U0CkFqoqTuU",
+    local: true,
     grade: 1,
     unit: 3,
     lesson: 1,
@@ -74,6 +79,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u3-l3",
     youtubeId: "xupg1JbBi6A",
+    local: true,
     grade: 1,
     unit: 3,
     lesson: 3,
@@ -84,6 +90,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u4-l1",
     youtubeId: "EPdnqldUms0",
+    local: true,
     grade: 1,
     unit: 4,
     lesson: 1,
@@ -94,6 +101,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u4-l3",
     youtubeId: "rNhAj6lC_-s",
+    local: true,
     grade: 1,
     unit: 4,
     lesson: 3,
@@ -104,6 +112,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u5-l1",
     youtubeId: "7AWbM3N9e_Y",
+    local: true,
     grade: 1,
     unit: 5,
     lesson: 1,
@@ -114,6 +123,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u5-l3",
     youtubeId: "T9YYmbIcrIs",
+    local: true,
     grade: 1,
     unit: 5,
     lesson: 3,
@@ -124,6 +134,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u6-l1",
     youtubeId: "84UsZyiNQRg",
+    local: true,
     grade: 1,
     unit: 6,
     lesson: 1,
@@ -134,6 +145,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u6-l3",
     youtubeId: "kqId0QrKuX8",
+    local: true,
     grade: 1,
     unit: 6,
     lesson: 3,
@@ -144,6 +156,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u1-l1",
     youtubeId: "rIROD8FZato",
+    local: true,
     grade: 2,
     unit: 1,
     lesson: 1,
@@ -154,6 +167,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u1-l2",
     youtubeId: "LInzaqv7aAU",
+    local: true,
     grade: 2,
     unit: 1,
     lesson: 2,
@@ -164,6 +178,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u2-l1",
     youtubeId: "Fm2WquVX1OM",
+    local: true,
     grade: 2,
     unit: 2,
     lesson: 1,
@@ -174,6 +189,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u3-l1",
     youtubeId: "MUTiIRpYlMU",
+    local: true,
     grade: 2,
     unit: 3,
     lesson: 1,
@@ -184,6 +200,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u3-l2",
     youtubeId: "OgWmdxmfRZQ",
+    local: true,
     grade: 2,
     unit: 3,
     lesson: 2,
@@ -194,6 +211,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u5-l1",
     youtubeId: "HqLBni7YPFU",
+    local: true,
     grade: 2,
     unit: 5,
     lesson: 1,
@@ -204,6 +222,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u6-l1",
     youtubeId: "JxXhwlrwwgI",
+    local: true,
     grade: 2,
     unit: 6,
     lesson: 1,
@@ -214,6 +233,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u6-l2",
     youtubeId: "dQDKtMEI_54",
+    local: true,
     grade: 2,
     unit: 6,
     lesson: 2,
@@ -293,7 +313,7 @@ export const VIDEOS = [
     grade: 9,
     unit: 2,
     lesson: 1,
-    titleAr: "فضل على تواصل",
+    titleAr: "خليك على تواصل",
     summaryAr: "Unit 2 Lesson 1 - Stay Connected: كلام عن التواصل مع الناس ووسائل الاتصال في حياتنا.",
     uploadDate: "2026-12-07T07:22:06+00:00",
     durationSec: 394,
@@ -360,7 +380,7 @@ export const VIDEOS = [
     lesson: 1,
     unavailable: true,
     titleAr: "الدرس 1",
-    summaryAr: "فيديو الدرس ده لسه مش متاح على قناة جيسيكا؛ أول ما ينزل هيتضاف هنا.",
+    summaryAr: "فيديو الدرس ده مش متاح للمشاهدة هنا حاليًا.",
   },
   {
     id: "p3-t1-u3-l2",
@@ -585,6 +605,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l1",
     youtubeId: "TSWyD96p53o",
+    local: true,
     grade: 7,
     unit: 1,
     lesson: 1,
@@ -595,6 +616,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l2",
     youtubeId: "sGkkuMPk2OY",
+    local: true,
     grade: 7,
     unit: 1,
     lesson: 2,
@@ -605,6 +627,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l3",
     youtubeId: "Elth3DzRR28",
+    local: true,
     grade: 7,
     unit: 1,
     lesson: 3,
@@ -615,6 +638,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l4",
     youtubeId: "hpw1DZPs9oU",
+    local: true,
     grade: 7,
     unit: 1,
     lesson: 4,
@@ -625,6 +649,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l1",
     youtubeId: "lB1Mzes8Z6M",
+    local: true,
     grade: 7,
     unit: 2,
     lesson: 1,
@@ -635,6 +660,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l2",
     youtubeId: "cSnCctRAHqw",
+    local: true,
     grade: 7,
     unit: 2,
     lesson: 2,
@@ -645,6 +671,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l3",
     youtubeId: "3DSF5rLoBqY",
+    local: true,
     grade: 7,
     unit: 2,
     lesson: 3,
@@ -655,6 +682,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l4",
     youtubeId: "v2CmzdyePbI",
+    local: true,
     grade: 7,
     unit: 2,
     lesson: 4,
@@ -665,6 +693,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l1",
     youtubeId: "TYzMc3lUdAI",
+    local: true,
     grade: 7,
     unit: 3,
     lesson: 1,
@@ -675,6 +704,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l2",
     youtubeId: "GQ6VUVNMfXg",
+    local: true,
     grade: 7,
     unit: 3,
     lesson: 2,
@@ -685,6 +715,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l3",
     youtubeId: "HTc1cHcsIF4",
+    local: true,
     grade: 7,
     unit: 3,
     lesson: 3,
@@ -695,6 +726,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l4",
     youtubeId: "L9_XQ_bUtSs",
+    local: true,
     grade: 7,
     unit: 3,
     lesson: 4,
@@ -705,6 +737,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l1",
     youtubeId: "y4CBNKiC62Y",
+    local: true,
     grade: 7,
     unit: 4,
     lesson: 1,
@@ -715,6 +748,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l2",
     youtubeId: "_IIkZ35cRGA",
+    local: true,
     grade: 7,
     unit: 4,
     lesson: 2,
@@ -725,6 +759,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l3",
     youtubeId: "CLku-tCW5us",
+    local: true,
     grade: 7,
     unit: 4,
     lesson: 3,
@@ -735,6 +770,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l4",
     youtubeId: "kUZE4q4ACDE",
+    local: true,
     grade: 7,
     unit: 4,
     lesson: 4,
@@ -745,6 +781,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l1",
     youtubeId: "qllquReU0p8",
+    local: true,
     grade: 7,
     unit: 5,
     lesson: 1,
@@ -755,6 +792,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l2",
     youtubeId: "9kpMsnrW2Eo",
+    local: true,
     grade: 7,
     unit: 5,
     lesson: 2,
@@ -765,6 +803,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l3",
     youtubeId: "7CxzsO0c0VU",
+    local: true,
     grade: 7,
     unit: 5,
     lesson: 3,
@@ -775,6 +814,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l4",
     youtubeId: "rIU_prs57c4",
+    local: true,
     grade: 7,
     unit: 5,
     lesson: 4,
@@ -785,6 +825,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l1",
     youtubeId: "6tZv9GEaMYI",
+    local: true,
     grade: 7,
     unit: 6,
     lesson: 1,
@@ -795,6 +836,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l2",
     youtubeId: "jCengpgMedw",
+    local: true,
     grade: 7,
     unit: 6,
     lesson: 2,
@@ -805,6 +847,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l3",
     youtubeId: "rtOEAGb80Ec",
+    local: true,
     grade: 7,
     unit: 6,
     lesson: 3,
@@ -815,6 +858,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l4",
     youtubeId: "6tGg0v9MaYM",
+    local: true,
     grade: 7,
     unit: 6,
     lesson: 4,
@@ -825,6 +869,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l1",
     youtubeId: "qP0nNoUOCnc",
+    local: true,
     grade: 8,
     unit: 1,
     lesson: 1,
@@ -835,6 +880,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l3",
     youtubeId: "bmBTuvpbvhg",
+    local: true,
     grade: 8,
     unit: 1,
     lesson: 3,
@@ -845,6 +891,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l4",
     youtubeId: "lPKMuWZkiOM",
+    local: true,
     grade: 8,
     unit: 1,
     lesson: 4,
@@ -855,6 +902,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l1",
     youtubeId: "2Fa_pN5VVlk",
+    local: true,
     grade: 8,
     unit: 2,
     lesson: 1,
@@ -865,6 +913,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l2",
     youtubeId: "ehnSjWgbcog",
+    local: true,
     grade: 8,
     unit: 2,
     lesson: 2,
@@ -875,6 +924,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l3",
     youtubeId: "yICraYIXiGQ",
+    local: true,
     grade: 8,
     unit: 2,
     lesson: 3,
@@ -885,6 +935,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l4",
     youtubeId: "dUvAtccFxb4",
+    local: true,
     grade: 8,
     unit: 2,
     lesson: 4,
@@ -895,6 +946,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l1",
     youtubeId: "-vgWQ9vXHEo",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 1,
@@ -905,6 +957,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l2",
     youtubeId: "S0i7fQw5BwM",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 2,
@@ -915,6 +968,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l3",
     youtubeId: "K78q2pQTbWo",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 3,
@@ -925,6 +979,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l4",
     youtubeId: "iZjn5Prp31s",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 4,
@@ -935,6 +990,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l5",
     youtubeId: "ULH5VRZnPgQ",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 5,
@@ -945,6 +1001,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l6",
     youtubeId: "5qIhg06bt3Q",
+    local: true,
     grade: 8,
     unit: 3,
     lesson: 6,
@@ -955,6 +1012,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l1",
     youtubeId: "rJxpWpeypNI",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 1,
@@ -965,6 +1023,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l2",
     youtubeId: "E-u1i_fCDH4",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 2,
@@ -975,6 +1034,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l3",
     youtubeId: "03JjWp4Dxug",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 3,
@@ -985,6 +1045,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l4",
     youtubeId: "uo6463PAOTs",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 4,
@@ -995,6 +1056,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l5",
     youtubeId: "QsVbjPqVQfI",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 5,
@@ -1005,6 +1067,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l6",
     youtubeId: "2h-n-d4L-LE",
+    local: true,
     grade: 8,
     unit: 4,
     lesson: 6,
@@ -1015,6 +1078,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l1",
     youtubeId: "qVuK-3bUJxk",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 1,
@@ -1025,6 +1089,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l2",
     youtubeId: "l4X4qQELjNY",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 2,
@@ -1035,6 +1100,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l3",
     youtubeId: "V93Q-kpmGEM",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 3,
@@ -1045,6 +1111,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l4",
     youtubeId: "SS6hKqXbHmg",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 4,
@@ -1055,6 +1122,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l5",
     youtubeId: "InP94P-rWjQ",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 5,
@@ -1065,6 +1133,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l6",
     youtubeId: "oZ_8o8tnFzg",
+    local: true,
     grade: 8,
     unit: 5,
     lesson: 6,
@@ -1075,6 +1144,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l1",
     youtubeId: "ZQCMpyflci8",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 1,
@@ -1085,6 +1155,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l2",
     youtubeId: "9-uGnO56xvc",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 2,
@@ -1095,6 +1166,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l3",
     youtubeId: "ZP2zZLQkInc",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 3,
@@ -1105,6 +1177,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l4",
     youtubeId: "eiqx4O8_uL8",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 4,
@@ -1115,6 +1188,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l5",
     youtubeId: "fxQgdbMGM6I",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 5,
@@ -1125,6 +1199,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l6",
     youtubeId: "BRmW2Xsz-ig",
+    local: true,
     grade: 8,
     unit: 6,
     lesson: 6,
