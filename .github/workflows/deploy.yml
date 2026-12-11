@@ -72,6 +72,7 @@ jobs:
           echo "Expecting live version $EXPECTED"
           DEADLINE=$(( $(date +%s) + 480 ))
           LIVE=""
+          VERIFIED=""
           while true; do
             LEFT=$(( DEADLINE - $(date +%s) ))
             if [ "$LEFT" -le 0 ]; then break; fi
@@ -81,11 +82,13 @@ jobs:
             # Recompute after curl: the request itself may have consumed the
             # remaining window, so a match past the deadline does not count.
             LEFT=$(( DEADLINE - $(date +%s) ))
-            if [ "$LEFT" -gt 0 ] && [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; break; fi
+            if [ "$LEFT" -gt 0 ] && [ "$LIVE" = "$EXPECTED" ]; then echo "Live version verified"; VERIFIED=1; break; fi
             if [ "$LEFT" -le 0 ]; then break; fi
             if [ "$LEFT" -gt 20 ]; then sleep 20; else sleep "$LEFT"; fi
           done
-          if [ "$LIVE" != "$EXPECTED" ]; then
+          # Only an on-time verified match may ping: a late match must not slip
+          # through on the timeout break just because LIVE still holds the body.
+          if [ "$VERIFIED" != "1" ]; then
             echo "::error::Live version did not become $EXPECTED within 8 minutes (last seen: ${LIVE:-none})"
             exit 1
           fi
