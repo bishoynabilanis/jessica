@@ -109,5 +109,5 @@ def make(d):
                 navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
 if __name__ == '__main__':
     for d in L:
-        open(d['slug']+'.html','w',encoding='utf-8').write(make(d))
+        open(d['slug']+'.html','w',encoding='utf-8').write(make(d) + '\n')
     print(len(L),'pages')
