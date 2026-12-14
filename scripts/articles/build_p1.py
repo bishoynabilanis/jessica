@@ -91,6 +91,18 @@ lesson('p1-t1-u6-l3',6,3,'My Pets','حيواناتي الأليفة','ص 113 إ�
  ['تسمع الحوار (ص 113).','تسمع وتشاور وتردد (ص 114).','تسمع وتشاور وتحط ✔ على الصورة المناسبة، وتحط ✔ أو ✘ بين الكلمة والصورة (ص 115).','توصّل الصور بالكلمات الصح، وتلف دايرة حوالين صور الحيوانات الأليفة (ص 116).'],
  ['اسأل Where is ...? وجاوب بـ on أو in أو under زي الجمل اللي فوق.','ردّد الحوار مع صاحبك.'])
 
+def lesson_nav(d):
+    if d['n'] not in (1, 3):
+        return ''
+    other = 3 if d['n'] == 1 else 1
+    sibling = next((x for x in L if x['u'] == d['u'] and x['n'] == other), None)
+    if not sibling:
+        return ''
+    rel, direction = ('next', 'التالي') if other == 3 else ('prev', 'السابق')
+    label = f'المقال المتاح {direction}: الدرس {other}، {sibling["ta"]}'
+    return (f'<nav class="lessons" aria-label="التنقل بين الدروس">'
+            f'<a rel="{rel}" href="../{escq(sibling["slug"])}/">{esc(label)}</a></nav>')
+
 def make(d):
     slug=d['slug']; url=BASE+slug+'/'
     h1=f"شرح {d['te']}: {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} | الدرس {d['n']}"
@@ -109,6 +121,7 @@ def make(d):
         b+=f'<h2>3) من الحوار ({d["dpage"]})</h2>'+''.join(en(x) for x in d['dialog'])
     b+='<h2>تمارين الكتاب في الدرس ده</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['acts'])+'</ul><p>حلّ التمارين بنفسك في الكتاب، وراجع إجاباتك مع مدرسك.</p>'
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
+    b+=lesson_nav(d)
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl=f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
     meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
