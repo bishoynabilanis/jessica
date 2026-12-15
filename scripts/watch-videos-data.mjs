@@ -1275,5 +1275,9 @@ export const VIDEOS = [
     summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
     uploadDate: "2026-12-05T15:31:56Z",
     standalone: true,
+    // Same lesson as pr2-t1-u3-l2 (grammar video); the article teaches the
+    // Laila story first, so this reading video chains before the grammar one.
+    prev: "pr2-t1-u3-l1",
+    next: "pr2-t1-u3-l2",
   },
 ];
