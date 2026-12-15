@@ -125,7 +125,19 @@ function renderArticleLink(video, title) {
 }
 
 const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
+const BY_ID = new Map(VIDEOS.map((video) => [video.id, video]))
 function neighbors(video) {
+  // Explicit prev/next win: a standalone entry stays outside the automatic
+  // chain yet can still name its curriculum neighbours without moving them.
+  if (video.prev || video.next) {
+    const pick = (id, field) => {
+      if (!id) return undefined
+      const target = BY_ID.get(id)
+      if (!target) throw new Error(`generate-watch: ${video.id} ${field} points to unknown video ${id}`)
+      return target
+    }
+    return [pick(video.prev, 'prev'), pick(video.next, 'next')]
+  }
   const index = SEQUENTIAL_VIDEOS.indexOf(video)
   return index < 0 ? [] : [SEQUENTIAL_VIDEOS[index - 1], SEQUENTIAL_VIDEOS[index + 1]]
 }
