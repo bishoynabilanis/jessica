@@ -335,7 +335,8 @@ export function PdfViewer({
         )}
 
         {!loading && !error && (
-          <div className="flex min-h-full justify-center" data-pdf-page={page}>
+          // Center a fitted page, but put both edges of a zoomed page inside the scroll area.
+          <div className="flex min-h-full w-max min-w-full justify-center" data-pdf-page={page}>
             <div ref={stageRef} className="pdf-stage my-auto" style={{ width: 'max-content' }}>
               <canvas ref={canvasRef} aria-label={title ? `${title} page ${page}` : `PDF page ${page}`} />
               <div ref={layerRef} className={cn('pdf-text-layer', rendering && 'opacity-90')} />
