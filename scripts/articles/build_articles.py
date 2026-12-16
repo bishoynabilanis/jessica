@@ -156,7 +156,7 @@ def page(d, titles):
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
       '<p class="rt">⏱ قراءة حوالي %d دقايق</p>\n'
-      '<p><button type="button" class="printbtn">اطبع المقال</button></p>\n'
+      '<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>\n'
       '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
       '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
       '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
