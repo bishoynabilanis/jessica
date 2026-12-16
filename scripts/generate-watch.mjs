@@ -216,6 +216,8 @@ function renderIndex() {
     groups.get(label).push(v)
   }
   const sections = [...groups.entries()]
+    // Order the grade sections without changing lesson order inside them.
+    .sort(([, a], [, b]) => a[0].grade - b[0].grade)
     .map(
       ([label, items]) => `  <section>
     <h2>${label}</h2>
