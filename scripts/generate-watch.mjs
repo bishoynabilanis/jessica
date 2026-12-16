@@ -215,12 +215,23 @@ function renderIndex() {
     if (!groups.has(label)) groups.set(label, [])
     groups.get(label).push(v)
   }
-  const sections = [...groups.entries()]
-    // Order the grade sections without changing lesson order inside them.
-    .sort(([, a], [, b]) => a[0].grade - b[0].grade)
+  // Order the grade sections without changing lesson order inside them.
+  const orderedGrades = [...groups.entries()].sort(([, a], [, b]) => a[0].grade - b[0].grade)
+  const gradeId = (items) => `grade-${Number(items[0].grade)}`
+  const gradeLinks = orderedGrades
+    .map(([label, items]) => `      <li><a href="#${gradeId(items)}">${escText(label)}</a></li>`)
+    .join('\n')
+  const gradeNav = orderedGrades.length ? `
+  <nav class="grade-jump" aria-label="اختار الصف">
+    <strong>اختار الصف</strong>
+    <ul>
+${gradeLinks}
+    </ul>
+  </nav>` : ''
+  const sections = orderedGrades
     .map(
       ([label, items]) => `  <section>
-    <h2>${label}</h2>
+    <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
 ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
@@ -244,10 +255,14 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 <meta property="og:url" content="${BASE}/watch/" />
 <meta property="og:image" content="${BASE}/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+<style>
+.grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
+.grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
+</style>
 </head>
 <body>
 <main>
-  <h1>كل دروس الفيديو</h1>
+  <h1>كل دروس الفيديو</h1>${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
 </main>
