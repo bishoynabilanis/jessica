@@ -531,7 +531,7 @@ export function Reader() {
       )}
 
       <div className="grid min-h-0 flex-1 lg:grid-cols-[1.45fr_1fr]">
-        <div className={cn('min-h-0 border-line lg:border-r', tab !== 'book' && 'hidden lg:block')}>
+        <div className={cn('min-h-0 min-w-0 border-line lg:border-r', tab !== 'book' && 'hidden lg:block')}>
           <div className="relative h-full min-h-[60vh]">
             {pdfUrl ? (
               <PdfViewer
@@ -594,7 +594,7 @@ export function Reader() {
           </div>
         </div>
 
-        <div className={cn('min-h-0', tab !== 'tutor' && 'hidden lg:block')}>
+        <div className={cn('min-h-0 min-w-0', tab !== 'tutor' && 'hidden lg:block')}>
           <div className="h-full min-h-[60vh] lg:h-[calc(100dvh-12.5rem)]">
             <ReaderChat
               book={book}
