@@ -58,7 +58,8 @@ const priority = (item) => {
 
 items.sort((a, b) => priority(a) - priority(b) || a.url.localeCompare(b.url))
 
-const now = new Date().toUTCString()
+// Build time is not the publication time of these pages or a content-change date.
+// RSS allows both date fields to be omitted when there is no verified source.
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -66,7 +67,6 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
     <link>${BASE}/welcome/</link>
     <description>صفحات Jessica لطلاب مصر من أولى ابتدائي لتالتة إعدادي: كتب الوزارة PDF، اختبارات ٦٠ ثانية، أدلة مذاكرة، ودليل تثبيت التطبيق.</description>
     <language>ar</language>
-    <lastBuildDate>${now}</lastBuildDate>
     <atom:link href="${BASE}/welcome/feed.xml" rel="self" type="application/rss+xml" />
 ${items
   .map(
@@ -75,7 +75,6 @@ ${items
       <link>${item.url}</link>
       <guid isPermaLink="true">${item.url}</guid>
       <description>${escape(item.description)}</description>
-      <pubDate>${now}</pubDate>
     </item>`,
   )
   .join('\n')}
