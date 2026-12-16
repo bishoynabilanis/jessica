@@ -12,12 +12,27 @@
 <meta property="og:url" content="https://bishoynabilanis.github.io/jessica/watch/" />
 <meta property="og:image" content="https://bishoynabilanis.github.io/jessica/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
+<style>
+.grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
+.grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
+</style>
 </head>
 <body>
 <main>
   <h1>كل دروس الفيديو</h1>
+  <nav class="grade-jump" aria-label="اختار الصف">
+    <strong>اختار الصف</strong>
+    <ul>
+      <li><a href="#grade-1">الأول الابتدائي</a></li>
+      <li><a href="#grade-2">الثاني الابتدائي</a></li>
+      <li><a href="#grade-5">الخامس الابتدائي</a></li>
+      <li><a href="#grade-7">الأول الإعدادي</a></li>
+      <li><a href="#grade-8">الثاني الإعدادي</a></li>
+      <li><a href="#grade-9">الثالث الإعدادي</a></li>
+    </ul>
+  </nav>
   <section>
-    <h2>الأول الابتدائي</h2>
+    <h2 id="grade-1" tabindex="-1">الأول الابتدائي</h2>
     <ul>
       <li><a href="./p1-t1-u1-l1/">الوحدة 1 · الجزء 1 · التحية والتعارف</a></li>
       <li><a href="./p1-t1-u1-l3/">الوحدة 1 · الجزء 3 · حواليّا في الفصل</a></li>
@@ -34,7 +49,7 @@
     </ul>
   </section>
   <section>
-    <h2>الثاني الابتدائي</h2>
+    <h2 id="grade-2" tabindex="-1">الثاني الابتدائي</h2>
     <ul>
       <li><a href="./p2-t1-u1-l1/">الوحدة 1 · الجزء 1 · أهلاً، اسمي...</a></li>
       <li><a href="./p2-t1-u1-l2/">الوحدة 1 · الجزء 2 · ده كرسي</a></li>
@@ -47,7 +62,7 @@
     </ul>
   </section>
   <section>
-    <h2>الخامس الابتدائي</h2>
+    <h2 id="grade-5" tabindex="-1">الخامس الابتدائي</h2>
     <ul>
       <li><a href="./p5-t1-u5-l3/">الوحدة 5 · الجزء 3 · قصة الحفار الصغير والسفينة الكبيرة</a></li>
       <li><a href="./p5-t1-u5-l4/">الوحدة 5 · الجزء 4 · أنا الماء</a></li>
@@ -56,7 +71,7 @@
     </ul>
   </section>
   <section>
-    <h2>الأول الإعدادي</h2>
+    <h2 id="grade-7" tabindex="-1">الأول الإعدادي</h2>
     <ul>
       <li><a href="./pr1-t1-u1-l1/">الوحدة 1 · الجزء 1 · الأجهزة الرقمية</a></li>
       <li><a href="./pr1-t1-u1-l2/">الوحدة 1 · الجزء 2 · المضارع البسيط</a></li>
@@ -85,7 +100,7 @@
     </ul>
   </section>
   <section>
-    <h2>الثاني الإعدادي</h2>
+    <h2 id="grade-8" tabindex="-1">الثاني الإعدادي</h2>
     <ul>
       <li><a href="./pr2-t1-u1-l1/">الوحدة 1 · الجزء 1 · جيل ألفا</a></li>
       <li><a href="./pr2-t1-u1-l3/">الوحدة 1 · الجزء 3 · المضارع المستمر</a></li>
@@ -122,7 +137,7 @@
     </ul>
   </section>
   <section>
-    <h2>الثالث الإعدادي</h2>
+    <h2 id="grade-9" tabindex="-1">الثالث الإعدادي</h2>
     <ul>
       <li><a href="./p3-t1-u1-l1/">الوحدة 1 · الجزء 1 · أبعد من المظهر</a></li>
       <li><a href="./p3-t1-u1-l2/">الوحدة 1 · الجزء 2 · اكتشاف الذات</a></li>
