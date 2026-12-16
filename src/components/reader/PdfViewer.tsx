@@ -136,6 +136,8 @@ export function PdfViewer({
         if (!ctx) throw new Error(tr('Canvas unavailable'))
         ctx.save()
         ctx.scale(dpr, dpr)
+        // PDF.js supplies glyph positions; do not right-anchor them in the Arabic UI.
+        ctx.textAlign = 'left'
         const task = pdfPage.render({ canvasContext: ctx, viewport })
         renderTask.current = task
         await task.promise.catch((err: unknown) => {
