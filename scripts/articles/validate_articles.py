@@ -47,7 +47,7 @@ def check(out, dd):
         if PRINT_JS not in h: P.append(s + ' print script missing')
         body = body.replace(PRINT_JS, '')
         if '<script' in body or re.search(r'\son\w+=', body) or 'javascript:' in body: P.append(s + ' script or event handler in body')
-        if 'class="printbtn"' not in h or '>اطبع المقال</button>' not in h: P.append(s + ' print button missing')
+        if 'class="printbtn"' not in h or '>اطبع المقال بالإجابات</button>' not in h: P.append(s + ' print button missing')
         if '@media print' not in h: P.append(s + ' print stylesheet missing')
         if ('src="https://www.youtube-nocookie.com/embed/%s"' % d['video_id']) not in h or 'loading="lazy"' not in h: P.append(s + ' lazy embed missing')
         if 'referrerpolicy="strict-origin-when-cross-origin"' not in re.search(r'<iframe[^>]*>', h).group(0): P.append(s + ' iframe referrerpolicy missing')
