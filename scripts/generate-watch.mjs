@@ -124,6 +124,16 @@ function renderArticleLink(video, title) {
   return ''
 }
 
+// The Watch index also links each lesson's written explanation, but only
+// where one exists: same presence check the lesson page uses.
+function articleIndexLink(video) {
+  if (video.articleId === false) return ''
+  const articleId = video.articleId ?? video.id
+  return fs.existsSync(path.join('public/articles', articleId, 'index.html'))
+    ? ` · <a href="../articles/${articleId}/">شرح مكتوب</a>`
+    : ''
+}
+
 const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
 const BY_ID = new Map(VIDEOS.map((video) => [video.id, video]))
 function neighbors(video) {
@@ -253,7 +263,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
