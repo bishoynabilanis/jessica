@@ -267,7 +267,7 @@ ${FOOT_AR}`
       return m ? `<a href="../${m.slug}/">${m.en} ${g.en}</a>` : ''
     }).filter(Boolean),
     `<a href="../../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a>`,
-    `<a href="${arUrl.replace(`${BASE}/welcome/`, '../../../')}">🇪🇬 النسخة العربية</a>`,
+    `<a href="${arUrl.replace(`${BASE}/welcome/`, '../../../../')}">🇪🇬 النسخة العربية</a>`,
   ].join('')
   const enPage = `${headEn({ title: enTitle, description: enDesc, canonical: enUrl, arUrl })}
 <script type="application/ld+json">
