@@ -182,7 +182,11 @@ function renderPage(video) {
   const nav = []
   if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
-  nav.push('<a href="../">كل الدروس</a>')
+  if (video.id === 'p1-t1-u1-l1' && Number(video.grade) === 1) {
+    nav.push('<a href="../#grade-1">كل فيديوهات أولى ابتدائي</a>')
+  } else {
+    nav.push('<a href="../">كل الدروس</a>')
+  }
   // When a written article exists for this same lesson id, link it: the
   // written explanation helps readers and cross-links the two sections.
   const articleP = renderArticleLink(video, title)
@@ -256,6 +260,7 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 <meta property="og:image" content="${BASE}/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
+#grade-1:target{scroll-margin-block-start:.5rem}
 .grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
 .grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
 </style>
