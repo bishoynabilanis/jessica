@@ -25,7 +25,8 @@ for (const reader of ['kids', 'study'] as const) {
       await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('jessica-profile-v1') ?? '{}').state?.customBooks?.length)).toBe(1)
       const id = await page.evaluate(() => JSON.parse(localStorage.getItem('jessica-profile-v1') ?? '{}').state.customBooks[0].id as string)
       const path = reader === 'kids' ? '/kids/reader/' : '/reader/'
-      await page.goto(`/#${path}${encodeURIComponent(id)}`)
+      // The book is persisted before the router and dashboard are ready. Follow the real link.
+      await page.locator(`a[href="#${path}${encodeURIComponent(id)}"]`).first().click()
       await expect(page).toHaveURL(new RegExp(`#${path}`))
       await expect(page.locator('html')).toHaveAttribute('dir', ar ? 'rtl' : 'ltr')
       const canvas = page.locator('.pdf-stage canvas')
