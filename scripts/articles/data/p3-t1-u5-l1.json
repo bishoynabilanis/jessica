@@ -15,7 +15,7 @@
  "title": "Unit 5 Lesson 1 Think Like a Designer | شرح إنجليزي تالتة إعدادي ترم 1",
  "lesson": 1,
  "topic_en": "Think Like a Designer",
- "prev": null,
+ "prev": "p3-t1-u4-l5",
  "next": "p3-t1-u5-l2",
  "pages": "73-74",
  "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 5: Design Thinking، الدرس 1، الصفحتان 73-74.",
@@ -141,5 +141,6 @@
   "next": "الدرس التالي",
   "hub": "مركز الصف الثالث الإعدادي",
   "all": "كل المقالات"
- }
+ },
+ "dateModified": "2026-12-17"
 }
