@@ -657,6 +657,23 @@ const urls = [
         priority: '0.8',
       })))
   })(),
+  ...(() => {
+    const dir = 'public/learn'
+    if (!fs.existsSync(`${dir}/index.html`)) return []
+    return [
+      { loc: `${BASE}/learn/`, file: `${dir}/index.html`, freq: 'monthly', priority: '0.8' },
+      ...fs
+        .readdirSync(dir, { withFileTypes: true })
+        .filter((d) => d.isDirectory() && fs.existsSync(`${dir}/${d.name}/index.html`))
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((d) => ({
+          loc: `${BASE}/learn/${d.name}/`,
+          file: `${dir}/${d.name}/index.html`,
+          freq: 'monthly',
+          priority: '0.7',
+        })),
+    ]
+  })(),
   { loc: `${BASE}/birthday/`, file: 'public/birthday/index.html', freq: 'monthly', priority: '0.7' },
   { loc: `${BASE}/`, file: 'index.html', freq: 'weekly', priority: '0.7' },
 ]
