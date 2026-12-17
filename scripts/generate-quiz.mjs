@@ -223,7 +223,8 @@ function gradePage(grade) {
       <button class="btn ghost" id="quiz-save-card" type="button">نزّل كارت النتيجة</button>
       <button class="btn ghost" id="quiz-copy" type="button">انسخ لينك التحدي</button>
       <button class="btn ghost" id="quiz-retry" type="button">أعد الاختبار</button>
-      <a class="btn ghost" href="../../../">📲 افتح التطبيق كامل</a>
+      <a class="btn ghost" href="../../../">📲 افتح التطبيق كامل</a>${grade.slug === 'prep-3' ? `
+      <a class="btn ghost" href="../../grades/prep-3/math/">راجع من كتاب رياضيات تالتة إعدادي</a>` : ''}
     </div>
     <div class="quiz-review" id="quiz-review" hidden></div>
   </div>
