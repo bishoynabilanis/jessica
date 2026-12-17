@@ -23,37 +23,53 @@ permissions:
   actions: read
 
 jobs:
-  watch:
-    # This workflow may only ever run from the protected main branch,
-    # however it was triggered (schedule, watchdog or manual dispatch).
+  evaluate:
+    name: Decide whether a new scan is needed
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      decision: ${{ steps.guard.outputs.decision }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'schedule' || inputs.source == 'watchdog'
+
+      # A proven scan in the slot makes a scheduled/recovery run redundant.
+      # UNKNOWN still runs the scan, and a manual dispatch always runs it.
+      - id: guard
+        name: Record the scan decision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_FRESHNESS: ${{ github.event_name == 'schedule' || inputs.source == 'watchdog' }}
+        run: |
+          set -euo pipefail
+          rc=0
+          if [ "$CHECK_FRESHNESS" = true ]; then
+            verdict=$(bash scripts/seo-fresh.sh duplicate) || rc=$?
+          else
+            verdict=MANUAL
+          fi
+          printf 'Freshness verdict: %s (exit %s)\n' "${verdict:-UNKNOWN}" "$rc"
+          printf 'Freshness verdict: `%s` (exit `%s`)\n\n' "${verdict:-UNKNOWN}" "$rc" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$verdict" = FRESH ] && [ "$rc" -eq 0 ]; then
+            echo 'decision=duplicate' >> "$GITHUB_OUTPUT"
+            echo '### Duplicate skipped: a completed scan already covers this slot.' >> "$GITHUB_STEP_SUMMARY"
+            echo '::notice title=Duplicate skipped::A completed scan with a valid marker already covers this slot. No new scan was run.'
+          else
+            echo 'decision=scan' >> "$GITHUB_OUTPUT"
+            printf '### Full scan required (%s)\n' "${verdict:-UNKNOWN}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  watch:
+    # Keeping this a separate job gives a duplicate a real Skipped scan
+    # check instead of a green scan check containing only skipped steps.
+    name: Run SEO scan and upload completion marker
+    needs: evaluate
+    if: github.ref == 'refs/heads/main' && needs.evaluate.outputs.decision == 'scan'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      # Skip duplicate scheduled/watchdog runs when a real scan already
-      # succeeded for this slot. The marker-aware rule lives in one script
-      # shared with the watchdog. Manual dispatch always runs. The guard
-      # only ever decides SKIP; it uses the duplicate mode, which checks
-      # freshness only: this run itself is already in progress, so an
-      # active-run or backoff check here would be meaningless. UNKNOWN
-      # freshness never skips: doing the work is the safe default here.
-      - id: guard
-        if: github.event_name == 'schedule' || inputs.source == 'watchdog'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          verdict=$(bash scripts/seo-fresh.sh duplicate) || rc=$?
-          echo "freshness verdict: $verdict"
-          if [ "$verdict" = FRESH ]; then
-            echo "skip=1" >> "$GITHUB_OUTPUT"
-            echo "Duplicate run skipped: a completed scan already covers this slot." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "skip=0" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v4
-        if: steps.guard.outputs.skip != '1'
         with:
           node-version: 20
 
@@ -64,7 +80,6 @@ jobs:
       # owner-approved step once the IAM boundary is verified.
 
       - name: Check the site and sitemap
-        if: steps.guard.outputs.skip != '1'
         env:
           SITE_URL: https://bishoynabilanis.github.io/jessica
           # The 06:11 UTC backup slot notifies only on failure, so the phone gets one success message a day.
@@ -82,7 +97,7 @@ jobs:
       # IndexNow watermark can match the exact run AND attempt on the
       # documented run-level artifacts endpoint.
       - name: Upload the completion marker
-        if: success() && steps.guard.outputs.skip != '1'
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: seo-scan-ok-attempt-${{ github.run_attempt }}
@@ -95,7 +110,7 @@ jobs:
       # failed upload never turns a good scan red. It is for humans, never
       # counted as proof of a completed scan.
       - name: Upload the report
-        if: always() && steps.guard.outputs.skip != '1'
+        if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -104,10 +119,14 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-      # Real alerting is the ntfy message. This one fires if the step itself
-      # failed, even when the script could not send its own message.
+  alert:
+    name: Alert on evaluation or scan failure
+    needs: [evaluate, watch]
+    if: ${{ always() && (needs.evaluate.result == 'failure' || needs.watch.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
       - name: Alert when the check fails
-        if: failure()
         env:
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
