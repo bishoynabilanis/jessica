@@ -251,7 +251,7 @@ ${grade === 9 ? `  @media (max-width: 440px) {
     <tbody>${body.rows}</tbody>
   </table>
   <p class="note">${body.note}</p>
-  <div class="grade-nav">${body.nav}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
+  <div class="grade-nav">${body.nav}${body.watch || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
 </section>
 <section class="about">
   <div>
@@ -429,6 +429,10 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
 </section>`
     : ''
 
+  const WATCH_GRADE = { 'primary-1': 1, 'primary-2': 2, 'primary-5': 5, 'prep-1': 7, 'prep-2': 8, 'prep-3': 9 }
+  const watch = WATCH_GRADE[slug]
+    ? `<a href="../../../watch/#grade-${WATCH_GRADE[slug]}">🎬 فيديوهات الصف</a>`
+    : ''
   const dir = path.join(outRoot, slug)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(
@@ -437,7 +441,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
       title: `كتب الوزارة ${arLabel} — تحميل PDF رسمي | Jessica`,
       description,
       slug,
-      body: { heading, intro, rows, note, nav, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
+      body: { heading, intro, rows, note, nav, watch, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
     }),
   )
   console.log(slug, list.length)
