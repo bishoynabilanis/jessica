@@ -27,7 +27,13 @@ raw_dog = (ROOT / ".github/workflows/seo-watchdog.yml").read_text()
 # no long-lived Google key anywhere.
 job_if = str(watch["jobs"]["watch"].get("if", ""))
 need("watch job gated to refs/heads/main", "github.ref == 'refs/heads/main'" in job_if)
-guard_run = watch["jobs"]["watch"]["steps"][1]["run"]
+evaluate = watch["jobs"]["evaluate"]
+need("evaluate also gated to main", "github.ref == 'refs/heads/main'" in evaluate["if"])
+need("scan job is visible separately", watch["jobs"]["watch"]["needs"] == "evaluate")
+need("only a scan decision runs the scan job", "needs.evaluate.outputs.decision == 'scan'" in job_if)
+need("decision output comes from the guard", "steps.guard.outputs.decision" in evaluate["outputs"]["decision"])
+guard_run = next(s["run"] for s in evaluate["steps"] if s.get("id") == "guard")
+need("duplicate gets a visible notice and no scan decision", "decision=duplicate" in guard_run and "::notice title=Duplicate skipped" in guard_run)
 need("guard uses duplicate mode", "seo-fresh.sh duplicate" in guard_run)
 marker_step = [s for s in watch["jobs"]["watch"]["steps"] if s.get("name") == "Upload the completion marker"][0]
 need("marker name carries the attempt", "run_attempt" in str(marker_step["with"]["name"]))
@@ -40,8 +46,9 @@ need("report stays always() and best-effort", "always()" in str(report_step.get(
 need("report upload is continue-on-error", report_step.get("continue-on-error") is True)
 need("report name is per-attempt (rerun-safe)", "run_attempt" in str(report_step["with"]["name"]))
 need("reset is outside the recovery path", "SITEMAP_RESET" not in raw_watch and "reset_sitemap" not in raw_watch)
-alert_step = [s for s in watch["jobs"]["watch"]["steps"] if s.get("name") == "Alert when the check fails"][0]
-need("failure alert intact", "failure()" in str(alert_step.get("if", "")))
+alert = watch["jobs"]["alert"]
+need("failure alert can see an upstream failure even when the scan is skipped", all(token in alert["if"] for token in ("always()", "needs.evaluate.result == 'failure'", "needs.watch.result == 'failure'")))
+need("failure alert has no token permissions", alert["permissions"] == {})
 scan_step = None
 
 # Watchdog: concurrency, job-level trigger binding, least-privilege split.
