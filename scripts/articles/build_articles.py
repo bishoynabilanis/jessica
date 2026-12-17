@@ -193,12 +193,13 @@ def article_index(out, lessons, lessons_p1, links):
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True), encoding='utf-8')
 
-def hub(title, items, desc, canon, crumb_up, search=False):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
+    watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', crumb_up)
+      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
@@ -237,13 +238,13 @@ def main():
             its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
-              url('grade-%d' % g), '../'), encoding='utf-8')
+              url('grade-%d' % g), '../', watch_grade=g), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
             items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}") for d in lessons_p1]
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../'), encoding='utf-8')
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1), encoding='utf-8')
     article_index(out, lessons, lessons_p1, links)
 if __name__ == '__main__': main()
