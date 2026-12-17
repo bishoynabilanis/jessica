@@ -15,8 +15,8 @@
  "title": "Unit 4 Lesson 5 Let's Talk | شرح إنجليزي تالتة إعدادي ترم 1",
  "lesson": 5,
  "topic_en": "Let's Talk",
- "prev": null,
- "next": null,
+ "prev": "p3-t1-u4-l2",
+ "next": "p3-t1-u5-l1",
  "pages": "67-68",
  "source_html": "كتاب الوزارة، الصف الثالث الإعدادي، الترم الأول، Unit 4: Screen Time، الدرس 5، الصفحتان 67-68.",
  "meta_description": "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجديد): حوار Talking About Screen Time ونصايح modals وconnectors وحروف الجر مع تدريبات وإجاباتها.",
@@ -141,5 +141,6 @@
   "next": "الدرس التالي",
   "hub": "مركز الصف الثالث الإعدادي",
   "all": "كل المقالات"
- }
+ },
+ "dateModified": "2026-12-17"
 }
