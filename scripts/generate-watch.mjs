@@ -163,7 +163,22 @@ function renderUnavailablePage(video) {
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
+    BREADCRUMB_JSON: breadcrumbJson(video, title),
   }, UNAVAILABLE_TEMPLATE)
+}
+
+// Breadcrumb markup for the path a reader actually takes to a lesson: the
+// Watch index, then the lesson. Google's breadcrumb feature needs at least
+// two items, and the last one carries no item URL.
+function breadcrumbJson(video, title) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'كل دروس الفيديو', item: `${BASE}/watch/` },
+      { '@type': 'ListItem', position: 2, name: `الوحدة ${video.unit} · الجزء ${video.lesson} · ${title}` },
+    ],
+  }, null, 2).replace(/</g, '\\u003c')
 }
 
 function renderPage(video) {
@@ -191,6 +206,7 @@ function renderPage(video) {
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
+    BREADCRUMB_JSON: breadcrumbJson(video, title),
     GRADE_AR_TEXT: escText(gradeAr),
     GRADE_AR_ATTR: escAttr(gradeAr),
     GRADE_AR_JSON: escJson(gradeAr),
