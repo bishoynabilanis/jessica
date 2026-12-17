@@ -122,6 +122,21 @@ const titleHtml = (title) =>
     : `<span dir="auto" style="unicode-bidi:isolate">${esc(title)}</span>`
 const unitWord = (n) => (n === 1 ? 'وحدة' : n === 2 ? 'وحدتين' : `${n} وحدات`)
 
+const PREP3_BOOK_SUBJECTS = {
+  Arabic: 'اللغة العربية',
+  English: 'اللغة الإنجليزية',
+  French: 'اللغة الفرنسية',
+  ICT: 'تكنولوجيا المعلومات',
+}
+const BOOK_LANGUAGE_AR = { ar: 'بالعربي', en: 'بالإنجليزي', fr: 'بالفرنساوي' }
+
+function prep3DownloadLabel(book) {
+  const subject = PREP3_BOOK_SUBJECTS[book.subject] || SUBJECT_AR[book.subject] || book.subject
+  const isLanguageSubject = ['Arabic', 'English', 'French'].includes(book.subject)
+  const edition = isLanguageSubject ? '' : BOOK_LANGUAGE_AR[book.language] || book.language
+  return `تحميل PDF: ${subject}${edition ? ` ${edition}` : ''}`
+}
+
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 
 const outRoot = 'public/welcome/grades'
@@ -162,7 +177,15 @@ function page(grade, { title, description, body, slug }) {
   .books-table th { background: rgba(255,255,255,.04); color: var(--muted); font-weight: 700; }
   .books-table a { color: var(--mint); font-weight: 700; }
   .book-link { display: inline-flex; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(46,230,197,.3); background: rgba(46,230,197,.08); }
-  .grade-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
+${grade === 9 ? `  @media (max-width: 440px) {
+    .books-table { table-layout: fixed; }
+    .books-table th, .books-table td { padding-inline: 5px; overflow-wrap: anywhere; }
+    .books-table th:nth-child(1) { width: 25%; }
+    .books-table th:nth-child(2) { width: 27%; }
+    .books-table th:nth-child(3) { width: 14%; }
+    .books-table .book-link { display: block; padding-inline: 5px; border-radius: 14px; }
+  }
+` : ''}  .grade-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
   .grade-nav a { font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; color: var(--muted); }
   .grade-nav a:hover { color: var(--text); }
   .note { font-size: 12px; color: var(--muted); line-height: 1.9; margin-top: 16px; }
@@ -269,7 +292,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   const rows = list
     .map(
       (book) =>
-        `<tr><td>${book.subject}</td><td>${book.title}</td><td>${book.sizeMb} MB</td><td><a class="book-link" href="${book.url}" target="_blank" rel="noreferrer">تحميل PDF</a></td></tr>`,
+        `<tr><td>${book.subject}</td><td>${book.title}</td><td>${book.sizeMb} MB</td><td><a class="book-link" href="${book.url}" target="_blank" rel="noreferrer">${grade === 9 ? esc(prep3DownloadLabel(book)) : 'تحميل PDF'}</a></td></tr>`,
     )
     .join('')
 
