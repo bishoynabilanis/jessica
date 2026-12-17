@@ -150,7 +150,7 @@ function renderUnavailablePage(video) {
   const nav = []
   if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
-  nav.push('<a href="../">كل الدروس</a>')
+  nav.push(`<a href="../#grade-${Number(video.grade)}">كل فيديوهات ${escText(gradeAr)}</a>`)
   const articleP = renderArticleLink(video, title)
   return renderTemplate({
     ID: video.id,
@@ -182,11 +182,9 @@ function renderPage(video) {
   const nav = []
   if (prev) nav.push(`<a href="../${prev.id}/">الفيديو السابق</a>`)
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
-  if (video.id === 'p1-t1-u1-l1' && Number(video.grade) === 1) {
-    nav.push('<a href="../#grade-1">كل فيديوهات أولى ابتدائي</a>')
-  } else {
-    nav.push('<a href="../">كل الدروس</a>')
-  }
+  // Every lesson returns to its own grade section on the index; the index
+  // gives each grade heading a scroll margin so the header cannot clip it.
+  nav.push(`<a href="../#grade-${Number(video.grade)}">كل فيديوهات ${escText(gradeAr)}</a>`)
   // When a written article exists for this same lesson id, link it: the
   // written explanation helps readers and cross-links the two sections.
   const articleP = renderArticleLink(video, title)
@@ -222,6 +220,8 @@ function renderIndex() {
   // Order the grade sections without changing lesson order inside them.
   const orderedGrades = [...groups.entries()].sort(([, a], [, b]) => a[0].grade - b[0].grade)
   const gradeId = (items) => `grade-${Number(items[0].grade)}`
+  // Scroll margin for every grade heading, applied only while it is the target.
+  const gradeTargetCss = `${orderedGrades.map(([, items]) => `#${gradeId(items)}:target`).join(',')}{scroll-margin-block-start:.5rem}`
   const gradeLinks = orderedGrades
     .map(([label, items]) => `      <li><a href="#${gradeId(items)}">${escText(label)}</a></li>`)
     .join('\n')
@@ -260,7 +260,7 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 <meta property="og:image" content="${BASE}/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
-#grade-1:target{scroll-margin-block-start:.5rem}
+${gradeTargetCss}
 .grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
 .grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
 </style>
