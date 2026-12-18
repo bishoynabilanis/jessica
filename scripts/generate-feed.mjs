@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { VIDEOS } from './watch-videos-data.mjs'
+
 /**
  * Builds /welcome/feed.xml from the generated pages themselves, so the feed can
  * never drift from the real titles and descriptions. Feed readers, Bing and a
@@ -58,6 +60,45 @@ const priority = (item) => {
 
 items.sort((a, b) => priority(a) - priority(b) || a.url.localeCompare(b.url))
 
+// Content pages carry their own publication date in the data that builds them, so
+// the feed can list the newest lessons and articles without inventing dates.
+const CONTENT_LIMIT = 30
+const iso = (value) => (/^\d{4}-\d{2}-\d{2}T/.test(value || '') ? value : '')
+const pubDate = (value) => (iso(value) ? new Date(value).toUTCString() : '')
+
+function contentItem(dir, slug, date) {
+  const file = path.join(dir, slug, 'index.html')
+  if (!fs.existsSync(file)) return null
+  const { title, description, canonical, hero } = read(file)
+  if (!canonical || !title) return null
+  return { title, description: description || hero, url: canonical, date: iso(date) }
+}
+
+const lessons = VIDEOS.filter((v) => !v.unavailable && v.youtubeId)
+  .slice()
+  .sort((a, b) => (iso(b.uploadDate) || '').localeCompare(iso(a.uploadDate) || ''))
+  .slice(0, CONTENT_LIMIT)
+  .map((v) => contentItem(path.join('public', 'watch'), v.id, v.uploadDate))
+  .filter(Boolean)
+
+const articleDir = path.join('scripts', 'articles', 'data')
+const articles = fs
+  .readdirSync(articleDir)
+  .filter((name) => name.endsWith('.json'))
+  .map((name) => {
+    const slug = name.slice(0, -5)
+    let date = ''
+    try { date = JSON.parse(fs.readFileSync(path.join(articleDir, name), 'utf8')).upload_date || '' } catch { date = '' }
+    return { slug, date }
+  })
+  .filter((a) => iso(a.date))
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, CONTENT_LIMIT)
+  .map((a) => contentItem(path.join('public', 'articles'), a.slug, a.date))
+  .filter(Boolean)
+
+items.push(...lessons, ...articles)
+
 // Build time is not the publication time of these pages or a content-change date.
 // RSS allows both date fields to be omitted when there is no verified source.
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
@@ -74,7 +115,7 @@ ${items
       <title>${escape(item.title)}</title>
       <link>${item.url}</link>
       <guid isPermaLink="true">${item.url}</guid>
-      <description>${escape(item.description)}</description>
+      <description>${escape(item.description)}</description>${item.date ? `\n      <pubDate>${pubDate(item.date)}</pubDate>` : ''}
     </item>`,
   )
   .join('\n')}
