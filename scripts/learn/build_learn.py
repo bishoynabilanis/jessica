@@ -12,6 +12,17 @@ PAGES = [
  dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
 ]
 APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
+def _watch_ids():
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'watch-videos-data.mjs')
+    try: return set(re.findall(r'id: "([^"]+)"', open(f, encoding='utf-8').read()))
+    except OSError:
+        print('warning: watch-videos-data.mjs not found; /learn/ video links fall back to YouTube', file=sys.stderr)
+        return set()
+WATCH_IDS = _watch_ids()
+def video_link(d):
+    if d.get('slug') and d['slug'] in WATCH_IDS:
+        return '<a href="../../watch/%s/">شرح %s على الموقع</a>' % (d['slug'], e(rowname(d)))
+    return '<a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a>' % (d['video_id'], e(rowname(d)))
 CTA_AI = 'الشرح والتدريب جوه التطبيق بمساعدة الذكاء الاصطناعي، والفيديوهات مأخوذة من كتاب الوزارة.'
 def tags(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s)).strip()
 def faq(p, n, units, na):
@@ -30,7 +41,7 @@ def intro(p, n, na):
     else:
         mid = 'لكل درس فيديو شرح قصير على كتاب الوزارة، وبنضيف المقالات المكتوبة للدروس تباعًا، وفي كل مقال أسئلة تجرّب بيها نفسك وإجاباتها. '
         end = 'المقالات المتاحة دلوقتي بتشرح الدرس خطوة خطوة بأسلوب بسيط، والباقي بيتضاف أول ما يجهز. '
-    return ('هنا هتلاقي دروس %s %s %s في مكان واحد: %sابدأ من الدرس اللي محتاجه أو ارجع للدروس بالترتيب، وكل صف في الجدول تحت بيوديك للفيديو على يوتيوب وللمقال لو موجود. %sالدليل فيه حاليًا %d فيديو شرح و%d مقال مكتوب.') % (p['subject'], p['gradelong'], p['termlong'], mid, end, n, na)
+    return ('هنا هتلاقي دروس %s %s %s في مكان واحد: %sابدأ من الدرس اللي محتاجه أو ارجع للدروس بالترتيب، وكل صف في الجدول تحت بيوديك لصفحة الدرس على الموقع أو للفيديو على يوتيوب، وللمقال لو موجود. %sالدليل فيه حاليًا %d فيديو شرح و%d مقال مكتوب.') % (p['subject'], p['gradelong'], p['termlong'], mid, end, n, na)
 def meta(p, n, na=None):
     na = n if na is None else na
     cur = 'المنهج الجديد، ' if p.get('newcur') else ''
@@ -55,10 +66,10 @@ def rowname(d):
 def build_page(p, lessons):
     n = len(lessons); na = sum(1 for d in lessons if d.get('slug')); units = len({d['unit'] for d in lessons}); canon = '%s/learn/%s/' % (BASE, p['slug'])
     t = title(p); m = meta(p, n, na); fq = faq(p, n, units, na)
-    rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="المقال">%s</td><td data-label="الفيديو"><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td><td data-label="ملخص">%s</td></tr>' % (
-        e(rowname(d)), ('<a href="../../articles/%s/">مقال %s</a>' % (d['slug'], e(rowname(d)))) if d.get('slug') else '', d['video_id'], e(rowname(d)), e(tags(d['summary'][0])) if d.get('summary') else '') for d in lessons)
+    rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="المقال">%s</td><td data-label="الفيديو">%s</td><td data-label="ملخص">%s</td></tr>' % (
+        e(rowname(d)), ('<a href="../../articles/%s/">مقال %s</a>' % (d['slug'], e(rowname(d)))) if d.get('slug') else '', video_link(d), e(tags(d['summary'][0])) if d.get('summary') else '') for d in lessons)
     if na == 0:
-        rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="الفيديو"><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td></tr>' % (e(rowname(d)), d['video_id'], e(rowname(d))) for d in lessons)
+        rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="الفيديو">%s</td></tr>' % (e(rowname(d)), video_link(d)) for d in lessons)
         table = '<table class="learn-table"><thead><tr><th>الدرس</th><th>الفيديو</th></tr></thead><tbody>%s</tbody></table>' % rows
     else: table = '<table class="learn-table"><thead><tr><th>الدرس</th><th>المقال</th><th>الفيديو</th><th>ملخص</th></tr></thead><tbody>%s</tbody></table>' % rows
     fqh = ''.join('<details><summary>%s</summary><div>%s</div></details>' % (e(q), e(a)) for q, a in fq)
