@@ -19,7 +19,7 @@ def faq(p, n, units, na):
     return [
      ('هل فيديوهات %s ومقالاتها مجانية؟' % p['subject'], 'أيوه، كل الفيديوهات والمقالات هنا مجانية ومتاحة من غير حساب. والتطبيق نفسه مجاني ومفتوح المصدر.'),
      ('الشرح على أي كتاب؟', 'الشرح على كتاب الوزارة الرسمي لـ%s %s، وكل مقال بيذكر أرقام صفحات الكتاب.' % (g, t)),
-     ('كام درس متاح دلوقتي؟', ('متاح حاليًا %d درس، لكل درس فيديو ومقال بأسئلة تجرّب بيها نفسك.' % n) if na == n else ('متاح حاليًا %d درس بفيديو لكل درس، والمقالات المكتوبة متاحة لـ%d منها.' % (n, na))),
+     ('كام درس متاح دلوقتي؟', ('الدليل فيه %d فيديو شرح و%d مقال مكتوب، وكل مقال فيه أسئلة تجرّب بيها نفسك وإجاباتها.' % (n, na)) if na else ('الدليل فيه %d فيديو شرح، والمقالات المكتوبة بتتضاف تباعًا.' % n)),
      ('أقدر أمرّن نفسي على الدرس بعد ما أشوفه؟', 'أيوه، كل مقال فيه جزء «جرّب بنفسك» بإجاباته، وفي التطبيق فيه امتحانات تدريبية وبطاقات مراجعة بتتعمل من كتابك.'),
      ('فين بياناتي ومفتاحي في التطبيق؟', 'كل حاجة على جهازك فقط: المفتاح في المتصفح والكتب في تخزين التطبيق المحلي. مفيش سيرفر ومفيش حساب.'),
     ]
@@ -30,21 +30,22 @@ def intro(p, n, na):
     else:
         mid = 'لكل درس فيديو شرح قصير على كتاب الوزارة، وبنضيف المقالات المكتوبة للدروس تباعًا، وفي كل مقال أسئلة تجرّب بيها نفسك وإجاباتها. '
         end = 'المقالات المتاحة دلوقتي بتشرح الدرس خطوة خطوة بأسلوب بسيط، والباقي بيتضاف أول ما يجهز. '
-    return ('هنا هتلاقي دروس %s %s %s في مكان واحد: %sابدأ من الدرس اللي محتاجه أو ارجع للدروس بالترتيب، وكل صف في الجدول تحت بيوديك للفيديو على يوتيوب وللمقال لو موجود. %sالدروس المتاحة دلوقتي: %d درس.') % (p['subject'], p['gradelong'], p['termlong'], mid, end, n)
+    return ('هنا هتلاقي دروس %s %s %s في مكان واحد: %sابدأ من الدرس اللي محتاجه أو ارجع للدروس بالترتيب، وكل صف في الجدول تحت بيوديك للفيديو على يوتيوب وللمقال لو موجود. %sالدليل فيه حاليًا %d فيديو شرح و%d مقال مكتوب.') % (p['subject'], p['gradelong'], p['termlong'], mid, end, n, na)
 def meta(p, n, na=None):
     na = n if na is None else na
     cur = 'المنهج الجديد، ' if p.get('newcur') else ''
-    if na == n: tail = 'بفيديو ومقال وأسئلة تجرّب بيها نفسك، على كتاب الوزارة، ومجانًا'
+    if na == n: tail = 'بفيديو شرح ومقال مكتوب لكل درس، على كتاب الوزارة، ومجانًا'
     elif na == 0: tail = 'بفيديو لكل درس، على كتاب الوزارة الرسمي، ومجانًا من جيسيكا'
-    else: tail = 'بفيديو لكل درس ومقالات لـ%d منها، على كتاب الوزارة، ومجانًا' % na
+    else: tail = 'بفيديو شرح لكل درس ومقال مكتوب لـ%d منها، على كتاب الوزارة، ومجانًا' % na
     return 'شرح %s %s %s: %s%d درس %s، مرتبة وحدة بوحدة.' % (p['subject'], p['gradelong'], p['termlong'], cur, n, tail)
+LEARN_CSS = ('table.learn-table{display:table;overflow:visible}' 'table.learn-table th,table.learn-table td{overflow-wrap:anywhere}' '@media (max-width:640px){' 'table.learn-table thead{display:none}' 'table.learn-table,table.learn-table tbody,table.learn-table tr,table.learn-table td{display:block;width:auto}' 'table.learn-table tr{border:1px solid #ddd;border-radius:12px;margin:0 0 10px;padding:8px 10px;background:#fff}' 'table.learn-table td{border:0;padding:3px 0}' 'table.learn-table td::before{content:attr(data-label);display:block;font-size:13px;color:#666}' '}')
 def title(p): return 'شرح %s %s %s - فيديوهات مجانية | جيسيكا' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
 def head(t, d, canon, og='website'):
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:type" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n'
-      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS)
+      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS, LEARN_CSS)
 def crumbs(items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
 def rowname(d):
     if d.get('disp'): return d['disp']
@@ -54,12 +55,12 @@ def rowname(d):
 def build_page(p, lessons):
     n = len(lessons); na = sum(1 for d in lessons if d.get('slug')); units = len({d['unit'] for d in lessons}); canon = '%s/learn/%s/' % (BASE, p['slug'])
     t = title(p); m = meta(p, n, na); fq = faq(p, n, units, na)
-    rows = ''.join('<tr><td>%s</td><td>%s</td><td><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td><td>%s</td></tr>' % (
+    rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="المقال">%s</td><td data-label="الفيديو"><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td><td data-label="ملخص">%s</td></tr>' % (
         e(rowname(d)), ('<a href="../../articles/%s/">مقال %s</a>' % (d['slug'], e(rowname(d)))) if d.get('slug') else '', d['video_id'], e(rowname(d)), e(tags(d['summary'][0])) if d.get('summary') else '') for d in lessons)
     if na == 0:
-        rows = ''.join('<tr><td>%s</td><td><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td></tr>' % (e(rowname(d)), d['video_id'], e(rowname(d))) for d in lessons)
-        table = '<table><thead><tr><th>الدرس</th><th>الفيديو</th></tr></thead><tbody>%s</tbody></table>' % rows
-    else: table = '<table><thead><tr><th>الدرس</th><th>المقال</th><th>الفيديو</th><th>ملخص</th></tr></thead><tbody>%s</tbody></table>' % rows
+        rows = ''.join('<tr><td data-label="الدرس">%s</td><td data-label="الفيديو"><a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a></td></tr>' % (e(rowname(d)), d['video_id'], e(rowname(d))) for d in lessons)
+        table = '<table class="learn-table"><thead><tr><th>الدرس</th><th>الفيديو</th></tr></thead><tbody>%s</tbody></table>' % rows
+    else: table = '<table class="learn-table"><thead><tr><th>الدرس</th><th>المقال</th><th>الفيديو</th><th>ملخص</th></tr></thead><tbody>%s</tbody></table>' % rows
     fqh = ''.join('<details><summary>%s</summary><div>%s</div></details>' % (e(q), e(a)) for q, a in fq)
     j_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fq]}
     j_list = {"@context":"https://schema.org","@type":"ItemList","name":t,"numberOfItems":n,"itemListElement":[
@@ -96,9 +97,9 @@ def main():
     for p in PAGES:
         if p.get('hold') and not held: continue
         lessons = sorted([d for d in ls if d['slug'].startswith(p['prefix'])], key=lambda d: (d['unit'], d['lesson']))
-        seen = {d['video_id'] for d in lessons}
+        seen = {(d.get('unit'), d.get('lesson')) for d in lessons}
         for v in vids:
-            if v['page'] == p['slug'] and v['video_id'] not in seen:
+            if v['page'] == p['slug'] and (v.get('unit'), v.get('lesson')) not in seen:
                 lessons.append({'video_id': v['video_id'], 'title': v['title'], 'disp': v.get('disp'), 'unit': v.get('unit', 0), 'lesson': v.get('lesson', 0), 'slug': None, 'summary': None})
         lessons.sort(key=lambda d: (d['unit'], d['lesson']))
         if not lessons: continue
