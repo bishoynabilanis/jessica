@@ -191,15 +191,16 @@ def article_index(out, lessons, lessons_p1, links):
     (out / 'search-index.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
-      BASE + '/articles/', '../', search=True), encoding='utf-8')
+      BASE + '/articles/', '../', search=True,
+      extra='<p class="watch-link"><a href="../watch/">🎬 فيديوهات الدروس</a></p>'), encoding='utf-8')
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra=''):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, crumb_up)
+      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
@@ -231,7 +232,6 @@ def main():
     lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n'])) if complete else []
     if complete:
         links.insert(0, (build_p1.HUB + '/', 'دروس ' + build_p1.G))
-    links.append(('../watch/', 'فيديوهات الدروس'))
     if not args.index_only:
         for g, gar in grades:
             path = out / ('grade-%d' % g) / 'index.html'
