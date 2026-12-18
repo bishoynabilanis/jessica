@@ -36,26 +36,35 @@ test('prep-3 watch page uses declared YouTube duration, not the notebook mp4', a
   expect(html).not.toContain('PT2M15S')
 })
 
-// The unavailable placeholder must never embed a video or claim metadata.
-test('unavailable watch page has no iframe and no VideoObject', async ({ page }) => {
-  await page.goto('/watch/p3-t1-u3-l1/')
-  await expect(page.locator('iframe')).toHaveCount(0)
-  const html = await page.content()
-  expect(html).not.toContain('VideoObject')
-  await expect(page.locator('body')).toContainText('مش متاح للمشاهدة هنا حاليًا')
+// An unavailable watch page must never embed a video or claim metadata. The
+// index marks them with "(الفيديو غير متاح)"; there may be none at any given
+// time, so the check runs over whatever the index currently marks.
+test('unavailable watch pages have no iframe and no VideoObject', async ({ page, request }) => {
+  const index = await (await request.get('/watch/')).text()
+  const marked = [...index.matchAll(/href="\.\/([^"/]+)\/(?:\/)?">[^<]*<\/a> \(الفيديو غير متاح\)/g)].map((m) => m[1])
+  test.skip(marked.length === 0, 'no unavailable watch page is published right now')
+  for (const id of marked) {
+    await page.goto(`/watch/${id}/`)
+    await expect(page.locator('iframe')).toHaveCount(0)
+    const html = await page.content()
+    expect(html).not.toContain('VideoObject')
+    await expect(page.locator('body')).toContainText('مش متاح للمشاهدة هنا حاليًا')
+  }
 })
 
 // Sitemap coverage: the video sitemap must carry the declared YouTube duration
-// for the corrected entry (403s, not the notebook mp4's 135s) and must exclude
-// the unavailable placeholder page entirely.
-test('video sitemap carries declared duration and excludes unavailable pages', async ({ request }) => {
+// for the corrected entry (403s, not the notebook mp4's 135s) and must list the
+// prep-3 Unit 3 Lesson 1 video with its own declared duration.
+test('video sitemap carries declared durations', async ({ request }) => {
   const res = await request.get('/sitemap.xml')
   const xml = await res.text()
   const u1l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u1-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u1l1).toBeTruthy()
   expect(u1l1[0]).toContain('<video:duration>403</video:duration>')
   expect(u1l1[0]).not.toContain('<video:duration>135</video:duration>')
-  expect(xml).not.toContain('watch/p3-t1-u3-l1/')
+  const u3l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u3-l1\/<\/loc>[\s\S]*?<\/url>/)
+  expect(u3l1).toBeTruthy()
+  expect(u3l1[0]).toContain('<video:duration>360</video:duration>')
 })
 
 // Legacy fallback coverage: a local entry without declared durationSec keeps
