@@ -68,9 +68,9 @@ def build_page(p, lessons):
     h1 = 'شرح %s %s %s' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل الشروحات</a></nav>\n'
       '<h1>%s</h1>\n<p>%s</p>\n<h2>الدروس</h2>\n%s\n<h2>أسئلة شائعة</h2>\n%s\n'
-      '<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
+      '<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../watch/#grade-%d">فيديوهات الصف</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
-      e(h1), e(intro(p, n, na)), table, fqh, p['gnum'], e(p['grade']), e(CTA_AI), APP, CHANNEL)
+      e(h1), e(intro(p, n, na)), table, fqh, p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def build_index(built):
     canon = BASE + '/learn/'; t = 'شروحات مجانية لكل صف وترم | جيسيكا'
