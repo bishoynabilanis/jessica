@@ -131,7 +131,7 @@ def page(d, titles):
       "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"wordCount":word_count(d),"timeRequired":"PT%dM" % reading_minutes(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
       "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
-      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d['upload_date'],
+      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d.get('video_upload_date') or d['upload_date'],
       "embedUrl":"https://www.youtube-nocookie.com/embed/"+d['video_id'],"contentUrl":"https://www.youtube.com/watch?v="+d['video_id'],
       "inLanguage":"ar","isFamilyFriendly":True}
     crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
