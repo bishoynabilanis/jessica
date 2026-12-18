@@ -27,12 +27,12 @@ test('primary-5 watch page keeps the primary grade label', async ({ page }) => {
 // Collision guard: a YouTube-backed prep-3 watch entry must show its declared
 // duration, never the duration of the grammar notebook's same-id Primary-3 mp4
 // (p3-t1-* means Primary 3 in the notebook namespace). The notebook mp4 for
-// p3-t1-u1-l1 is ~2m15s; the canonical YouTube video is 403s.
+// p3-t1-u1-l1 is ~2m15s; the canonical YouTube video (re-recorded 2026-12-18) is 564s.
 test('prep-3 watch page uses declared YouTube duration, not the notebook mp4', async ({ page }) => {
   await page.goto('/watch/p3-t1-u1-l1/')
   await expect(page.locator('body')).toContainText('أبعد من المظهر')
   const html = await page.content()
-  expect(html).toContain('PT6M43S')
+  expect(html).toContain('PT9M24S')
   expect(html).not.toContain('PT2M15S')
 })
 
@@ -53,14 +53,14 @@ test('unavailable watch pages have no iframe and no VideoObject', async ({ page,
 })
 
 // Sitemap coverage: the video sitemap must carry the declared YouTube duration
-// for the corrected entry (403s, not the notebook mp4's 135s) and must list the
+// for the corrected entry (564s, not the notebook mp4's 135s) and must list the
 // prep-3 Unit 3 Lesson 1 video with its own declared duration.
 test('video sitemap carries declared durations', async ({ request }) => {
   const res = await request.get('/sitemap.xml')
   const xml = await res.text()
   const u1l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u1-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u1l1).toBeTruthy()
-  expect(u1l1[0]).toContain('<video:duration>403</video:duration>')
+  expect(u1l1[0]).toContain('<video:duration>564</video:duration>')
   expect(u1l1[0]).not.toContain('<video:duration>135</video:duration>')
   const u3l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u3-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u3l1).toBeTruthy()
