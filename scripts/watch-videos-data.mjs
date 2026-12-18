@@ -387,12 +387,14 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u3-l1",
+    youtubeId: "CcuL5WByJh0",
     grade: 9,
     unit: 3,
     lesson: 1,
-    unavailable: true,
-    titleAr: "الدرس 1",
-    summaryAr: "فيديو الدرس ده مش متاح للمشاهدة هنا حاليًا.",
+    titleAr: "الذكاء الاصطناعي",
+    summaryAr: "Unit 3 Lesson 1 - Artificial Intelligence: بنتعرف على الذكاء الاصطناعي واستخداماته.",
+    uploadDate: "2026-12-17T13:31:57+00:00",
+    durationSec: 360,
   },
   {
     id: "p3-t1-u3-l2",
