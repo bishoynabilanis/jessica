@@ -251,7 +251,7 @@ ${grade === 9 ? `  @media (max-width: 440px) {
     <tbody>${body.rows}</tbody>
   </table>
   <p class="note">${body.note}</p>
-  <div class="grade-nav">${body.nav}${body.watch || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
+  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
 </section>
 <section class="about">
   <div>
@@ -433,6 +433,16 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   const watch = WATCH_GRADE[slug]
     ? `<a href="../../../watch/#grade-${WATCH_GRADE[slug]}">🎬 فيديوهات الصف</a>`
     : ''
+  // Only grades that actually have a written-articles hub get the link.
+  const ARTICLES_HUB = { 'primary-1': 'primary-1', 'primary-5': 'grade-5', 'prep-1': 'grade-7', 'prep-2': 'grade-8', 'prep-3': 'grade-9' }
+  const articles = ARTICLES_HUB[slug]
+    ? `<a href="../../../articles/${ARTICLES_HUB[slug]}/">📝 مقالات شرح نفس الصف</a>`
+    : ''
+  // Study guides exist for two grades only.
+  const LEARN_GUIDE = { 'prep-3': 'prep3-english-t1', 'primary-5': 'prim5-english-t1' }
+  const learn = LEARN_GUIDE[slug]
+    ? `<a href="../../../learn/${LEARN_GUIDE[slug]}/">🎧 شرح تفصيلي بالدليل</a>`
+    : ''
   const dir = path.join(outRoot, slug)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(
@@ -441,7 +451,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
       title: `كتب الوزارة ${arLabel} — تحميل PDF رسمي | Jessica`,
       description,
       slug,
-      body: { heading, intro, rows, note, nav, watch, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
+      body: { heading, intro, rows, note, nav, watch, articles, learn, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
     }),
   )
   console.log(slug, list.length)
