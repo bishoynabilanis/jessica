@@ -231,6 +231,7 @@ def main():
     lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n'])) if complete else []
     if complete:
         links.insert(0, (build_p1.HUB + '/', 'دروس ' + build_p1.G))
+    links.append(('../watch/', 'فيديوهات الدروس'))
     if not args.index_only:
         for g, gar in grades:
             path = out / ('grade-%d' % g) / 'index.html'
