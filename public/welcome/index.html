@@ -557,7 +557,9 @@
 </footer>
 <script>
 (function () {
-  fetch('https://abacus.jasoncameron.dev/get/jessica-bishoy/opens', { cache: 'no-store' })
+  var counterAbort = new AbortController()
+  var counterTimer = setTimeout(function () { counterAbort.abort() }, 3000)
+  fetch('https://abacus.jasoncameron.dev/get/jessica-bishoy/opens', { cache: 'no-store', signal: counterAbort.signal })
     .then(function (r) { return r.json() })
     .then(function (j) {
       if (!j || typeof j.value !== 'number' || j.value < 5) return
@@ -566,6 +568,7 @@
       el.hidden = false
     })
     .catch(function () {})
+    .finally(function () { clearTimeout(counterTimer) })
 })()
 </script>
 
