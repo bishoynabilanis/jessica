@@ -42,7 +42,7 @@ LEARN_CSS = ('table.learn-table{display:table;overflow:visible}' 'table.learn-ta
 def title(p): return 'شرح %s %s %s - فيديوهات مجانية | جيسيكا' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
 def head(t, d, canon, og='website'):
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:type" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n'
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS, LEARN_CSS)
