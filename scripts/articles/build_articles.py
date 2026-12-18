@@ -192,7 +192,7 @@ def article_index(out, lessons, lessons_p1, links):
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
-      extra='<p class="watch-link"><a href="../watch/">🎬 فيديوهات الدروس</a></p>'), encoding='utf-8')
+      extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'), encoding='utf-8')
 
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra=''):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
