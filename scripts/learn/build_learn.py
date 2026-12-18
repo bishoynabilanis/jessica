@@ -81,7 +81,7 @@ def build_index(built):
         {"@type":"ListItem","position":i+1,"url":'%s/learn/%s/' % (BASE, p['slug']),"name":title(p).split(' - ')[0]} for i,(p,n) in enumerate(built)]}
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
-      '<p>%s</p>\n<ul>%s</ul>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p>%s</p>\n<ul>%s</ul>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">فيديوهات الدروس</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def main():
