@@ -150,7 +150,7 @@ def page(d, titles):
     c = d['cta']
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a> · <a href="%s">فيسبوك</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']), FB)
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
@@ -198,7 +198,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
+      '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
       '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
 def main():

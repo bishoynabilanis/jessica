@@ -280,6 +280,7 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 <title>كل دروس الفيديو - Jessica</title>
 <meta name="description" content="كل دروس شرح قواعد الإنجليزي بالفيديو حسب منهج وزارة التربية والتعليم المصرية - Jessica" />
 <link rel="canonical" href="${BASE}/watch/" />
+<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="${BASE}/welcome/feed.xml">
 <meta property="og:type" content="website" />
 <meta property="og:title" content="كل دروس الفيديو - Jessica" />
 <meta property="og:description" content="كل دروس شرح قواعد الإنجليزي بالفيديو حسب منهج وزارة التربية والتعليم المصرية - Jessica" />
