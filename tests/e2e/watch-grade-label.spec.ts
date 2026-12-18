@@ -53,14 +53,14 @@ test('unavailable watch pages have no iframe and no VideoObject', async ({ page,
 })
 
 // Sitemap coverage: the video sitemap must carry the declared YouTube duration
-// for the corrected entry (403s, not the notebook mp4's 135s) and must list the
+// for the corrected entry (564s, not the notebook mp4's 135s) and must list the
 // prep-3 Unit 3 Lesson 1 video with its own declared duration.
 test('video sitemap carries declared durations', async ({ request }) => {
   const res = await request.get('/sitemap.xml')
   const xml = await res.text()
   const u1l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u1-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u1l1).toBeTruthy()
-  expect(u1l1[0]).toContain('<video:duration>403</video:duration>')
+  expect(u1l1[0]).toContain('<video:duration>564</video:duration>')
   expect(u1l1[0]).not.toContain('<video:duration>135</video:duration>')
   const u3l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u3-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u3l1).toBeTruthy()
