@@ -322,7 +322,7 @@ ${gradeLinks}
       .map((subject) => {
         const dest = subjectDestination(grade, subject)
         const bookLabel = `كتاب ${SUBJECT_AR[subject]} الصف ${GRADE_AR[grade] ?? ''}`.replace(/\s+/g, ' ').trim()
-        return `      <a class="book-shortcut" data-book-subject="${escAttr(subject)}" href="../../welcome/grades/${dest.slug}/${dest.subject}/">📚 ${escText(bookLabel)}</a>`
+        return `      <a class="book-shortcut" data-book-subject="${escAttr(subject)}" href="../welcome/grades/${dest.slug}/${dest.subject}/">📚 ${escText(bookLabel)}</a>`
       })
       .join('\n')
     return `    <div class="book-shortcuts">
