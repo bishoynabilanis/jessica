@@ -1,7 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { SUBJECT_META, SUBJECT_FAQ_AR, SUBJECT_FAQ_EN, REELS } from './subjects-data.mjs'
-import { HELD_LESSONS } from './held-lessons.mjs'
 import { TOC_UNITS } from './toc-units.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { SUBJECT_AR } from './subject-links.mjs'
@@ -63,26 +62,35 @@ function watchSubject(v) {
 }
 
 function watchSection(gradeNum, subjectSlug, colloq) {
-  const mine = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum) && watchSubject(v) === subjectSlug)
+  const inGroup = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum) && watchSubject(v) === subjectSlug)
+  // An extra page is a supplementary skills video, never a book lesson: it is
+  // offered on its own line below, never inside the lesson list.
+  const mine = inGroup.filter((v) => !v.extra)
+  const extras = inGroup.filter((v) => v.extra)
+  // A lesson whose video is not published is not a video lesson: listing it here
+  // would promise a video the page cannot play.
+  const playable = mine.filter((v) => !v.unavailable)
   const all = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum))
   if (!all.length) return ''
   const subjAr = SUBJECT_AR[subjectSlug] ?? subjectSlug
   const head = `<h2>دروس فيديو ${subjAr} ل${colloq}</h2>`
-  // No lessons in this subject yet: say so, and point at the other lessons in
-  // the same grade instead of pretending this subject has videos.
-  if (!mine.length) {
-    return `<section class="units watch-links">${head}<p>مفيش دروس فيديو ${subjAr} ل${colloq} لحد دلوقتي. فيه دروس فيديو لمواد تانية في نفس الصف: <a href="../../../../watch/#grade-${gradeNum}">شوف دروس الفيديو التانية في ${colloq}</a></p></section>`
+  const extraLine = extras.length
+    ? `<p class="watch-extra">فيديو مهارات إضافي، مش من دروس الكتاب: ${extras.map((v) => `<a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a>`).join(' · ')}</p>`
+    : ''
+  // No published video in this subject yet: say so, and point at the other
+  // lessons in the same grade instead of pretending this subject has videos.
+  if (!playable.length) {
+    return `<section class="units watch-links">${head}<p>مفيش دروس فيديو ${subjAr} ل${colloq} لحد دلوقتي. فيه دروس فيديو لمواد تانية في نفس الصف: <a href="../../../../watch/#grade-${gradeNum}">شوف دروس الفيديو التانية في ${colloq}</a></p>${extraLine}</section>`
   }
-  const items = mine.slice(0, 3).map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')
+  const items = playable.slice(0, 3).map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')
   // The preview stays three lessons. The rest are one tap away, and the label says
-  // they are the lessons that exist today, not the whole curriculum.
-  // A group that contains a held lesson gets no disclosure at all: promoting part
-  // of a set we cannot verify is worse than keeping the three-lesson preview.
-  const rest = mine.some((v) => HELD_LESSONS.has(v.id)) ? [] : mine.slice(3)
+  // they are the lessons that exist today, not the whole curriculum. Only
+  // published videos reach this list, so there is nothing left to hold back.
+  const rest = playable.slice(3)
   const more = rest.length
     ? `<details class="watch-more"><summary>شوف ${rest.length} درس فيديو كمان (المتاحين حاليًا)</summary><ol start="4">${rest.map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')}</ol></details>`
     : ''
-  return `<section class="units watch-links">${head}<ol>${items}</ol>${more}<p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
+  return `<section class="units watch-links">${head}<ol>${items}</ol>${more}${extraLine}<p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
 }
 
 function crumbsHtml({ home, homeLabel, parent, parentLabel, current, label }) {

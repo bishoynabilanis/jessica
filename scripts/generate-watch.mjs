@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
-import { VIDEOS } from './watch-videos-data.mjs'
+import { VIDEOS, REDIRECTS } from './watch-videos-data.mjs'
 
 /**
  * Builds the static /watch/<id>/ pages (one per published YouTube lesson
@@ -295,7 +295,9 @@ function rowTitle(v) {
 
 function renderIndex() {
   const groups = new Map()
-  for (const v of VIDEOS) {
+  // An extra page is a supplementary skills video, not a book lesson: it keeps
+  // its own page and sitemap entry but never enters the book index.
+  for (const v of VIDEOS.filter((video) => !video.extra)) {
     const label = GRADE_AR[v.grade] ?? String(v.grade)
     if (!groups.has(label)) groups.set(label, [])
     groups.get(label).push(v)
@@ -510,9 +512,13 @@ function sitemapEntries() {
     // canonical. Only the video-specific entry is dropped, because there is no
     // public video to advertise.
     if (v.unavailable) {
+      // A lesson with no video at all has no upload date to borrow: its lastmod
+      // is the day the page itself last changed, declared on the row.
+      const changed = v.uploadDate ?? v.pageUpdated
+      if (!changed) throw new Error(`generate-watch: unavailable ${v.id} needs uploadDate or pageUpdated`)
       blocks.push(`<url>
   <loc>${BASE}/watch/${v.id}/</loc>
-  <lastmod>${v.uploadDate.slice(0, 10)}</lastmod>
+  <lastmod>${changed.slice(0, 10)}</lastmod>
 </url>`)
       continue
     }
@@ -564,4 +570,35 @@ for (const video of VIDEOS) {
 }
 fs.writeFileSync('public/watch/index.html', renderIndex())
 updateSitemap()
-console.log(`generate-watch: ${VIDEOS.length} video page(s) + index, sitemap updated`)
+
+// A moved lesson keeps answering at its old slug. There is no server-side
+// redirect on Pages, so the stub carries the canonical, a meta refresh, and one
+// visible link - never a 404, and never a second indexable copy of the lesson.
+for (const [oldId, targetId] of Object.entries(REDIRECTS)) {
+  if (!SAFE_ID.test(oldId) || !SAFE_ID.test(targetId)) throw new Error(`generate-watch: unsafe redirect ${oldId}`)
+  const target = BY_ID.get(targetId)
+  if (!target) throw new Error(`generate-watch: redirect ${oldId} points at unknown ${targetId}`)
+  if (usedIds.has(oldId)) throw new Error(`generate-watch: redirect ${oldId} collides with a live page`)
+  const dir = path.join('public/watch', oldId)
+  fs.mkdirSync(dir, { recursive: true })
+  const url = `${BASE}/watch/${targetId}/`
+  const label = escText(String(target.titleAr ?? targetId))
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>الدرس اتنقل | ${escText(label)} - Jessica</title>
+<link rel="canonical" href="${url}" />
+<meta http-equiv="refresh" content="0; url=${url}" />
+</head>
+<body>
+<main>
+<h1>الدرس اتنقل</h1>
+<p>الدرس ده بقى على صفحته الصح: <a href="${url}">${label}</a></p>
+</main>
+</body>
+</html>
+`)
+}
+console.log(`generate-watch: ${VIDEOS.length} video page(s) + ${Object.keys(REDIRECTS).length} moved-slug page(s) + index, sitemap updated`)

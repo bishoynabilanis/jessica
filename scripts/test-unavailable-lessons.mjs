@@ -18,20 +18,28 @@ const unavailable = VIDEOS.filter((v) => v.unavailable)
 
 assert.ok(unavailable.length > 0, 'no lesson is marked unavailable - the rule would never run')
 
-// The data must match the evidence list, not merely follow it: silently dropping
-// an unavailable flag would otherwise pass every page-level check below.
-assert.deepEqual(
-  unavailable.map((v) => v.id).sort(),
-  [...HELD_LESSONS].sort(),
-  'the unavailable entries no longer match the held evidence list',
-)
+// Two honest reasons a page has no video, and no third: the video exists but is
+// proven unplayable (the held evidence list), or the lesson has no video at all.
+// Silently dropping either flag would otherwise pass every page-level check below.
+for (const v of unavailable) {
+  assert.ok(
+    HELD_LESSONS.has(v.id) || !v.youtubeId,
+    `${v.id}: unavailable but neither held nor video-less`,
+  )
+}
+for (const id of HELD_LESSONS) {
+  assert.ok(
+    unavailable.some((v) => v.id === id),
+    `${id}: in the held evidence list but no longer an unavailable page`,
+  )
+}
 
 for (const v of unavailable) {
   const page = `public/watch/${v.id}/index.html`
   assert.ok(existsSync(page), `${v.id}: page missing - the URL must survive`)
   const html = readFileSync(page, 'utf8')
   assert.ok(!/<iframe/i.test(html), `${v.id}: still embeds a player`)
-  assert.ok(!html.includes(v.youtubeId), `${v.id}: leaks the unavailable video id into the page`)
+  if (v.youtubeId) assert.ok(!html.includes(v.youtubeId), `${v.id}: leaks the unavailable video id into the page`)
   assert.match(html, /مش متاح للمشاهدة هنا حاليًا/, `${v.id}: no unavailable notice for the reader`)
   assert.match(html, new RegExp(`<link rel="canonical" href="[^"]*/watch/${v.id}/"`), `${v.id}: canonical changed`)
 

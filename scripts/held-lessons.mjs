@@ -14,13 +14,10 @@
  */
 export const HELD_LESSONS = new Set([
   'pr2-t1-u1-l1', // qP0nNoUOCnc
-  'pr2-t1-u1-l3', // bmBTuvpbvhg
   'pr2-t1-u2-l1', // 2Fa_pN5VVlk
-  'pr2-t1-u2-l2', // ehnSjWgbcog
   'pr2-t1-u2-l3', // yICraYIXiGQ
   'pr2-t1-u2-l4', // dUvAtccFxb4
   'pr2-t1-u3-l1', // -vgWQ9vXHEo
-  'pr2-t1-u3-l2', // S0i7fQw5BwM
   'pr2-t1-u3-l3', // K78q2pQTbWo
   'pr2-t1-u3-l4', // iZjn5Prp31s
   'pr2-t1-u3-l5', // ULH5VRZnPgQ
