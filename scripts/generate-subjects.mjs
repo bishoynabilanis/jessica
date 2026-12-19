@@ -76,6 +76,16 @@ function watchSection(gradeNum, subjectSlug, colloq) {
   return `<section class="units watch-links">${head}<ol>${items}</ol><p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
 }
 
+function crumbsHtml({ home, homeLabel, parent, parentLabel, current, label }) {
+  return `<nav class="crumbs" aria-label="${esc(label)}"><a href="${home}">${esc(homeLabel)}</a><span class="sep" aria-hidden="true">›</span><a href="${parent}">${esc(parentLabel)}</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(current)}</span></nav>`
+}
+function crumbsJson(items) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.item })),
+  })
+}
 function faqSection(faqItems) {
   const html = faqItems.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')
   const json = JSON.stringify(
@@ -218,6 +228,16 @@ for (const [key, list] of [...combos.entries()].sort()) {
   const faq = faqSection(faqItems)
   const arTitle = `تحميل كتاب ${meta.arShort || meta.ar} ${g.colloq} الترم الأول 2026 | Jessica`
   const arDesc = `تحميل كتاب ${meta.ar} الصف ${g.ar} الترم الأول PDF، منهج الوزارة 2026/2027، من سيرفر وزارة التربية والتعليم مباشرة - مع وحدات الكتاب مجانًا.`
+  const crumbAr = crumbsHtml({
+    home: '../../../', homeLabel: 'الرئيسية',
+    parent: '../', parentLabel: `كل كتب ${g.ar}`,
+    current: `${meta.ar} ${g.colloq}`, label: 'مسار التصفح',
+  })
+  const crumbArJson = crumbsJson([
+    { name: 'الرئيسية', item: `${BASE}/welcome/` },
+    { name: `كل كتب ${g.ar}`, item: `${BASE}/welcome/grades/${g.slug}/` },
+    { name: `${meta.ar} ${g.colloq}`, item: arUrl },
+  ])
   const relAr = [
     `<a href="../">📚 كل كتب ${g.ar}</a>`,
     ...[...combos.keys()].filter((k) => k.startsWith(`${gradeNum}|`) && k !== key).map((k) => {
@@ -235,10 +255,12 @@ for (const [key, list] of [...combos.entries()].sort()) {
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":${faq.json}}
 </script>
+<script type="application/ld+json">${crumbArJson}</script>
 <body>
 <div class="bg-glow"></div>
 <header><div class="wrap nav"><a class="brand" href="../../../"><span class="mark">J</span><span>jessica<i>.</i></span></a><a class="btn sm" href="../../../../">افتح التطبيق</a></div></header>
 <main><div class="wrap">
+${crumbAr}
 <section class="sub-hero">
   <span class="eyebrow">🇪🇬 منهج وزارة التربية والتعليم 2026/2027</span>
   <h1>تحميل كتاب ${meta.ar} ${g.colloq} الترم الأول PDF</h1>
@@ -285,6 +307,16 @@ ${FOOT_AR}`
   const faqEn = faqSection(faqItemsEn)
   const enTitle = `${g.en} ${meta.en} Textbook Term 1 - Free PDF | Jessica`
   const enDesc = `Download the official Egyptian Ministry ${meta.en} textbook for ${g.en}, Term 1 (2026/2027), as a free PDF, with the book units and study tips in Jessica.`
+  const crumbEn = crumbsHtml({
+    home: '../../../', homeLabel: 'Home',
+    parent: '../', parentLabel: `All ${g.en} books`,
+    current: `${meta.en} ${g.en}`, label: 'Breadcrumb',
+  })
+  const crumbEnJson = crumbsJson([
+    { name: 'Home', item: `${BASE}/welcome/en/` },
+    { name: `All ${g.en} books`, item: `${BASE}/welcome/en/grades/${g.slug}/` },
+    { name: `${meta.en} ${g.en}`, item: enUrl },
+  ])
   const relEn = [
     `<a href="../">📚 All ${g.en} books</a>`,
     ...[...combos.keys()].filter((k) => k.startsWith(`${gradeNum}|`) && k !== key).map((k) => {
@@ -301,10 +333,12 @@ ${FOOT_AR}`
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":${faqEn.json}}
 </script>
+<script type="application/ld+json">${crumbEnJson}</script>
 <body>
 <div class="bg-glow"></div>
 <header><div class="wrap nav"><a class="brand" href="../../../"><span class="mark">J</span><span>jessica<i>.</i></span></a><a class="btn sm" href="../../../../../">Open the app</a></div></header>
 <main><div class="wrap">
+${crumbEn}
 <section class="sub-hero">
   <span class="eyebrow">🇪🇬 Egyptian Ministry of Education textbook</span>
   <h1>Download the ${meta.en} Textbook for ${g.en} - Term 1 (2026/2027)</h1>
