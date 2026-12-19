@@ -1059,6 +1059,7 @@ export const VIDEOS = [
     titleAr: "جيل ألفا",
     summaryAr: "دي كلمات جيل ألفا اللي عايش بالتكنولوجيا. trend يعني موضة منتشرة، وmeme يعني صورة أو فيديو مضحك بينتشر بسرعة، وscreen time يعني وقت الشاشة.",
     uploadDate: "2026-12-02T12:45:42+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u1-l3",
@@ -1072,6 +1073,7 @@ export const VIDEOS = [
     titleAr: "المضارع المستمر",
     summaryAr: "المضارع المستمر بيكون am/is/are + فعل فيه ing، لحاجة بتحصل دلوقتي. زي The students are studying now يعني الطلبة بيذاكروا دلوقتي، I am not watching TV now يعني أنا مش بتفرج على التلفزيون دلوقتي، The baby is sleeping يعني البيبي نايم.",
     uploadDate: "2026-12-02T13:23:39+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u1-l4",
@@ -1098,6 +1100,7 @@ export const VIDEOS = [
     titleAr: "حماية خصوصيتك",
     summaryAr: "خصوصيتك على النت مسؤوليتك. privacy يعني خصوصية، وpassword يعني كلمة سر، وshare يعني يشارك. متشاركش بياناتك الشخصية مع أي حد.",
     uploadDate: "2026-12-02T13:24:46+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u2-l2",
@@ -1111,6 +1114,7 @@ export const VIDEOS = [
     titleAr: "المبني للمجهول",
     summaryAr: "المبني للمجهول بنركّب فيه على الحاجة مش على اللي عملها: is/are + التصريف التالت زي A digital trail is created by people يعني أثر رقمي بيتعمل من الناس، ومع الأفعال الناقصة زي The use of social media should be limited يعني استخدام السوشيال ميديا المفروض يتحدد.",
     uploadDate: "2026-12-02T12:54:01+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u2-l3",
@@ -1124,6 +1128,7 @@ export const VIDEOS = [
     titleAr: "بياناتك أونلاين",
     summaryAr: "بياناتك أونلاين محتاجة إدارة. data يعني بيانات، وaccount يعني حساب، وdelete يعني يمسح، وsettings يعني إعدادات.",
     uploadDate: "2026-12-02T13:25:37+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u2-l4",
@@ -1137,6 +1142,7 @@ export const VIDEOS = [
     titleAr: "المخترع الصغير",
     summaryAr: "وقت الحكاية: المخترع الصغير، الفصل التاني Never Stop Trying يعني متبطلش محاولة. inventor يعني مخترع، وtry يعني يحاول.",
     uploadDate: "2026-12-02T13:26:32+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l1",
@@ -1150,6 +1156,7 @@ export const VIDEOS = [
     titleAr: "نتغلّب على التحديات",
     summaryAr: "بنتغلب على التحديات بالعزيمة. challenge يعني تحدي، وovercome يعني يتغلب على، وgive up يعني يستسلم.",
     uploadDate: "2026-12-02T13:27:19+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l2",
@@ -1163,6 +1170,7 @@ export const VIDEOS = [
     titleAr: "الماضي البسيط والمستمر",
     summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي She fell during the race يعني وقعت في السباق. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: She was running when she fell يعني كانت بتركض لما وقعت، I was reading a story at 10:00 yesterday يعني كنت بقرا قصة الساعة ١٠ إمبارح.",
     uploadDate: "2026-12-02T13:28:11+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l3",
@@ -1176,6 +1184,7 @@ export const VIDEOS = [
     titleAr: "تحديات المرور",
     summaryAr: "تحديات المرور بتقابلنا كل يوم. traffic يعني مرور، وcrowded يعني زحمة، وsafe يعني آمن.",
     uploadDate: "2026-12-02T13:28:58+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l4",
@@ -1189,6 +1198,7 @@ export const VIDEOS = [
     titleAr: "نجاح ملهم",
     summaryAr: "المخترع الصغير، الفصل التالت: نجاح ملهم. inspire يعني يلهم، وsuccess يعني نجاح، وbelieve يعني يصدّق.",
     uploadDate: "2026-12-02T13:04:51+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l5",
@@ -1202,6 +1212,7 @@ export const VIDEOS = [
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: بنتكلم عن المشاكل وإزاي نواجهها. سؤال الكتاب: Is it good to give up when you face a problem? Why or why not? يعني هل كويس نستسلم لما نواجه مشكلة؟ وليه؟",
     uploadDate: "2026-12-02T13:06:16+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u3-l6",
@@ -1215,6 +1226,7 @@ export const VIDEOS = [
     titleAr: "قوة مواجهة التحديات",
     summaryAr: "درس الكتابة: بنكتب عن قوة مواجهة التحديات، وبنرتب أفكارنا في جمل مترابطة.",
     uploadDate: "2026-12-02T13:29:56+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l1",
@@ -1228,6 +1240,7 @@ export const VIDEOS = [
     titleAr: "رحلة في عالم الفن",
     summaryAr: "رحلة في عالم الفن والخيال. art يعني فن، وimagination يعني خيال، وpainting يعني لوحة، وartist يعني فنان.",
     uploadDate: "2026-12-02T13:30:42+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l2",
@@ -1241,6 +1254,7 @@ export const VIDEOS = [
     titleAr: "نستكشف الفن",
     summaryAr: "أدوات الربط بتلمّ الجمل على بعض: because يعني لأن، وso يعني عشان كده، وbut يعني لكن، وalthough يعني بالرغم من.",
     uploadDate: "2026-12-02T13:31:38+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l3",
@@ -1254,6 +1268,7 @@ export const VIDEOS = [
     titleAr: "مقال عن فنان",
     summaryAr: "بنقرا مقال عن الفنان محمود مختار، وبنتعلم إزاي نكتب مقال عن شخصية فنية بالترتيب الصح.",
     uploadDate: "2026-12-02T13:44:58+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l4",
@@ -1267,6 +1282,7 @@ export const VIDEOS = [
     titleAr: "مختلفين لكن مترابطين",
     summaryAr: "وقت الحكاية: مغامرة الجزيرة المخفية، الفصل الأول مختلفين لكن مترابطين. adventure يعني مغامرة، وhidden يعني مخفي.",
     uploadDate: "2026-12-02T13:45:48+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l5",
@@ -1280,6 +1296,7 @@ export const VIDEOS = [
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار في المتحف عن الفن الحديث، وبنتعلم نسأل ونعبّر عن رأينا زي What do you think of...?",
     uploadDate: "2026-12-02T13:39:21+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u4-l6",
@@ -1293,6 +1310,7 @@ export const VIDEOS = [
     titleAr: "تقييم أدائي",
     summaryAr: "درس الكتابة: بنكتب إيميل عن الفن ونقيّم أداءنا، بصيغة إيميل صح: تحية وموضوع وخاتمة.",
     uploadDate: "2026-12-02T13:46:46+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l1",
@@ -1306,6 +1324,7 @@ export const VIDEOS = [
     titleAr: "هل استكشفت العالم؟",
     summaryAr: "المضارع التام مع ever و never للتجارب: Have you ever visited",
     uploadDate: "2026-12-02T13:47:34+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l2",
@@ -1319,6 +1338,7 @@ export const VIDEOS = [
     titleAr: "جولة في القاهرة",
     summaryAr: "المقارنة والتفضيل: بنقارن بين حاجتين بـ more زي more intelligent يعني أذكى، وبنفضّل بـ the most زي the most intelligent يعني الأذكى.",
     uploadDate: "2026-12-02T13:59:37+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l3",
@@ -1332,6 +1352,7 @@ export const VIDEOS = [
     titleAr: "حول العالم في أربع أماكن مذهلة",
     summaryAr: "حول العالم في أربع أماكن مذهلة. amazing يعني مذهل، وplace يعني مكان، وfamous يعني مشهور.",
     uploadDate: "2026-12-02T14:00:25+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l4",
@@ -1345,6 +1366,7 @@ export const VIDEOS = [
     titleAr: "الحرية والصداقة",
     summaryAr: "مغامرة الجزيرة المخفية، الفصل التاني: الحرية والصداقة. freedom يعني حرية، وfriendship يعني صداقة.",
     uploadDate: "2026-12-02T14:01:16+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l5",
@@ -1358,6 +1380,7 @@ export const VIDEOS = [
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار عن السفر وحول العالم، بنتعلم نسأل عن الأماكن ونحكي عن رحلاتنا.",
     uploadDate: "2026-12-02T13:56:20+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u5-l6",
@@ -1371,6 +1394,7 @@ export const VIDEOS = [
     titleAr: "تعالوا نستكشف مع بعض",
     summaryAr: "درس الكتابة: بنكتب بوست سوشيال ميديا يشجع الناس على الاستكشاف، بجمل قصيرة وجذابة.",
     uploadDate: "2026-12-02T14:02:04+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l1",
@@ -1384,6 +1408,7 @@ export const VIDEOS = [
     titleAr: "حوّل أفكارك لحقيقة",
     summaryAr: "كلمات الدرس: thought يعني فكرة، impact يعني تأثير قوي، step يعني خطوة، crowded يعني مزدحم، impressive يعني مبهر، مع تدريبات استماع واختيار الإجابة الصح.",
     uploadDate: "2026-12-02T14:44:35+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l2",
@@ -1397,6 +1422,7 @@ export const VIDEOS = [
     titleAr: "مبتكرون ملهمون",
     summaryAr: "الحالة الشرطية if: بنستخدم if + مضارع + will للحاجة الممكنة زي If students work hard like Zewail, they will achieve great success يعني لو الطلبة اجتهدوا زي زويل هيحققوا نجاح كبير.",
     uploadDate: "2026-12-02T14:51:11+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l3",
@@ -1410,6 +1436,7 @@ export const VIDEOS = [
     titleAr: "رجل صنع تأثيرًا",
     summaryAr: "قصة المهندس المصري الشهير هاني عازر، وكلمات الوظائف والهندسة: engineer يعني مهندس، chief engineer يعني كبير المهندسين في المشروع، مع تدريبات استماع واختيار.",
     uploadDate: "2026-12-02T14:52:58+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l4",
@@ -1423,6 +1450,7 @@ export const VIDEOS = [
     titleAr: "العمل بروح الفريق",
     summaryAr: "كلمات العمل الجماعي: leadership يعني القيادة، creativity يعني الإبداع واستخدام الخيال لعمل حاجات جديدة، sensors يعني أجهزة استشعار، مع تدريبات اختيار الكلمة الصح.",
     uploadDate: "2026-12-02T14:54:33+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l5",
@@ -1436,6 +1464,7 @@ export const VIDEOS = [
     titleAr: "يلا نتكلم",
     summaryAr: "الحالة الشرطية التخيلية في الكلام: If I had more time, I would design a solar-powered backpack، وكلمة deadline يعني الموعد النهائي، مع تدريبات اختيار.",
     uploadDate: "2026-12-02T14:55:59+00:00",
+    unavailable: true
   },
   {
     id: "pr2-t1-u6-l6",
@@ -1449,6 +1478,7 @@ export const VIDEOS = [
     titleAr: "سيرة عن أحمد إدريس",
     summaryAr: "سيرة الجندي النوبي الشجاع أحمد إدريس في الجيش المصري، وكلمات: victory يعني نصر، feedback يعني رأي وتقييم، deadline يعني الموعد النهائي، مع تدريبات اختيار.",
     uploadDate: "2026-12-02T14:58:44+00:00",
+    unavailable: true
   },
   {
     id: "p4-t1-u2-l1",

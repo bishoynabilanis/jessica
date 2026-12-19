@@ -1,0 +1,41 @@
+// Guards the honest unavailable state: a lesson whose video is not publicly
+// playable keeps its page and URL, shows the notice instead of a silent player,
+// is labelled in the index, and keeps its sitemap URL without a video entry.
+//
+// The rule reads the data, so it follows the entries themselves: whatever is
+// marked unavailable gets this treatment, and nothing else is affected.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { VIDEOS } from './watch-videos-data.mjs'
+
+execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+
+const index = readFileSync('public/watch/index.html', 'utf8')
+const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+const unavailable = VIDEOS.filter((v) => v.unavailable)
+
+assert.ok(unavailable.length > 0, 'no lesson is marked unavailable - the rule would never run')
+
+for (const v of unavailable) {
+  const page = `public/watch/${v.id}/index.html`
+  assert.ok(existsSync(page), `${v.id}: page missing - the URL must survive`)
+  const html = readFileSync(page, 'utf8')
+  assert.ok(!/<iframe/i.test(html), `${v.id}: still embeds a player`)
+  assert.ok(!html.includes(v.youtubeId), `${v.id}: leaks the unavailable video id into the page`)
+  assert.match(html, /الفيديو مش متاح حاليًا/, `${v.id}: no unavailable notice for the reader`)
+  assert.match(html, new RegExp(`<link rel="canonical" href="[^"]*/watch/${v.id}/"`), `${v.id}: canonical changed`)
+
+  assert.match(index, new RegExp(`data-slug="${v.id}"[^>]*>[\\s\\S]{0,400}?\\(الفيديو غير متاح\\)`), `${v.id}: index row is not labelled`)
+
+  const block = sitemap.match(new RegExp(`<url>\\s*<loc>[^<]*/watch/${v.id}/</loc>[\\s\\S]*?</url>`))
+  assert.ok(block, `${v.id}: URL dropped from the sitemap`)
+  assert.ok(!block[0].includes('<video:video>'), `${v.id}: sitemap still advertises the video`)
+}
+
+// Nothing else may lose its video entry: every other lesson keeps one.
+const available = VIDEOS.filter((v) => !v.unavailable)
+const withVideo = (sitemap.match(/<video:video>/g) || []).length
+assert.equal(withVideo, available.length, `sitemap video entries ${withVideo} != ${available.length} playable lessons`)
+
+console.log(`unavailable lessons: ok (${unavailable.length} page(s) notice + labelled + URL kept without a video entry, ${withVideo} playable entries intact)`)
