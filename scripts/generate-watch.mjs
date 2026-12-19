@@ -180,6 +180,7 @@ function renderUnavailablePage(video) {
     UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(lessonTitle(video)),
     TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
+    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -242,6 +243,7 @@ function renderPage(video) {
     LESSON: String(video.lesson),
     PART_PHRASE: video.lesson > 0 ? `، الجزء ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(lessonTitle(video)),
+    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
     NAME_JSON: escJson(`${video.label ?? 'شرح قواعد إنجليزي'} | ${gradeAr} | ${unitLabel(video)} | ${lessonTitle(video)}`),
@@ -451,7 +453,7 @@ function sitemapEntries() {
   <lastmod>${date}</lastmod>
   <video:video>
     <video:thumbnail_loc>https://i.ytimg.com/vi/${escXml(v.youtubeId)}/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>${escXml(v.label ?? 'شرح قواعد إنجليزي')} | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | ${escXml(unitLabel(v))} | ${escXml(lessonTitle(v))}</video:title>
+    <video:title>${escXml(v.label ?? 'شرح قواعد إنجليزي')} | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | ${escXml(unitLabel(v))}${lessonTitle(v) ? ` | ${escXml(lessonTitle(v))}` : ''}</video:title>
     <video:description>${escXml(v.summaryAr)}</video:description>
     <video:player_loc>https://www.youtube.com/embed/${escXml(v.youtubeId)}</video:player_loc>
 ${sec ? `    <video:duration>${sec}</video:duration>\n` : ''}    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>

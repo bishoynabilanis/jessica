@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 
 const DATA = 'scripts/watch-videos-data.mjs'
 const BACKUP = '/tmp/watch-videos-data.review-render.bak'
-const IDS = ['zz-review-latin', 'zz-review-arabic']
+const IDS = ['zz-review-latin', 'zz-review-arabic', 'zz-review-labelonly']
 
 function build() {
   execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
@@ -43,6 +43,19 @@ try {
     summaryAr: "اختبار.",
     uploadDate: "2026-12-19T00:00:00+00:00",
   },
+  {
+    // A title that is only its review label must not be repeated in the heading,
+    // and the entry has no lesson, so no part attribute may be emitted.
+    id: "${IDS[2]}",
+    youtubeId: "pz8TtSasPkc",
+    subject: "english",
+    label: "مراجعة إنجليزي",
+    grade: 7,
+    review: 3,
+    titleAr: "مراجعة ٣",
+    summaryAr: "اختبار.",
+    uploadDate: "2026-12-19T00:00:00+00:00",
+  },
 `
   const i = original.lastIndexOf('];')
   writeFileSync(DATA, original.slice(0, i) + entries + original.slice(i))
@@ -66,11 +79,24 @@ try {
   assert.match(page, /مراجعة إنجليزي \| الأول الإعدادي \| مراجعة 1 \| الدرس الأول/)
   assert.match(page2, /مراجعة إنجليزي \| الأول الإعدادي \| مراجعة 2 \| الدرس التاني/)
 
+  const page3 = readFileSync(`public/watch/${IDS[2]}/index.html`, 'utf8')
+  const h1 = page3.match(/<h1[^>]*>([^<]*)<\/h1>/)[1]
+  assert.equal(h1, 'مراجعة إنجليزي | الأول الإعدادي | مراجعة 3', `label-only title heading: ${h1}`)
+  assert.ok(!/\|\s*\|/.test(h1) && !h1.endsWith('|'), `label-only title heading has an empty segment: ${h1}`)
+
+  const index = readFileSync('public/watch/index.html', 'utf8')
+  assert.ok(!/data-part="undefined"/.test(index), 'index emits data-part="undefined" for a missing lesson')
+  assert.ok(!/data-part="null"/.test(index), 'index emits data-part="null" for a missing lesson')
+  for (const id of IDS) {
+    assert.ok(!new RegExp(`data-slug="${id}"[^>]*data-part="(undefined|null)"`).test(index), `${id}: bad part attribute`)
+  }
+
   for (const id of IDS) {
     const block = sitemap.slice(sitemap.indexOf(`/watch/${id}/`))
     const title = block.match(/<video:title>([^<]*)<\/video:title>/)[1]
     assert.ok(!title.includes('undefined'), `${id}: sitemap video:title "${title}"`)
-    assert.match(title, /مراجعة [12]/, `${id}: sitemap video:title "${title}"`)
+    assert.match(title, /مراجعة [123]/, `${id}: sitemap video:title "${title}"`)
+    assert.ok(!title.endsWith('| ') && !title.endsWith('|'), `${id}: sitemap video:title has an empty segment: "${title}"`)
     const pub = block.match(/<video:publication_date>([^<]*)<\/video:publication_date>/)
     assert.ok(pub && !pub[1].includes('undefined'), `${id}: sitemap publication_date`)
   }
