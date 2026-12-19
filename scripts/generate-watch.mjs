@@ -180,13 +180,18 @@ function renderUnavailablePage(video) {
 // Breadcrumb markup for the path a reader actually takes to a lesson: the
 // Watch index, then the lesson. Google's breadcrumb feature needs at least
 // two items, and the last one carries no item URL.
+// Chapter-summary entries carry lesson 0: there is no "الجزء 0" to show.
+function partPhrase(video) {
+  return Number(video.lesson) > 0 ? ` · الجزء ${video.lesson}` : ''
+}
+
 function breadcrumbJson(video, title) {
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'كل دروس الفيديو', item: `${BASE}/watch/` },
-      { '@type': 'ListItem', position: 2, name: `الوحدة ${video.unit} · الجزء ${video.lesson} · ${title}` },
+      { '@type': 'ListItem', position: 2, name: `الوحدة ${video.unit}${partPhrase(video)} · ${title}` },
     ],
   }, null, 2).replace(/</g, '\\u003c')
 }
@@ -222,6 +227,7 @@ function renderPage(video) {
     GRADE_AR_JSON: escJson(gradeAr),
     UNIT: String(video.unit),
     LESSON: String(video.lesson),
+    PART_PHRASE: video.lesson > 0 ? `، الجزء ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(title),
     TITLE_AR_ATTR: escAttr(title),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
@@ -270,7 +276,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">الوحدة ${v.unit}${partPhrase(v)} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
