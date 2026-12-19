@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
-import { subjectLink as subjectLinkFor, SUBJECT_AR } from './subject-links.mjs'
+import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -309,12 +309,33 @@ function renderIndex() {
 ${gradeLinks}
     </ul>
   </nav>` : ''
+  // A book shortcut belongs to a (grade, subject) group and only exists when that
+  // group has rows on this page. It is emitted once per group, not per row, and it
+  // is tied to the same subject label the rows show, so a subject that is not
+  // labelled (English) never gets one.
+  const shortcutSubject = (v) => (subjectName(v) && subjectDestination(v.grade, v.subject) ? v.subject : null)
+  const shortcutsFor = (items, label) => {
+    const grade = Number(items[0].grade)
+    const subjects = [...new Set(items.map(shortcutSubject).filter(Boolean))]
+    if (!subjects.length) return ''
+    const links = subjects
+      .map((subject) => {
+        const dest = subjectDestination(grade, subject)
+        const bookLabel = `كتاب ${SUBJECT_AR[subject]} الصف ${GRADE_AR[grade] ?? ''}`.replace(/\s+/g, ' ').trim()
+        return `      <a class="book-shortcut" data-book-subject="${escAttr(subject)}" href="../../welcome/grades/${dest.slug}/${dest.subject}/">📚 ${escText(bookLabel)}</a>`
+      })
+      .join('\n')
+    return `    <div class="book-shortcuts">
+${links}
+    </div>
+`
+  }
   const sections = orderedGrades
     .map(
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
-    <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${rowTitle(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${shortcutsFor(items, label)}    <ul>
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${rowTitle(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -347,6 +368,11 @@ ${gradeTargetCss}
 .lesson-search-status{margin:0;font-size:.9rem;color:#555}
 .subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
 .subj-lead{white-space:nowrap}
+.book-shortcuts{margin:.1rem 0 .75rem}
+.book-shortcuts[hidden]{display:none}
+.book-shortcut{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #0b7d6e;border-radius:.4rem;background:#e6f7f3;color:#0a5b50;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
+.book-shortcut:hover,.book-shortcut:focus-visible{background:#d3f0e9}
+.book-shortcut[hidden]{display:none}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
@@ -438,6 +464,15 @@ ${body}
     Array.prototype.forEach.call(document.querySelectorAll('main section'), function (sec) {
       var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
       sec.hidden = !any
+      // A book shortcut follows its own subject's rows, never the whole section.
+      Array.prototype.forEach.call(sec.querySelectorAll('.book-shortcut'), function (a) {
+        var subject = a.getAttribute('data-book-subject')
+        a.hidden = !Array.prototype.some.call(sec.querySelectorAll('li[data-search][data-subject]'), function (li) {
+          return !li.hidden && li.getAttribute('data-subject') === subject
+        })
+      })
+      var group = sec.querySelector('.book-shortcuts')
+      if (group) group.hidden = !Array.prototype.some.call(group.querySelectorAll('.book-shortcut'), function (a) { return !a.hidden })
     })
     if (nav) nav.hidden = searching
     status.textContent = !searching ? '' : (shown === 0 ? 'مفيش درس بالكلمة دي'
