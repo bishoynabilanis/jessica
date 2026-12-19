@@ -1049,17 +1049,19 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u1-l1",
-    youtubeId: "qP0nNoUOCnc",
+    // The book-exact Reem-voice recording, published 2026-12-19; the Dec-6
+    // entry it replaces (qP0nNoUOCnc) was never public and is retired here.
+    youtubeId: "0y8BlLyEcvM",
     subject: "english",
     label: "شرح درس إنجليزي",
-    local: true,
+    local: false,
+    durationSec: 713,
     grade: 8,
     unit: 1,
     lesson: 1,
     titleAr: "جيل ألفا",
     summaryAr: "دي كلمات جيل ألفا اللي عايش بالتكنولوجيا. trend يعني موضة منتشرة، وmeme يعني صورة أو فيديو مضحك بينتشر بسرعة، وscreen time يعني وقت الشاشة.",
-    uploadDate: "2026-12-02T12:45:42+00:00",
-    unavailable: true
+    uploadDate: "2026-12-19T22:31:24+00:00",
   },
   {
     id: "pr2-t1-u1-l2",

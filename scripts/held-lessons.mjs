@@ -13,7 +13,6 @@
  * Full list with statuses: jessica-pr2-embed-evidence.tsv.
  */
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u1-l1', // qP0nNoUOCnc
   'pr2-t1-u2-l1', // 2Fa_pN5VVlk
   'pr2-t1-u2-l3', // yICraYIXiGQ
   'pr2-t1-u2-l4', // dUvAtccFxb4
