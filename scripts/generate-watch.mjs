@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { unitLabel, lessonTitle } from './watch-labels.mjs'
+import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle } from './watch-labels.mjs'
 import { subjectLink as subjectLinkFor } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
@@ -179,8 +179,8 @@ function renderUnavailablePage(video) {
     UNIT: String(video.unit),
     UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(lessonTitle(video)),
-    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
-    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
+    H1_TEXT: escText(pageTitle(video, gradeAr)),
+    OG_TITLE: escAttr(ogTitle(video, gradeAr)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -204,7 +204,7 @@ function breadcrumbJson(video, title) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'كل دروس الفيديو', item: `${BASE}/watch/` },
-      { '@type': 'ListItem', position: 2, name: `${unitLabel(video)}${partPhrase(video)} · ${lessonTitle(video)}` },
+      { '@type': 'ListItem', position: 2, name: `${unitLabel(video)}${partPhrase(video)}${lessonTitle(video) ? ` · ${lessonTitle(video)}` : ''}` },
     ],
   }, null, 2).replace(/</g, '\\u003c')
 }
@@ -243,10 +243,12 @@ function renderPage(video) {
     LESSON: String(video.lesson),
     PART_PHRASE: video.lesson > 0 ? `، الجزء ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(lessonTitle(video)),
-    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
+    H1_TEXT: escText(pageTitle(video, gradeAr)),
+    OG_TITLE: escAttr(ogTitle(video, gradeAr)),
+    IFRAME_TITLE: escAttr(displayTitle(video)),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
-    NAME_JSON: escJson(`${video.label ?? 'شرح قواعد إنجليزي'} | ${gradeAr} | ${unitLabel(video)} | ${lessonTitle(video)}`),
+    NAME_JSON: escJson(pageTitle(video, gradeAr)),
     DESCRIPTION_JSON: escJson(summary),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -296,7 +298,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" data-part="${v.lesson ?? ''}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)} · ${escText(lessonTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${lessonTitle(v) ? ` · ${escText(lessonTitle(v))}` : ''}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )

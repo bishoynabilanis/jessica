@@ -80,15 +80,43 @@ try {
   assert.match(page2, /مراجعة إنجليزي \| الأول الإعدادي \| مراجعة 2 \| الدرس التاني/)
 
   const page3 = readFileSync(`public/watch/${IDS[2]}/index.html`, 'utf8')
-  const h1 = page3.match(/<h1[^>]*>([^<]*)<\/h1>/)[1]
-  assert.equal(h1, 'مراجعة إنجليزي | الأول الإعدادي | مراجعة 3', `label-only title heading: ${h1}`)
-  assert.ok(!/\|\s*\|/.test(h1) && !h1.endsWith('|'), `label-only title heading has an empty segment: ${h1}`)
-
   const index = readFileSync('public/watch/index.html', 'utf8')
-  assert.ok(!/data-part="undefined"/.test(index), 'index emits data-part="undefined" for a missing lesson')
-  assert.ok(!/data-part="null"/.test(index), 'index emits data-part="null" for a missing lesson')
+  const sitemap3 = sitemap.slice(sitemap.indexOf(`/watch/${IDS[2]}/`))
+
+  // Label-only review: one consistent nonempty composition everywhere, no blank segment.
+  const h1 = page3.match(/<h1[^>]*>([^<]*)<\/h1>/)[1]
+  assert.equal(h1, 'مراجعة إنجليزي | الأول الإعدادي | مراجعة 3', `h1: ${h1}`)
+  const docTitle = page3.match(/<title>([^<]*)<\/title>/)[1]
+  assert.equal(docTitle, 'مراجعة إنجليزي | الأول الإعدادي | مراجعة 3 - Jessica', `title: ${docTitle}`)
+  const og = page3.match(/property="og:title" content="([^"]*)"/)[1]
+  assert.equal(og, 'شرح مراجعة 3 | الأول الإعدادي', `og:title: ${og}`)
+  const iframeTitle = page3.match(/<iframe[^>]*title="([^"]*)"/)[1]
+  assert.ok(iframeTitle.trim() !== '' && iframeTitle !== 'undefined', `iframe title: "${iframeTitle}"`)
+
+  for (const [name, text] of [['h1', h1], ['title', docTitle], ['og', og], ['iframe', iframeTitle]]) {
+    assert.ok(!/\|\s*\||\|\s*-|·\s*$|^\s*·/.test(text), `${name} has an empty segment: "${text}"`)
+  }
+  const ld = page3.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+    .map((b) => b.replace(/<script[^>]*>|<\/script>/g, ''))
+  for (const block of ld) {
+    assert.ok(!/\|\s*\||"name":\s*"[^"]*\|\s*"/.test(block), `structured data has an empty segment: ${block.slice(0, 120)}`)
+    assert.ok(!/"name":\s*"\s*"/.test(block), 'structured data has an empty name')
+  }
+  const crumb = JSON.parse(ld.find((b) => b.includes('BreadcrumbList')))
+  for (const item of crumb.itemListElement) {
+    assert.ok(item.name.trim() !== '' && !item.name.endsWith('·') && !/\|\s*$/.test(item.name), `breadcrumb: "${item.name}"`)
+  }
+  const sitemapTitle3 = sitemap3.match(/<video:title>([^<]*)<\/video:title>/)[1]
+  assert.equal(sitemapTitle3, 'مراجعة إنجليزي | الأول الإعدادي | مراجعة 3', `sitemap title: ${sitemapTitle3}`)
+
+  // The index row carries no part attribute at all when the entry has no lesson.
+  const row = index.slice(index.indexOf(`data-slug="${IDS[2]}"`) - 400, index.indexOf(`data-slug="${IDS[2]}"`) + 400)
+  const rowTag = row.match(/<li[^>]*data-slug="zz-review-labelonly"[^>]*>/)[0]
+  assert.ok(!/data-part/.test(rowTag), `index row still has a part attribute: ${rowTag}`)
+  assert.ok(!/·\s*<\/a>|>\s*·/.test(index.slice(index.indexOf(IDS[2]) - 200, index.indexOf(IDS[2]) + 200)), 'index row text has an empty segment')
+
   for (const id of IDS) {
-    assert.ok(!new RegExp(`data-slug="${id}"[^>]*data-part="(undefined|null)"`).test(index), `${id}: bad part attribute`)
+    assert.ok(!new RegExp(`data-slug="${id}"[^>]*data-part="(undefined|null|)"`).test(index), `${id}: bad part attribute`)
   }
 
   for (const id of IDS) {

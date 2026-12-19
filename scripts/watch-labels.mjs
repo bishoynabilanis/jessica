@@ -39,3 +39,25 @@ export function lessonTitle(video) {
   // A title that is only its review label leaves nothing to add to the heading.
   return normalised.replace(strip, '').trim()
 }
+
+/** The one nonempty title a surface can use: the lesson title, or its place in the book. */
+export function displayTitle(video) {
+  return lessonTitle(video) || unitLabel(video)
+}
+
+const LABEL_FALLBACK = 'شرح قواعد إنجليزي'
+
+/** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
+export function pageTitle(video, gradeAr) {
+  return [video.label ?? LABEL_FALLBACK, gradeAr, unitLabel(video), lessonTitle(video)]
+    .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
+    .join(' | ')
+}
+
+/** Social title: the lesson name (or its book place), the grade, and the unit when a lesson names it. */
+export function ogTitle(video, gradeAr) {
+  const title = lessonTitle(video)
+  return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitLabel(video) : null]
+    .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
+    .join(' | ')
+}
