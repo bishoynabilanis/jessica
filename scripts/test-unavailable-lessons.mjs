@@ -32,7 +32,7 @@ for (const v of unavailable) {
   const html = readFileSync(page, 'utf8')
   assert.ok(!/<iframe/i.test(html), `${v.id}: still embeds a player`)
   assert.ok(!html.includes(v.youtubeId), `${v.id}: leaks the unavailable video id into the page`)
-  assert.match(html, /الفيديو مش متاح حاليًا/, `${v.id}: no unavailable notice for the reader`)
+  assert.match(html, /مش متاح للمشاهدة هنا حاليًا/, `${v.id}: no unavailable notice for the reader`)
   assert.match(html, new RegExp(`<link rel="canonical" href="[^"]*/watch/${v.id}/"`), `${v.id}: canonical changed`)
 
   assert.match(index, new RegExp(`data-slug="${v.id}"[^>]*>[\\s\\S]{0,400}?\\(الفيديو غير متاح\\)`), `${v.id}: index row is not labelled`)
