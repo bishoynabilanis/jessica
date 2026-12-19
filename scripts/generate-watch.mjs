@@ -268,7 +268,9 @@ function renderPage(video) {
 // Free text is the lesson title plus the grade name (with the word "الصف" so "الصف الثالث" works).
 // Numbers are matched against dedicated attributes instead, so "الوحدة 3" cannot hit a slug or a title digit.
 function searchText(v, gradeLabel) {
-  return [`الصف ${gradeLabel}`, v.titleAr, v.label ?? ''].join(' ')
+  // The subject name shown on the row must also be searchable: a reader who sees
+  // «علوم» types «علوم». English is the default row and adds nothing.
+  return [`الصف ${gradeLabel}`, v.titleAr, v.label ?? '', subjectName(v)].filter(Boolean).join(' ')
 }
 
 // Row title: an optional compact subject label, then the lesson title, kept on
