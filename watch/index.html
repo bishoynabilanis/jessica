@@ -23,6 +23,11 @@
 .lesson-search-status{margin:0;font-size:.9rem;color:#555}
 .subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
 .subj-lead{white-space:nowrap}
+.book-shortcuts{margin:.1rem 0 .75rem}
+.book-shortcuts[hidden]{display:none}
+.book-shortcut{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #0b7d6e;border-radius:.4rem;background:#e6f7f3;color:#0a5b50;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
+.book-shortcut:hover,.book-shortcut:focus-visible{background:#d3f0e9}
+.book-shortcut[hidden]{display:none}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
@@ -76,24 +81,27 @@
   </section>
   <section>
     <h2 id="grade-4" tabindex="-1">الرابع الابتدائي</h2>
+    <div class="book-shortcuts">
+      <a class="book-shortcut" data-book-subject="science" href="../welcome/grades/primary-4/science/">📚 كتاب علوم الصف الرابع الابتدائي</a>
+    </div>
     <ul>
       <li data-search="الصف الرابع الابتدائي مساعدة المجتمع شرح درس إنجليزي" data-grade="الرابع الابتدائي" data-unit="2" data-part="1" data-slug="p4-t1-u2-l1"><a href="./p4-t1-u2-l1/">الوحدة 2 · الجزء 1 · مساعدة المجتمع</a></li>
       <li data-search="الصف الرابع الابتدائي مشاكل المجتمع وحلولها شرح درس إنجليزي" data-grade="الرابع الابتدائي" data-unit="2" data-part="2" data-slug="p4-t1-u2-l2"><a href="./p4-t1-u2-l2/">الوحدة 2 · الجزء 2 · مشاكل المجتمع وحلولها</a></li>
       <li data-search="الصف الرابع الابتدائي مصر، ثقافتنا شرح درس إنجليزي" data-grade="الرابع الابتدائي" data-unit="2" data-part="3" data-slug="p4-t1-u2-l3"><a href="./p4-t1-u2-l3/">الوحدة 2 · الجزء 3 · مصر، ثقافتنا</a></li>
-      <li data-search="الصف الرابع الابتدائي الكائنات الحية شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="1" data-part="1" data-slug="p4-t1-sci-u1-l1"><a href="./p4-t1-sci-u1-l1/">الوحدة 1 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> الكائنات الحية</a></li>
-      <li data-search="الصف الرابع الابتدائي إزاي نلاحظ؟ شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="1" data-part="2" data-slug="p4-t1-sci-u1-l2"><a href="./p4-t1-sci-u1-l2/">الوحدة 1 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> إزاي نلاحظ؟</a></li>
-      <li data-search="الصف الرابع الابتدائي الألوان والأشكال شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="1" data-part="3" data-slug="p4-t1-sci-u1-l3"><a href="./p4-t1-sci-u1-l3/">الوحدة 1 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> الألوان والأشكال</a></li>
-      <li data-search="الصف الرابع الابتدائي أماكن مختلفة، كائنات مختلفة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="1" data-part="4" data-slug="p4-t1-sci-u1-l4"><a href="./p4-t1-sci-u1-l4/">الوحدة 1 · الجزء 4 <span class="subj-lead">· <span class="subj">علوم</span></span> أماكن مختلفة، كائنات مختلفة</a></li>
-      <li data-search="الصف الرابع الابتدائي كائنات الصحرا شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="1" data-part="5" data-slug="p4-t1-sci-u1-l5"><a href="./p4-t1-sci-u1-l5/">الوحدة 1 · الجزء 5 <span class="subj-lead">· <span class="subj">علوم</span></span> كائنات الصحرا</a></li>
-      <li data-search="الصف الرابع الابتدائي البيض واليرقات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="2" data-part="1" data-slug="p4-t1-sci-u2-l1"><a href="./p4-t1-sci-u2-l1/">الوحدة 2 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> البيض واليرقات</a></li>
-      <li data-search="الصف الرابع الابتدائي العذارى والحشرات البالغة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="2" data-part="2" data-slug="p4-t1-sci-u2-l2"><a href="./p4-t1-sci-u2-l2/">الوحدة 2 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> العذارى والحشرات البالغة</a></li>
-      <li data-search="الصف الرابع الابتدائي جسم الحشرة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="2" data-part="3" data-slug="p4-t1-sci-u2-l3"><a href="./p4-t1-sci-u2-l3/">الوحدة 2 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> جسم الحشرة</a></li>
-      <li data-search="الصف الرابع الابتدائي ملخص الشابتر التاني شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="2" data-part="0" data-slug="p4-t1-sci-u2-summary"><a href="./p4-t1-sci-u2-summary/">الوحدة 2 <span class="subj-lead">· <span class="subj">علوم</span></span> ملخص الشابتر التاني</a></li>
-      <li data-search="الصف الرابع الابتدائي زراعة البذور شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="3" data-part="1" data-slug="p4-t1-sci-u3-l1"><a href="./p4-t1-sci-u3-l1/">الوحدة 3 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> زراعة البذور</a></li>
-      <li data-search="الصف الرابع الابتدائي بعد الإنبات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="3" data-part="2" data-slug="p4-t1-sci-u3-l2"><a href="./p4-t1-sci-u3-l2/">الوحدة 3 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> بعد الإنبات</a></li>
-      <li data-search="الصف الرابع الابتدائي الأزهار والثمار شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="3" data-part="3" data-slug="p4-t1-sci-u3-l3"><a href="./p4-t1-sci-u3-l3/">الوحدة 3 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> الأزهار والثمار</a></li>
-      <li data-search="الصف الرابع الابتدائي جسم النبات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="3" data-part="4" data-slug="p4-t1-sci-u3-l4"><a href="./p4-t1-sci-u3-l4/">الوحدة 3 · الجزء 4 <span class="subj-lead">· <span class="subj">علوم</span></span> جسم النبات</a></li>
-      <li data-search="الصف الرابع الابتدائي إزاي بيوصل ضوء الشمس؟ شرح ساينس علوم" data-grade="الرابع الابتدائي" data-unit="4" data-part="1" data-slug="p4-t1-sci-u4-l1"><a href="./p4-t1-sci-u4-l1/">الوحدة 4 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> إزاي بيوصل ضوء الشمس؟</a></li>
+      <li data-search="الصف الرابع الابتدائي الكائنات الحية شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="1" data-part="1" data-slug="p4-t1-sci-u1-l1"><a href="./p4-t1-sci-u1-l1/">الوحدة 1 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> الكائنات الحية</a></li>
+      <li data-search="الصف الرابع الابتدائي إزاي نلاحظ؟ شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="1" data-part="2" data-slug="p4-t1-sci-u1-l2"><a href="./p4-t1-sci-u1-l2/">الوحدة 1 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> إزاي نلاحظ؟</a></li>
+      <li data-search="الصف الرابع الابتدائي الألوان والأشكال شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="1" data-part="3" data-slug="p4-t1-sci-u1-l3"><a href="./p4-t1-sci-u1-l3/">الوحدة 1 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> الألوان والأشكال</a></li>
+      <li data-search="الصف الرابع الابتدائي أماكن مختلفة، كائنات مختلفة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="1" data-part="4" data-slug="p4-t1-sci-u1-l4"><a href="./p4-t1-sci-u1-l4/">الوحدة 1 · الجزء 4 <span class="subj-lead">· <span class="subj">علوم</span></span> أماكن مختلفة، كائنات مختلفة</a></li>
+      <li data-search="الصف الرابع الابتدائي كائنات الصحرا شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="1" data-part="5" data-slug="p4-t1-sci-u1-l5"><a href="./p4-t1-sci-u1-l5/">الوحدة 1 · الجزء 5 <span class="subj-lead">· <span class="subj">علوم</span></span> كائنات الصحرا</a></li>
+      <li data-search="الصف الرابع الابتدائي البيض واليرقات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="2" data-part="1" data-slug="p4-t1-sci-u2-l1"><a href="./p4-t1-sci-u2-l1/">الوحدة 2 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> البيض واليرقات</a></li>
+      <li data-search="الصف الرابع الابتدائي العذارى والحشرات البالغة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="2" data-part="2" data-slug="p4-t1-sci-u2-l2"><a href="./p4-t1-sci-u2-l2/">الوحدة 2 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> العذارى والحشرات البالغة</a></li>
+      <li data-search="الصف الرابع الابتدائي جسم الحشرة شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="2" data-part="3" data-slug="p4-t1-sci-u2-l3"><a href="./p4-t1-sci-u2-l3/">الوحدة 2 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> جسم الحشرة</a></li>
+      <li data-search="الصف الرابع الابتدائي ملخص الشابتر التاني شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="2" data-part="0" data-slug="p4-t1-sci-u2-summary"><a href="./p4-t1-sci-u2-summary/">الوحدة 2 <span class="subj-lead">· <span class="subj">علوم</span></span> ملخص الشابتر التاني</a></li>
+      <li data-search="الصف الرابع الابتدائي زراعة البذور شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="3" data-part="1" data-slug="p4-t1-sci-u3-l1"><a href="./p4-t1-sci-u3-l1/">الوحدة 3 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> زراعة البذور</a></li>
+      <li data-search="الصف الرابع الابتدائي بعد الإنبات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="3" data-part="2" data-slug="p4-t1-sci-u3-l2"><a href="./p4-t1-sci-u3-l2/">الوحدة 3 · الجزء 2 <span class="subj-lead">· <span class="subj">علوم</span></span> بعد الإنبات</a></li>
+      <li data-search="الصف الرابع الابتدائي الأزهار والثمار شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="3" data-part="3" data-slug="p4-t1-sci-u3-l3"><a href="./p4-t1-sci-u3-l3/">الوحدة 3 · الجزء 3 <span class="subj-lead">· <span class="subj">علوم</span></span> الأزهار والثمار</a></li>
+      <li data-search="الصف الرابع الابتدائي جسم النبات شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="3" data-part="4" data-slug="p4-t1-sci-u3-l4"><a href="./p4-t1-sci-u3-l4/">الوحدة 3 · الجزء 4 <span class="subj-lead">· <span class="subj">علوم</span></span> جسم النبات</a></li>
+      <li data-search="الصف الرابع الابتدائي إزاي بيوصل ضوء الشمس؟ شرح ساينس علوم" data-grade="الرابع الابتدائي" data-subject="science" data-unit="4" data-part="1" data-slug="p4-t1-sci-u4-l1"><a href="./p4-t1-sci-u4-l1/">الوحدة 4 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> إزاي بيوصل ضوء الشمس؟</a></li>
     </ul>
   </section>
   <section>
@@ -110,6 +118,9 @@
   </section>
   <section>
     <h2 id="grade-7" tabindex="-1">الأول الإعدادي</h2>
+    <div class="book-shortcuts">
+      <a class="book-shortcut" data-book-subject="science" href="../welcome/grades/prep-1/science/">📚 كتاب علوم الصف الأول الإعدادي</a>
+    </div>
     <ul>
       <li data-search="الصف الأول الإعدادي الأجهزة الرقمية شرح درس إنجليزي" data-grade="الأول الإعدادي" data-unit="1" data-part="1" data-slug="pr1-t1-u1-l1"><a href="./pr1-t1-u1-l1/">الوحدة 1 · الجزء 1 · الأجهزة الرقمية</a> · <a href="../articles/pr1-t1-u1-l1/">شرح مكتوب</a></li>
       <li data-search="الصف الأول الإعدادي المضارع البسيط شرح درس إنجليزي" data-grade="الأول الإعدادي" data-unit="1" data-part="2" data-slug="pr1-t1-u1-l2"><a href="./pr1-t1-u1-l2/">الوحدة 1 · الجزء 2 · المضارع البسيط</a> · <a href="../articles/pr1-t1-u1-l2/">شرح مكتوب</a></li>
@@ -135,7 +146,7 @@
       <li data-search="الصف الأول الإعدادي must و mustn't شرح درس إنجليزي" data-grade="الأول الإعدادي" data-unit="6" data-part="2" data-slug="pr1-t1-u6-l2"><a href="./pr1-t1-u6-l2/">الوحدة 6 · الجزء 2 · must و mustn't</a> · <a href="../articles/pr1-t1-u6-l2/">شرح مكتوب</a></li>
       <li data-search="الصف الأول الإعدادي مراجعة الأزمنة شرح درس إنجليزي" data-grade="الأول الإعدادي" data-unit="6" data-part="3" data-slug="pr1-t1-u6-l3"><a href="./pr1-t1-u6-l3/">الوحدة 6 · الجزء 3 · مراجعة الأزمنة</a> · <a href="../articles/pr1-t1-u6-l3/">شرح مكتوب</a></li>
       <li data-search="الصف الأول الإعدادي نساعد مجتمعنا شرح درس إنجليزي" data-grade="الأول الإعدادي" data-unit="6" data-part="4" data-slug="pr1-t1-u6-l4"><a href="./pr1-t1-u6-l4/">الوحدة 6 · الجزء 4 · نساعد مجتمعنا</a> · <a href="../articles/pr1-t1-u6-l4/">شرح مكتوب</a></li>
-      <li data-search="الصف الأول الإعدادي تركيب الذرة شرح ساينس علوم" data-grade="الأول الإعدادي" data-unit="1" data-part="1" data-slug="pr1-t1-sci-u1-l1"><a href="./pr1-t1-sci-u1-l1/">الوحدة 1 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> تركيب الذرة</a></li>
+      <li data-search="الصف الأول الإعدادي تركيب الذرة شرح ساينس علوم" data-grade="الأول الإعدادي" data-subject="science" data-unit="1" data-part="1" data-slug="pr1-t1-sci-u1-l1"><a href="./pr1-t1-sci-u1-l1/">الوحدة 1 · الجزء 1 <span class="subj-lead">· <span class="subj">علوم</span></span> تركيب الذرة</a></li>
     </ul>
   </section>
   <section>
@@ -295,6 +306,15 @@
     Array.prototype.forEach.call(document.querySelectorAll('main section'), function (sec) {
       var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
       sec.hidden = !any
+      // A book shortcut follows its own subject's rows, never the whole section.
+      Array.prototype.forEach.call(sec.querySelectorAll('.book-shortcut'), function (a) {
+        var subject = a.getAttribute('data-book-subject')
+        a.hidden = !Array.prototype.some.call(sec.querySelectorAll('li[data-search][data-subject]'), function (li) {
+          return !li.hidden && li.getAttribute('data-subject') === subject
+        })
+      })
+      var group = sec.querySelector('.book-shortcuts')
+      if (group) group.hidden = !Array.prototype.some.call(group.querySelectorAll('.book-shortcut'), function (a) { return !a.hidden })
     })
     if (nav) nav.hidden = searching
     status.textContent = !searching ? '' : (shown === 0 ? 'مفيش درس بالكلمة دي'
