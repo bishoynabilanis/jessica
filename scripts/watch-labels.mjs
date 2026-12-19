@@ -15,3 +15,14 @@ export function unitLabel(video) {
   }
   return `الوحدة ${video.unit}`
 }
+
+/**
+ * A review heading already says «مراجعة N», so the lesson title must not say it
+ * again. Data may carry "مراجعة 1 - الدرس الأول"; the heading shows "الدرس الأول".
+ */
+export function lessonTitle(video) {
+  const title = String(video.titleAr ?? '')
+  if (video.review === undefined || video.review === null) return title
+  const strip = new RegExp(`^\\s*مراجعة\\s*${video.review}\\s*(?:[-–—:،]\\s*)?`)
+  return title.replace(strip, '').trim() || title
+}

@@ -1,7 +1,7 @@
 // A review lesson has no unit number. Its page must say «مراجعة N», never
 // «الوحدة null», and a numbered lesson must keep exactly «الوحدة N».
 import assert from 'node:assert/strict'
-import { unitLabel } from './watch-labels.mjs'
+import { unitLabel, lessonTitle } from './watch-labels.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
 
 assert.equal(unitLabel({ id: 'x', unit: 1, lesson: 1 }), 'الوحدة 1')
@@ -19,5 +19,10 @@ for (const v of VIDEOS) {
   assert.match(label, /^(الوحدة \d+|مراجعة \d+)$/, `${v.id}: ${label}`)
   assert.ok(!label.includes('null'), `${v.id}: ${label}`)
 }
+
+assert.equal(lessonTitle({ id: 'x', review: 1, titleAr: 'مراجعة 1 - الدرس الأول' }), 'الدرس الأول')
+assert.equal(lessonTitle({ id: 'x', review: 2, titleAr: 'مراجعة 2: الدرس التاني' }), 'الدرس التاني')
+assert.equal(lessonTitle({ id: 'x', review: 1, titleAr: 'مراجعة 2 - الدرس' }), 'مراجعة 2 - الدرس', 'only its own review number')
+assert.equal(lessonTitle({ id: 'x', unit: 1, titleAr: 'مراجعة 1 - الدرس' }), 'مراجعة 1 - الدرس', 'numbered lessons keep their title')
 
 console.log(`test-review-labels: ok (${VIDEOS.length} entries)`)
