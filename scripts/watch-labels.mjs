@@ -20,6 +20,8 @@ export function unitLabel(video) {
  * A review heading already says «مراجعة N», so the lesson title must not say it
  * again. Data may carry "مراجعة 1 - الدرس الأول"; the heading shows "الدرس الأول".
  */
+import { SUBJECT_AR } from './subject-links.mjs'
+
 const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
 const EXTENDED_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
 /** The same number written with Arabic-Indic or Persian digits, as a Latin one. */
@@ -60,4 +62,16 @@ export function ogTitle(video, gradeAr) {
   return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitLabel(video) : null]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
+}
+
+/**
+ * A subject label for the watch index row, so a science lesson inside an English
+ * grade section says so. It sits immediately before the lesson title, as a
+ * compact label, so a wrapped row never ends on a separator. English is the
+ * default row and stays untagged; the subject must be explicit.
+ */
+export function subjectName(video) {
+  const subject = video.subject
+  if (typeof subject !== 'string' || subject === '' || subject === 'english') return ''
+  return SUBJECT_AR[subject] ?? subject
 }

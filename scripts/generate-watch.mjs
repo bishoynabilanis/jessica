@@ -1,6 +1,6 @@
 import fs from 'node:fs'
-import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle } from './watch-labels.mjs'
-import { subjectLink as subjectLinkFor } from './subject-links.mjs'
+import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
+import { subjectLink as subjectLinkFor, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -271,6 +271,20 @@ function searchText(v, gradeLabel) {
   return [`الصف ${gradeLabel}`, v.titleAr, v.label ?? ''].join(' ')
 }
 
+// Row title: an optional compact subject label, then the lesson title, kept on
+// one line so a narrow row wraps between rows and never after a separator.
+function rowTitle(v) {
+  const name = subjectName(v)
+  const title = lessonTitle(v)
+  // No subject label: the row stays exactly as it was.
+  if (!name) return title ? ` · ${escText(title)}` : ''
+  // The separator and the label stay one unbreakable unit and are glued to the
+  // first word of the title, so a long title wraps freely without ever leaving
+  // the separator or the label alone on a line.
+  const lead = `<span class="subj-lead">· <span class="subj">${escText(name)}</span></span>`
+  return title ? ` ${lead}\u00a0${escText(title)}` : ` ${lead}`
+}
+
 function renderIndex() {
   const groups = new Map()
   for (const v of VIDEOS) {
@@ -298,7 +312,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${lessonTitle(v) ? ` · ${escText(lessonTitle(v))}` : ''}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${rowTitle(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -329,6 +343,8 @@ ${gradeTargetCss}
 .lesson-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;max-inline-size:34rem}
 .lesson-search input{flex:1 1 16rem;padding:.5rem .6rem;border:1px solid #bbb;border-radius:.4rem;font:inherit}
 .lesson-search-status{margin:0;font-size:.9rem;color:#555}
+.subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
+.subj-lead{white-space:nowrap}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
