@@ -147,6 +147,26 @@ export const officialBooks: OfficialBook[] = [
     sizeMb: 8.4,
     language: 'en',
   },
+  {
+    id: 'off-p2-science-ar-t1',
+    grade: 2,
+    subject: 'Science',
+    term: 'Term 1',
+    title: 'Discover (Arabic, 2025-2026) — Primary 2',
+    url: file('2026/Primary/Primary2/Term1/StudentBook/Discovery_AR_prim2_TR1_2.pdf'),
+    sizeMb: 11.4,
+    language: 'ar',
+  },
+  {
+    id: 'off-p2-science-fr-t1',
+    grade: 2,
+    subject: 'Science',
+    term: 'Term 1',
+    title: 'Discover (French, 2025-2026) — Primary 2',
+    url: file('2026/Primary/Primary2/Term1/StudentBook/Discovery_F_Prim2_TR1_2.pdf'),
+    sizeMb: 15.1,
+    language: 'fr',
+  },
 
   {
     id: 'off-p2-english-t2',
@@ -220,6 +240,16 @@ export const officialBooks: OfficialBook[] = [
     url: file('2026/Primary/Primary3/Term1/StudentBook/Discovery_E_prim3_TR1_2.pdf'),
     sizeMb: 15.0,
     language: 'en',
+  },
+  {
+    id: 'off-p3-science-ar-t1',
+    grade: 3,
+    subject: 'Science',
+    term: 'Term 1',
+    title: 'Discover (Arabic, 2025-2026) — Primary 3',
+    url: file('2026/Primary/Primary3/Term1/StudentBook/Discovery_AR_prim3_TR1_2.pdf'),
+    sizeMb: 15.1,
+    language: 'ar',
   },
 
   {
