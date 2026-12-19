@@ -65,12 +65,13 @@ export function ogTitle(video, gradeAr) {
 }
 
 /**
- * A subject tag for the watch index row, so a science lesson inside an English
- * grade section says so. English is the default row and stays untagged; the
- * subject must be explicit, never inferred from the id.
+ * A subject label for the watch index row, so a science lesson inside an English
+ * grade section says so. It sits immediately before the lesson title, as a
+ * compact label, so a wrapped row never ends on a separator. English is the
+ * default row and stays untagged; the subject must be explicit.
  */
-export function subjectTag(video) {
+export function subjectName(video) {
   const subject = video.subject
   if (typeof subject !== 'string' || subject === '' || subject === 'english') return ''
-  return ` · ${SUBJECT_AR[subject] ?? subject}`
+  return SUBJECT_AR[subject] ?? subject
 }
