@@ -499,7 +499,17 @@ function sitemapEntries() {
 </url>`,
   ]
   for (const v of VIDEOS) {
-    if (v.unavailable) continue
+    // An unavailable lesson keeps its page and its URL in the sitemap: the page
+    // still answers, still links to the rest of the grade, and still carries its
+    // canonical. Only the video-specific entry is dropped, because there is no
+    // public video to advertise.
+    if (v.unavailable) {
+      blocks.push(`<url>
+  <loc>${BASE}/watch/${v.id}/</loc>
+  <lastmod>${v.uploadDate.slice(0, 10)}</lastmod>
+</url>`)
+      continue
+    }
     // Same rule as renderPage: declared durationSec wins; probing is for local entries only.
     const sec = v.durationSec ?? (v.local ? mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) : null)
     const date = v.uploadDate.slice(0, 10)
