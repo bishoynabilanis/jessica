@@ -19,7 +19,10 @@
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:seo-watch": "node scripts/test-seo-watch-retry.mjs && node scripts/test-title-drift.mjs",
     "check:birthday": "node scripts/check-birthday.mjs",
-    "test:subject-links": "node scripts/test-subject-links.mjs"
+    "test:review-labels": "node scripts/test-review-labels.mjs",
+    "test:review-render": "node scripts/test-review-render.mjs",
+    "test:subject-links": "node scripts/test-subject-links.mjs",
+    "test:watch": "node scripts/test-review-labels.mjs && node scripts/test-review-render.mjs && node scripts/test-subject-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
