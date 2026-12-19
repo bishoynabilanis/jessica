@@ -1062,31 +1062,86 @@ export const VIDEOS = [
     unavailable: true
   },
   {
+    id: "pr2-t1-u1-l2",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 1,
+    lesson: 2,
+    titleAr: "الحياة الرقمية لجن ألفا",
+    summaryAr: "Gen Alpha's Digital Life: الاستماع وقاعدة المضارع المستمر، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص16.",
+    pageUpdated: "2026-12-20",
+    unavailable: true
+  },
+  {
+    // This slot used to carry a grammar lesson whose video was bmBTuvpbvhg; the lesson
+    // moved to the grammar product, and the row now stands for the book lesson.
     id: "pr2-t1-u1-l3",
-    youtubeId: "bmBTuvpbvhg",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
     unit: 1,
     lesson: 3,
-    titleAr: "المضارع المستمر",
-    summaryAr: "المضارع المستمر بيكون am/is/are + فعل فيه ing، لحاجة بتحصل دلوقتي. زي The students are studying now يعني الطلبة بيذاكروا دلوقتي، I am not watching TV now يعني أنا مش بتفرج على التلفزيون دلوقتي، The baby is sleeping يعني البيبي نايم.",
-    uploadDate: "2026-12-02T13:23:39+00:00",
+    titleAr: "الجسر الرقمي",
+    summaryAr: "الجسر الرقمي: نص عن Gen Z وGen Alpha، معاني الكلمات، وأسئلة بإجاباتها وأسبابها. راجع النص في الكتاب ص18.",
+    pageUpdated: "2026-12-20",
     unavailable: true
   },
   {
     id: "pr2-t1-u1-l4",
-    youtubeId: "lPKMuWZkiOM",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
     unit: 1,
     lesson: 4,
+    titleAr: "المعرض الإبداعي",
+    summaryAr: "Story Time: الفصل الأول «المعرض الإبداعي» من قصة The Little Inventor، وكلماتها الست بأمثلة محلولة. الدرس في الكتاب ص20.",
+    pageUpdated: "2026-12-20",
+    unavailable: true,
+  },
+  {
+    id: "pr2-extra-digital-balance",
+    youtubeId: "lPKMuWZkiOM",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: false,
+    durationSec: 263,
+    grade: 8,
+    unit: 1,
+    lesson: 0,
     titleAr: "التوازن الرقمي",
-    summaryAr: "التوازن الرقمي يعني نستخدم التكنولوجيا من غير ما تضرنا. balance يعني توازن، وhabit يعني عادة، وlimit يعني حد.",
+    summaryAr: "فيديو مهارات إضافي، مش درس من دروس الكتاب: التوازن الرقمي يعني نستخدم التكنولوجيا من غير ما تضرنا. balance يعني توازن، وhabit يعني عادة، وlimit يعني حد.",
     uploadDate: "2026-12-02T12:50:34+00:00",
+    extra: true
+  },
+  {
+    id: "pr2-t1-u1-l5",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 1,
+    lesson: 5,
+    titleAr: "خلينا نتكلم",
+    summaryAr: "Let's Talk: مقابلة Saja وإبداء الرأي والاعتراض بأدب، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص22.",
+    pageUpdated: "2026-12-20",
+    unavailable: true
+  },
+  {
+    id: "pr2-t1-u1-l6",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 1,
+    lesson: 6,
+    titleAr: "التعبير عن هويتك أونلاين",
+    summaryAr: "Expressing Identity Online: إزاي تكتب بلوج ٩٠ لـ ١٠٠ كلمة بخطوات وأمثلة. الدرس في الكتاب ص24.",
+    pageUpdated: "2026-12-20",
+    unavailable: true
   },
   {
     id: "pr2-t1-u2-l1",
@@ -1103,17 +1158,18 @@ export const VIDEOS = [
     unavailable: true
   },
   {
+    // This slot used to carry a grammar lesson whose video was ehnSjWgbcog; the lesson
+    // moved to the grammar product, and the row now stands for the book lesson.
     id: "pr2-t1-u2-l2",
-    youtubeId: "ehnSjWgbcog",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
     unit: 2,
     lesson: 2,
-    titleAr: "المبني للمجهول",
-    summaryAr: "المبني للمجهول بنركّب فيه على الحاجة مش على اللي عملها: is/are + التصريف التالت زي A digital trail is created by people يعني أثر رقمي بيتعمل من الناس، ومع الأفعال الناقصة زي The use of social media should be limited يعني استخدام السوشيال ميديا المفروض يتحدد.",
-    uploadDate: "2026-12-02T12:54:01+00:00",
+    titleAr: "خليك آمن أونلاين",
+    summaryAr: "خليك آمن أونلاين: الاستماع وقاعدة المبني للمجهول Passive، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص30.",
+    pageUpdated: "2026-12-20",
     unavailable: true
   },
   {
@@ -1145,6 +1201,32 @@ export const VIDEOS = [
     unavailable: true
   },
   {
+    id: "pr2-t1-u2-l5",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 2,
+    lesson: 5,
+    titleAr: "خلينا نتكلم",
+    summaryAr: "Let's Talk: حوار Hana وSalma عن الأمان على النت وإعطاء النصيحة، مع تدريبات وإجاباتها. الدرس في الكتاب ص36.",
+    pageUpdated: "2026-12-20",
+    unavailable: true
+  },
+  {
+    id: "pr2-t1-u2-l6",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 2,
+    lesson: 6,
+    titleAr: "محققو الإنترنت",
+    summaryAr: "Digital Detectives: إزاي تكتب ٥ لـ ٧ نصايح لحماية خصوصيتك على النت. الدرس في الكتاب ص38.",
+    pageUpdated: "2026-12-20",
+    unavailable: true
+  },
+  {
     id: "pr2-t1-u3-l1",
     youtubeId: "-vgWQ9vXHEo",
     subject: "english",
@@ -1158,21 +1240,7 @@ export const VIDEOS = [
     uploadDate: "2026-12-02T13:27:19+00:00",
     unavailable: true
   },
-  {
-    id: "pr2-t1-u3-l2",
-    youtubeId: "S0i7fQw5BwM",
-    subject: "english",
-    label: "شرح درس إنجليزي",
-    local: true,
-    grade: 8,
-    unit: 3,
-    lesson: 2,
-    titleAr: "الماضي البسيط والمستمر",
-    summaryAr: "الماضي البسيط لحاجة حصلت وخلصت زي She fell during the race يعني وقعت في السباق. والماضي المستمر was/were + ing لحاجة كانت شغالة لما حاجة تانية حصلت: She was running when she fell يعني كانت بتركض لما وقعت، I was reading a story at 10:00 yesterday يعني كنت بقرا قصة الساعة ١٠ إمبارح.",
-    uploadDate: "2026-12-02T13:28:11+00:00",
-    unavailable: true
-  },
-  {
+{
     id: "pr2-t1-u3-l3",
     youtubeId: "K78q2pQTbWo",
     subject: "english",
@@ -1785,10 +1853,9 @@ export const VIDEOS = [
     summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
     uploadDate: "2026-12-05T15:31:56Z",
     standalone: true,
-    // Same lesson as pr2-t1-u3-l2 (grammar video); the article teaches the
-    // Laila story first, so this reading video chains before the grammar one.
+    // The book lesson's own page: the grammar row that used to sit beside it
+    // left the watch layer, so this row now stands alone for Unit 3 Lesson 2.
     prev: "pr2-t1-u3-l1",
-    next: "pr2-t1-u3-l2",
   },
   {
     id: "pr1-t1-sci-u1-l1",
@@ -1804,3 +1871,15 @@ export const VIDEOS = [
     uploadDate: "2026-12-11T14:19:27+04:00",
   },
 ];
+
+/**
+ * Slugs that must keep answering after a lesson moved. GitHub Pages has no
+ * server-side redirects, so the generator writes a small page at each old slug:
+ * canonical to the lesson's real page, a meta refresh, and one visible link for
+ * anyone who lands on it. These never enter the index or the sitemap.
+ */
+export const REDIRECTS = {
+  // Unit 3 Lesson 2's grammar row left the watch layer too (its video was
+  // S0i7fQw5BwM); the book lesson it duplicated already has a working page.
+  'pr2-t1-u3-l2': 'prep-2-t1-u3-l2-advice',
+}
