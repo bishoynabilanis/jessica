@@ -278,9 +278,11 @@ function rowTitle(v) {
   const title = lessonTitle(v)
   // No subject label: the row stays exactly as it was.
   if (!name) return title ? ` · ${escText(title)}` : ''
-  const inner = [`<span class="subj">${escText(name)}</span>`, title ? escText(title) : ''].filter(Boolean).join(' ')
-  // The separator lives inside the nowrap block, so a wrapped row never ends on it.
-  return ` <span class="subj-title">· ${inner}</span>`
+  // The separator and the label stay one unbreakable unit and are glued to the
+  // first word of the title, so a long title wraps freely without ever leaving
+  // the separator or the label alone on a line.
+  const lead = `<span class="subj-lead">· <span class="subj">${escText(name)}</span></span>`
+  return title ? ` ${lead}\u00a0${escText(title)}` : ` ${lead}`
 }
 
 function renderIndex() {
@@ -342,7 +344,7 @@ ${gradeTargetCss}
 .lesson-search input{flex:1 1 16rem;padding:.5rem .6rem;border:1px solid #bbb;border-radius:.4rem;font:inherit}
 .lesson-search-status{margin:0;font-size:.9rem;color:#555}
 .subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
-.subj-title{white-space:nowrap}
+.subj-lead{white-space:nowrap}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
