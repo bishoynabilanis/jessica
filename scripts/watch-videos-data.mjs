@@ -35,6 +35,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u1-l1",
     youtubeId: "LbBmIQUTChI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -47,6 +48,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u1-l3",
     youtubeId: "iFSsxZw9ZnA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -59,6 +61,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u2-l1",
     youtubeId: "jAUwEbWdQcI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -71,6 +74,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u2-l3",
     youtubeId: "pT1qK39vS3Y",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -83,6 +87,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u3-l1",
     youtubeId: "U0CkFqoqTuU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -95,6 +100,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u3-l3",
     youtubeId: "xupg1JbBi6A",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -107,6 +113,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u4-l1",
     youtubeId: "EPdnqldUms0",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -119,6 +126,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u4-l3",
     youtubeId: "rNhAj6lC_-s",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -131,6 +139,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u5-l1",
     youtubeId: "7AWbM3N9e_Y",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -143,6 +152,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u5-l3",
     youtubeId: "T9YYmbIcrIs",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -155,6 +165,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u6-l1",
     youtubeId: "84UsZyiNQRg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -167,6 +178,7 @@ export const VIDEOS = [
   {
     id: "p1-t1-u6-l3",
     youtubeId: "kqId0QrKuX8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 1,
@@ -179,6 +191,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u1-l1",
     youtubeId: "rIROD8FZato",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -191,6 +204,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u1-l2",
     youtubeId: "LInzaqv7aAU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -203,6 +217,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u2-l1",
     youtubeId: "Fm2WquVX1OM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -215,6 +230,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u3-l1",
     youtubeId: "MUTiIRpYlMU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -227,6 +243,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u3-l2",
     youtubeId: "OgWmdxmfRZQ",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     articleId: false,
@@ -240,6 +257,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u5-l1",
     youtubeId: "HqLBni7YPFU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -252,6 +270,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u6-l1",
     youtubeId: "JxXhwlrwwgI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -264,6 +283,7 @@ export const VIDEOS = [
   {
     id: "p2-t1-u6-l2",
     youtubeId: "dQDKtMEI_54",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 2,
@@ -276,6 +296,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l1",
     youtubeId: "9suf7GYkH2s",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -288,6 +309,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l2",
     youtubeId: "HHETn4s3O3g",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -300,6 +322,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l3",
     youtubeId: "uGjT1ivfUW4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -312,6 +335,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l4",
     youtubeId: "jznoSYLPIZw",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -324,6 +348,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l5",
     youtubeId: "jpLVkipd9kg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -336,6 +361,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u1-l6",
     youtubeId: "k0o4-tM1FrU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 1,
@@ -348,6 +374,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l1",
     youtubeId: "jfpkbC19Sk8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -360,6 +387,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l2",
     youtubeId: "NhL0IkxY5UE",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -372,6 +400,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l3",
     youtubeId: "Bj8YtV2Q3y0",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -384,6 +413,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l4",
     youtubeId: "5xw9Fyhyj3M",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -396,6 +426,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l5",
     youtubeId: "7Z34SZBndP0",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -408,6 +439,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u2-l7",
     youtubeId: "TfmzrQoH8JM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 2,
@@ -420,6 +452,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l1",
     youtubeId: "CcuL5WByJh0",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -432,6 +465,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l2",
     youtubeId: "sIz50hXlMkE",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -444,6 +478,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l3",
     youtubeId: "TEVadfVwhrw",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -456,6 +491,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l4",
     youtubeId: "0nufJlZab8A",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -468,6 +504,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l5",
     youtubeId: "5o64OVzHuZM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -480,6 +517,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l6",
     youtubeId: "ySdzhUezXX4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -492,6 +530,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u3-l7",
     youtubeId: "hP8IOHsaAGA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 3,
@@ -504,6 +543,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u4-l1",
     youtubeId: "vLwq4kFgR8Y",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 4,
@@ -516,6 +556,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u4-l2",
     youtubeId: "ST5rzJaLaBg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 4,
@@ -528,6 +569,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u4-l3",
     youtubeId: "KYAmLl5UijE",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 4,
@@ -540,6 +582,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u4-l4",
     youtubeId: "D7BT9-vukC4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 4,
@@ -552,6 +595,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u4-l7",
     youtubeId: "dEYx91lLLv4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 4,
@@ -564,6 +608,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u5-l1",
     youtubeId: "DrKC4HZAakI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 5,
@@ -576,6 +621,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u5-l2",
     youtubeId: "TC8fNfzfc8M",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 5,
@@ -588,6 +634,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u5-l3",
     youtubeId: "OPaTbh9ZPok",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 5,
@@ -600,6 +647,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u5-l4",
     youtubeId: "Qz5qLQaNIXA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 5,
@@ -612,6 +660,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u5-l7",
     youtubeId: "-Jr6AHkAVk8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 5,
@@ -624,6 +673,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u6-l1",
     youtubeId: "yhu_HnZ7LKo",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 6,
@@ -636,6 +686,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u6-l2",
     youtubeId: "ePe7et7Q4eY",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 6,
@@ -648,6 +699,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u6-l3",
     youtubeId: "ObUb6uot6Ec",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 6,
@@ -660,6 +712,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u6-l4",
     youtubeId: "esX6hFLqkBg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 6,
@@ -672,6 +725,7 @@ export const VIDEOS = [
   {
     id: "p3-t1-u6-l7",
     youtubeId: "Fb7PKRiZmpU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
     unit: 6,
@@ -684,6 +738,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l1",
     youtubeId: "TSWyD96p53o",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -696,6 +751,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l2",
     youtubeId: "sGkkuMPk2OY",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -708,6 +764,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l3",
     youtubeId: "Elth3DzRR28",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -720,6 +777,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u1-l4",
     youtubeId: "hpw1DZPs9oU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -732,6 +790,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l1",
     youtubeId: "lB1Mzes8Z6M",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -744,6 +803,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l2",
     youtubeId: "cSnCctRAHqw",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -756,6 +816,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l3",
     youtubeId: "3DSF5rLoBqY",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -768,6 +829,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u2-l4",
     youtubeId: "v2CmzdyePbI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -780,6 +842,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l1",
     youtubeId: "TYzMc3lUdAI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -792,6 +855,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l2",
     youtubeId: "GQ6VUVNMfXg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -804,6 +868,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l3",
     youtubeId: "HTc1cHcsIF4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -816,6 +881,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u3-l4",
     youtubeId: "L9_XQ_bUtSs",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -828,6 +894,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l1",
     youtubeId: "y4CBNKiC62Y",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -840,6 +907,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l2",
     youtubeId: "_IIkZ35cRGA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -852,6 +920,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l3",
     youtubeId: "CLku-tCW5us",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -864,6 +933,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u4-l4",
     youtubeId: "kUZE4q4ACDE",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -876,6 +946,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l1",
     youtubeId: "qllquReU0p8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -888,6 +959,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l2",
     youtubeId: "9kpMsnrW2Eo",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -900,6 +972,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l3",
     youtubeId: "7CxzsO0c0VU",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -912,6 +985,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u5-l4",
     youtubeId: "rIU_prs57c4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -924,6 +998,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l1",
     youtubeId: "6tZv9GEaMYI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -936,6 +1011,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l2",
     youtubeId: "jCengpgMedw",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -948,6 +1024,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l3",
     youtubeId: "rtOEAGb80Ec",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -960,6 +1037,7 @@ export const VIDEOS = [
   {
     id: "pr1-t1-u6-l4",
     youtubeId: "6tGg0v9MaYM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 7,
@@ -972,6 +1050,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l1",
     youtubeId: "qP0nNoUOCnc",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -984,6 +1063,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l3",
     youtubeId: "bmBTuvpbvhg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -996,6 +1076,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u1-l4",
     youtubeId: "lPKMuWZkiOM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1008,6 +1089,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l1",
     youtubeId: "2Fa_pN5VVlk",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1020,6 +1102,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l2",
     youtubeId: "ehnSjWgbcog",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1032,6 +1115,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l3",
     youtubeId: "yICraYIXiGQ",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1044,6 +1128,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u2-l4",
     youtubeId: "dUvAtccFxb4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1056,6 +1141,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l1",
     youtubeId: "-vgWQ9vXHEo",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1068,6 +1154,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l2",
     youtubeId: "S0i7fQw5BwM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1080,6 +1167,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l3",
     youtubeId: "K78q2pQTbWo",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1092,6 +1180,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l4",
     youtubeId: "iZjn5Prp31s",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1104,6 +1193,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l5",
     youtubeId: "ULH5VRZnPgQ",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1116,6 +1206,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u3-l6",
     youtubeId: "5qIhg06bt3Q",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1128,6 +1219,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l1",
     youtubeId: "rJxpWpeypNI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1140,6 +1232,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l2",
     youtubeId: "E-u1i_fCDH4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1152,6 +1245,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l3",
     youtubeId: "03JjWp4Dxug",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1164,6 +1258,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l4",
     youtubeId: "uo6463PAOTs",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1176,6 +1271,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l5",
     youtubeId: "QsVbjPqVQfI",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1188,6 +1284,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u4-l6",
     youtubeId: "2h-n-d4L-LE",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1200,6 +1297,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l1",
     youtubeId: "qVuK-3bUJxk",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1212,6 +1310,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l2",
     youtubeId: "l4X4qQELjNY",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1224,6 +1323,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l3",
     youtubeId: "V93Q-kpmGEM",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1236,6 +1336,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l4",
     youtubeId: "SS6hKqXbHmg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1248,6 +1349,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l5",
     youtubeId: "InP94P-rWjQ",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1260,6 +1362,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u5-l6",
     youtubeId: "oZ_8o8tnFzg",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1272,6 +1375,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l1",
     youtubeId: "ZQCMpyflci8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1284,6 +1388,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l2",
     youtubeId: "9-uGnO56xvc",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1296,6 +1401,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l3",
     youtubeId: "ZP2zZLQkInc",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1308,6 +1414,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l4",
     youtubeId: "eiqx4O8_uL8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1320,6 +1427,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l5",
     youtubeId: "fxQgdbMGM6I",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1332,6 +1440,7 @@ export const VIDEOS = [
   {
     id: "pr2-t1-u6-l6",
     youtubeId: "BRmW2Xsz-ig",
+    subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
     grade: 8,
@@ -1344,6 +1453,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-u2-l1",
     youtubeId: "PXKmIwRxgVA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 4,
     unit: 2,
@@ -1355,6 +1465,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-u2-l2",
     youtubeId: "TFOW9HdTbdc",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 4,
     unit: 2,
@@ -1366,6 +1477,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-u2-l3",
     youtubeId: "3jUyj67SHX8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 4,
     unit: 2,
@@ -1377,6 +1489,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u1-l1",
     youtubeId: "8Bqwf2Jh07I",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 1,
@@ -1388,6 +1501,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u1-l2",
     youtubeId: "drsWdUbqlB4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 1,
@@ -1400,6 +1514,7 @@ export const VIDEOS = [
     id: "p5-t1-u1-l3",
     label: "شرح درس إنجليزي",
     youtubeId: "iZ3E6owSEzw",
+    subject: "english",
     grade: 5,
     unit: 1,
     lesson: 3,
@@ -1410,6 +1525,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u1-l1",
     youtubeId: "ymrwAfT8a_E",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 1,
@@ -1421,6 +1537,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u1-l2",
     youtubeId: "3Smxz9YmRFs",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 1,
@@ -1432,6 +1549,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u1-l3",
     youtubeId: "dIPkbvSHMHs",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 1,
@@ -1443,6 +1561,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u1-l4",
     youtubeId: "kirbGDA75_M",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 1,
@@ -1454,6 +1573,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u1-l5",
     youtubeId: "UCLXe-Mtu_s",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 1,
@@ -1465,6 +1585,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u2-l1",
     youtubeId: "Kgm0ye7pw90",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 2,
@@ -1476,6 +1597,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u2-l2",
     youtubeId: "itg7-78xaQA",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 2,
@@ -1487,6 +1609,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u2-l3",
     youtubeId: "N0u6yYQKuvw",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 2,
@@ -1498,6 +1621,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u2-summary",
     youtubeId: "eY8i1F5l2qU",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 2,
@@ -1509,6 +1633,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u3-l1",
     youtubeId: "-OlQ7_3z25U",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 3,
@@ -1520,6 +1645,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u3-l2",
     youtubeId: "sZ7WemCB5y0",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 3,
@@ -1531,6 +1657,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u3-l3",
     youtubeId: "wueTF7ydwNA",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 3,
@@ -1542,6 +1669,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u3-l4",
     youtubeId: "7Sduke3ywTc",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 3,
@@ -1553,6 +1681,7 @@ export const VIDEOS = [
   {
     id: "p4-t1-sci-u4-l1",
     youtubeId: "Rtb9mbRTf-Y",
+    subject: "science",
     label: "شرح ساينس",
     grade: 4,
     unit: 4,
@@ -1564,6 +1693,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u5-l3",
     youtubeId: "y5SeDt5eZmc",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 5,
@@ -1576,6 +1706,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u5-l4",
     youtubeId: "0_IPn7B-GAA",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 5,
@@ -1588,6 +1719,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u5-l5",
     youtubeId: "5_v_sbTj3P4",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 5,
@@ -1600,6 +1732,7 @@ export const VIDEOS = [
   {
     id: "p5-t1-u5-l6",
     youtubeId: "flGBNOq5vW8",
+    subject: "english",
     label: "شرح درس إنجليزي",
     grade: 5,
     unit: 5,
@@ -1612,6 +1745,7 @@ export const VIDEOS = [
   {
     id: "prep-2-t1-u3-l2-advice",
     youtubeId: "0rO4032wK54",
+    subject: "english",
     articleId: "p2-t1-u3-l2",
     label: "شرح درس إنجليزي",
     grade: 8,
