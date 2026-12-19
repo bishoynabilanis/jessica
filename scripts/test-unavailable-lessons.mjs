@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { VIDEOS } from './watch-videos-data.mjs'
+import { HELD_LESSONS } from './held-lessons.mjs'
 
 execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
 
@@ -16,6 +17,14 @@ const sitemap = readFileSync('public/sitemap.xml', 'utf8')
 const unavailable = VIDEOS.filter((v) => v.unavailable)
 
 assert.ok(unavailable.length > 0, 'no lesson is marked unavailable - the rule would never run')
+
+// The data must match the evidence list, not merely follow it: silently dropping
+// an unavailable flag would otherwise pass every page-level check below.
+assert.deepEqual(
+  unavailable.map((v) => v.id).sort(),
+  [...HELD_LESSONS].sort(),
+  'the unavailable entries no longer match the held evidence list',
+)
 
 for (const v of unavailable) {
   const page = `public/watch/${v.id}/index.html`
