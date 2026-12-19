@@ -16,6 +16,27 @@ REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','m
        'common_mistake_html','practice','self_explain_html','self_explain_answer','summary','speaking_html','source_html','link_labels','cta','prev','next','pages']
 MAX_PRACTICE = 7  # default is 3-5; up to 7 when the book's exercises warrant it (Ibrahim gate, Dec 6). Never raise past 7.
 GRADE_NUM = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+
+def watch_lesson_map():
+    """(grade, unit, lesson) -> watch slug, read from the watch data.
+
+    The slug is never derived from the article slug: p2-* is Prep 2 in
+    /articles/ and Primary 2 in /watch/, so a string copy would send a reader
+    to another grade's lesson. Entries are matched on the numbers only.
+    """
+    out = {}
+    try:
+        raw = subprocess.run(
+            ['node', '-e', 'import("./scripts/watch-videos-data.mjs").then(m=>console.log(JSON.stringify('
+             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.grade,v.unit,v.lesson,v.id]))))'],
+            capture_output=True, text=True, check=True).stdout
+        for grade, unit, lesson, wid in json.loads(raw):
+            out[(int(grade), int(unit), int(lesson))] = wid
+    except Exception:
+        return {}
+    return out
+
+WATCH_BY_LESSON = watch_lesson_map()
 ALLOWED = {'span','b','i','em','strong','p','ul','ol','li','br','table','thead','tbody','tr','th','td'}
 CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;background:#fffaf2;color:#222}"
  "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
@@ -125,6 +146,10 @@ def word_count(d):
 def reading_minutes(d):
     return max(1, -(-word_count(d) // 120))  # ~120 Arabic words a minute, rounded up
 def page(d, titles):
+    watch_slug = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
+    watch_link = ('<p class="box"><a href="%s/watch/%s/">صفحة الدرس على Jessica</a></p>\n'
+                  % (BASE, watch_slug)) if watch_slug else ''
+
     s = d['slug']; g = GRADE_NUM[d['grade']]; L = d['link_labels']; nav = []
     if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
     if d['prev']: nav.append('<a rel="prev" href="../%s/">%s: %s</a>' % (d['prev'], e(L['prev']), e(titles.get(d['prev'], d['prev']))))
@@ -161,14 +186,14 @@ def page(d, titles):
       '<p class="rt">⏱ قراءة حوالي %d دقايق</p>\n'
       '<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>\n'
       '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
-      '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n'
+      '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n%s'
       '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
       '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'
       '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
-      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'],
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
