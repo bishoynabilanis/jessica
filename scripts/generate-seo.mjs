@@ -251,7 +251,7 @@ ${grade === 9 ? `  @media (max-width: 440px) {
     <tbody>${body.rows}</tbody>
   </table>
   <p class="note">${body.note}</p>
-  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
+  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}${body.review || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
 </section>
 <section class="about">
   <div>
@@ -439,6 +439,11 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
     ? `<a href="../../../articles/${ARTICLES_HUB[slug]}/">📝 مقالات شرح نفس الصف</a>`
     : ''
   // Study guides exist for two grades only.
+  // The term-review page exists for four grades and nothing linked to it.
+  const REVIEW_PAGE = { 'primary-1': 'review-t1-primary-1', 'prep-1': 'review-t1-prep-1', 'prep-2': 'review-t1-prep-2', 'prep-3': 'review-t1-prep-3' }
+  const review = REVIEW_PAGE[slug]
+    ? `<a href="../../../articles/${REVIEW_PAGE[slug]}/">📝 مراجعة الترم الأول في الإنجليزي</a>`
+    : ''
   const LEARN_GUIDE = { 'prep-3': 'prep3-english-t1', 'primary-5': 'prim5-english-t1' }
   const learn = LEARN_GUIDE[slug]
     ? `<a href="../../../learn/${LEARN_GUIDE[slug]}/">🎧 شرح تفصيلي بالدليل</a>`
@@ -451,7 +456,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
       title: `كتب الوزارة ${arLabel} — تحميل PDF رسمي | Jessica`,
       description,
       slug,
-      body: { heading, intro, rows, note, nav, watch, articles, learn, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
+      body: { heading, intro, rows, note, nav, watch, articles, learn, review, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
     }),
   )
   console.log(slug, list.length)

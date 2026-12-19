@@ -231,6 +231,13 @@ for (const [key, list] of [...combos.entries()].sort()) {
     ? `<section class="units"><h2>منهج ${meta.ar} ${g.colloq}: وحدات الترم الأول 2026/2027</h2><ol>${units.map((u) => `<li>${esc(u)}</li>`).join('')}</ol></section>`
     : ''
   const watchHtml = watchSection(gradeNum, meta.slug, g.colloq)
+  // The term-review page was built for four grades and nothing linked to it.
+  const REVIEW_PAGE = { 'primary-1': 'review-t1-primary-1', 'prep-1': 'review-t1-prep-1', 'prep-2': 'review-t1-prep-2', 'prep-3': 'review-t1-prep-3' }
+  // The review pages cover English only, so only the English subject page may
+  // point at one: a math or science page promising an English review would lie.
+  const reviewHtml = REVIEW_PAGE[g.slug] && meta.slug === 'english'
+    ? `<section class="tips term-review"><h2>مراجعة الترم الأول في الإنجليزي</h2><p>كل دروس الإنجليزي في ${g.colloq} للترم الأول في صفحة واحدة: <a href="../../../../articles/${REVIEW_PAGE[g.slug]}/">مراجعة الترم الأول في الإنجليزي — ${g.colloq}</a></p></section>`
+    : ''
   const reelHtmlAr = reel?.ar
     ? `<section class="reel"><h2>شوف Jessica شغالة إزاي</h2><video controls preload="none" playsinline poster="../../../media/reels/${reel.ar.id}.jpg"><source src="../../../media/reels/${reel.ar.id}.mp4" type="video/mp4"></video><p class="reel-cap">${esc(reel.ar.caption)}</p></section>`
     : ''
@@ -291,6 +298,7 @@ ${crumbAr}
 </section>
 ${unitsHtml}
 ${watchHtml}
+${reviewHtml}
 ${reelHtmlAr}
 <section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
 <section class="faq"><h2>أسئلة شائعة</h2>${faq.html}</section>
