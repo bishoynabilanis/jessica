@@ -26,12 +26,14 @@ const ROOTS = [
   'public/welcome/en/sitemap/index.html',
 ]
 for (const dir of ['public/welcome/topics', 'public/welcome/en/topics', 'public/welcome/guides', 'public/welcome/en/guides', 'public/welcome/quiz']) {
+  if (!fs.existsSync(dir)) continue
   for (const entry of fs.readdirSync(dir)) {
     const file = path.join(dir, entry, 'index.html')
     if (fs.existsSync(file)) ROOTS.push(file)
   }
 }
 for (const dir of ['public/welcome/features', 'public/welcome/en/features']) {
+  if (!fs.existsSync(dir)) continue
   for (const entry of fs.readdirSync(dir)) {
     const file = path.join(dir, entry, 'index.html')
     if (fs.existsSync(file)) ROOTS.push(file)
@@ -50,8 +52,23 @@ for (const file of ROOTS) {
   if (!ok) failed++
   console.log(`${ok ? 'PASS' : 'FAIL'} ${file}`)
 }
+// Article pages carry a WhatsApp share link next to the print button (sample per band).
+const ARTICLE_SAMPLES = [
+  'public/articles/p1-t1-u1-l1/index.html',
+  'public/articles/p2-t1-u1-l1/index.html',
+  'public/articles/p3-t1-u1-l1/index.html',
+]
+for (const file of ARTICLE_SAMPLES) {
+  let html = fs.readFileSync(file, 'utf8')
+  if (breakFile && file === breakFile) {
+    html = html.replace(/wa\.me\/\?text=/g, 'about:blank')
+  }
+  const ok = /class="share"/.test(html) && /wa\.me\/\?text=[^"\s]+/.test(html)
+  if (!ok) failed++
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${file}`)
+}
 if (failed) {
   console.error(`${failed} page(s) missing a share control`)
   process.exit(1)
 }
-console.log(`share check: ${ROOTS.length} pages OK`)
+console.log(`share check: ${ROOTS.length + ARTICLE_SAMPLES.length} pages OK`)

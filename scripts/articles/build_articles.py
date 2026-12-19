@@ -4,6 +4,7 @@
 Usage: build_articles.py [--data DIR] [--out DIR] [--hubs-only | --index-only]
 Custom data requires an isolated --out. Full builds include the Primary 1 hub."""
 import argparse, json, glob, os, re, sys, html as H, subprocess
+from urllib.parse import quote
 from pathlib import Path
 
 import build_p1
@@ -23,6 +24,8 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
  ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}"
  ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}")
+PRINT_BTN='<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>'
+SHARE_TXT='شارك على واتساب'
 PRINT_JS = ('<script>(function(){var b=document.querySelector(".printbtn");'
  'if(b){b.addEventListener("click",function(){window.print();});}'
  'window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});'
@@ -149,7 +152,7 @@ def page(d, titles):
     note = ex(d.get('note_html') or '')
     c = d['cta']
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a> · <a href="%s">فيسبوك</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']), FB)
-    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    html_page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
@@ -169,6 +172,9 @@ def page(d, titles):
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
+    share = 'https://wa.me/?text=' + quote(d['title'] + ' ' + url(s), safe='')
+    html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a></p>' % (share, SHARE_TXT), 1)
+    return html_page
 GRADE_EN = {1: 'Primary 1', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
 SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
   '<label for="article-query">ابحث في المقالات <span lang="en" dir="ltr">/ Search articles</span></label>'
