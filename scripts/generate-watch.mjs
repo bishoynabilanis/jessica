@@ -186,6 +186,12 @@ function renderUnavailablePage(video) {
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
+    // The one surface with no path to the subject page: with no video to watch,
+    // the book for the same subject and grade is the next useful step.
+    SUBJECT_LINK: (() => {
+      const link = subjectLink(video)
+      return link ? `<p class="subject-book"><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
+    })(),
     BREADCRUMB_JSON: breadcrumbJson(video, title),
   }, UNAVAILABLE_TEMPLATE)
 }
