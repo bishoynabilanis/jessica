@@ -14,7 +14,7 @@ from build_articles import CSS, BASE, e, jld
 import build_p1
 
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
-REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units']
+REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units', 'watch_hub', 'watch_hub_label']
 EXTRA_CSS = ('.exam{background:#ffe3a3;border-radius:10px;padding:10px 14px;font-weight:600}'
  'main>ul a,main>section a{display:inline-block;min-height:44px;line-height:44px}')
 
@@ -64,9 +64,9 @@ def page(p):
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
       '<h1>%s</h1>\n<p class="exam">%s</p>\n%s\n'
-      '<p class="cta"><a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n</main></body></html>\n') % (
+      '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
-      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']))
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']))
 
 def main():
     default_data = Path(__file__).resolve().parent / 'review_t1.json'
