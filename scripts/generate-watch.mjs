@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { unitLabel, lessonTitle } from './watch-labels.mjs'
+import { subjectLink as subjectLinkFor } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -19,6 +20,14 @@ import { VIDEOS } from './watch-videos-data.mjs'
  * unavailable render scripts/watch-unavailable-template.html instead (no
  * iframe, no VideoObject) and are excluded from the video sitemap.
  */
+
+// Subject pages live at /welcome/grades/<grade-slug>/<subject>/ — link back to
+// them so a video page is never a dead end. subjectLink() returns null unless
+// the entry names a supported subject and that page exists for its grade; a
+// missing or unsupported subject emits no link at all.
+function subjectLink(video) {
+  return subjectLinkFor(video, { base: BASE, gradeAr: GRADE_AR[Number(video.grade)] ?? '' })
+}
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
@@ -170,6 +179,7 @@ function renderUnavailablePage(video) {
     UNIT: String(video.unit),
     UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(lessonTitle(video)),
+    TITLE_SEGMENT: lessonTitle(video) ? ` | ${escText(lessonTitle(video))}` : '',
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -243,6 +253,10 @@ function renderPage(video) {
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
+    SUBJECT_LINK: (() => {
+      const link = subjectLink(video)
+      return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
+    })(),
   })
 }
 
@@ -280,7 +294,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)} · ${escText(lessonTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" data-part="${v.lesson ?? ''}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)} · ${escText(lessonTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )

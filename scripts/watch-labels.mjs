@@ -36,5 +36,6 @@ export function lessonTitle(video) {
   // A title may write its review number in Arabic-Indic digits («مراجعة ١»).
   const normalised = latinDigits(title)
   const strip = new RegExp(`^\\s*مراجعة\\s*${video.review}\\s*(?:[-–—:،]\\s*)?`)
-  return normalised.replace(strip, '').trim() || title
+  // A title that is only its review label leaves nothing to add to the heading.
+  return normalised.replace(strip, '').trim()
 }

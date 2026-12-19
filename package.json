@@ -19,8 +19,12 @@
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:seo-watch": "node scripts/test-seo-watch-retry.mjs && node scripts/test-title-drift.mjs",
     "check:birthday": "node scripts/check-birthday.mjs",
+<<<<<<< HEAD
     "test:review-labels": "node scripts/test-review-labels.mjs",
     "test:review-render": "node scripts/test-review-render.mjs"
+=======
+    "test:subject-links": "node scripts/test-subject-links.mjs"
+>>>>>>> 7376bc1
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
