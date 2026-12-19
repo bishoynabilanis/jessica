@@ -1,6 +1,6 @@
 import fs from 'node:fs'
-import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle } from './watch-labels.mjs'
-import { subjectLink as subjectLinkFor } from './subject-links.mjs'
+import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectTag } from './watch-labels.mjs'
+import { subjectLink as subjectLinkFor, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -298,7 +298,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${lessonTitle(v) ? ` · ${escText(lessonTitle(v))}` : ''}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${lessonTitle(v) ? ` · ${escText(lessonTitle(v))}` : ''}${subjectTag(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
