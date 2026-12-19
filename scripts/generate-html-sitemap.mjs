@@ -57,6 +57,7 @@ const quizzes = urls.filter((url) => /\/welcome\/quiz\/[^/]+\/$/.test(url))
 const guides = urls.filter((url) => /\/welcome\/guides\/[^/]+\/$/.test(url))
 const monthly = urls.filter((url) => /\/welcome\/monthly\/[^/]+\/$/.test(url))
 const watch = urls.filter((url) => /\/watch\//.test(url))
+const articles = urls.filter((url) => /\/articles\//.test(url))
 const enAll = urls.filter((url) => url.includes('/welcome/en/') && url !== `${BASE}/welcome/en/`)
 const arCore = [
   `${BASE}/welcome/`,
@@ -145,6 +146,7 @@ ${sharedStyle}
     <section><h2>الأدلة</h2><ul>${links(guides, arHref)}</ul></section>
     <section><h2>المنهج شهر بشهر</h2><ul>${links(monthly, arHref)}</ul></section>
     ${watch.length ? `<section><h2>دروس الفيديو</h2><ul>${links(watch, arHref)}</ul></section>` : ''}
+    ${articles.length ? `<section><h2>المقالات</h2><ul>${links(articles, arHref)}</ul></section>` : ''}
     <section><h2>صفحات التطبيق</h2><ul>${links(arCore, arHref)}</ul></section>
     <section><h2>English pages</h2><ul dir="ltr">${links([...enCore, ...enOther, ...featuresEn], arHref)}</ul></section>
   </div>
