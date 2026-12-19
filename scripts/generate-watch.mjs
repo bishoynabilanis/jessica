@@ -124,9 +124,45 @@ function renderTemplate(map, template = TEMPLATE) {
   })
 }
 
+// The written explanation for a lesson is found by its numbers, never by
+// copying the slug: the article layer names Prep 2 "p2-*", while the watch
+// layer uses that same prefix for Primary 2, so a copy would land on another
+// grade's lesson.
+const ARTICLE_GRADE = { 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9 }
+const ARTICLE_BY_LESSON = (() => {
+  const map = new Map()
+  let files = []
+  try {
+    files = fs.readdirSync('scripts/articles/data').filter((f) => f.endsWith('.json'))
+  } catch {
+    return map
+  }
+  for (const file of files) {
+    try {
+      const d = JSON.parse(fs.readFileSync(path.join('scripts/articles/data', file), 'utf8'))
+      const grade = ARTICLE_GRADE[d.grade]
+      if (!grade || !d.unit || !d.lesson) continue
+      map.set(`${grade}:${Number(d.unit)}:${Number(d.lesson)}`, d.slug ?? file.replace(/\.json$/, ''))
+    } catch {}
+  }
+  return map
+})()
+
+function articleIdFor(video) {
+  if (video.articleId === false) return null
+  if (video.articleId !== undefined) return video.articleId
+  const byNumbers = ARTICLE_BY_LESSON.get(`${Number(video.grade)}:${Number(video.unit)}:${Number(video.lesson)}`)
+  if (byNumbers) return byNumbers
+  // Primary 1 articles come from build_p1.py and keep no data file: there the
+  // lesson and its article share one slug. Everywhere else a same-slug article
+  // is only trusted when it has no data file either - otherwise p2-* (Primary 2
+  // here) would link to the Prep 2 article that carries the same slug.
+  return fs.existsSync(path.join('scripts/articles/data', `${video.id}.json`)) ? null : video.id
+}
+
 function renderArticleLink(video, title) {
-  if (video.articleId === false) return ''
-  const articleId = video.articleId ?? video.id
+  const articleId = articleIdFor(video)
+  if (!articleId) return ''
   if (fs.existsSync(path.join('public/articles', articleId, 'index.html'))) {
     return `<p><a href="${BASE}/articles/${articleId}/">اقرا الشرح مكتوب: ${escText(title)}</a></p>`
   }
@@ -137,8 +173,8 @@ function renderArticleLink(video, title) {
 // The Watch index also links each lesson's written explanation, but only
 // where one exists: same presence check the lesson page uses.
 function articleIndexLink(video) {
-  if (video.articleId === false) return ''
-  const articleId = video.articleId ?? video.id
+  const articleId = articleIdFor(video)
+  if (!articleId) return ''
   return fs.existsSync(path.join('public/articles', articleId, 'index.html'))
     ? ` · <a href="../articles/${articleId}/">شرح مكتوب</a>`
     : ''
