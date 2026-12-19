@@ -3336,7 +3336,16 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u1-l1/</loc>
-  <lastmod>2026-12-02</lastmod>
+  <lastmod>2026-12-19</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/0y8BlLyEcvM/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 1 | جيل ألفا</video:title>
+    <video:description>دي كلمات جيل ألفا اللي عايش بالتكنولوجيا. trend يعني موضة منتشرة، وmeme يعني صورة أو فيديو مضحك بينتشر بسرعة، وscreen time يعني وقت الشاشة.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/0y8BlLyEcvM</video:player_loc>
+    <video:duration>713</video:duration>
+    <video:publication_date>2026-12-19T22:31:24+00:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u1-l2/</loc>
