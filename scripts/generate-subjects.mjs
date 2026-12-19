@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { SUBJECT_META, SUBJECT_FAQ_AR, SUBJECT_FAQ_EN, REELS } from './subjects-data.mjs'
 import { TOC_UNITS } from './toc-units.mjs'
+import { VIDEOS } from './watch-videos-data.mjs'
+import { SUBJECT_AR } from './subject-links.mjs'
 
 const BLOB = 'https://elearnningcontent.blob.core.windows.net/elearnningcontent'
 const BASE = 'https://bishoynabilanis.github.io/jessica'
@@ -52,6 +54,27 @@ function unitsFor(list, preferLang) {
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// Watch entries carry an explicit subject. There is no default: an entry with
+// no subject is not claimed by any subject page.
+function watchSubject(v) {
+  return v.subject ?? null
+}
+
+function watchSection(gradeNum, subjectSlug, colloq) {
+  const mine = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum) && watchSubject(v) === subjectSlug)
+  const all = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum))
+  if (!all.length) return ''
+  const subjAr = SUBJECT_AR[subjectSlug] ?? subjectSlug
+  const head = `<h2>دروس فيديو ${subjAr} ل${colloq}</h2>`
+  // No lessons in this subject yet: say so, and point at the other lessons in
+  // the same grade instead of pretending this subject has videos.
+  if (!mine.length) {
+    return `<section class="units watch-links">${head}<p>مفيش دروس فيديو ${subjAr} ل${colloq} لحد دلوقتي. فيه دروس فيديو لمواد تانية في نفس الصف: <a href="../../../../watch/#grade-${gradeNum}">شوف دروس الفيديو التانية في ${colloq}</a></p></section>`
+  }
+  const items = mine.slice(0, 3).map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')
+  return `<section class="units watch-links">${head}<ol>${items}</ol><p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
+}
 
 function faqSection(faqItems) {
   const html = faqItems.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')
@@ -180,6 +203,7 @@ for (const [key, list] of [...combos.entries()].sort()) {
   const unitsHtml = units
     ? `<section class="units"><h2>منهج ${meta.ar} ${g.colloq}: وحدات الترم الأول 2026/2027</h2><ol>${units.map((u) => `<li>${esc(u)}</li>`).join('')}</ol></section>`
     : ''
+  const watchHtml = watchSection(gradeNum, meta.slug, g.colloq)
   const reelHtmlAr = reel?.ar
     ? `<section class="reel"><h2>شوف Jessica شغالة إزاي</h2><video controls preload="none" playsinline poster="../../../media/reels/${reel.ar.id}.jpg"><source src="../../../media/reels/${reel.ar.id}.mp4" type="video/mp4"></video><p class="reel-cap">${esc(reel.ar.caption)}</p></section>`
     : ''
@@ -227,6 +251,7 @@ for (const [key, list] of [...combos.entries()].sort()) {
   <p class="note">حقوق الطبع والنشر ملك وزارة التربية والتعليم. الاستخدام للمذاكرة الشخصية فقط.</p>
 </section>
 ${unitsHtml}
+${watchHtml}
 ${reelHtmlAr}
 <section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
 <section class="faq"><h2>أسئلة شائعة</h2>${faq.html}</section>

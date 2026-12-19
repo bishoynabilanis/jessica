@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { subjectLink as subjectLinkFor } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -18,6 +19,14 @@ import { VIDEOS } from './watch-videos-data.mjs'
  * unavailable render scripts/watch-unavailable-template.html instead (no
  * iframe, no VideoObject) and are excluded from the video sitemap.
  */
+
+// Subject pages live at /welcome/grades/<grade-slug>/<subject>/ — link back to
+// them so a video page is never a dead end. subjectLink() returns null unless
+// the entry names a supported subject and that page exists for its grade; a
+// missing or unsupported subject emits no link at all.
+function subjectLink(video) {
+  return subjectLinkFor(video, { base: BASE, gradeAr: GRADE_AR[Number(video.grade)] ?? '' })
+}
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
@@ -240,6 +249,10 @@ function renderPage(video) {
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
+    SUBJECT_LINK: (() => {
+      const link = subjectLink(video)
+      return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
+    })(),
   })
 }
 
