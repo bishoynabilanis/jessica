@@ -233,6 +233,7 @@ function renderPage(video) {
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
+    SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
   })
 }
 
