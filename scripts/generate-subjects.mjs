@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { SUBJECT_META, SUBJECT_FAQ_AR, SUBJECT_FAQ_EN, REELS } from './subjects-data.mjs'
+import { HELD_LESSONS } from './held-lessons.mjs'
 import { TOC_UNITS } from './toc-units.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { SUBJECT_AR } from './subject-links.mjs'
@@ -73,7 +74,15 @@ function watchSection(gradeNum, subjectSlug, colloq) {
     return `<section class="units watch-links">${head}<p>مفيش دروس فيديو ${subjAr} ل${colloq} لحد دلوقتي. فيه دروس فيديو لمواد تانية في نفس الصف: <a href="../../../../watch/#grade-${gradeNum}">شوف دروس الفيديو التانية في ${colloq}</a></p></section>`
   }
   const items = mine.slice(0, 3).map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')
-  return `<section class="units watch-links">${head}<ol>${items}</ol><p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
+  // The preview stays three lessons. The rest are one tap away, and the label says
+  // they are the lessons that exist today, not the whole curriculum.
+  // A group that contains a held lesson gets no disclosure at all: promoting part
+  // of a set we cannot verify is worse than keeping the three-lesson preview.
+  const rest = mine.some((v) => HELD_LESSONS.has(v.id)) ? [] : mine.slice(3)
+  const more = rest.length
+    ? `<details class="watch-more"><summary>شوف ${rest.length} درس فيديو كمان (المتاحين حاليًا)</summary><ol start="4">${rest.map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')}</ol></details>`
+    : ''
+  return `<section class="units watch-links">${head}<ol>${items}</ol>${more}<p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
 }
 
 function crumbsHtml({ home, homeLabel, parent, parentLabel, current, label }) {

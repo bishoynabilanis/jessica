@@ -1,0 +1,46 @@
+/**
+ * Lessons that must not be promoted anywhere new on the site yet.
+ *
+ * Evidence (2026-12-19): every entry below belongs to the Prep 2 English set and
+ * answers 403 on YouTube's own oEmbed endpoint while its i.ytimg.com thumbnail is
+ * 404. That is status-level evidence that the video is not publicly playable; the
+ * player itself was confirmed on one entry only (pr2-t1-u2-l1, "This video is
+ * private"). The remaining entries are treated as held, not diagnosed.
+ *
+ * Rule: a held lesson is never added to a new surface (the subject-page lesson
+ * disclosure). Existing pages are untouched: this list must not hide a lesson that
+ * is already published, and it must not change visibility on YouTube.
+ * Full list with statuses: jessica-pr2-embed-evidence.tsv.
+ */
+export const HELD_LESSONS = new Set([
+  'pr2-t1-u1-l1', // qP0nNoUOCnc
+  'pr2-t1-u1-l3', // bmBTuvpbvhg
+  'pr2-t1-u2-l1', // 2Fa_pN5VVlk
+  'pr2-t1-u2-l2', // ehnSjWgbcog
+  'pr2-t1-u2-l3', // yICraYIXiGQ
+  'pr2-t1-u2-l4', // dUvAtccFxb4
+  'pr2-t1-u3-l1', // -vgWQ9vXHEo
+  'pr2-t1-u3-l2', // S0i7fQw5BwM
+  'pr2-t1-u3-l3', // K78q2pQTbWo
+  'pr2-t1-u3-l4', // iZjn5Prp31s
+  'pr2-t1-u3-l5', // ULH5VRZnPgQ
+  'pr2-t1-u3-l6', // 5qIhg06bt3Q
+  'pr2-t1-u4-l1', // rJxpWpeypNI
+  'pr2-t1-u4-l2', // E-u1i_fCDH4
+  'pr2-t1-u4-l3', // 03JjWp4Dxug
+  'pr2-t1-u4-l4', // uo6463PAOTs
+  'pr2-t1-u4-l5', // QsVbjPqVQfI
+  'pr2-t1-u4-l6', // 2h-n-d4L-LE
+  'pr2-t1-u5-l1', // qVuK-3bUJxk
+  'pr2-t1-u5-l2', // l4X4qQELjNY
+  'pr2-t1-u5-l3', // V93Q-kpmGEM
+  'pr2-t1-u5-l4', // SS6hKqXbHmg
+  'pr2-t1-u5-l5', // InP94P-rWjQ
+  'pr2-t1-u5-l6', // oZ_8o8tnFzg
+  'pr2-t1-u6-l1', // ZQCMpyflci8
+  'pr2-t1-u6-l2', // 9-uGnO56xvc
+  'pr2-t1-u6-l3', // ZP2zZLQkInc
+  'pr2-t1-u6-l4', // eiqx4O8_uL8
+  'pr2-t1-u6-l5', // fxQgdbMGM6I
+  'pr2-t1-u6-l6', // BRmW2Xsz-ig
+])
