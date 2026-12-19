@@ -193,7 +193,7 @@ function breadcrumbJson(video, title) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'كل دروس الفيديو', item: `${BASE}/watch/` },
-      { '@type': 'ListItem', position: 2, name: `الوحدة ${video.unit}${partPhrase(video)} · ${title}` },
+      { '@type': 'ListItem', position: 2, name: `${unitLabel(video)}${partPhrase(video)} · ${lessonTitle(video)}` },
     ],
   }, null, 2).replace(/</g, '\\u003c')
 }
@@ -437,7 +437,7 @@ function sitemapEntries() {
   <lastmod>${date}</lastmod>
   <video:video>
     <video:thumbnail_loc>https://i.ytimg.com/vi/${escXml(v.youtubeId)}/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>${escXml(v.label ?? 'شرح قواعد إنجليزي')} | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | الوحدة ${v.unit} | ${escXml(v.titleAr)}</video:title>
+    <video:title>${escXml(v.label ?? 'شرح قواعد إنجليزي')} | ${escXml(GRADE_AR[v.grade] ?? v.grade)} | ${escXml(unitLabel(v))} | ${escXml(lessonTitle(v))}</video:title>
     <video:description>${escXml(v.summaryAr)}</video:description>
     <video:player_loc>https://www.youtube.com/embed/${escXml(v.youtubeId)}</video:player_loc>
 ${sec ? `    <video:duration>${sec}</video:duration>\n` : ''}    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>

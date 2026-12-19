@@ -20,9 +20,21 @@ export function unitLabel(video) {
  * A review heading already says «مراجعة N», so the lesson title must not say it
  * again. Data may carry "مراجعة 1 - الدرس الأول"; the heading shows "الدرس الأول".
  */
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+const EXTENDED_DIGITS = '۰۱۲۳۴۵۶۷۸۹'
+/** The same number written with Arabic-Indic or Persian digits, as a Latin one. */
+export function latinDigits(text) {
+  return String(text).replace(/[٠-٩۰-۹]/g, (d) => {
+    const i = ARABIC_DIGITS.indexOf(d)
+    return String(i >= 0 ? i : EXTENDED_DIGITS.indexOf(d))
+  })
+}
+
 export function lessonTitle(video) {
   const title = String(video.titleAr ?? '')
   if (video.review === undefined || video.review === null) return title
+  // A title may write its review number in Arabic-Indic digits («مراجعة ١»).
+  const normalised = latinDigits(title)
   const strip = new RegExp(`^\\s*مراجعة\\s*${video.review}\\s*(?:[-–—:،]\\s*)?`)
-  return title.replace(strip, '').trim() || title
+  return normalised.replace(strip, '').trim() || title
 }
