@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { HELD_LESSONS } from './held-lessons.mjs'
+import { subjectDestination } from './subject-links.mjs'
 
 execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
 
@@ -37,11 +38,29 @@ for (const v of unavailable) {
 
   assert.match(index, new RegExp(`data-slug="${v.id}"[^>]*>[\\s\\S]{0,400}?\\(الفيديو غير متاح\\)`), `${v.id}: index row is not labelled`)
 
+  // With no video to watch, the page offers the book for the same subject and
+  // grade - and only when that subject page really exists. The guard is the
+  // filesystem check in subject-links.mjs, so it is exercised here, not assumed.
+  const dest = subjectDestination(v.grade, v.subject)
+  if (dest) {
+    const href = new RegExp(`<p class="subject-book"><a href="[^"]*/welcome/grades/${dest.slug}/${dest.subject}/">`)
+    assert.match(html, href, `${v.id}: no subject-book link to ${dest.slug}/${dest.subject}`)
+    assert.ok(
+      existsSync(`public/welcome/grades/${dest.slug}/${dest.subject}/index.html`),
+      `${v.id}: links to a subject page that does not exist`,
+    )
+  } else {
+    assert.ok(!html.includes('class="subject-book"'), `${v.id}: links to a subject page that is not built`)
+  }
+
   const block = sitemap.match(new RegExp(`<url>\\s*<loc>[^<]*/watch/${v.id}/</loc>[\\s\\S]*?</url>`))
   assert.ok(block, `${v.id}: URL dropped from the sitemap`)
   assert.ok(!block[0].includes('<video:video>'), `${v.id}: sitemap still advertises the video`)
 }
 
+// The guard must be a real check, not a mapping: with no subject page on disk,
+// a supported subject still yields no link.
+assert.equal(subjectDestination(8, 'english', 'public/does-not-exist'), null, 'subject guard no longer checks the filesystem')
 // Nothing else may lose its video entry: every other lesson keeps one.
 const available = VIDEOS.filter((v) => !v.unavailable)
 const withVideo = (sitemap.match(/<video:video>/g) || []).length
