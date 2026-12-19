@@ -237,6 +237,13 @@ function renderPage(video) {
   })
 }
 
+// Everything a visitor might type for one lesson: grade, unit, lesson number, Arabic title and slug.
+// Free text is the lesson title plus the grade name (with the word "الصف" so "الصف الثالث" works).
+// Numbers are matched against dedicated attributes instead, so "الوحدة 3" cannot hit a slug or a title digit.
+function searchText(v, gradeLabel) {
+  return [`الصف ${gradeLabel}`, v.titleAr, v.label ?? ''].join(' ')
+}
+
 function renderIndex() {
   const groups = new Map()
   for (const v of VIDEOS) {
@@ -264,7 +271,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">الوحدة ${v.unit} · الجزء ${v.lesson} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -292,6 +299,9 @@ ${items.map((v) => `      <li><a href="./${v.id}/">الوحدة ${v.unit} · ا�
 ${gradeTargetCss}
 .grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
 .grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
+.lesson-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;max-inline-size:34rem}
+.lesson-search input{flex:1 1 16rem;padding:.5rem .6rem;border:1px solid #bbb;border-radius:.4rem;font:inherit}
+.lesson-search-status{margin:0;font-size:.9rem;color:#555}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
@@ -299,10 +309,102 @@ ${gradeTargetCss}
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <main id="main" tabindex="-1">
-  <h1>كل دروس الفيديو</h1>${gradeNav}
+  <h1>كل دروس الفيديو</h1>
+  <div id="lesson-search"></div>${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
 </main>
+<script>
+(function () {
+  var box = document.getElementById('lesson-search')
+  if (!box) return
+  var items = Array.prototype.slice.call(document.querySelectorAll('li[data-search]'))
+  if (!items.length) return
+  var wrap = document.createElement('form')
+  wrap.setAttribute('role', 'search')
+  wrap.className = 'lesson-search'
+  wrap.addEventListener('submit', function (e) { e.preventDefault() })
+  var label = document.createElement('label')
+  label.setAttribute('for', 'lesson-q')
+  label.textContent = 'ابحث عن درس'
+  var input = document.createElement('input')
+  input.type = 'search'
+  input.id = 'lesson-q'
+  input.setAttribute('autocomplete', 'off')
+  input.placeholder = 'مثال: الصف الثالث، الوحدة 3، درس 2، أو كلمة من العنوان'
+  var status = document.createElement('p')
+  status.className = 'lesson-search-status'
+  status.setAttribute('role', 'status')
+  wrap.appendChild(label)
+  wrap.appendChild(input)
+  wrap.appendChild(status)
+  box.appendChild(wrap)
+
+  var AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' }
+  function norm(t) {
+    return String(t).toLowerCase()
+      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS[d] })
+      .replace(/[\u064B-\u0652\u0670]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[ؤ]/g, 'و').replace(/[ئ]/g, 'ي')
+      .replace(/[\u200f\u200e]/g, '')
+      .replace(/[^\\p{L}\\p{N}-]+/gu, ' ')
+      .trim()
+  }
+  items.forEach(function (li) {
+    li.dataset.norm = norm(li.getAttribute('data-search'))
+    li.dataset.gradeNorm = norm(li.getAttribute('data-grade'))
+  })
+  var nav = document.querySelector('.grade-jump')
+
+  function apply() {
+    var q = norm(input.value)
+    var unit = null, lesson = null, slug = null
+    var rest = q
+    var mUnit = rest.match(/الوحده?\\s*(\\d+)/)
+    if (mUnit) { unit = Number(mUnit[1]); rest = rest.replace(mUnit[0], ' ') }
+    var mLesson = rest.match(/(?:الجزء|الدرس|درس)\\s*(\\d+)/)
+    if (mLesson) { lesson = Number(mLesson[1]); rest = rest.replace(mLesson[0], ' ') }
+    if (/-/.test(rest)) {
+      var mSlug = rest.match(/[a-z0-9]+(?:-[a-z0-9]+)+/)
+      if (mSlug) { slug = mSlug[0]; rest = rest.replace(mSlug[0], ' ') }
+    }
+    var tokens = rest.split(' ').filter(Boolean)
+    // A bare number is read as "this lesson number" so the query is never dead.
+    if (unit === null && lesson === null && !slug && tokens.length === 1 && /^\\d+$/.test(tokens[0])) {
+      lesson = Number(tokens[0]); tokens = []
+    }
+    var shown = 0
+    items.forEach(function (li) {
+      var ok = true
+      if (unit !== null && Number(li.getAttribute('data-unit')) !== unit) ok = false
+      if (lesson !== null && Number(li.getAttribute('data-part')) !== lesson) ok = false
+      if (slug && li.getAttribute('data-slug').indexOf(slug) === -1) ok = false
+      if (ok) {
+        for (var i = 0; i < tokens.length; i++) {
+          var t = tokens[i]
+          if (li.dataset.norm.indexOf(t) === -1 && li.dataset.gradeNorm.indexOf(t) === -1) { ok = false; break }
+        }
+      }
+      li.hidden = !ok
+      if (ok) shown++
+    })
+    var searching = unit !== null || lesson !== null || slug !== null || tokens.length > 0
+    Array.prototype.forEach.call(document.querySelectorAll('main section'), function (sec) {
+      var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
+      sec.hidden = !any
+    })
+    if (nav) nav.hidden = searching
+    status.textContent = !searching ? '' : (shown === 0 ? 'مفيش درس بالكلمة دي'
+      : shown === 1 ? 'درس واحد مطابق'
+      : shown === 2 ? 'درسان مطابقان'
+      : shown <= 10 ? shown + ' دروس مطابقة'
+      : shown + ' درس مطابق')
+  }
+  input.addEventListener('input', apply)
+  apply()
+})()
+</script>
 </body>
 </html>
 `
