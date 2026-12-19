@@ -206,3 +206,10 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; font-size: inheri
   .crumbs { font-size: 14px; gap: 6px; }
   .crumbs a { padding: 4px 0; }
 }
+
+.watch-more { margin: 10px 0 4px; }
+.watch-more summary { display: flex; align-items: center; min-block-size: 44px; padding: 6px 0; cursor: pointer; font-weight: 700; color: var(--mint, #2ee6c5); }
+.watch-more summary:hover { text-decoration: underline; }
+.watch-more summary:focus-visible { outline: 3px solid var(--mint, #2ee6c5); outline-offset: 3px; border-radius: 6px; }
+.watch-more[open] summary { margin-bottom: 4px; }
+.watch-more ol { margin: 0; }
