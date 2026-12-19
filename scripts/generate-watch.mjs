@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { unitLabel } from './watch-labels.mjs'
 import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
@@ -167,6 +168,7 @@ function renderUnavailablePage(video) {
     GRADE_AR_TEXT: escText(gradeAr),
     GRADE_AR_ATTR: escAttr(gradeAr),
     UNIT: String(video.unit),
+    UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(title),
     TITLE_AR_ATTR: escAttr(title),
     SUMMARY_FULL_TEXT: escText(summary),
@@ -226,12 +228,13 @@ function renderPage(video) {
     GRADE_AR_ATTR: escAttr(gradeAr),
     GRADE_AR_JSON: escJson(gradeAr),
     UNIT: String(video.unit),
+    UNIT_LABEL: escText(unitLabel(video)),
     LESSON: String(video.lesson),
     PART_PHRASE: video.lesson > 0 ? `، الجزء ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(title),
     TITLE_AR_ATTR: escAttr(title),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
-    NAME_JSON: escJson(`${video.label ?? 'شرح قواعد إنجليزي'} | ${gradeAr} | الوحدة ${video.unit} | ${title}`),
+    NAME_JSON: escJson(`${video.label ?? 'شرح قواعد إنجليزي'} | ${gradeAr} | ${unitLabel(video)} | ${title}`),
     DESCRIPTION_JSON: escJson(summary),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -277,7 +280,7 @@ ${gradeLinks}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
     <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">الوحدة ${v.unit}${partPhrase(v)} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" data-unit="${v.unit ?? ''}" data-part="${v.lesson}" data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)} · ${escText(v.titleAr)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
