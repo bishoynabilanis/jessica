@@ -2296,6 +2296,7 @@ export const arabic: Record<string, string> = {
   "Answers and guides": "إجابات وأدلة",
   "Tell us what to improve": "قولنا نحسّن إيه",
   "Help & feedback": "المساعدة والاقتراحات",
+  "Parents FAQ": "أسئلة الأهل الشائعة",
   "Guides, answers, and a direct line for suggestions or complaints.": "أدلة وإجابات وخط مباشر للاقتراحات والشكاوي.",
   "How can we help?": "نساعدك في إيه؟",
   "Quick answers for setup, studying, privacy and schools.": "إجابات سريعة للإعداد والمذاكرة والخصوصية والمدارس.",
