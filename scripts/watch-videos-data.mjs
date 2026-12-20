@@ -1265,7 +1265,12 @@ export const VIDEOS = [
     extra: true
   },
   {
+    // Published on the Jessica channel at 2026-12-20T23:32:00+04:00, 12:48 long.
+    // The row used to stand without a video while the lesson had none; the page
+    // keeps naming the book's own lesson (خلينا نتكلم), because a page names the
+    // lesson, not the video.
     id: "pr2-t1-u1-l5",
+    youtubeId: "1LODeTG8xxk",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1274,8 +1279,8 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "خلينا نتكلم",
     summaryAr: "Let's Talk: مقابلة Saja وإبداء الرأي والاعتراض بأدب، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص22.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    uploadDate: "2026-12-20T23:32:00+04:00",
+    durationSec: 768,
   },
   {
     id: "pr2-t1-u1-l6",
