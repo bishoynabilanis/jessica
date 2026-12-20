@@ -1329,6 +1329,7 @@ export const VIDEOS = [
     titleAr: "حماية خصوصيتك",
     summaryAr: "خصوصيتك على النت مسؤوليتك. privacy يعني خصوصية، وpassword يعني كلمة سر، وshare يعني يشارك. متشاركش بياناتك الشخصية مع أي حد.",
     uploadDate: "2026-12-21T01:55:59+04:00",
+    durationSec: 742,
   },
   {
     // This slot used to carry a grammar lesson whose video was ehnSjWgbcog; the lesson
