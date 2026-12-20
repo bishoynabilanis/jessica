@@ -68,7 +68,7 @@ assert.match(sitemap, /<loc>https:\/\/bishoynabilanis\.github\.io\/jessica\/watc
 // The grammar series has one public playlist; the page links it once, from the
 // grammar section, so a reader can carry the whole series to YouTube.
 const playlist = [...page.matchAll(/href="(https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]+)"/g)].map((m) => m[1])
-assert.deepStrictEqual(playlist, ['https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'], 'the grammar page must link its playlist exactly once')
+assert.deepStrictEqual(playlist, ['https://www.youtube.com/playlist?list=PLeZmKq4ef2mU'], 'the grammar page must link its playlist exactly once')
 assert.ok(grammarPart.includes('youtube.com/playlist?list='), 'the playlist link belongs in the grammar section')
 
 console.log(`test-watch-grammar: ok (${grammar} grammar + ${extra} extra, one player each, a page each, linked from /watch/, in sitemap)`)
@@ -87,7 +87,7 @@ for (const item of PREP1_LEAVING) {
   assert.ok(html.includes(`href="../"`), `${item.slug} must link back to the hub`)
   assert.ok(html.includes(`/watch/grammar/${item.slug}/`), `${item.slug} must carry its canonical`)
   if (item.kind === 'grammar') {
-    assert.ok(html.includes('https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'), `${item.slug} must link the playlist`)
+    assert.ok(html.includes('https://www.youtube.com/playlist?list=PLeZmKq4ef2mU'), `${item.slug} must link the playlist`)
   }
   pages.set(item.slug, html)
 }
