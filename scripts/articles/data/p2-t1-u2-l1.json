@@ -61,44 +61,35 @@
  "common_mistake_html": "<p><b>الغلطة:</b> نفتكر إن <span dir=\"ltr\">digital footprint</span> هو اللي بننشره بس. النص بيقول إنه كمان <span dir=\"ltr\">the websites you visit</span>.</p><p><b>إزاي تتجنبها:</b> افتكر إن كل موقع بتزوره وكل منشور بيسيب أثر.</p>",
  "self_explain_html": "<p>بكلماتك: ليه الكاتب بيقول نفكّر قبل ما ننشر صور أو أخبار؟</p>",
  "self_explain_answer": {
-  "summary": "الإجابة النموذجية",
+  "summary": "الإجابة (من عندنا، الكتاب مابيحطش إجابة)",
   "answer_html": "لأن المنشورات بتسيب أثر ويصعب مسحها بعدين، وناس غريبة ممكن تشوف معلوماتك لو الإعدادات مش مضبوطة."
  },
  "practice": [
   {
-   "q_html": "اربط الكلمة بمعناها: <span dir=\"ltr\">password</span>",
+   "q_html": "اربط الكلمات دي بمعانيها: <span dir=\"ltr\">password · secure · privacy · trace</span>",
    "origin": "book",
    "origin_label": "من الكتاب ص ٢٩",
    "answer": {
     "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">password</span> (معنى الكتاب: a secret word or phrase used to access personal information)."
+    "answer_html": "<span dir=\"ltr\">password</span>: a secret word or phrase used to access personal information. <span dir=\"ltr\">secure</span>: free from danger or risk. <span dir=\"ltr\">privacy</span>: the state of being free from public attention. <span dir=\"ltr\">trace</span>: a mark or impression left by something."
    }
   },
   {
-   "q_html": "اربط: <span dir=\"ltr\">secure</span>",
+   "q_html": "اربط الكلمات دي بمعانيها: <span dir=\"ltr\">digital footprint · data · setting</span>",
    "origin": "book",
    "origin_label": "من الكتاب ص ٢٩",
    "answer": {
     "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">free from danger or risk</span>"
+    "answer_html": "<span dir=\"ltr\">digital footprint</span>: the path or history of your activities online. <span dir=\"ltr\">data</span>: information processed or stored by a computer. <span dir=\"ltr\">setting</span>: the environment in which something is set."
    }
   },
   {
-   "q_html": "اربط: <span dir=\"ltr\">privacy</span>",
+   "q_html": "من سؤال ٤ ص ٢٩: <span dir=\"ltr\">Find a word from the text that is the antonym of \"careless\".</span>",
    "origin": "book",
    "origin_label": "من الكتاب ص ٢٩",
    "answer": {
     "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">the state of being free from public attention</span>"
-   }
-  },
-  {
-   "q_html": "اربط: <span dir=\"ltr\">trace</span>",
-   "origin": "book",
-   "origin_label": "من الكتاب ص ٢٩",
-   "answer": {
-    "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">a mark or impression left by something</span>"
+    "answer_html": "<span dir=\"ltr\">careful</span>. النص بيقول: <span dir=\"ltr\">Be careful about what you post.</span>"
    }
   },
   {
