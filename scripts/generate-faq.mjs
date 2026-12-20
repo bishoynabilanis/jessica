@@ -144,7 +144,7 @@ ${items}
   return `
 <section class="hero" style="grid-template-columns:1fr;padding-bottom:10px">
   <div>
-    <span class="eyebrow">👨‍👩‍👧 لولي الأمر · ${count} سؤال · إجابات قصيرة</span>
+    <span class="eyebrow">👪 لولي الأمر · ${count} سؤال · إجابات قصيرة</span>
     <h1>أسئلة الأهل الشائعة</h1>
     <p class="lead">الأسئلة اللي بتتسأل فعلًا قبل ما الطفل يبدأ: فلوس، إعلانات، خصوصية، وفين يلاقي شرح الدرس اللي في المنهج. كل إجابة هنا قصيرة ومطابقة للي التطبيق بيعمله بالفعل.</p>
     <div class="hero-actions"><a class="btn" href="${UP}../">افتح التطبيق مجانًا ←</a><a class="btn ghost" href="${UP}grades/">كتب الوزارة</a></div>
