@@ -1067,14 +1067,16 @@ export const VIDEOS = [
     id: "pr2-t1-u1-l2",
     subject: "english",
     label: "شرح درس إنجليزي",
-    local: true,
+    // The book-exact Reem-voice recording, published 2026-12-20.
+    youtubeId: "WSeAGX2f7ok",
+    local: false,
+    durationSec: 620,
     grade: 8,
     unit: 1,
     lesson: 2,
     titleAr: "الحياة الرقمية لجن ألفا",
     summaryAr: "Gen Alpha's Digital Life: الاستماع وقاعدة المضارع المستمر، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص16.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    uploadDate: "2026-12-20T00:42:15+00:00",
   },
   {
     // This slot used to carry a grammar lesson whose video was bmBTuvpbvhg; the lesson
