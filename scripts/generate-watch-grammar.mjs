@@ -25,7 +25,46 @@ const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 const escText = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const escAttr = (value) => escText(value).replace(/"/g, '&quot;')
+// JSON string literal (with quotes) safe to embed in an inline <script>:
+// JSON.stringify escapes quotes/backslashes, \u003c stops a </script> breakout.
+const escJson = (value) => JSON.stringify(String(value)).replace(/</g, '\\u003c')
 const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)])
+
+// Prep 1, the only grade these videos belong to. Same wording as GRADE_AR[7]
+// in scripts/generate-watch.mjs, so the markup a reader sees and the markup a
+// crawler reads call the grade the same thing.
+const PREP1_GRADE_AR = 'الأول الإعدادي'
+
+/**
+ * The VideoObject block the /watch/<id>/ lesson pages carry, for a page that has
+ * one video and no book lesson behind it. Same fields, same publisher, same
+ * thumbnail rule; `name` and `description` are the video's own, which is what
+ * the video sitemap entry for this URL already declares, so the two agree.
+ *
+ * No `duration`: the grammar data declares none, and the lesson pages omit the
+ * key rather than publish a number nobody verified.
+ */
+function videoJsonLd(video) {
+  return `<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": ${escJson(video.titleAr)},
+  "description": ${escJson(video.summaryAr)},
+  "thumbnailUrl": ["https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg"],
+  "uploadDate": "${escAttr(video.uploadDate)}",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}",
+  "contentUrl": "https://www.youtube.com/watch?v=${escAttr(video.youtubeId)}",
+  "inLanguage": "ar",
+  "isFamilyFriendly": true,
+  "educationalLevel": ${escJson(PREP1_GRADE_AR)},
+  "learningResourceType": "Video lesson",
+  "publisher": { "@type": "Organization", "name": "Jessica جيسيكا",
+    "url": "${BASE}/",
+    "logo": { "@type": "ImageObject", "url": "${BASE}/icons/icon-512.png" } }
+}
+</script>`
+}
 
 /** The English topic of a book lesson, for the extras' "this explains" line. */
 function lessonTopic(slug) {
@@ -182,6 +221,7 @@ function videoPage(video, prev, next) {
 <meta property="og:description" content="${escAttr(video.summaryAr)}" />
 <meta property="og:image" content="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg" />
 <meta property="og:url" content="${BASE}/watch/grammar/${video.slug}/" />
+${videoJsonLd(video)}
 <style>
 main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
 .meta { color: #555; font-size: 0.9rem; margin: 0 0 0.75rem; }
