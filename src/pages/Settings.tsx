@@ -1067,6 +1067,19 @@ export function Settings() {
               <div className="flex gap-2">
                 <a href="#/help"><Button size="sm" variant="secondary">{tr('Help centre')}</Button></a>
                 <a href="#/feedback"><Button size="sm">{tr('Suggestions & complaints')}</Button></a>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() =>
+                    window.open(
+                      `${import.meta.env.BASE_URL}welcome/${settings.language === 'ar' ? '' : 'en/'}faq/`,
+                      '_blank',
+                      'noopener',
+                    )
+                  }
+                >
+                  {tr('Parents FAQ')}
+                </Button>
                 <a href="#/disclaimer"><Button size="sm" variant="ghost">{tr('Disclaimer')}</Button></a>
               </div>
             </div>
