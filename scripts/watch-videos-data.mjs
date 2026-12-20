@@ -1182,16 +1182,16 @@ export const VIDEOS = [
     // This slot used to carry a grammar lesson whose video was bmBTuvpbvhg; the lesson
     // moved to the grammar product, and the row now stands for the book lesson.
     id: "pr2-t1-u1-l3",
+    youtubeId: "e-kVbz3wVnk",
     subject: "english",
     label: "شرح درس إنجليزي",
-    local: true,
     grade: 8,
     unit: 1,
     lesson: 3,
     titleAr: "الجسر الرقمي",
     summaryAr: "الجسر الرقمي: نص عن Gen Z وGen Alpha، معاني الكلمات، وأسئلة بإجاباتها وأسبابها. راجع النص في الكتاب ص18.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    uploadDate: "2026-12-20T06:38:59+04:00",
+    durationSec: 610,
   },
   {
     id: "pr2-t1-u1-l4",
