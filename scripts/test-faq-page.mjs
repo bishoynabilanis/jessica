@@ -23,7 +23,7 @@ assert.match(html, /<title>[^<]*أسئلة الأهل[^<]*<\/title>/, 'the title
 assert.match(html, /<meta name="description" content="[^"]{60,}">/, 'the description is real text, not a stub')
 
 // 2. Every question is visible, and the schema says the same thing.
-const details = [...html.matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => ({
+const details = [...html.matchAll(/<details(?:\s+id="[^"]*")?>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((m) => ({
   q: m[1].replace(/<[^>]+>/g, '').trim(),
   a: m[2].replace(/<[^>]+>/g, '').trim(),
 }))
