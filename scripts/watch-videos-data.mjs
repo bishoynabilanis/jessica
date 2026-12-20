@@ -1357,7 +1357,7 @@ export const VIDEOS = [
     unit: 2,
     lesson: 3,
     titleAr: "بياناتك أونلاين",
-    summaryAr: "بياناتك أونلاين محتاجة إدارة. data يعني بيانات، وaccount يعني حساب، وdelete يعني يمسح، وsettings يعني إعدادات.",
+    summaryAr: "بياناتك أونلاين: البصمة الرقمية digital footprint، ونوعاها active (اللي بتشاركها بنفسك) وpassive (اللي بتتسجل من غير ما تعرف)، وإزاي كل بوست أو لايك بيسيب clue عنك. كلمات الدرس: clue يعني دليل، وcollect يعني يجمع، وforever يعني للأبد، وonline identity يعني هويتك على النت، ومعاها synonyms وantonyms لـactive وadult وprivate وsecure وtrace وtrusted. الدرس في الكتاب ص32.",
     uploadDate: "2026-12-02T13:25:37+00:00",
     unavailable: true
   },
