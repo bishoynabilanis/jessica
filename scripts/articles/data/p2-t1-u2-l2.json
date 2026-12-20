@@ -9,9 +9,9 @@
   "channel_url": "https://youtube.com/@JessicaEduEG",
   "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
  },
- "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "upload_date_source": "video_id vIz4zuQsZIk published 2026-12-21T02:48:25+04:00 (channel RSS + oEmbed title, checked 2026-12-21); previous video dRYvFu2E1KU was 2026-12-05",
  "slug": "p2-t1-u2-l2",
- "video_id": "dRYvFu2E1KU",
+ "video_id": "vIz4zuQsZIk",
  "title": "Unit 2 Lesson 2 Staying Safe Online | شرح إنجليزي تانية إعدادي ترم 1",
  "lesson": 2,
  "topic_en": "Staying Safe Online",
@@ -141,5 +141,6 @@
   "next": "الدرس التالي",
   "hub": "مركز الصف الثاني الإعدادي",
   "all": "كل المقالات"
- }
+ },
+ "video_upload_date": "2026-12-21T02:48:25+04:00"
 }
