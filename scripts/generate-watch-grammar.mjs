@@ -15,6 +15,10 @@ import fs from 'node:fs'
 import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
+// The public playlist that holds all twelve grammar videos plus the tense
+// round-up, in teaching order (verified 2026-12-20: 13 videos, the twelve
+// below then rtOEAGb80Ec).
+const GRAMMAR_PLAYLIST = 'https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'
 const OUT_DIR = 'public/watch/grammar'
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 
@@ -127,7 +131,7 @@ iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; he
 <main id="main" tabindex="-1">
   <h1>${escText(h1)}</h1>
   <p>دي فيديوهات إنجليزي أولى إعدادي الترم الأول اللي مش دروس كتاب: القواعد بشرح كل قاعدة لوحدها، وشروحات إضافية بتغطي نفس مواضيع دروس الكتاب. دروس الكتاب نفسها ليها صفحة لكل درس في <a href="../">كل دروس الفيديو</a>.</p>
-${section('القواعد', 'كل فيديو بيشرح قاعدة واحدة بقاعدة الكتاب، من غير ما يتعلّق بدرس معيّن.', grammar)}
+${section('القواعد', `كل فيديو بيشرح قاعدة واحدة بقاعدة الكتاب، من غير ما يتعلّق بدرس معيّن. <a href="${GRAMMAR_PLAYLIST}">القواعد كلها في قائمة تشغيل على يوتيوب</a>.`, grammar)}
 ${section('شرح إضافي', 'فيديوهات شرح لمواضيع من دروس الكتاب، زيادة على فيديو الدرس نفسه.', extra)}
   <nav>
     <p><a href="../">كل دروس الفيديو</a> · <a href="../../welcome/grades/prep-1/english/">كتاب إنجليزي أولى إعدادي</a> · <a href="../../articles/review-t1-prep-1/">مراجعة الترم الأول</a></p>

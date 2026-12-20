@@ -51,4 +51,10 @@ assert.deepStrictEqual(links, ['./grammar/'], 'watch index must link to the gram
 assert.match(page, /<link rel="canonical" href="https:\/\/bishoynabilanis\.github\.io\/jessica\/watch\/grammar\/" \/>/, 'canonical must be the grammar page')
 assert.match(sitemap, /<loc>https:\/\/bishoynabilanis\.github\.io\/jessica\/watch\/grammar\/<\/loc>/, 'grammar page must be in the sitemap')
 
+// The grammar series has one public playlist; the page links it once, from the
+// grammar section, so a reader can carry the whole series to YouTube.
+const playlist = [...page.matchAll(/href="(https:\/\/www\.youtube\.com\/playlist\?list=[A-Za-z0-9_-]+)"/g)].map((m) => m[1])
+assert.deepStrictEqual(playlist, ['https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'], 'the grammar page must link its playlist exactly once')
+assert.ok(grammarPart.includes('youtube.com/playlist?list='), 'the playlist link belongs in the grammar section')
+
 console.log(`test-watch-grammar: ok (${grammar} grammar + ${extra} extra, one player each, linked from /watch/, in sitemap)`)
