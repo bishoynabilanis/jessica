@@ -119,6 +119,7 @@ function footer(lang, home, app, sitemap, featuresHref) {
 <a href="${home}">${rtl ? 'الرئيسية' : 'Home'}</a> ·
 <a href="${featuresHref}">${rtl ? 'الميزات' : 'Features'}</a> ·
 <a href="${sitemap}">${rtl ? 'خريطة الموقع' : 'Site map'}</a> ·
+<a href="${rtl ? `${BASE}/welcome/faq/` : `${BASE}/welcome/en/faq/`}">${rtl ? 'أسئلة الأهل' : 'Parents FAQ'}</a> ·
 <a href="${app}">${rtl ? 'التطبيق' : 'App'}</a>
 </span></div></footer>`
 }

@@ -155,7 +155,7 @@ ${sharedStyle}
   <p class="map-lead">لو عندك امتحان قريب: افتح صفحة الصف، اختار المادة، ونزّل كتاب الوزارة، وبعدها افتح بنك الأسئلة واعمل تدريب ١٠ أسئلة على نفس الدرس. لو عندك مشكلة في مهارة معينة: صفحة المواضيع فيها دليل لكل مهارة. ولو عايز تفهم ميزة قبل ما تستخدمها: صفحة الميزات فيها شرح المشكلة والحل والخطوات. وكل صفحة صف فيها روابط للمواد والكتب الرسمية، فمش محتاج ترجع للخريطة كل مرة.</p>
 ${shareRow('خريطة الموقع — كل صفحات Jessica', `${BASE}/welcome/sitemap/`, true)}
 </main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../en/sitemap/">English map</a> · <a href="../../">التطبيق</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../en/sitemap/">English map</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../../">التطبيق</a></span></div></footer>
 </body>
 </html>
 `
@@ -206,7 +206,7 @@ ${sharedStyle}
   <p class="map-lead">If an exam is close: open the grade page, pick the subject, download the ministry book, then open the question bank and run a ten-question drill on the same lesson. If one skill is the problem, the topics page has a guide for each skill. To understand a feature before using it, the features pages explain the problem, the solution and the steps. Every grade page links to its subjects and official books, so you rarely need to come back here.</p>
 ${shareRow('Site map — every Jessica page', `${BASE}/welcome/en/sitemap/`, false)}
 </main>
-<footer><div class="wrap foot"><span>© Jessica — made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">الخريطة العربية</a> · <a href="../../../">App</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">الخريطة العربية</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../">App</a></span></div></footer>
 </body>
 </html>
 `

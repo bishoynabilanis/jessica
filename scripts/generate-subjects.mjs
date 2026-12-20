@@ -215,10 +215,10 @@ function headEn({ title, description, canonical, arUrl }) {
 </head>`
 }
 
-const FOOT_AR = `<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../../">الرئيسية</a> · <a href="../../../sitemap/">خريطة الموقع</a> · <a href="../../../../#/disclaimer">إخلاء المسؤولية</a></span></div></footer>
+const FOOT_AR = `<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../../">الرئيسية</a> · <a href="../../../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../../../../#/disclaimer">إخلاء المسؤولية</a></span></div></footer>
 </body>
 </html>`
-const FOOT_EN = `<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../../">Home</a> · <a href="../../../sitemap/">Sitemap</a> · <a href="../../../../../#/disclaimer">Disclaimer</a></span></div></footer>
+const FOOT_EN = `<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../../">Home</a> · <a href="../../../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
 </html>`
 
@@ -480,7 +480,7 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
 </ul></section>
 <div class="rel-grid"><a href="../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a><a href="../../../">🏠 Jessica in English</a><a href="../../../../welcome/grades/${g.slug}/">🇪🇬 النسخة العربية</a></div>
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
 </html>`
   const dir = path.join('public/welcome/en/grades', g.slug)
@@ -562,7 +562,7 @@ console.log('total pages written:', written)
 <div class="rel-grid"><a href="../../grades/">📚 Browse books by grade</a><a href="../../">🏠 Jessica in English</a><a href="../../../guides/ministry-books-download/">🇪🇬 النسخة العربية</a></div>
 ${shareRow('How to Download Egyptian Ministry Textbooks | Jessica', canonical, false)}
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
 </html>`
   const dir = 'public/welcome/en/guides/download-ministry-books'
@@ -627,7 +627,7 @@ ${shareRow('How to Download Egyptian Ministry Textbooks | Jessica', canonical, f
   <p>All books are published by the Egyptian Ministry of Education and are free for every student. Jessica never charges for the books themselves; the app simply turns the official PDF into an interactive tutor that explains pages, answers questions, and builds quizzes from your exact curriculum, with no account needed.</p>
 </section>
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../">Home</a> · <a href="../sitemap/">Sitemap</a> · <a href="../../../#/disclaimer">Disclaimer</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../">Home</a> · <a href="../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
 </html>`
   fs.mkdirSync('public/welcome/en/grades', { recursive: true })

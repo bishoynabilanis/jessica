@@ -274,7 +274,7 @@ ${body.examHtml}
 </section>
 </div>
 </main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../../sitemap/">خريطة الموقع</a> · <a href="../../../#/disclaimer">إخلاء المسؤولية</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../../../#/disclaimer">إخلاء المسؤولية</a></span></div></footer>
 </body>
 </html>`
 }
@@ -554,7 +554,7 @@ fs.writeFileSync(
 </section>
 <p class="about">كل الكتب منشورة على سيرفر وزارة التربية والتعليم الرسمي، وحقوق الطبع محفوظة للوزارة. التطبيق نفسه مجاني وبدون حساب، وبيشتغل على الموبايل والتابلت والكمبيوتر، ويقدر يقرا أي PDF تستورده من جهازك لو مادتك مش موجودة في الكتالوج.</p>
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="../topics/">مواضيع المذاكرة</a> · <a href="../install/">التثبيت</a> · <a href="../../">التطبيق</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../topics/">مواضيع المذاكرة</a> · <a href="../install/">التثبيت</a> · <a href="../../">التطبيق</a></span></div></footer>
 </body>
 </html>`,
 )

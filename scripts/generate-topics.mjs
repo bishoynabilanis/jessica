@@ -1027,7 +1027,7 @@ ${body}
 ${shareRow(topic.title, url)}
 <a class="back" href="../">← كل مواضيع المذاكرة</a>
 </article></div></main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../../sitemap/">خريطة الموقع</a> · <a href="../">المواضيع</a> · <a href="../../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../">المواضيع</a> · <a href="../../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
 <script type="application/ld+json">
 ${JSON.stringify(faqLd)}
 </script>
@@ -1120,7 +1120,7 @@ ${TOPICS.map((topic) => `  <a class="topic-card" href="./${topic.slug}/">
 </div>
 ${shareRow('مواضيع المذاكرة — Jessica', `${BASE}/welcome/topics/`)}
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
 </body>
 </html>
 `
