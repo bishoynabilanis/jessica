@@ -136,6 +136,11 @@ const STYLE = `
   .tips h2 { font-size: 22px; margin-bottom: 12px; }
   .tips ul { display: grid; gap: 10px; padding-inline-start: 20px; }
   .tips li { color: var(--muted); font-size: 14px; line-height: 1.95; }
+  /* A link inside a tips section (the term review, the grammar series) must look
+     like a link: without this it inherits the body colour and no underline, so the
+     one thing the reader is meant to click reads as plain text. */
+  .tips a { color: var(--mint); text-decoration: underline; text-underline-offset: 6px; }
+  .tips a:hover { color: var(--text); }
   .faq { margin-top: 30px; }
   .faq h2 { font-size: 22px; margin-bottom: 12px; }
   .faq details { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: rgba(255,255,255,.03); margin-bottom: 8px; }
