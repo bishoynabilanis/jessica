@@ -1,0 +1,142 @@
+/**
+ * Builds /watch/grammar/: the home for the Prep 1 English videos that are not
+ * book lessons.
+ *
+ * Twelve of them are the grammar series (one rule each) and twelve are extra
+ * explanations of lesson content. They are not rows in the watch layer: that
+ * layer is one row per Ministry book lesson, so these live here instead, with
+ * their own titles and their own players, and nothing published is lost when a
+ * row's video changes.
+ *
+ * Data: scripts/watch-grammar-data.mjs. Design: /downloads/pr1-remap-design.md.
+ */
+import fs from 'node:fs'
+
+import { PREP1_LEAVING } from './watch-grammar-data.mjs'
+
+const BASE = 'https://bishoynabilanis.github.io/jessica'
+const OUT_DIR = 'public/watch/grammar'
+const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
+
+const escText = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escAttr = (value) => escText(value).replace(/"/g, '&quot;')
+const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)])
+
+/** The English topic of a book lesson, for the extras' "this explains" line. */
+function lessonTopic(slug) {
+  const file = `scripts/articles/data/${slug}.json`
+  if (!fs.existsSync(file)) throw new Error(`generate-watch-grammar: no article data for ${slug}`)
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'))
+  if (!data.topic_en) throw new Error(`generate-watch-grammar: ${slug} has no topic_en`)
+  return data.topic_en
+}
+
+function card(video) {
+  // The unit/lesson line describes the row the video used to fill, which is not
+  // the lesson it teaches: on an extra card only the lesson it explains is named,
+  // and a video that explains no single lesson (a general revision) names none.
+  const where = `الوحدة ${arNum(video.unit)} · الدرس ${arNum(video.lesson)}`
+  // Only the lines that exist are printed: an empty line here would put a blank
+  // line in the HTML where a missing element would have gone.
+  const lines = [
+    '    <li>',
+    `      <h3>${escText(video.titleAr)}</h3>`,
+    ...(video.kind === 'extra'
+      ? (video.nearestLesson
+        ? [`      <p class="explains">شرح إضافي لدرس: ${escText(lessonTopic(video.nearestLesson))}</p>`]
+        : [])
+      : [`      <p class="where">${where}</p>`]),
+    `      <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}" title="${escAttr(video.titleAr)}" loading="lazy" allowfullscreen></iframe>`,
+    `      <p class="summary">${escText(video.summaryAr)}</p>`,
+    '    </li>',
+  ]
+  return lines.join('\n')
+}
+
+function section(title, intro, items) {
+  return `  <section>
+    <h2>${title}</h2>
+    <p>${intro}</p>
+    <ul class="cards">
+${items.map(card).join('\n')}
+    </ul>
+  </section>`
+}
+
+const grammar = PREP1_LEAVING.filter((v) => v.kind === 'grammar')
+const extra = PREP1_LEAVING.filter((v) => v.kind === 'extra')
+
+// A silent duplicate would put two players of the same video on the page, and a
+// video missing here is a video that leaves the watch layer with nowhere to go.
+const seen = new Set()
+for (const v of PREP1_LEAVING) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.youtubeId)) throw new Error(`generate-watch-grammar: bad id for ${v.id}`)
+  if (seen.has(v.youtubeId)) throw new Error(`generate-watch-grammar: duplicate video ${v.youtubeId}`)
+  seen.add(v.youtubeId)
+  // An extra must say which lesson it explains, or say so explicitly with null:
+  // a missing key is a data mistake, null is a decision (a general revision).
+  if (v.kind === 'extra' && !('nearestLesson' in v)) throw new Error(`generate-watch-grammar: ${v.id} needs nearestLesson`)
+  if (v.kind === 'extra' && v.nearestLesson !== null && typeof v.nearestLesson !== 'string') {
+    throw new Error(`generate-watch-grammar: ${v.id} nearestLesson must be a slug or null`)
+  }
+}
+if (grammar.length !== 12 || extra.length !== 12) {
+  throw new Error(`generate-watch-grammar: expected 12 grammar + 12 extra, got ${grammar.length} + ${extra.length}`)
+}
+
+const h1 = 'قواعد إنجليزي أولى إعدادي: فيديوهات القواعد والشرح الإضافي'
+const description = 'فيديوهات قواعد إنجليزي أولى إعدادي الترم الأول (شرح كل قاعدة لوحدها) وفيديوهات شرح إضافية لمواضيع دروس الكتاب - Jessica'
+
+const html = `<!DOCTYPE html>
+<!-- File path: /watch/grammar/index.html -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<title>${escText(h1)} - Jessica</title>
+<meta name="description" content="${escAttr(description)}" />
+<link rel="canonical" href="${BASE}/watch/grammar/" />
+<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="${BASE}/welcome/feed.xml">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="${escAttr(h1)}" />
+<meta property="og:description" content="${escAttr(description)}" />
+<meta property="og:url" content="${BASE}/watch/grammar/" />
+<meta property="og:image" content="${BASE}/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":${JSON.stringify(h1)},"description":${JSON.stringify(description)},"url":"${BASE}/watch/grammar/","inLanguage":"ar"}
+</script>
+<style>
+main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.cards li { border: 1px solid #ddd; border-radius: 0.6rem; padding: 0.75rem; }
+.cards h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+.cards .where { margin: 0 0 0.5rem; font-size: 0.85rem; color: #555; }
+.cards .explains { margin: 0 0 0.5rem; font-size: 0.85rem; color: #0a5b50; }
+.cards .summary { margin: 0.5rem 0 0; font-size: 0.9rem; color: #333; }
+iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<main id="main" tabindex="-1">
+  <h1>${escText(h1)}</h1>
+  <p>دي فيديوهات إنجليزي أولى إعدادي الترم الأول اللي مش دروس كتاب: القواعد بشرح كل قاعدة لوحدها، وشروحات إضافية بتغطي نفس مواضيع دروس الكتاب. دروس الكتاب نفسها ليها صفحة لكل درس في <a href="../">كل دروس الفيديو</a>.</p>
+${section('القواعد', 'كل فيديو بيشرح قاعدة واحدة بقاعدة الكتاب، من غير ما يتعلّق بدرس معيّن.', grammar)}
+${section('شرح إضافي', 'فيديوهات شرح لمواضيع من دروس الكتاب، زيادة على فيديو الدرس نفسه.', extra)}
+  <nav>
+    <p><a href="../">كل دروس الفيديو</a> · <a href="../../welcome/grades/prep-1/english/">كتاب إنجليزي أولى إعدادي</a> · <a href="../../articles/review-t1-prep-1/">مراجعة الترم الأول</a></p>
+    <p><a href="${BASE}/">جرّب تطبيق جيسيكا مجاناً</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
+  </nav>
+</main>
+</body>
+</html>
+`
+
+fs.mkdirSync(OUT_DIR, { recursive: true })
+fs.writeFileSync(`${OUT_DIR}/index.html`, html)
+console.log(`watch grammar page written: ${grammar.length} grammar + ${extra.length} extra`)

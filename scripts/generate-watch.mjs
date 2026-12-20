@@ -374,11 +374,20 @@ ${links}
     </div>
 `
   }
+  // The Prep 1 English grammar series has its own page: those videos are not
+  // book lessons, so they never appear as rows here.
+  const grammarLinkFor = (items) =>
+    Number(items[0].grade) === 7 && items.some((v) => v.subject === 'english')
+      ? `    <div class="grammar-more">
+      <a class="grammar-link" href="./grammar/">🎬 فيديوهات القواعد والشرح الإضافي</a>
+    </div>
+`
+      : ''
   const sections = orderedGrades
     .map(
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
-${shortcutsFor(items, label)}    <ul>
+${shortcutsFor(items, label)}${grammarLinkFor(items)}    <ul>
 ${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${rowTitle(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
@@ -417,6 +426,9 @@ ${gradeTargetCss}
 .book-shortcut{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #0b7d6e;border-radius:.4rem;background:#e6f7f3;color:#0a5b50;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
 .book-shortcut:hover,.book-shortcut:focus-visible{background:#d3f0e9}
 .book-shortcut[hidden]{display:none}
+.grammar-more{margin:.1rem 0 .75rem}
+.grammar-link{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #6b4bb8;border-radius:.4rem;background:#efe9fb;color:#4b2f92;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
+.grammar-link:hover,.grammar-link:focus-visible{background:#e3d9f7}
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
@@ -539,6 +551,10 @@ function sitemapEntries() {
   const blocks = [
     `<url>
   <loc>${BASE}/watch/</loc>
+  <lastmod>${today}</lastmod>
+</url>`,
+    `<url>
+  <loc>${BASE}/watch/grammar/</loc>
   <lastmod>${today}</lastmod>
 </url>`,
   ]
