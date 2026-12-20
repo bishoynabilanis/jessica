@@ -1208,7 +1208,11 @@ export const VIDEOS = [
     // This slot used to carry a grammar lesson whose video was bmBTuvpbvhg; the lesson
     // moved to the grammar product, and the row now stands for the book lesson.
     id: "pr2-t1-u1-l3",
-    youtubeId: "e-kVbz3wVnk",
+    // The first upload went to the personal channel by mistake and was deleted
+    // with zero views; the same master was published on the Jessica channel at
+    // 2026-12-20T05:32:44Z (channel feed <published>), so the id and the date
+    // move with it. Same master, so the duration is unchanged.
+    youtubeId: "UWRnxkYfKLM",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 8,
@@ -1216,7 +1220,7 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "الجسر الرقمي",
     summaryAr: "الجسر الرقمي: نص عن Gen Z وGen Alpha، معاني الكلمات، وأسئلة بإجاباتها وأسبابها. راجع النص في الكتاب ص18.",
-    uploadDate: "2026-12-20T06:38:59+04:00",
+    uploadDate: "2026-12-20T09:32:44+04:00",
     durationSec: 610,
   },
   {
