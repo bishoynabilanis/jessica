@@ -1,0 +1,1 @@
+const s="bishoynabilanis@gmail.com",a="BISHOYNABIL87",o="https://github.com/bishoynabilanis/jessica/issues/new",t="https://is.gd/jessicaapp",i="https://www.facebook.com/groups/1892261725467926";export{i as C,o as G,a as S,s as a,t as b};
