@@ -339,7 +339,7 @@ function shareRow(title, url) {
 function foot({ slug }) {
   return `<a class="back" href="../">← كل أدلة المذاكرة</a>
 </article></div></main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../">الأدلة</a> · <a href="../../grades/">كتب الوزارة</a></span></div></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../../">الرئيسية</a> · <a href="../">الأدلة</a> · <a href="../../grades/">كتب الوزارة</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a></span></div></footer>
 </body>
 </html>`
 }
@@ -487,7 +487,7 @@ ${JSON.stringify(indexLd)}
 </section>
 ${shareRow('أدلة المذاكرة — Jessica', `${BASE}/welcome/guides/`)}
 </div></main>
-<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../topics/">مواضيع المذاكرة</a></span></footer>
+<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../topics/">مواضيع المذاكرة</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a></span></footer>
 </body>
 </html>`,
 )

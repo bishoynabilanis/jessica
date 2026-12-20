@@ -135,8 +135,8 @@ function shell({ lang, dir, depth, title, description, canonical, altAr, altEn, 
     ? `<header><div class="wrap nav"><a class="brand" href="${home}"><span class="mark">J</span><span>jessica</span></a><a class="btn sm" href="${app}">افتح التطبيق</a></div></header>`
     : `<header><div class="wrap nav"><a class="brand" href="${home}"><span class="mark">J</span><span>jessica<i>.</i></span></a><a class="btn sm" href="${app}">Open the app</a></div></header>`
   const footer = footerAr
-    ? `<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="${home}">الرئيسية</a> · <a href="${sitemap}">خريطة الموقع</a> · <a href="${app}#/disclaimer">إخلاء المسؤولية</a></span></div></footer>`
-    : `<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="${home}">Home</a> · <a href="${sitemap}">Sitemap</a> · <a href="${app}#/disclaimer">Disclaimer</a></span></div></footer>`
+    ? `<footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="${home}">الرئيسية</a> · <a href="${sitemap}">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="${app}#/disclaimer">إخلاء المسؤولية</a></span></div></footer>`
+    : `<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="${home}">Home</a> · <a href="${sitemap}">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="${app}#/disclaimer">Disclaimer</a></span></div></footer>`
   return `${head({ lang, dir, title, description, canonical, altAr, altEn, depth, jsonld })}
 ${header}
 <main><div class="wrap">
