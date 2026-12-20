@@ -74,9 +74,9 @@ function watchSection(gradeNum, subjectSlug, colloq) {
   if (!all.length) return ''
   const subjAr = SUBJECT_AR[subjectSlug] ?? subjectSlug
   const head = `<h2>دروس فيديو ${subjAr} ل${colloq}</h2>`
-  const extraLine = extras.length
-    ? `<p class="watch-extra">فيديو مهارات إضافي، مش من دروس الكتاب: ${extras.map((v) => `<a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a>`).join(' · ')}</p>`
-    : ''
+  // An extra page is not a book lesson, so it never sits inside the lesson
+  // section: the disclosure rule counts that section's links as lessons.
+  const extraLine = ''
   // No published video in this subject yet: say so, and point at the other
   // lessons in the same grade instead of pretending this subject has videos.
   if (!playable.length) {
@@ -91,6 +91,12 @@ function watchSection(gradeNum, subjectSlug, colloq) {
     ? `<details class="watch-more"><summary>شوف ${rest.length} درس فيديو كمان (المتاحين حاليًا)</summary><ol start="4">${rest.map((v) => `<li><a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a></li>`).join('')}</ol></details>`
     : ''
   return `<section class="units watch-links">${head}<ol>${items}</ol>${more}${extraLine}<p><a href="../../../../watch/#grade-${gradeNum}">كل دروس الفيديو في ${colloq}</a></p></section>`
+}
+
+function extraSection(gradeNum, subjectSlug) {
+  const extras = VIDEOS.filter((v) => Number(v.grade) === Number(gradeNum) && watchSubject(v) === subjectSlug && v.extra)
+  if (!extras.length) return ''
+  return `<section class="units watch-extra"><p>فيديو مهارات إضافي، مش من دروس الكتاب: ${extras.map((v) => `<a href="../../../../watch/${v.id}/">${esc(v.titleAr)}</a>`).join(' · ')}</p></section>`
 }
 
 function crumbsHtml({ home, homeLabel, parent, parentLabel, current, label }) {
@@ -231,6 +237,7 @@ for (const [key, list] of [...combos.entries()].sort()) {
     ? `<section class="units"><h2>منهج ${meta.ar} ${g.colloq}: وحدات الترم الأول 2026/2027</h2><ol>${units.map((u) => `<li>${esc(u)}</li>`).join('')}</ol></section>`
     : ''
   const watchHtml = watchSection(gradeNum, meta.slug, g.colloq)
+  const extraHtml = extraSection(gradeNum, meta.slug)
   // The term-review page was built for four grades and nothing linked to it.
   const REVIEW_PAGE = { 'primary-1': 'review-t1-primary-1', 'prep-1': 'review-t1-prep-1', 'prep-2': 'review-t1-prep-2', 'prep-3': 'review-t1-prep-3' }
   // The review pages cover English only, so only the English subject page may
@@ -298,6 +305,7 @@ ${crumbAr}
 </section>
 ${unitsHtml}
 ${watchHtml}
+${extraHtml}
 ${reviewHtml}
 ${reelHtmlAr}
 <section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
