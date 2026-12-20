@@ -30,10 +30,25 @@ const escAttr = (value) => escText(value).replace(/"/g, '&quot;')
 const escJson = (value) => JSON.stringify(String(value)).replace(/</g, '\\u003c')
 const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)])
 
+// Same shape as scripts/generate-watch.mjs: PT<H>M<S> in whole seconds, which is
+// what schema.org and the video sitemap both read.
+function isoDuration(sec) {
+  const h = Math.floor(sec / 3600)
+  const m = Math.floor((sec % 3600) / 60)
+  const s = sec % 60
+  return `PT${h ? `${h}H` : ''}${m}M${s}S`
+}
+
 // Prep 1, the only grade these videos belong to. Same wording as GRADE_AR[7]
 // in scripts/generate-watch.mjs, so the markup a reader sees and the markup a
 // crawler reads call the grade the same thing.
 const PREP1_GRADE_AR = 'الأول الإعدادي'
+
+function durationLine(video) {
+  // A row without a measured duration simply omits the key, exactly like a
+  // lesson page does, instead of publishing a length nobody verified.
+  return Number.isInteger(video.durationSec) ? `  "duration": "${isoDuration(video.durationSec)}",\n` : ''
+}
 
 /**
  * The VideoObject block the /watch/<id>/ lesson pages carry, for a page that has
@@ -41,8 +56,9 @@ const PREP1_GRADE_AR = 'الأول الإعدادي'
  * thumbnail rule; `name` and `description` are the video's own, which is what
  * the video sitemap entry for this URL already declares, so the two agree.
  *
- * No `duration`: the grammar data declares none, and the lesson pages omit the
- * key rather than publish a number nobody verified.
+ * `duration` comes from the video's own player metadata (durationSec in
+ * watch-grammar-data.mjs); a row without one omits the key rather than publish a
+ * number nobody verified.
  */
 function videoJsonLd(video) {
   return `<script type="application/ld+json">
@@ -53,7 +69,7 @@ function videoJsonLd(video) {
   "description": ${escJson(video.summaryAr)},
   "thumbnailUrl": ["https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg"],
   "uploadDate": "${escAttr(video.uploadDate)}",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}",
+${durationLine(video)}  "embedUrl": "https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}",
   "contentUrl": "https://www.youtube.com/watch?v=${escAttr(video.youtubeId)}",
   "inLanguage": "ar",
   "isFamilyFriendly": true,
@@ -120,6 +136,11 @@ for (const v of PREP1_LEAVING) {
   seen.add(v.youtubeId)
   // An extra must say which lesson it explains, or say so explicitly with null:
   // a missing key is a data mistake, null is a decision (a general revision).
+  // A duration is optional, but a wrong one is worse than none: it must be a
+  // whole number of seconds from the video's own player metadata.
+  if ('durationSec' in v && (!Number.isInteger(v.durationSec) || v.durationSec <= 0 || v.durationSec > 3600)) {
+    throw new Error(`generate-watch-grammar: ${v.id} durationSec must be whole seconds under an hour`)
+  }
   if (v.kind === 'extra' && !('nearestLesson' in v)) throw new Error(`generate-watch-grammar: ${v.id} needs nearestLesson`)
   if (v.kind === 'extra' && v.nearestLesson !== null && typeof v.nearestLesson !== 'string') {
     throw new Error(`generate-watch-grammar: ${v.id} nearestLesson must be a slug or null`)

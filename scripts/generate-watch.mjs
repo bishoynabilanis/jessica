@@ -604,7 +604,7 @@ ${sec ? `    <video:duration>${sec}</video:duration>\n` : ''}    <video:publicat
     <video:title>${escXml(item.titleAr)}</video:title>
     <video:description>${escXml(item.summaryAr)}</video:description>
     <video:player_loc>https://www.youtube.com/embed/${escXml(item.youtubeId)}</video:player_loc>
-    <video:publication_date>${escXml(item.uploadDate)}</video:publication_date>
+${Number.isInteger(item.durationSec) ? `    <video:duration>${item.durationSec}</video:duration>\n` : ''}    <video:publication_date>${escXml(item.uploadDate)}</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>`)

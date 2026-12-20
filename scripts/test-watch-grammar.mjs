@@ -123,9 +123,20 @@ for (const item of PREP1_LEAVING) {
   assert.strictEqual(ld.educationalLevel, 'الأول الإعدادي', `${item.slug} must name the grade it teaches`)
   assert.strictEqual(ld.learningResourceType, 'Video lesson', `${item.slug} must declare its resource type`)
   assert.strictEqual(ld.publisher?.name, 'Jessica جيسيكا', `${item.slug} publisher must be Jessica`)
-  // The grammar data declares no duration, so the block publishes none: the
-  // lesson pages omit the key rather than state a length nobody verified.
-  assert.ok(!('duration' in ld), `${item.slug} must not declare a duration`)
+  // Duration comes from the video's own player metadata (durationSec). A row
+  // without one must omit the key rather than state a length nobody verified.
+  if (Number.isInteger(item.durationSec)) {
+    const h = Math.floor(item.durationSec / 3600)
+    const m = Math.floor((item.durationSec % 3600) / 60)
+    const sec = item.durationSec % 60
+    assert.strictEqual(
+      ld.duration,
+      `PT${h ? `${h}H` : ''}${m}M${sec}S`,
+      `${item.slug} duration must be its measured length in ISO 8601`,
+    )
+  } else {
+    assert.ok(!('duration' in ld), `${item.slug} must not declare an unmeasured duration`)
+  }
 }
 // The hub is a CollectionPage with 24 players: a VideoObject there would claim a
 // single video for it and contradict the page.
@@ -142,4 +153,11 @@ for (const item of PREP1_LEAVING) {
     sitemap.includes(`https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`),
     `sitemap video entry must carry the thumbnail for ${item.youtubeId}`,
   )
+  // A measured length belongs in the sitemap entry too, where Google reads it.
+  if (Number.isInteger(item.durationSec)) {
+    assert.ok(
+      sitemap.includes(`<video:duration>${item.durationSec}</video:duration>`),
+      `sitemap video entry must carry the duration for ${item.youtubeId}`,
+    )
+  }
 }
