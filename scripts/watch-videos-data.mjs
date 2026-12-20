@@ -1283,7 +1283,11 @@ export const VIDEOS = [
     durationSec: 768,
   },
   {
+    // Published on the Jessica channel at 2026-12-21T00:32:00+04:00, 7:10 long.
+    // The row used to stand without a video while the lesson had none; the page
+    // keeps naming the book's own lesson (التعبير عن هويتك أونلاين).
     id: "pr2-t1-u1-l6",
+    youtubeId: "qiZ87uJ4t20",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1292,8 +1296,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "التعبير عن هويتك أونلاين",
     summaryAr: "Expressing Identity Online: إزاي تكتب بلوج ٩٠ لـ ١٠٠ كلمة بخطوات وأمثلة. الدرس في الكتاب ص24.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    uploadDate: "2026-12-21T00:32:00+04:00",
+    durationSec: 430,
   },
   {
     id: "pr2-t1-u2-l1",
