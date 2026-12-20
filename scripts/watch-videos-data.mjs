@@ -1319,7 +1319,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u2-l1",
-    youtubeId: "2Fa_pN5VVlk",
+    youtubeId: "0TbMc7q3lFI",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1328,8 +1328,7 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "حماية خصوصيتك",
     summaryAr: "خصوصيتك على النت مسؤوليتك. privacy يعني خصوصية، وpassword يعني كلمة سر، وshare يعني يشارك. متشاركش بياناتك الشخصية مع أي حد.",
-    uploadDate: "2026-12-02T13:24:46+00:00",
-    unavailable: true
+    uploadDate: "2026-12-21T01:55:59+04:00",
   },
   {
     // This slot used to carry a grammar lesson whose video was ehnSjWgbcog; the lesson
