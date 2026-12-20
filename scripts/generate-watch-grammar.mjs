@@ -46,7 +46,7 @@ function card(video) {
   // line in the HTML where a missing element would have gone.
   const lines = [
     '    <li>',
-    `      <h3>${escText(video.titleAr)}</h3>`,
+    `      <h3><a href="./${escAttr(video.slug)}/">${escText(video.titleAr)}</a></h3>`,
     ...(video.kind === 'extra'
       ? (video.nearestLesson
         ? [`      <p class="explains">شرح إضافي لدرس: ${escText(lessonTopic(video.nearestLesson))}</p>`]
@@ -145,3 +145,77 @@ ${section('شرح إضافي', 'فيديوهات شرح لمواضيع من در
 fs.mkdirSync(OUT_DIR, { recursive: true })
 fs.writeFileSync(`${OUT_DIR}/index.html`, html)
 console.log(`watch grammar page written: ${grammar.length} grammar + ${extra.length} extra`)
+
+/**
+ * One page per video, so a single rule has its own URL to be found and shared
+ * by, instead of existing only as a player inside the hub. The hub stays the
+ * index: every page links back to it, and the grammar pages carry the playlist.
+ */
+function videoPage(video, prev, next) {
+  const isGrammar = video.kind === 'grammar'
+  // A general revision explains no single lesson, so it names none (same rule as
+  // the hub card).
+  const meta = isGrammar
+    ? `الوحدة ${arNum(video.unit)} · قاعدة`
+    : video.nearestLesson
+      ? `شرح إضافي لدرس: ${escText(lessonTopic(video.nearestLesson))}`
+      : 'شرح إضافي'
+  const links = [
+    `<a href="../">كل القواعد والشرح الإضافي</a>`,
+    isGrammar ? `<a href="${GRAMMAR_PLAYLIST}">القواعد كلها في قائمة تشغيل على يوتيوب</a>` : '',
+    prev ? `<a href="../${escAttr(prev.slug)}/">السابق: ${escText(prev.titleAr)}</a>` : '',
+    next ? `<a href="../${escAttr(next.slug)}/">التالي: ${escText(next.titleAr)}</a>` : '',
+  ].filter(Boolean)
+  return `<!DOCTYPE html>
+<!-- File path: /watch/grammar/${video.slug}/index.html -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<title>${escText(video.titleAr)} - Jessica</title>
+<meta name="description" content="${escAttr(video.summaryAr)}" />
+<link rel="canonical" href="${BASE}/watch/grammar/${video.slug}/" />
+<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="${BASE}/welcome/feed.xml">
+<meta property="og:type" content="video.other" />
+<meta property="og:title" content="${escAttr(video.titleAr)}" />
+<meta property="og:description" content="${escAttr(video.summaryAr)}" />
+<meta property="og:image" content="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg" />
+<meta property="og:url" content="${BASE}/watch/grammar/${video.slug}/" />
+<style>
+main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
+.meta { color: #555; font-size: 0.9rem; margin: 0 0 0.75rem; }
+iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
+nav { margin-top: 1.25rem; display: grid; gap: 0.5rem; }
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<main id="main" tabindex="-1">
+  <h1>${escText(video.titleAr)}</h1>
+  <p class="meta">${meta}</p>
+  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}" title="${escAttr(video.titleAr)}" loading="lazy" allowfullscreen></iframe>
+  <p>${escText(video.summaryAr)}</p>
+  <nav>
+${links.map((l) => `    <p>${l}</p>`).join('\n')}
+  </nav>
+</main>
+</body>
+</html>
+`
+}
+
+const seenSlugs = new Set()
+for (const group of [grammar, extra]) {
+  group.forEach((video, index) => {
+    if (!/^[a-z0-9-]+$/.test(video.slug || '')) throw new Error(`generate-watch-grammar: bad slug for ${video.id}`)
+    if (seenSlugs.has(video.slug)) throw new Error(`generate-watch-grammar: duplicate slug ${video.slug}`)
+    seenSlugs.add(video.slug)
+    const dir = `${OUT_DIR}/${video.slug}`
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(`${dir}/index.html`, videoPage(video, group[index - 1], group[index + 1]))
+  })
+}
+console.log(`watch grammar pages written: ${grammar.length} grammar + ${extra.length} extra, plus the hub`)

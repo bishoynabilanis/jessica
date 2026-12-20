@@ -69,9 +69,15 @@ for (const v of unavailable) {
 // The guard must be a real check, not a mapping: with no subject page on disk,
 // a supported subject still yields no link.
 assert.equal(subjectDestination(8, 'english', 'public/does-not-exist'), null, 'subject guard no longer checks the filesystem')
-// Nothing else may lose its video entry: every other lesson keeps one.
+// Nothing else may lose its video entry: every other lesson keeps one, and the
+// grammar and extra-explanation videos under /watch/grammar/ add their own.
 const available = VIDEOS.filter((v) => !v.unavailable)
+const grammarEntries = (sitemap.match(/<loc>[^<]*\/watch\/grammar\/[a-z0-9-]+\/</g) || []).length
 const withVideo = (sitemap.match(/<video:video>/g) || []).length
-assert.equal(withVideo, available.length, `sitemap video entries ${withVideo} != ${available.length} playable lessons`)
+assert.equal(
+  withVideo,
+  available.length + grammarEntries,
+  `sitemap video entries ${withVideo} != ${available.length} playable lessons + ${grammarEntries} grammar pages`,
+)
 
 console.log(`unavailable lessons: ok (${unavailable.length} page(s) notice + labelled + URL kept without a video entry, ${withVideo} playable entries intact)`)
