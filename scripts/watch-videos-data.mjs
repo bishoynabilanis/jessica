@@ -1250,10 +1250,12 @@ export const VIDEOS = [
     durationSec: 753,
   },
   {
-    // The Unit 1 Assessment Corner video publishes tonight; the description links
-    // here, so the URL has to resolve before the video is public. Same honest
-    // unavailable state the pending lesson rows use until the id is known.
+    // Published on the Jessica channel at 2026-12-21T01:09:00+04:00, 12:11 long.
+    // The row stood unavailable only so the description's link resolved before
+    // the video went public; the page keeps naming what it is (a unit-closing
+    // review, not a lesson).
     id: "pr2-t1-u1-assess",
+    youtubeId: "Lb5v5WCnFE0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1262,8 +1264,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "مراجعة الوحدة الأولى (Assessment Corner)",
     summaryAr: "مراجعة شاملة للوحدة الأولى: نص القراءة والمفردات والاستماع والكتابة، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
-    pageUpdated: "2026-12-21",
-    unavailable: true
+    uploadDate: "2026-12-21T01:09:00+04:00",
+    durationSec: 731,
   },
   {
     id: "pr2-extra-digital-balance",
