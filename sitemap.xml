@@ -1604,7 +1604,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l6/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3556,7 +3556,16 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u1-l6/</loc>
-  <lastmod>2026-12-20</lastmod>
+  <lastmod>2026-12-21</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/qiZ87uJ4t20/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 1 | التعبير عن هويتك أونلاين</video:title>
+    <video:description>Expressing Identity Online: إزاي تكتب بلوج ٩٠ لـ ١٠٠ كلمة بخطوات وأمثلة. الدرس في الكتاب ص24.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/qiZ87uJ4t20</video:player_loc>
+    <video:duration>430</video:duration>
+    <video:publication_date>2026-12-21T00:32:00+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u2-l1/</loc>
