@@ -57,4 +57,39 @@ const playlist = [...page.matchAll(/href="(https:\/\/www\.youtube\.com\/playlist
 assert.deepStrictEqual(playlist, ['https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'], 'the grammar page must link its playlist exactly once')
 assert.ok(grammarPart.includes('youtube.com/playlist?list='), 'the playlist link belongs in the grammar section')
 
-console.log(`test-watch-grammar: ok (${grammar} grammar + ${extra} extra, one player each, linked from /watch/, in sitemap)`)
+console.log(`test-watch-grammar: ok (${grammar} grammar + ${extra} extra, one player each, a page each, linked from /watch/, in sitemap)`)
+
+// Every video has its own page under /watch/grammar/<slug>/, the hub links each
+// card to it, and each page plays that video and links back to the hub.
+const pages = new Map()
+for (const item of PREP1_LEAVING) {
+  const file = `public/watch/grammar/${item.slug}/index.html`
+  assert.ok(fs.existsSync(file), `missing page for ${item.slug}`)
+  const html = fs.readFileSync(file, 'utf8')
+  const ids = [...html.matchAll(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g)].map((m) => m[1])
+  assert.deepStrictEqual(ids, [item.youtubeId], `${item.slug} must play its own video`)
+  assert.ok(html.includes(`href="../"`), `${item.slug} must link back to the hub`)
+  assert.ok(html.includes(`/watch/grammar/${item.slug}/`), `${item.slug} must carry its canonical`)
+  if (item.kind === 'grammar') {
+    assert.ok(html.includes('https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'), `${item.slug} must link the playlist`)
+  }
+  pages.set(item.slug, html)
+}
+assert.strictEqual(pages.size, PREP1_LEAVING.length, 'one page per video')
+
+for (const item of PREP1_LEAVING) {
+  assert.ok(page.includes(`href="./${item.slug}/"`), `hub must link the card for ${item.slug}`)
+}
+
+// The video sitemap carries every one of them, which it never did while they
+// lived only as players inside the hub.
+for (const item of PREP1_LEAVING) {
+  assert.ok(
+    sitemap.includes(`<loc>https://bishoynabilanis.github.io/jessica/watch/grammar/${item.slug}/</loc>`),
+    `sitemap must carry ${item.slug}`,
+  )
+  assert.ok(
+    sitemap.includes(`https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`),
+    `sitemap video entry must carry the thumbnail for ${item.youtubeId}`,
+  )
+}

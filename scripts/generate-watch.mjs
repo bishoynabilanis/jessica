@@ -3,6 +3,7 @@ import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName }
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS, REDIRECTS } from './watch-videos-data.mjs'
+import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 
 /**
  * Builds the static /watch/<id>/ pages (one per published YouTube lesson
@@ -586,6 +587,24 @@ function sitemapEntries() {
     <video:description>${escXml(v.summaryAr)}</video:description>
     <video:player_loc>https://www.youtube.com/embed/${escXml(v.youtubeId)}</video:player_loc>
 ${sec ? `    <video:duration>${sec}</video:duration>\n` : ''}    <video:publication_date>${escXml(v.uploadDate)}</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>`)
+  }
+  // The grammar and extra-explanation videos have their own pages under
+  // /watch/grammar/<slug>/, and each one is a real video entry: they were absent
+  // from the video sitemap while they lived only as players inside the hub.
+  for (const item of PREP1_LEAVING) {
+    if (!item.uploadDate) throw new Error(`generate-watch: no uploadDate for grammar video ${item.youtubeId}`)
+    blocks.push(`<url>
+  <loc>${BASE}/watch/grammar/${item.slug}/</loc>
+  <lastmod>${item.uploadDate.slice(0, 10)}</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/${escXml(item.youtubeId)}/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>${escXml(item.titleAr)}</video:title>
+    <video:description>${escXml(item.summaryAr)}</video:description>
+    <video:player_loc>https://www.youtube.com/embed/${escXml(item.youtubeId)}</video:player_loc>
+    <video:publication_date>${escXml(item.uploadDate)}</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>`)
