@@ -30,6 +30,15 @@
  *               page, no iframe, no VideoObject, excluded from video sitemap
  *
  * Order in this array is the lesson order: prev/next links follow it.
+ *
+ * Languages-track subjects (science, maths) publish two videos per lesson: one
+ * explained in English, one explained in Arabic over the same English text. The
+ * first science rows were written before that rule and carry no language
+ * suffix; they embed the Arabic cut (p4-t1-sci-u4-l1 -> the "بالعربي" video) and
+ * keep their URLs, so no existing link or sitemap entry breaks. From 5-1 onward
+ * each version is its own row with the language as a suffix, e.g.
+ * p4-t1-sci-u5-l1-ar and p4-t1-sci-u5-l1-en. Both schemes are expected side by
+ * side: do not retrofit the old rows.
  */
 export const VIDEOS = [
   {
