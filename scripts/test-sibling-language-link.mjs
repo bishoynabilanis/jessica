@@ -17,8 +17,8 @@ import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 
 const LINE = /<p class="sibling-lang"><a href="\.\.\/([^/"]+)\/">([^<]+)<\/a><\/p>/g
-const AR_LABEL = 'النسخة الإنجليزية من الدرس'
-const EN_LABEL = 'النسخة العربية من الدرس'
+const AR_LABEL = 'شوف نفس الدرس بالإنجليزي'
+const EN_LABEL = 'شوف نفس الدرس بالعربي'
 
 const langOf = (v) => (/-en$/.test(v.id) ? 'en' : 'ar')
 const pageOf = (id) => `public/watch/${id}/index.html`

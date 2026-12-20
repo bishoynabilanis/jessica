@@ -226,7 +226,7 @@ function siblingLanguageLink(video) {
   // The Arabic cut can be a legacy row with no language suffix: prefer it, the
   // same page prev/next steps onto, so one page per language gets the link.
   const sibling = siblings.find((v) => !/-en$|-ar$/.test(v.id)) || siblings[0]
-  const label = mine === 'en' ? 'النسخة العربية من الدرس' : 'النسخة الإنجليزية من الدرس'
+  const label = mine === 'en' ? 'شوف نفس الدرس بالعربي' : 'شوف نفس الدرس بالإنجليزي'
   return `<p class="sibling-lang"><a href="../${escAttr(sibling.id)}/">${escText(label)}</a></p>`
 }
 
