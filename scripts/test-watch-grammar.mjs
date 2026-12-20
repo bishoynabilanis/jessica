@@ -14,6 +14,20 @@ const page = fs.readFileSync('public/watch/grammar/index.html', 'utf8')
 const index = fs.readFileSync('public/watch/index.html', 'utf8')
 const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8')
 
+// The sitemap is one long string, so a bare includes() proves only that a value
+// exists somewhere in it: a duration sitting in another page's entry would pass.
+// These helpers cut out the single <url> block for a grammar page and check
+// inside that block only.
+function grammarEntry(slug) {
+  const loc = `<loc>https://bishoynabilanis.github.io/jessica/watch/grammar/${slug}/</loc>`
+  const at = sitemap.indexOf(loc)
+  assert.ok(at >= 0, `sitemap must carry ${slug}`)
+  const start = sitemap.lastIndexOf('<url>', at)
+  const end = sitemap.indexOf('</url>', at)
+  assert.ok(start >= 0 && end > at, `sitemap entry for ${slug} is not a complete <url> block`)
+  return sitemap.slice(start, end)
+}
+
 const ids = [...page.matchAll(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g)].map((m) => m[1])
 const expected = PREP1_LEAVING.map((v) => v.youtubeId)
 
@@ -145,19 +159,25 @@ assert.ok(!page.includes('"@type": "VideoObject"'), 'the hub must not carry a Vi
 // The video sitemap carries every one of them, which it never did while they
 // lived only as players inside the hub.
 for (const item of PREP1_LEAVING) {
+  // Everything below is asserted inside this page's own <url> block: its
+  // thumbnail, its player and its duration, never a value that merely exists
+  // somewhere else in the file.
+  const entry = grammarEntry(item.slug)
   assert.ok(
-    sitemap.includes(`<loc>https://bishoynabilanis.github.io/jessica/watch/grammar/${item.slug}/</loc>`),
-    `sitemap must carry ${item.slug}`,
+    entry.includes(`<video:thumbnail_loc>https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg</video:thumbnail_loc>`),
+    `sitemap video entry must carry the thumbnail for ${item.youtubeId}`,
   )
   assert.ok(
-    sitemap.includes(`https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`),
-    `sitemap video entry must carry the thumbnail for ${item.youtubeId}`,
+    entry.includes(`<video:player_loc>https://www.youtube.com/embed/${item.youtubeId}</video:player_loc>`),
+    `sitemap video entry must carry the player for ${item.youtubeId}`,
   )
   // A measured length belongs in the sitemap entry too, where Google reads it.
   if (Number.isInteger(item.durationSec)) {
     assert.ok(
-      sitemap.includes(`<video:duration>${item.durationSec}</video:duration>`),
+      entry.includes(`<video:duration>${item.durationSec}</video:duration>`),
       `sitemap video entry must carry the duration for ${item.youtubeId}`,
     )
+  } else {
+    assert.ok(!entry.includes('<video:duration>'), `sitemap entry for ${item.slug} must not carry an unmeasured duration`)
   }
 }
