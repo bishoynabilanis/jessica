@@ -44,6 +44,17 @@ function isoDuration(sec) {
 // crawler reads call the grade the same thing.
 const PREP1_GRADE_AR = 'الأول الإعدادي'
 
+// The lesson pages already carry a WhatsApp share link and a link to the blog;
+// these pages had neither, so a reader who wanted to send a rule to another
+// parent had nothing to tap. Same URL shape as scripts/generate-watch.mjs:
+// wa.me/?text=<what the page is> <its address>.
+const BLOG = 'https://jessica-edu-eg.blogspot.com/'
+const shareUrl = (what, url) => `https://wa.me/?text=${encodeURIComponent(`${what} ${url}`)}`
+// The label names what is being sent, not "the lesson": a rule page is not a
+// lesson, and the blog link makes no promise about a written version of it.
+const shareLine = (what, url) =>
+  `<p class="share"><a href="${escAttr(shareUrl(what, url))}" target="_blank" rel="noopener">شارك على واتساب: ${escText(what)}</a> · <a href="${BLOG}">مدونة جيسيكا</a></p>`
+
 function durationLine(video) {
   // A row without a measured duration simply omits the key, exactly like a
   // lesson page does, instead of publishing a length nobody verified.
@@ -196,6 +207,7 @@ ${section('شرح إضافي', 'فيديوهات شرح لمواضيع من در
   <nav>
     <p><a href="../">كل دروس الفيديو</a> · <a href="../../welcome/grades/prep-1/english/">كتاب إنجليزي أولى إعدادي</a> · <a href="../../articles/review-t1-prep-1/">مراجعة الترم الأول</a></p>
     <p><a href="${BASE}/">جرّب تطبيق جيسيكا مجاناً</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
+${shareLine('قواعد إنجليزي أولى إعدادي بالفيديو', `${BASE}/watch/grammar/`)}
   </nav>
 </main>
 </body>
@@ -261,6 +273,7 @@ nav { margin-top: 1.25rem; display: grid; gap: 0.5rem; }
   <p>${escText(video.summaryAr)}</p>
   <nav>
 ${links.map((l) => `    <p>${l}</p>`).join('\n')}
+${shareLine(video.titleAr, `${BASE}/watch/grammar/${video.slug}/`)}
   </nav>
 </main>
 </body>

@@ -93,6 +93,36 @@ for (const item of PREP1_LEAVING) {
 }
 assert.strictEqual(pages.size, PREP1_LEAVING.length, 'one page per video')
 
+// A share link is only useful if it carries the page it is on: decode the text
+// parameter and check it names this video and this URL. The blog link is a plain
+// link home, so it must not promise a written version of a rule that may not
+// exist - the label says "مدونة جيسيكا" and nothing more.
+const decodeShare = (href) => decodeURIComponent(href.replace('https://wa.me/?text=', ''))
+for (const item of PREP1_LEAVING) {
+  const html = pages.get(item.slug)
+  const shares = [...html.matchAll(/<a href="(https:\/\/wa\.me\/\?text=[^"]+)" target="_blank" rel="noopener">/g)].map((m) => m[1])
+  assert.strictEqual(shares.length, 1, `${item.slug} must carry exactly one share link`)
+  const text = decodeShare(shares[0])
+  assert.ok(text.includes(item.titleAr), `${item.slug} share text must name the video`)
+  assert.ok(
+    text.includes(`https://bishoynabilanis.github.io/jessica/watch/grammar/${item.slug}/`),
+    `${item.slug} share text must carry this page's own URL`,
+  )
+  assert.strictEqual(
+    (html.match(/href="https:\/\/jessica-edu-eg\.blogspot\.com\/"/g) || []).length,
+    1,
+    `${item.slug} must carry exactly one blog link`,
+  )
+}
+// The hub shares the hub, not one video.
+const hubShares = [...page.matchAll(/<a href="(https:\/\/wa\.me\/\?text=[^"]+)" target="_blank" rel="noopener">/g)].map((m) => m[1])
+assert.strictEqual(hubShares.length, 1, 'the hub must carry exactly one share link')
+assert.ok(
+  decodeShare(hubShares[0]).endsWith('https://bishoynabilanis.github.io/jessica/watch/grammar/'),
+  'the hub share link must point at the hub itself',
+)
+
+
 for (const item of PREP1_LEAVING) {
   assert.ok(page.includes(`href="./${item.slug}/"`), `hub must link the card for ${item.slug}`)
 }
