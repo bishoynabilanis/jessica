@@ -74,6 +74,26 @@ function durationLine(video) {
  * watch-grammar-data.mjs); a row without one omits the key rather than publish a
  * number nobody verified.
  */
+/**
+ * The BreadcrumbList the lesson pages carry, for a page two levels down: the
+ * watch index, then the grammar hub (a real page, and the parent this page links
+ * back to), then the video itself. The last item names the page and carries no
+ * URL, the same way the lesson pages end their trail.
+ */
+function breadcrumbJson(video) {
+  return `<script type="application/ld+json">
+${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'كل دروس الفيديو', item: `${BASE}/watch/` },
+      { '@type': 'ListItem', position: 2, name: 'القواعد والشرح الإضافي', item: `${BASE}/watch/grammar/` },
+      { '@type': 'ListItem', position: 3, name: video.titleAr },
+    ],
+  }, null, 2).replace(/</g, '\\u003c')}
+</script>`
+}
+
 function videoJsonLd(video) {
   return `<script type="application/ld+json">
 {
@@ -260,6 +280,7 @@ function videoPage(video, prev, next) {
 <meta property="og:image" content="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg" />
 <meta property="og:url" content="${BASE}/watch/grammar/${video.slug}/" />
 ${videoJsonLd(video)}
+${breadcrumbJson(video)}
 <style>
 main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
 .meta { color: #555; font-size: 0.9rem; margin: 0 0 0.75rem; }
