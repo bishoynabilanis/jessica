@@ -1250,6 +1250,22 @@ export const VIDEOS = [
     durationSec: 753,
   },
   {
+    // The Unit 1 Assessment Corner video publishes tonight; the description links
+    // here, so the URL has to resolve before the video is public. Same honest
+    // unavailable state the pending lesson rows use until the id is known.
+    id: "pr2-t1-u1-assess",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 1,
+    lesson: 0,
+    titleAr: "مراجعة الوحدة الأولى (Assessment Corner)",
+    summaryAr: "مراجعة شاملة للوحدة الأولى: نص القراءة والمفردات والاستماع والكتابة، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
+    pageUpdated: "2026-12-21",
+    unavailable: true
+  },
+  {
     id: "pr2-extra-digital-balance",
     youtubeId: "lPKMuWZkiOM",
     subject: "english",
