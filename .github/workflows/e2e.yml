@@ -39,12 +39,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json', 'package-lock.json') }}
       # Only on a miss: the runner image ships a Microsoft apt repo that can
       # answer 403, which makes every apt-get update in --with-deps fail.
       - name: Drop a broken Microsoft apt repo
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: sudo rm -f /etc/apt/sources.list.d/microsoft* /etc/apt/sources.list.d/azure* || true
+        run: |
+          # Content-based, not name-based: the image may name the file
+          # packages-microsoft-prod.list, or the next image may name it
+          # something else entirely.
+          sudo grep -rl 'packages.microsoft.com' /etc/apt/sources.list.d 2>/dev/null | xargs -r sudo rm -f || true
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
