@@ -1224,17 +1224,21 @@ export const VIDEOS = [
     durationSec: 610,
   },
   {
+    // The story lesson's video, published on the Jessica channel at
+    // 2026-12-19T23:42:21-08:00 = 2026-12-20T11:42:21+04:00, 12:33 long. The row
+    // used to stand without a video; the page keeps naming the book's own chapter
+    // (المعرض الإبداعي), because a page names the lesson, not the video.
     id: "pr2-t1-u1-l4",
+    youtubeId: "cXscnLhosjY",
     subject: "english",
     label: "شرح درس إنجليزي",
-    local: true,
     grade: 8,
     unit: 1,
     lesson: 4,
     titleAr: "المعرض الإبداعي",
     summaryAr: "Story Time: الفصل الأول «المعرض الإبداعي» من قصة The Little Inventor، وكلماتها الست بأمثلة محلولة. الدرس في الكتاب ص20.",
-    pageUpdated: "2026-12-20",
-    unavailable: true,
+    uploadDate: "2026-12-20T11:42:21+04:00",
+    durationSec: 753,
   },
   {
     id: "pr2-extra-digital-balance",
