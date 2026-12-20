@@ -196,7 +196,29 @@ function neighbors(video) {
     return [pick(video.prev, 'prev'), pick(video.next, 'next')]
   }
   const index = SEQUENTIAL_VIDEOS.indexOf(video)
-  return index < 0 ? [] : [SEQUENTIAL_VIDEOS[index - 1], SEQUENTIAL_VIDEOS[index + 1]]
+  if (index < 0) return []
+  // A languages-track lesson has two entries (Arabic and English cut) sitting
+  // next to each other. Prev/next walks lessons, not versions: the link between
+  // the two cuts lives in each page's summary, so stepping onto the sibling cut
+  // would trap a reader on the same lesson. Only rows that both carry a real
+  // unit and lesson can be siblings — several entries have neither.
+  const sibling = (a, b) =>
+    a && b && Number.isInteger(a.unit) && Number.isInteger(a.lesson) &&
+    a.grade === b.grade && a.subject === b.subject && a.unit === b.unit && a.lesson === b.lesson
+  // The neighbour lesson can itself have two cuts; step onto one page per lesson,
+  // the same one every time: the legacy row if it has no language suffix,
+  // otherwise the Arabic cut.
+  const canonical = (v) => {
+    const group = SEQUENTIAL_VIDEOS.filter((x) => sibling(x, v))
+    return group.find((x) => !/-en$|-ar$/.test(x.id)) || group.find((x) => /-ar$/.test(x.id)) || v
+  }
+  const step = (dir) => {
+    for (let i = index + dir; i >= 0 && i < SEQUENTIAL_VIDEOS.length; i += dir) {
+      if (!sibling(SEQUENTIAL_VIDEOS[i], video)) return canonical(SEQUENTIAL_VIDEOS[i])
+    }
+    return undefined
+  }
+  return [step(-1), step(1)]
 }
 
 function renderUnavailablePage(video) {
