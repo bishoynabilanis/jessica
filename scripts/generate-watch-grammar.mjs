@@ -33,10 +33,11 @@ function lessonTopic(slug) {
 }
 
 function card(video) {
-  // The unit/lesson line describes the row the video used to fill, which is not
-  // the lesson it teaches: on an extra card only the lesson it explains is named,
-  // and a video that explains no single lesson (a general revision) names none.
-  const where = `الوحدة ${arNum(video.unit)} · الدرس ${arNum(video.lesson)}`
+  // The unit line is the rule's unit, not a lesson slot: the row a grammar video
+  // used to fill is not a lesson it teaches, so the card never prints "الدرس N".
+  // An extra card names the lesson it explains, and a video that explains no
+  // single lesson (a general revision) names none.
+  const where = `الوحدة ${arNum(video.unit)}`
   // Only the lines that exist are printed: an empty line here would put a blank
   // line in the HTML where a missing element would have gone.
   const lines = [
