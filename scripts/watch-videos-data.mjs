@@ -36,9 +36,9 @@
  * first science rows were written before that rule and carry no language
  * suffix; they embed the Arabic cut (p4-t1-sci-u4-l1 -> the "بالعربي" video) and
  * keep their URLs, so no existing link or sitemap entry breaks. From 5-1 onward
- * each version is its own row with the language as a suffix, e.g.
- * p4-t1-sci-u5-l1-ar and p4-t1-sci-u5-l1-en. Both schemes are expected side by
- * side: do not retrofit the old rows.
+ * each version will get its own row with the language as a suffix, e.g.
+ * p4-t1-sci-u5-l1-ar and p4-t1-sci-u5-l1-en. Both schemes are meant to sit side
+ * by side: do not retrofit the old rows.
  */
 export const VIDEOS = [
   {
