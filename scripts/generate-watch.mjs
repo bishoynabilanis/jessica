@@ -204,6 +204,32 @@ function playlistLink(video) {
   return { url: `https://www.youtube.com/playlist?list=${pick.id}`, label: pick.label }
 }
 
+// A languages-track lesson is published twice, so the two pages of the same
+// lesson should reach each other on the site as well: prev/next steps over
+// lessons, and the summary's only link between the two cuts leaves the site for
+// YouTube. The link appears only when the sibling page really exists — its own
+// entry in this same data and a lesson that is not held as unavailable — so a
+// lesson published once renders no line at all.
+function siblingLanguageLink(video) {
+  if (!Number.isInteger(video.unit) || !Number.isInteger(video.lesson)) return ''
+  const langOf = (v) => (/-en$/.test(v.id) ? 'en' : 'ar')
+  const mine = langOf(video)
+  const siblings = VIDEOS.filter((v) =>
+    v !== video &&
+    !v.unavailable &&
+    Number(v.grade) === Number(video.grade) &&
+    String(v.subject) === String(video.subject) &&
+    v.unit === video.unit &&
+    v.lesson === video.lesson &&
+    langOf(v) !== mine)
+  if (!siblings.length) return ''
+  // The Arabic cut can be a legacy row with no language suffix: prefer it, the
+  // same page prev/next steps onto, so one page per language gets the link.
+  const sibling = siblings.find((v) => !/-en$|-ar$/.test(v.id)) || siblings[0]
+  const label = mine === 'en' ? 'شوف نفس الدرس بالعربي' : 'شوف نفس الدرس بالإنجليزي'
+  return `<p class="sibling-lang"><a href="../${escAttr(sibling.id)}/">${escText(label)}</a></p>`
+}
+
 const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
 const BY_ID = new Map(VIDEOS.map((video) => [video.id, video]))
 function neighbors(video) {
@@ -275,6 +301,7 @@ function renderUnavailablePage(video) {
       const link = subjectLink(video)
       return link ? `<p class="subject-book"><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
     })(),
+    SIBLING_P: '',
     BREADCRUMB_JSON: breadcrumbJson(video, title),
   }, UNAVAILABLE_TEMPLATE)
 }
@@ -356,6 +383,8 @@ function renderPage(video) {
       const link = subjectLink(video)
       return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
     })(),
+    // Same lesson, other language: the site's own page for it, when there is one.
+    SIBLING_P: siblingLanguageLink(video),
   })
 }
 
