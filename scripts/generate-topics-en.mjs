@@ -418,6 +418,7 @@ ${jsonld}
 <main><div class="wrap"><article class="article">
 ${bodyFixed}
 </article></div></main>
+<footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="${E}">Home</a> · <a href="${W}sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="${A}">App</a></span></div></footer>
 </body>
 </html>
 `
