@@ -1335,6 +1335,7 @@ export const VIDEOS = [
     // This slot used to carry a grammar lesson whose video was ehnSjWgbcog; the lesson
     // moved to the grammar product, and the row now stands for the book lesson.
     id: "pr2-t1-u2-l2",
+    youtubeId: "vIz4zuQsZIk",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1343,8 +1344,8 @@ export const VIDEOS = [
     lesson: 2,
     titleAr: "خليك آمن أونلاين",
     summaryAr: "خليك آمن أونلاين: الاستماع وقاعدة المبني للمجهول Passive، مع أمثلة وتدريبات وإجاباتها. الدرس في الكتاب ص30.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    uploadDate: "2026-12-21T02:48:25+04:00",
+    durationSec: 986,
   },
   {
     id: "pr2-t1-u2-l3",
