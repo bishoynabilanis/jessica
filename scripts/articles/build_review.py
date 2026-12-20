@@ -6,7 +6,7 @@ published title (the lesson data JSON, or build_p1.L for Primary 1): a drift
 fails the build instead of shipping a wrong label.
 Usage: build_review.py [--data FILE] [--out DIR]
 A custom --data requires an --out outside public/articles."""
-import argparse, glob, json, os, re, sys
+import argparse, glob, json, os, re, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,8 +15,73 @@ import build_p1
 
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
 REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units', 'watch_hub', 'watch_hub_label']
+REVIEW_GRADE = {'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep-2': 8, 'review-t1-prep-3': 9}
+# Grades whose watch rows are the book's own lessons, checked title by title.
+# Prep 1 is not one of them: its watch rows are grammar videos (الأجهزة الرقمية,
+# المضارع البسيط, ظروف التكرار) while the book's Unit 1 runs A Day in my Digital
+# Life, How We Use Technology, Digital Devices - the same drift Prep 2 had before
+# its remap. Linking there would open a page about another lesson.
+VIDEO_GRADES = {1, 8, 9}
+ARTICLE_GRADE = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+
+def watch_pages():
+    """(grade, unit, lesson) -> (watch slug, playable) from the watch data.
+
+    Resolved on numbers, never by copying the article slug: p2-* is Prep 2 in
+    /articles/ and Primary 2 in /watch/.
+    """
+    out = {}
+    ambiguous = set()
+    try:
+        raw = subprocess.run(
+            ['node', '-e', 'import("./scripts/watch-videos-data.mjs").then(m=>console.log(JSON.stringify('
+             'm.VIDEOS.map(v=>[v.id,v.grade,v.unit,v.lesson,!v.unavailable,v.extra===true,v.subject]))))'],
+            capture_output=True, text=True, check=True).stdout
+        for wid, grade, unit, lesson, playable, extra, subject in json.loads(raw):
+            # English only: a science or maths row at the same grade/unit/lesson
+            # is a different lesson, and the review pages are English revision.
+            if extra or subject != 'english':
+                continue
+            key = (int(grade), int(unit), int(lesson))
+            if key in out:
+                # Two English rows claiming one lesson: ambiguous, so no link.
+                out.pop(key, None)
+                ambiguous.add(key)
+                continue
+            if key in ambiguous:
+                continue
+            out[key] = (wid, bool(playable))
+    except Exception:
+        return {}
+    return out
+
+WATCH = watch_pages()
+
+def lesson_video(slug, page_grade):
+    """(watch slug, playable) for a lesson article, or None."""
+    data = Path(__file__).resolve().parent / 'data' / ('%s.json' % slug)
+    if data.exists():
+        try:
+            d = json.loads(data.read_text(encoding='utf-8'))
+            grade = ARTICLE_GRADE.get(d.get('grade'))
+            if grade and d.get('unit') and d.get('lesson'):
+                return WATCH.get((grade, int(d['unit']), int(d['lesson'])))
+        except Exception:
+            return None
+        return None
+    # Primary 1 keeps no data file; there the lesson and its watch page share a
+    # slug, and the grade has to agree with the page the link sits on.
+    for (grade, _u, _l), (wid, playable) in WATCH.items():
+        if wid == slug and grade == page_grade:
+            return (wid, playable)
+    return None
 EXTRA_CSS = ('.exam{background:#ffe3a3;border-radius:10px;padding:10px 14px;font-weight:600}'
- 'main>ul a,main>section a{display:inline-block;min-height:44px;line-height:44px}')
+ 'main>ul a,main>section a{display:inline-block;min-height:44px;line-height:44px}'
+ # The video chip belongs to the lesson it sits on: one flex line, the title
+ # takes the width and wraps inside it, the chip never drifts to a line of its own.
+ 'li.rev-row{display:flex;align-items:baseline;gap:8px}'
+ 'li.rev-row>a:first-child{flex:1 1 auto;min-width:0}'
+ 'li.rev-row>a.vid{flex:0 0 auto;min-height:44px;line-height:44px;padding:0 10px;border-radius:8px;background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}')
 
 def published_titles(data_dir):
     """Lesson title as published on the lesson page: data JSON for prep grades, build_p1.L for Primary 1."""
@@ -55,8 +120,17 @@ def page(p):
       {"@type": "ListItem", "position": 1, "name": "Jessica جيسيكا", "item": BASE + "/"},
       {"@type": "ListItem", "position": 2, "name": "كل المقالات", "item": BASE + "/articles/"},
       {"@type": "ListItem", "position": 3, "name": p['title'], "item": canon}]}
+    page_grade = REVIEW_GRADE.get(slug)
+    def lesson_li(l):
+        vid = lesson_video(l['slug'], page_grade) if page_grade in VIDEO_GRADES else None
+        # Only a lesson whose page actually plays gets the link: sending a
+        # reader to a placeholder would promise a video that is not there.
+        extra = ''
+        if vid and vid[1]:
+            extra = ' <a class="vid" href="../../watch/%s/">فيديو</a>' % vid[0]
+        return '<li class="rev-row"><a href="../%s/">%s</a>%s</li>' % (l['slug'], e(l['text']), extra)
     units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
-        '<li><a href="../%s/">%s</a></li>' % (l['slug'], e(l['text'])) for l in u['lessons'])) for u in p['units'])
+        lesson_li(l) for l in u['lessons'])) for u in p['units'])
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
