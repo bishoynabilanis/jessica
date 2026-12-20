@@ -72,7 +72,10 @@ const defaultSettings: Settings = {
   voiceName: '',
   ttsVoice: 'Kore',
   shareCounts: true,
-  shareErrors: true,
+  // Crash reports are off: this build sends nothing about an error to the
+  // network. The setting stays in the profile so older releases and newer ones
+  // agree on the shape, but it is forced to false on load and on migration.
+  shareErrors: false,
   schoolType: 'government',
   aiProvider: 'gemini',
   aiBaseUrl: 'https://api.openai.com/v1',
@@ -920,9 +923,14 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'jessica-profile-v1',
-      version: 3,
+      version: 4,
       migrate: (persisted: unknown, version: number) => {
         const state = (persisted || {}) as Record<string, unknown>
+        // Crash reports were on by default up to this release. A profile saved
+        // then carries shareErrors: true; force it off so an existing install
+        // stops sending the moment it loads the new build.
+        const savedSettings = state.settings as { shareErrors?: boolean } | undefined
+        if (savedSettings) savedSettings.shareErrors = false
         if (version < 3) {
           const settings = state.settings as { gradeLevel?: number } | undefined
           if (settings && typeof settings.gradeLevel === 'number') {
@@ -946,7 +954,13 @@ export const useApp = create<AppState>()(
         return {
           ...current,
           ...saved,
-          settings: { ...current.settings, ...(saved.settings || {}), schoolType: normalizeSchoolType(saved.settings?.schoolType ?? current.settings.schoolType) },
+          settings: {
+            ...current.settings,
+            ...(saved.settings || {}),
+            schoolType: normalizeSchoolType(saved.settings?.schoolType ?? current.settings.schoolType),
+            // Even if a saved profile or a hand-edited localStorage says true.
+            shareErrors: false,
+          },
         } as AppState
       },
       partialize: (state) => {
