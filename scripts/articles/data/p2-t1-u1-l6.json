@@ -30,7 +30,7 @@
  "steps": [
   {
    "title": "الخطوة ١: اعرف يعني إيه بلوج وكلماته",
-   "explain_html": "<span dir=\"ltr\">A blog</span> زي مذكرات أونلاين بيكتب فيها الشخص بانتظام عن موضوع. اللي بيكتبه اسمه <span dir=\"ltr\">a blogger</span>. وكلمات الدرس: <span dir=\"ltr\">trends</span>, <span dir=\"ltr\">emojis</span>, <span dir=\"ltr\">digital</span>, <span dir=\"ltr\">screen time</span>, <span dir=\"ltr\">balance</span>, <span dir=\"ltr\">in common</span>, <span dir=\"ltr\">include</span>, <span dir=\"ltr\">smartphones</span>, <span dir=\"ltr\">connect</span>, <span dir=\"ltr\">games</span>.",
+   "explain_html": "<span dir=\"ltr\">A blog</span> زي مذكرات أونلاين بيكتب فيها الشخص بانتظام عن موضوع. اللي بيكتبه اسمه <span dir=\"ltr\">a blogger</span>. وكلمات الدرس: <span dir=\"ltr\">trends</span>, <span dir=\"ltr\">emojis</span>, <span dir=\"ltr\">digital</span>, <span dir=\"ltr\">screen time</span>, <span dir=\"ltr\">balance</span>, <span dir=\"ltr\">in common</span>, <span dir=\"ltr\">include</span>, <span dir=\"ltr\">smartphones</span>, <span dir=\"ltr\">connect</span>, <span dir=\"ltr\">games</span>.<br>صندوق الكلمات فيه عشر كلمات، والبلوج بيستخدم تسعة منهم، فكلمة include هي اللي فضلت من غير فراغ.",
    "worked_html": "<p><b>مثال محلول:</b> <span dir=\"ltr\">in common</span> معناها حاجات مشتركة بين اتنين. جملة من عندنا: <span dir=\"ltr\">My friend and I have football in common.</span></p>",
    "complete_html": "<p><b>كمّل إنت:</b> اكتب جملة فيها <span dir=\"ltr\">in common</span> عنك وعن صاحبك.</p>",
    "complete_answer": {
@@ -62,7 +62,7 @@
  "common_mistake_html": "<p><b>الغلطة:</b> نكتب أقل من ٩٠ كلمة أو أكتر من ١٠٠، أو ننسى كلمات الدرس.</p><p><b>إزاي تتجنبها:</b> بعد الكتابة عدّ الكلمات وحط علامة على كلمات الدرس اللي استخدمتها.</p>",
  "self_explain_html": "<p>بكلماتك: ليه الكتاب بيطلب ٦ كلمات على الأقل من كلمات الدرس؟</p>",
  "self_explain_answer": {
-  "summary": "الإجابة النموذجية",
+  "summary": "الإجابة (من عندنا، الكتاب مابيحطش إجابة)",
   "answer_html": "عشان نتمرن على كلمات الوحدة ونستخدمها في كتابة حقيقية."
  },
  "practice": [
@@ -76,12 +76,12 @@
    }
   },
   {
-   "q_html": "كمّل: <span dir=\"ltr\">... using (3) ______, and playing online (4) ______.</span>",
+   "q_html": "كمّل: <span dir=\"ltr\">They follow the latest (2) ______ like watching short videos, using (3) ______, and playing online (4) ______.</span>",
    "origin": "book",
    "origin_label": "من الكتاب ص ٢٤",
    "answer": {
     "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">emojis</span> و <span dir=\"ltr\">games</span>"
+    "answer_html": "<span dir=\"ltr\">trends</span> و <span dir=\"ltr\">emojis</span> و <span dir=\"ltr\">games</span>"
    }
   },
   {
@@ -94,12 +94,12 @@
    }
   },
   {
-   "q_html": "كمّل: <span dir=\"ltr\">... have things (8) ______ with Generation Z.</span>",
+   "q_html": "كمّل: <span dir=\"ltr\">This makes them (7) ______ with others and learn new things. Many Gen Alpha kids have things (8) ______ with Generation Z.</span>",
    "origin": "book",
    "origin_label": "من الكتاب ص ٢٤",
    "answer": {
     "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">in common</span>"
+    "answer_html": "<span dir=\"ltr\">connect</span> و <span dir=\"ltr\">in common</span>"
    }
   },
   {
