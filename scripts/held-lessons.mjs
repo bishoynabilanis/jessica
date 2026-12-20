@@ -12,8 +12,10 @@
  * is already published, and it must not change visibility on YouTube.
  * Full list with statuses: jessica-pr2-embed-evidence.tsv.
  */
+// Released 2026-12-21: pr2-t1-u2-l1 got a new, publicly playable video
+// (0TbMc7q3lFI, channel RSS 2026-12-20T21:55:59Z) and left this list; the old
+// private 2Fa_pN5VVlk is no longer referenced anywhere.
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u2-l1', // 2Fa_pN5VVlk
   'pr2-t1-u2-l3', // yICraYIXiGQ
   'pr2-t1-u2-l4', // dUvAtccFxb4
   'pr2-t1-u3-l1', // -vgWQ9vXHEo
