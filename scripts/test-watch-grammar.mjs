@@ -135,7 +135,9 @@ for (const item of PREP1_LEAVING) {
 for (const item of PREP1_LEAVING) {
   const html = pages.get(item.slug)
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1])
-  assert.strictEqual(blocks.length, 1, `${item.slug} must carry exactly one JSON-LD block`)
+  // Two blocks, like a lesson page: the video, and the trail that tells Google
+  // where the page sits.
+  assert.strictEqual(blocks.length, 2, `${item.slug} must carry the VideoObject and the BreadcrumbList`)
   const ld = JSON.parse(blocks[0])
   assert.strictEqual(ld['@context'], 'https://schema.org', `${item.slug} JSON-LD needs its context`)
   assert.strictEqual(ld['@type'], 'VideoObject', `${item.slug} JSON-LD must be a VideoObject`)
@@ -181,6 +183,15 @@ for (const item of PREP1_LEAVING) {
   } else {
     assert.ok(!('duration' in ld), `${item.slug} must not declare an unmeasured duration`)
   }
+
+  const crumb = JSON.parse(blocks[1])
+  assert.strictEqual(crumb['@type'], 'BreadcrumbList', `${item.slug} second block must be the BreadcrumbList`)
+  const items = crumb.itemListElement
+  assert.deepStrictEqual(items.map((i) => i.position), [1, 2, 3], `${item.slug} breadcrumb positions must be 1..3`)
+  assert.strictEqual(items[0].item, 'https://bishoynabilanis.github.io/jessica/watch/', `${item.slug} trail must start at the watch index`)
+  assert.strictEqual(items[1].item, 'https://bishoynabilanis.github.io/jessica/watch/grammar/', `${item.slug} trail must pass through the hub`)
+  assert.strictEqual(items[2].name, item.titleAr, `${item.slug} trail must end on the video's own title`)
+  assert.ok(!('item' in items[2]), `${item.slug} trail must not give the current page a URL`)
 }
 // The hub is a CollectionPage with 24 players: a VideoObject there would claim a
 // single video for it and contradict the page.
