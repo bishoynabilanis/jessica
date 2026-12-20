@@ -577,6 +577,7 @@ const urls = [
     priority: '0.7',
   })),
   { loc: `${BASE}/welcome/quiz/`, file: 'public/welcome/quiz/index.html', freq: 'weekly', priority: '0.9' },
+  { loc: `${BASE}/welcome/faq/`, file: 'public/welcome/faq/index.html', freq: 'monthly', priority: '0.8' },
   { loc: `${BASE}/welcome/install/`, file: 'public/welcome/install/index.html', freq: 'monthly', priority: '0.8' },
   { loc: `${BASE}/welcome/bank/`, file: 'public/welcome/bank/index.html', freq: 'monthly', priority: '0.9' },
   { loc: `${BASE}/welcome/focus/`, file: 'public/welcome/focus/index.html', freq: 'monthly', priority: '0.9' },

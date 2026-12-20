@@ -69,6 +69,7 @@ const arCore = [
   `${BASE}/welcome/bank/`,
   `${BASE}/welcome/focus/`,
   `${BASE}/welcome/install/`,
+  `${BASE}/welcome/faq/`,
 ]
 const enCore = [
   `${BASE}/welcome/en/`,
