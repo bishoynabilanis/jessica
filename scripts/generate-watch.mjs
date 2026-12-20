@@ -181,6 +181,29 @@ function articleIndexLink(video) {
     : ''
 }
 
+// Languages-track science is published twice per lesson and the channel keeps
+// one playlist per language, so a lesson page links the playlist of its own
+// language: the Arabic cut (or a legacy row with no suffix) takes the Arabic
+// playlist, the -en cut takes the English one. Verified from the playlist pages
+// on 2026-12-20: PLe9jUk6uY4-8 «ساينس | رابعة ابتدائي – الترم الأول | شرح عربي»
+// and PLX-qwlGhdSoU «… | شرح إنجليزي», 19 videos each, both holding this
+// grade's lessons. No other grade has a language-split pair yet, so no other
+// subject gets a link.
+const SCIENCE_PLAYLISTS = {
+  // Only Grade 4 has the language-split pair today; another grade gets a link
+  // here once its own pair is verified, not before.
+  4: {
+    ar: { id: 'PLe9jUk6uY4-8', label: 'شوف دروس الساينس كلها (شرح عربي) في قائمة تشغيل على يوتيوب' },
+    en: { id: 'PLX-qwlGhdSoU', label: 'شوف دروس الساينس كلها (شرح إنجليزي) في قائمة تشغيل على يوتيوب' },
+  },
+}
+function playlistLink(video) {
+  const byLang = SCIENCE_PLAYLISTS[Number(video.grade)]
+  if (String(video.subject) !== 'science' || !byLang) return null
+  const pick = byLang[/-en$/.test(video.id) ? 'en' : 'ar']
+  return { url: `https://www.youtube.com/playlist?list=${pick.id}`, label: pick.label }
+}
+
 const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
 const BY_ID = new Map(VIDEOS.map((video) => [video.id, video]))
 function neighbors(video) {
@@ -247,6 +270,7 @@ function renderUnavailablePage(video) {
     ARTICLE_P: articleP,
     // The one surface with no path to the subject page: with no video to watch,
     // the book for the same subject and grade is the next useful step.
+    PLAYLIST_P: '',
     SUBJECT_LINK: (() => {
       const link = subjectLink(video)
       return link ? `<p class="subject-book"><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
@@ -322,6 +346,12 @@ function renderPage(video) {
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
+    // A languages-track lesson is published twice and the channel keeps one
+    // playlist per language, so the page links the playlist of its own cut.
+    PLAYLIST_P: (() => {
+      const link = playlistLink(video)
+      return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
+    })(),
     SUBJECT_LINK: (() => {
       const link = subjectLink(video)
       return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
