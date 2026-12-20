@@ -1119,6 +1119,7 @@ export const VIDEOS = [
     titleAr: "حديث المواطن العالمي",
     summaryAr: "must ضروري وmustn't ممنوع، وكلمات volunteer وresponsibility وenvironment، واختيار الزمن من الكلمات الدالة.",
     uploadDate: "2026-12-06T05:57:01Z",
+    durationSec: 439,
   },
   {
     id: "pr1-t1-u6-l3",
@@ -1131,6 +1132,7 @@ export const VIDEOS = [
     titleAr: "دائرة المحيط",
     summaryAr: "نص إقناعي عن حماية المحيطات، وbecause للسبب وso للنتيجة وalthough للتناقض، وتقليل الزبالة.",
     uploadDate: "2026-12-06T06:50:48Z",
+    durationSec: 516,
   },
   {
     id: "pr1-t1-u6-l4",
@@ -1143,6 +1145,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: العرض الأخير",
     summaryAr: "الفريق قدّم مشروعه بثقة وصدق، والقيم أهم من الجايزة، وترتيب الأحداث من القصة.",
     uploadDate: "2026-12-06T06:16:04Z",
+    durationSec: 476,
   },
   {
     id: "pr1-t1-u6-l5",
@@ -1155,6 +1158,7 @@ export const VIDEOS = [
     titleAr: "خلّينا نعمل فرق",
     summaryAr: "كتابة بوست بمقدمة جذابة وجمل قصيرة، وكلمات community وplanet وactions وresponsibility، والترقيم الصح.",
     uploadDate: "2026-12-06T06:18:09Z",
+    durationSec: 455,
   },
   {
     id: "pr1-t1-u6-l6",
@@ -1167,6 +1171,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "بوستر فيه جزء must وجزء mustn't، والتدريب على العرض، ورسالة قصيرة وقوية.",
     uploadDate: "2026-12-06T06:33:38Z",
+    durationSec: 453,
   },
   {
     id: "pr2-t1-u1-l1",
