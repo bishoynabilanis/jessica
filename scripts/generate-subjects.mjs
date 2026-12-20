@@ -3,6 +3,7 @@ import path from 'node:path'
 import { SUBJECT_META, SUBJECT_FAQ_AR, SUBJECT_FAQ_EN, REELS } from './subjects-data.mjs'
 import { TOC_UNITS } from './toc-units.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
+import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 import { SUBJECT_AR } from './subject-links.mjs'
 
 const BLOB = 'https://elearnningcontent.blob.core.windows.net/elearnningcontent'
@@ -245,13 +246,21 @@ for (const [key, list] of [...combos.entries()].sort()) {
   const reviewHtml = REVIEW_PAGE[g.slug] && meta.slug === 'english'
     ? `<section class="tips term-review"><h2>مراجعة الترم الأول في الإنجليزي</h2><p>كل دروس الإنجليزي في ${g.colloq} للترم الأول في صفحة واحدة: <a href="../../../../articles/${REVIEW_PAGE[g.slug]}/">مراجعة الترم الأول في الإنجليزي — ${g.colloq}</a></p></section>`
     : ''
+  // The grammar series has its own home at /watch/grammar/ and, until now, the
+  // only page on the site that linked it was /watch/ itself: the page where a
+  // Prep 1 English student (or their parent) starts had no way to reach it. It is
+  // Prep 1 English and nothing else - the series is that grade's grammar, so no
+  // other grade or subject may claim it, and the count is read from the data.
+  const grammarHtml = g.slug === 'prep-1' && meta.slug === 'english'
+    ? `<section class="tips watch-grammar"><h2>قواعد أولى إعدادي بالفيديو</h2><p>${PREP1_LEAVING.length} فيديو قواعد وشرح إضافي، كل قاعدة بصفحتها وبتشغيل مباشر: <a href="../../../../watch/grammar/">قواعد إنجليزي أولى إعدادي بالفيديو</a></p></section>`
+    : ''
   const reelHtmlAr = reel?.ar
     ? `<section class="reel"><h2>شوف Jessica شغالة إزاي</h2><video controls preload="none" playsinline poster="../../../media/reels/${reel.ar.id}.jpg"><source src="../../../media/reels/${reel.ar.id}.mp4" type="video/mp4"></video><p class="reel-cap">${esc(reel.ar.caption)}</p></section>`
     : ''
   // Print only the sections that exist, each with its own newline: an empty
   // interpolation would otherwise leave a blank line where the section would
   // have gone.
-  const midSections = [unitsHtml, watchHtml, extraHtml, reviewHtml, reelHtmlAr]
+  const midSections = [unitsHtml, watchHtml, extraHtml, reviewHtml, grammarHtml, reelHtmlAr]
     .filter(Boolean)
     .map((section) => `${section}\n`)
     .join('')
