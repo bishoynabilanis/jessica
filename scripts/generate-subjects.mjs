@@ -248,6 +248,13 @@ for (const [key, list] of [...combos.entries()].sort()) {
   const reelHtmlAr = reel?.ar
     ? `<section class="reel"><h2>شوف Jessica شغالة إزاي</h2><video controls preload="none" playsinline poster="../../../media/reels/${reel.ar.id}.jpg"><source src="../../../media/reels/${reel.ar.id}.mp4" type="video/mp4"></video><p class="reel-cap">${esc(reel.ar.caption)}</p></section>`
     : ''
+  // Print only the sections that exist, each with its own newline: an empty
+  // interpolation would otherwise leave a blank line where the section would
+  // have gone.
+  const midSections = [unitsHtml, watchHtml, extraHtml, reviewHtml, reelHtmlAr]
+    .filter(Boolean)
+    .map((section) => `${section}\n`)
+    .join('')
   const tips = meta.tipsAr[band]
   const faqItems = [
     ...(SUBJECT_FAQ_AR[subject] || []),
@@ -303,12 +310,7 @@ ${crumbAr}
   <table class="books-table"><thead><tr><th>النسخة</th><th>الكتاب</th><th>الحجم</th><th>التحميل</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="note">حقوق الطبع والنشر ملك وزارة التربية والتعليم. الاستخدام للمذاكرة الشخصية فقط.</p>
 </section>
-${unitsHtml}
-${watchHtml}
-${extraHtml}
-${reviewHtml}
-${reelHtmlAr}
-<section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
+${midSections}<section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
 <section class="faq"><h2>أسئلة شائعة</h2>${faq.html}</section>
 <div class="rel-grid">${relAr}</div>
 </div></main>
@@ -338,6 +340,11 @@ ${FOOT_AR}`
     ['How do I revise before the exam?', `Use the unit list above as your final revision plan: finish one unit at a time with its exercises, then try the <a href="../../../../quiz/${g.slug}/">${g.en} quizzes</a> to check your level.`],
   ]
   const faqEn = faqSection(faqItemsEn)
+  // Same as the Arabic page: print only the sections that exist.
+  const midSectionsEn = [unitsHtmlEn, reelHtmlEn]
+    .filter(Boolean)
+    .map((section) => `${section}\n`)
+    .join('')
   const enTitle = `${g.en} ${meta.en} Textbook Term 1 - Free PDF | Jessica`
   const enDesc = `Download the official Egyptian Ministry ${meta.en} textbook for ${g.en}, Term 1 (2026/2027), as a free PDF, with the book units and study tips in Jessica.`
   const crumbEn = crumbsHtml({
@@ -383,9 +390,7 @@ ${crumbEn}
   <table class="books-table"><thead><tr><th>Edition</th><th>Book</th><th>Size</th><th>Download</th></tr></thead><tbody>${rowsEn}</tbody></table>
   <p class="note">Copyright belongs to the Egyptian Ministry of Education. For personal study use only.</p>
 </section>
-${unitsHtmlEn}
-${reelHtmlEn}
-<section class="tips"><h2>How to study ${meta.en} in ${g.en} - tips and final revision</h2><ul>${tipsEn.map((t) => `<li>${t}</li>`).join('')}</ul></section>
+${midSectionsEn}<section class="tips"><h2>How to study ${meta.en} in ${g.en} - tips and final revision</h2><ul>${tipsEn.map((t) => `<li>${t}</li>`).join('')}</ul></section>
 <section class="faq"><h2>Common questions</h2>${faqEn.html}</section>
 <div class="rel-grid">${relEn}</div>
 </div></main>
