@@ -16,9 +16,12 @@ import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 // The public playlist that holds all twelve grammar videos plus the tense
-// round-up, in teaching order (verified 2026-12-20: 13 videos, the twelve
-// below then rtOEAGb80Ec).
-const GRAMMAR_PLAYLIST = 'https://www.youtube.com/playlist?list=PLbITt8Zf5M4M'
+// round-up, in teaching order. Recreated under the Jessica channel on
+// 2026-12-20 (verified from the playlist page: 13 videos, in this order -
+// sGkkuMPk2OY, Elth3DzRR28, hpw1DZPs9oU, cSnCctRAHqw, 3DSF5rLoBqY,
+// GQ6VUVNMfXg, HTc1cHcsIF4, _IIkZ35cRGA, CLku-tCW5us, 9kpMsnrW2Eo,
+// 7CxzsO0c0VU, jCengpgMedw, then the round-up rtOEAGb80Ec).
+const GRAMMAR_PLAYLIST = 'https://www.youtube.com/playlist?list=PLeZmKq4ef2mU'
 const OUT_DIR = 'public/watch/grammar'
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 
