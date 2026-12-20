@@ -87,8 +87,14 @@ const articles = fs
   .filter((name) => name.endsWith('.json'))
   .map((name) => {
     const slug = name.slice(0, -5)
+    // A replaced video carries its own, newer date. Sorting on the article's
+    // original upload_date kept a repointed lesson in its old slot, so a lesson
+    // whose video published today never reached the feed window at all.
     let date = ''
-    try { date = JSON.parse(fs.readFileSync(path.join(articleDir, name), 'utf8')).upload_date || '' } catch { date = '' }
+    try {
+      const data = JSON.parse(fs.readFileSync(path.join(articleDir, name), 'utf8'))
+      date = data.video_upload_date || data.upload_date || ''
+    } catch { date = '' }
     return { slug, date }
   })
   .filter((a) => iso(a.date))
