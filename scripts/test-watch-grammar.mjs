@@ -66,8 +66,10 @@ for (const item of PREP1_LEAVING) {
   const file = `public/watch/grammar/${item.slug}/index.html`
   assert.ok(fs.existsSync(file), `missing page for ${item.slug}`)
   const html = fs.readFileSync(file, 'utf8')
-  const ids = [...html.matchAll(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g)].map((m) => m[1])
-  assert.deepStrictEqual(ids, [item.youtubeId], `${item.slug} must play its own video`)
+  // The player only: the page's VideoObject also names the embed URL, and a
+  // second match there is markup, not a second player.
+  const iframes = [...html.matchAll(/<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})"/g)].map((m) => m[1])
+  assert.deepStrictEqual(iframes, [item.youtubeId], `${item.slug} must play its own video`)
   assert.ok(html.includes(`href="../"`), `${item.slug} must link back to the hub`)
   assert.ok(html.includes(`/watch/grammar/${item.slug}/`), `${item.slug} must carry its canonical`)
   if (item.kind === 'grammar') {
@@ -80,6 +82,54 @@ assert.strictEqual(pages.size, PREP1_LEAVING.length, 'one page per video')
 for (const item of PREP1_LEAVING) {
   assert.ok(page.includes(`href="./${item.slug}/"`), `hub must link the card for ${item.slug}`)
 }
+
+// Every page carries the same VideoObject block the /watch/<id>/ lesson pages
+// carry: one video, its own thumbnail, its own upload date with a timezone, and
+// the grade it teaches. Google reads this block and the video sitemap entry for
+// the same URL together, so name and description are the video's own - the same
+// strings the sitemap declares - not the page's <title>.
+for (const item of PREP1_LEAVING) {
+  const html = pages.get(item.slug)
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  assert.strictEqual(blocks.length, 1, `${item.slug} must carry exactly one JSON-LD block`)
+  const ld = JSON.parse(blocks[0])
+  assert.strictEqual(ld['@context'], 'https://schema.org', `${item.slug} JSON-LD needs its context`)
+  assert.strictEqual(ld['@type'], 'VideoObject', `${item.slug} JSON-LD must be a VideoObject`)
+  assert.strictEqual(ld.name, item.titleAr, `${item.slug} VideoObject name must be the video's title`)
+  assert.strictEqual(ld.description, item.summaryAr, `${item.slug} VideoObject description must be the video's summary`)
+  assert.deepStrictEqual(
+    ld.thumbnailUrl,
+    [`https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`],
+    `${item.slug} thumbnail must be its own video`,
+  )
+  assert.strictEqual(ld.uploadDate, item.uploadDate, `${item.slug} uploadDate must be the video's own`)
+  assert.match(
+    ld.uploadDate,
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/,
+    `${item.slug} uploadDate needs a timezone`,
+  )
+  assert.strictEqual(
+    ld.embedUrl,
+    `https://www.youtube-nocookie.com/embed/${item.youtubeId}`,
+    `${item.slug} embedUrl must be its own video`,
+  )
+  assert.strictEqual(
+    ld.contentUrl,
+    `https://www.youtube.com/watch?v=${item.youtubeId}`,
+    `${item.slug} contentUrl must be its own video`,
+  )
+  assert.strictEqual(ld.inLanguage, 'ar', `${item.slug} must declare its language`)
+  assert.strictEqual(ld.isFamilyFriendly, true, `${item.slug} must declare family friendliness`)
+  assert.strictEqual(ld.educationalLevel, 'الأول الإعدادي', `${item.slug} must name the grade it teaches`)
+  assert.strictEqual(ld.learningResourceType, 'Video lesson', `${item.slug} must declare its resource type`)
+  assert.strictEqual(ld.publisher?.name, 'Jessica جيسيكا', `${item.slug} publisher must be Jessica`)
+  // The grammar data declares no duration, so the block publishes none: the
+  // lesson pages omit the key rather than state a length nobody verified.
+  assert.ok(!('duration' in ld), `${item.slug} must not declare a duration`)
+}
+// The hub is a CollectionPage with 24 players: a VideoObject there would claim a
+// single video for it and contradict the page.
+assert.ok(!page.includes('"@type": "VideoObject"'), 'the hub must not carry a VideoObject')
 
 // The video sitemap carries every one of them, which it never did while they
 // lived only as players inside the hub.
