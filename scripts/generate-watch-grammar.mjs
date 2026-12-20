@@ -193,6 +193,8 @@ main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
 .cards .explains { margin: 0 0 0.5rem; font-size: 0.85rem; color: #0a5b50; }
 .cards .summary { margin: 0.5rem 0 0; font-size: 0.9rem; color: #333; }
 iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
+a { color: #0b7d6e; }
+a:hover { color: #064e45; text-decoration: underline; }
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
@@ -260,6 +262,11 @@ main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
 .meta { color: #555; font-size: 0.9rem; margin: 0 0 0.75rem; }
 iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
 nav { margin-top: 1.25rem; display: grid; gap: 0.5rem; }
+/* The pages are light, so the site's teal is the dark one the skip link uses:
+   the default browser blue is the one colour on the page that belongs to no
+   design here. */
+a { color: #0b7d6e; }
+a:hover { color: #064e45; text-decoration: underline; }
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:inline-block;margin:8px 0;padding:10px 18px;background:#0b7d6e;color:#fff;border-radius:0 0 12px 12px}
 </style>
