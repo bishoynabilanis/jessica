@@ -4,6 +4,17 @@ import { ERROR_ENDPOINT } from '@/data/support'
 const LAST_SENT_KEY = 'jessica-last-error-sent'
 const SEEN_KEY = 'jessica-seen-errors'
 
+/**
+ * Crash reports are switched off in this build: nothing leaves the device.
+ *
+ * The endpoint is a public topic anyone can write to, and the app is used by
+ * children, so sending errors is not a decision this build should make on its
+ * own. Errors are still kept locally (see ErrorBoundary and rememberCrash) and
+ * the "send a report" button still opens the feedback form the person chooses
+ * to use. Turning this back on needs a reviewed privacy decision first.
+ */
+const NETWORK_REPORTS_ENABLED = false
+
 function hash(text: string) {
   let result = 0
   for (let index = 0; index < text.length; index += 1) {
@@ -38,6 +49,7 @@ function shouldSend(message: string) {
 
 /** Sends a small, anonymous crash report. Never includes keys, names or book content. */
 export async function reportError(input: { message: string; stack?: string; source?: string }) {
+  if (!NETWORK_REPORTS_ENABLED) return
   if (!input.message || !shouldSend(input.message)) return
   const settings = useApp.getState().settings
   const page = typeof location !== 'undefined' ? location.hash.replace(/^#\/?/, '').split('?')[0] || 'home' : 'unknown'

@@ -1211,12 +1211,7 @@ export function Settings() {
                 description={tr('Session opens and new browser/install signals increment public totals without sending a device identifier. Local flags reduce repeats; these are estimates, not a user census.')}
               />
               <p className="mt-2 text-[10px] text-muted">{tr("The counter provider receives normal connection metadata, including your IP address. Jessica does not store an IP address or send a device ID. Turn off the anonymous counter to stop these requests.")}</p>
-              <Toggle
-                checked={settings.shareErrors}
-                onChange={(value) => updateSettings({ shareErrors: value })}
-                label={tr('Send anonymous crash reports')}
-                description={tr('Only the error message and app context — no names, keys or book content.')}
-              />
+              <p className="mt-2 text-[10px] text-muted-2">{tr('This version of Jessica does not send crash reports.')}</p>
             </div>
           </Card>
 

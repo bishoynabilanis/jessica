@@ -142,7 +142,7 @@ export function Onboarding() {
                     <p>{tr('The Egyptian Ministry of Education owns the copyright of its textbooks. Jessica does not host, sell or redistribute these files. The Library only points to links published on the Ministry’s own public servers.')}</p>
                     <p>{tr('If you own the rights to a file and want a link removed, contact us and we will remove it promptly.')}</p>
                     <p>{tr('Jessica is an independent study tool and is not affiliated with or endorsed by the Ministry of Education.')}</p>
-                    <p>{tr('Your books, key and progress are stored in this browser only. The app sends requests only to your AI provider, the Ministry file host, the anonymous usage counter and anonymous crash reports — both can be turned off.')}</p>
+                    <p>{tr('Your books, key and progress are stored in this browser only. The app sends requests only to your AI provider, the Ministry file host and the anonymous usage counter — it can be turned off.')}</p>
                   </div>
                 )}
               </div>
