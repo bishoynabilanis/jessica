@@ -1936,6 +1936,38 @@ export const VIDEOS = [
     uploadDate: "2026-12-19T12:08:42+00:00",
   },
   {
+    // Chapter 5 lesson 1 is the first lesson published twice: the Arabic
+    // explanation and the English one are separate videos, so each gets its own
+    // page (the -ar / -en scheme described at the top of this file). Video
+    // published 2026-12-20T13:31:55+04:00, 8:10 long.
+    id: "p4-t1-sci-u5-l1-ar",
+    youtubeId: "B0ID0r5LXlE",
+    subject: "science",
+    label: "شرح ساينس",
+    grade: 4,
+    unit: 5,
+    lesson: 1,
+    titleAr: "إزاي بيتكوّن الصوت؟ (بالعربي)",
+    summaryAr: "مصدر الصوت: أي جسم بيعمل صوت بيبقى بيرتجّ، والحركة دي اسمها اهتزاز، ولما الاهتزاز يوقف الصوت بيوقف. والجسم لما يهتز الهوا اللي حواليه بيهتز كمان، ولما الاهتزاز يوصل لوداننا بنسمع الصوت، حتى لو الاهتزاز صغير ومش باين للعين. وبعد الشرح تلات تجارب: إيدك على حلقك وأنت بتتكلم، والمثلث الموسيقي، والمسطرة على حرف الترابيزة. الدرس 5-1 في الكتاب ص69 والتمارين ص72–73.\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=Rz6fRawt344",
+    uploadDate: "2026-12-20T13:31:55+04:00",
+    durationSec: 490,
+  },
+  {
+    // Same lesson, English explanation over the same English book text.
+    // Published 2026-12-20T13:30:54+04:00, 4:32 long.
+    id: "p4-t1-sci-u5-l1-en",
+    youtubeId: "Rz6fRawt344",
+    subject: "science",
+    label: "شرح ساينس (إنجليزي)",
+    grade: 4,
+    unit: 5,
+    lesson: 1,
+    titleAr: "إزاي بيتكوّن الصوت؟ (بالإنجليزي)",
+    summaryAr: "نفس درس 5-1 بس الشرح بالإنجليزي على نفس نص كتاب الوزارة: مصدر الصوت إن أي جسم بيعمل صوت بيبقى بيرتجّ، والحركة دي اسمها اهتزاز، ولما الاهتزاز يوقف الصوت بيوقف. والاهتزاز بينتقل في الهوا لحد ما يوصل لوداننا. وبعده تلات تجارب عملية، والدرس 5-1 في الكتاب ص69 والتمارين ص72–73.\nالنسخة العربية: https://www.youtube.com/watch?v=B0ID0r5LXlE",
+    uploadDate: "2026-12-20T13:30:54+04:00",
+    durationSec: 272,
+  },
+  {
     id: "p5-t1-u5-l3",
     youtubeId: "y5SeDt5eZmc",
     subject: "english",
