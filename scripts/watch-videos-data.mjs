@@ -1417,6 +1417,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u2-l5",
+    youtubeId: "tZd_ae6Jo6k",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1424,9 +1425,9 @@ export const VIDEOS = [
     unit: 2,
     lesson: 5,
     titleAr: "خلينا نتكلم",
-    summaryAr: "Let's Talk: حوار Hana وSalma عن الأمان على النت وإعطاء النصيحة، مع تدريبات وإجاباتها. الدرس في الكتاب ص36.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    summaryAr: "Let's Talk: حوار Hana وSalma اسمه Staying Safe Online عن عادات الأمان على النت. كلمات الدرس: mark يعني علامة، وhacked يعني اتاخد عليها هاك، وscary يعني مخيف، وrisk يعني خطر، وsteal يعني يسرق. وفي Conversation Tip إزاي تدّي نصيحة قوية بـIt's important to… وWe should… الدرس في الكتاب ص36.",
+    uploadDate: "2026-12-21T10:08:46+04:00",
+    durationSec: 616,
   },
   {
     id: "pr2-t1-u2-l6",
