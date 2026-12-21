@@ -1431,6 +1431,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u2-l6",
+    youtubeId: "U50wLOhlKTQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1438,9 +1439,9 @@ export const VIDEOS = [
     unit: 2,
     lesson: 6,
     titleAr: "محققو الإنترنت",
-    summaryAr: "Digital Detectives: إزاي تكتب ٥ لـ ٧ نصايح لحماية خصوصيتك على النت. الدرس في الكتاب ص38.",
-    pageUpdated: "2026-12-20",
-    unavailable: true
+    summaryAr: "Digital Detectives: درس كتابة، والمطلوب تكتب ٥ لـ ٧ نصايح لحماية خصوصيتك على النت مع جدول المخاطر وحلولها. القاعدة: المبني للمجهول، زي My homework is done every evening وPasswords should be changed often. وكلمات الدرس: privacy وpassword وdata وtrace وshare وtrusted وsecure وsettings وadult وfootprint وupdates وexperience. الدرس في الكتاب ص38.",
+    uploadDate: "2026-12-21T10:37:48+04:00",
+    durationSec: 449,
   },
   {
     id: "pr2-t1-u3-l1",
