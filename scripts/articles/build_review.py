@@ -14,7 +14,7 @@ from build_articles import CSS, BASE, e, jld
 import build_p1
 
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
-REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units', 'watch_hub', 'watch_hub_label']
+REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units', 'watch_hub', 'watch_hub_label', 'subject_hub', 'subject_hub_label']
 REVIEW_GRADE = {'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep-2': 8, 'review-t1-prep-3': 9}
 # Grades whose watch rows are the book's own lessons, checked title by title.
 # Prep 1 is not one of them: its watch rows are grammar videos (الأجهزة الرقمية,
@@ -109,6 +109,12 @@ def validate(p, titles, where):
             seen.add(s)
             if l.get('text') != titles[s]:
                 raise SystemExit('%s: link text for %r does not equal the published title' % (where, s))
+    # The subject-landing link is a site page, not an article: resolve it from this
+    # page's own directory and fail the build if the page is not there, so a review
+    # page can never ship a link to a subject landing that does not exist.
+    target = (Path('public') / 'articles' / p['slug'] / p['subject_hub']).resolve()
+    if not (target / 'index.html').is_file():
+        raise SystemExit('%s: subject_hub %r is not a generated page' % (where, p['subject_hub']))
 
 def page(p):
     slug = p['slug']
@@ -138,9 +144,9 @@ def page(p):
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
       '<h1>%s</h1>\n<p class="exam">%s</p>\n%s\n'
-      '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n</main></body></html>\n') % (
+      '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
-      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']))
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']))
 
 def main():
     default_data = Path(__file__).resolve().parent / 'review_t1.json'
