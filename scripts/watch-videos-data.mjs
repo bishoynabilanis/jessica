@@ -1349,7 +1349,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u2-l3",
-    youtubeId: "yICraYIXiGQ",
+    youtubeId: "a2EdUJXxcr8",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1358,8 +1358,8 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "بياناتك أونلاين",
     summaryAr: "بياناتك أونلاين: البصمة الرقمية digital footprint، ونوعاها active (اللي بتشاركها بنفسك) وpassive (اللي بتتسجل من غير ما تعرف)، وإزاي كل بوست أو لايك بيسيب clue عنك. كلمات الدرس: clue يعني دليل، وcollect يعني يجمع، وforever يعني للأبد، وonline identity يعني هويتك على النت، ومعاها synonyms وantonyms لـactive وadult وprivate وsecure وtrace وtrusted. الدرس في الكتاب ص32.",
-    uploadDate: "2026-12-02T13:25:37+00:00",
-    unavailable: true
+    uploadDate: "2026-12-21T04:28:41+04:00",
+    durationSec: 795,
   },
   {
     id: "pr2-t1-u2-l4",
