@@ -1,0 +1,40 @@
+// Guards the prev/next chain: a step must always land on a lesson that plays.
+//
+// The chain is built from the video data order, and a lesson waiting for its
+// video keeps its page but has nothing to watch. Stepping a reader onto that
+// page is a dead end, so the chain steps over it — and the flag it steps over is
+// the same `unavailable` the page itself reads to show its pre-publish notice,
+// so the two can never disagree.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { VIDEOS } from './watch-videos-data.mjs'
+
+execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+
+const unavailable = new Set(VIDEOS.filter((v) => v.unavailable).map((v) => v.id))
+assert.ok(unavailable.size > 0, 'no lesson is marked unavailable - the rule would never run')
+
+const steps = []
+let livePages = 0
+for (const video of VIDEOS) {
+  const page = `public/watch/${video.id}/index.html`
+  if (!existsSync(page)) continue
+  if (!video.unavailable) livePages += 1
+  const html = readFileSync(page, 'utf8')
+  for (const match of html.matchAll(/href="\.\.\/([a-z0-9-]+)\/">الفيديو (السابق|التالي)/g)) {
+    steps.push({ from: video.id, to: match[1], dir: match[2] })
+  }
+}
+
+assert.ok(livePages > 0, 'no live lesson page was generated')
+assert.ok(steps.length > 0, 'no prev/next step was generated - the rule would never run')
+
+for (const step of steps) {
+  assert.ok(
+    !unavailable.has(step.to),
+    `${step.from} steps ${step.dir} onto ${step.to}, which has no video to watch`,
+  )
+}
+
+console.log(`watch prev/next: ${steps.length} step(s) checked, none lands on an unavailable lesson`)

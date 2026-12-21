@@ -240,9 +240,13 @@ function neighbors(video) {
       if (!id) return undefined
       const target = BY_ID.get(id)
       if (!target) throw new Error(`generate-watch: ${video.id} ${field} points to unknown video ${id}`)
-      return target
+      // An explicit neighbour that has no video to watch is not a neighbour a
+      // reader can use: fall through to the automatic chain for that side.
+      return target.unavailable ? undefined : target
     }
-    return [pick(video.prev, 'prev'), pick(video.next, 'next')]
+    const prev = pick(video.prev, 'prev')
+    const next = pick(video.next, 'next')
+    if (prev || next) return [prev, next]
   }
   const index = SEQUENTIAL_VIDEOS.indexOf(video)
   if (index < 0) return []
@@ -258,12 +262,21 @@ function neighbors(video) {
   // the same one every time: the legacy row if it has no language suffix,
   // otherwise the Arabic cut.
   const canonical = (v) => {
-    const group = SEQUENTIAL_VIDEOS.filter((x) => sibling(x, v))
-    return group.find((x) => !/-en$|-ar$/.test(x.id)) || group.find((x) => /-ar$/.test(x.id)) || v
+    // Only a cut that can actually play is a destination: the availability flag
+    // here is the same one the page itself reads to show its pre-publish notice.
+    const group = SEQUENTIAL_VIDEOS.filter((x) => sibling(x, v) && !x.unavailable)
+    return group.find((x) => !/-en$|-ar$/.test(x.id)) || group.find((x) => /-ar$/.test(x.id)) || group[0]
   }
   const step = (dir) => {
     for (let i = index + dir; i >= 0 && i < SEQUENTIAL_VIDEOS.length; i += dir) {
-      if (!sibling(SEQUENTIAL_VIDEOS[i], video)) return canonical(SEQUENTIAL_VIDEOS[i])
+      const candidate = SEQUENTIAL_VIDEOS[i]
+      if (sibling(candidate, video)) continue
+      // A lesson still waiting for its video keeps its page, but it is not a
+      // next step: step over it and land on the next lesson that plays.
+      if (candidate.unavailable) continue
+      const target = canonical(candidate)
+      if (!target) continue
+      return target
     }
     return undefined
   }
