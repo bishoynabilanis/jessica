@@ -1901,6 +1901,24 @@ export const VIDEOS = [
     uploadDate: "2026-12-19T10:29:46+00:00",
   },
   {
+    // Primary 4's Writing: A Diary Entry, printed pp.34-35. The page exists ahead
+    // of the video so a description's link can resolve; the id, upload time and
+    // duration land here when it publishes. Everything the summary names was read
+    // off the Ministry book's own pages 34-35 (checked on this book's renders:
+    // printed page = PDF page here), and it says nothing about the site offering
+    // exercises, and no article page exists for this lesson.
+    id: "p4-t1-u2-l4",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    grade: 4,
+    unit: 2,
+    lesson: 4,
+    titleAr: "كتابة مذكرة يوميات",
+    summaryAr: "شرح درس Writing: A Diary Entry (ص ٣٤–٣٥): مذكرة يوميات كاملة بقراية إنجليزية، وأجزاؤها الأربعة — التاريخ، والتحية، والتفاصيل، والختام — وكلمات المذكرة، وسؤالين اختيار من متعدد، وخطوات كتابة المذكرة من صندوق Tip، وقالب الكتاب، ونشاط التبادل والمراجعة.",
+    pageUpdated: "2026-12-21",
+    unavailable: true
+  },
+  {
     id: "p5-t1-u1-l1",
     youtubeId: "8Bqwf2Jh07I",
     subject: "english",
