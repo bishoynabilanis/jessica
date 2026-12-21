@@ -1569,9 +1569,10 @@ export const VIDEOS = [
     // Unit 3's Assessment Corner, printed page 53. Same pre-publish pattern as the
     // two before it: the page and its row on /watch/ exist now so the description's
     // link resolves, the page says the video is not here yet, and the id, upload
-    // time and duration land in this entry when it publishes. The summary names the
-    // unit's own sections and calls the page a review at the end of the unit, so it
-    // claims nothing about page 53 that the video itself would have to confirm.
+    // time and duration land in this entry when it publishes. The summary names what
+    // the page itself asks (a reading passage, vocabulary, sentence completion) and
+    // not the unit's six lessons: the assessment does not teach those lessons, and a
+    // summary that listed them read as if it did.
     id: "pr2-t1-u3-assess",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -1580,7 +1581,26 @@ export const VIDEOS = [
     unit: 3,
     lesson: 0,
     titleAr: "مراجعة الوحدة الثالثة (Assessment Corner)",
-    summaryAr: "مراجعة الوحدة الثالثة: بنراجع فيها نتغلّب على التحديات، ونصائح لمواجهة التحديات، وتحديات المرور، وقصة المخترع الصغير (الفصل التالت)، ويلا نتكلم، وقوة مواجهة التحديات. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
+    summaryAr: "ركن التقييم في آخر الوحدة الثالثة: قطعة قراءة ومفردات وتكملة جمل. ده تقييم في آخر الوحدة، مش درس جديد.",
+    pageUpdated: "2026-12-21",
+    unavailable: true
+  },
+  {
+    // Unit 3's My Self-Reflection, printed page 54. Same pre-publish pattern: the
+    // page and its row on /watch/ exist so a description's link can resolve, the
+    // page says the video is not here yet, and the id, upload time and duration
+    // land in this entry when it publishes. The summary is read off the page itself:
+    // its seven sections and eighteen tick-box statements, and the fact that it asks
+    // for no answers. It does not borrow the Unit 2 wording.
+    id: "pr2-t1-u3-self",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 3,
+    lesson: 0,
+    titleAr: "تأمل الوحدة الثالثة (Self-Reflection)",
+    summaryAr: "تأمل ذاتي في آخر الوحدة الثالثة: سبعة أقسام و١٨ جملة بتعلّم جنبها بنفسك — القراءة، والمفردات، والاستماع، والتحدث، واللغة، والكتابة، والمهارات الحياتية والقيم. مفيش أسئلة ولا إجابات في الصفحة دي، إنت اللي بتقيّم نفسك. ده تأمل في آخر الوحدة، مش درس جديد.",
     pageUpdated: "2026-12-21",
     unavailable: true
   },

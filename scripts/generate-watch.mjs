@@ -78,6 +78,17 @@ const escXml = (value) =>
 // JSON-LD: a double quote or & would break the attribute / the JSON.
 const escText = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+// A parenthetical Latin label inside an Arabic title («تأمل الوحدة الثالثة
+// (Self-Reflection)») is a bidi island: on a narrow screen the browser can break
+// it across two lines and leave its brackets on the wrong sides, so the label
+// reads with reversed punctuation. Isolating it left-to-right and keeping it on
+// one line fixes the label and leaves the Arabic around it untouched. Only ASCII
+// parentheticals are wrapped, and only in the page's own <h1>: the same string
+// feeds <title>, where markup would be literal text and would break any reader
+// that parses it.
+const withEnLabel = (html) =>
+  html.replace(/\(([A-Za-z][A-Za-z0-9 &'’.,\/-]*)\)/g, (m, inner) =>
+    `<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">(${inner})</span>`)
 const escAttr = (value) => escText(value).replace(/"/g, '&quot;')
 // JSON string literal (with quotes) safe to embed in an inline <script>:
 // JSON.stringify escapes quotes/backslashes, \u003c stops a </script> breakout.
@@ -339,6 +350,7 @@ function renderUnavailablePage(video) {
     UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(lessonTitle(video)),
     H1_TEXT: escText(pageTitle(video, gradeAr)),
+    H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     SUMMARY_FULL_TEXT: escText(summary),
@@ -419,6 +431,7 @@ function renderPage(video) {
     TITLE_AR_TEXT: escText(lessonTitle(video)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     H1_TEXT: escText(pageTitle(video, gradeAr)),
+    H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
     IFRAME_TITLE: escAttr(displayTitle(video)),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
@@ -529,7 +542,7 @@ ${links}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
 ${shortcutsFor(items, label)}${grammarLinkFor(items)}    <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${rowTitle(v)}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${withEnLabel(rowTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
