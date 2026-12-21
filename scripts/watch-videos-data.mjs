@@ -1375,6 +1375,22 @@ export const VIDEOS = [
     durationSec: 418
   },
   {
+    // Unit 2's Self-Reflection page. Same pre-publish pattern as the Assessment
+    // Corner: the page and its index row exist so the description's link
+    // resolves, and the id, upload time and duration land here when it publishes.
+    id: "pr2-t1-u2-self",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 2,
+    lesson: 0,
+    titleAr: "تأمل الوحدة الثانية (Self-Reflection)",
+    summaryAr: "تأمل ذاتي في آخر الوحدة الثانية: بتراجع اللي اتعلمته في القراءة والمفردات والاستماع والكتابة، وتقيّم نفسك في كل مهارة لوحدك. ده تأمل في آخر الوحدة، مش درس جديد.",
+    pageUpdated: "2026-12-21",
+    unavailable: true
+  },
+  {
     id: "pr2-t1-u2-l1",
     youtubeId: "0TbMc7q3lFI",
     subject: "english",
