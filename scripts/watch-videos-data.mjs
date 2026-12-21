@@ -1491,6 +1491,24 @@ export const VIDEOS = [
     uploadDate: "2026-12-05T19:20:16+04:00",
     durationSec: 461,
   },
+  {
+    // Unit 3 Lesson 2 is the book's own lesson page, and it belongs here in the
+    // unit's learning order, not at the end of the file: prev/next has to walk the
+    // unit the way the book does, so Lesson 1 leads here and this lesson leads on
+    // to the next lesson that plays. Its URL, its video and the old
+    // pr2-t1-u3-l2 redirect are unchanged.
+    id: "prep-2-t1-u3-l2-advice",
+    youtubeId: "0rO4032wK54",
+    subject: "english",
+    articleId: "p2-t1-u3-l2",
+    label: "شرح درس إنجليزي",
+    grade: 8,
+    unit: 3,
+    lesson: 2,
+    titleAr: "نصائح لمواجهة التحديات",
+    summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
+    uploadDate: "2026-12-05T15:31:56Z",
+  },
 {
     id: "pr2-t1-u3-l3",
     youtubeId: "K78q2pQTbWo",
@@ -1545,6 +1563,25 @@ export const VIDEOS = [
     titleAr: "قوة مواجهة التحديات",
     summaryAr: "درس الكتابة: بنكتب عن قوة مواجهة التحديات، وبنرتب أفكارنا في جمل مترابطة.",
     uploadDate: "2026-12-02T13:29:56+00:00",
+    unavailable: true
+  },
+  {
+    // Unit 3's Assessment Corner, printed page 53. Same pre-publish pattern as the
+    // two before it: the page and its row on /watch/ exist now so the description's
+    // link resolves, the page says the video is not here yet, and the id, upload
+    // time and duration land in this entry when it publishes. The summary names the
+    // unit's own sections and calls the page a review at the end of the unit, so it
+    // claims nothing about page 53 that the video itself would have to confirm.
+    id: "pr2-t1-u3-assess",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 3,
+    lesson: 0,
+    titleAr: "مراجعة الوحدة الثالثة (Assessment Corner)",
+    summaryAr: "مراجعة الوحدة الثالثة: بنراجع فيها نتغلّب على التحديات، ونصائح لمواجهة التحديات، وتحديات المرور، وقصة المخترع الصغير (الفصل التالت)، ويلا نتكلم، وقوة مواجهة التحديات. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
+    pageUpdated: "2026-12-21",
     unavailable: true
   },
   {
@@ -2248,23 +2285,6 @@ export const VIDEOS = [
     summaryAr: "Quick Review + Self-Assessment: مراجعة سريعة على الوحدة 5 كلها، وأسئلة تقييم ذاتي تعرف بيها مستواك قبل الامتحان.",
     uploadDate: "2026-12-11T09:29:57+00:00",
     durationSec: 375,
-  },
-  {
-    id: "prep-2-t1-u3-l2-advice",
-    youtubeId: "0rO4032wK54",
-    subject: "english",
-    articleId: "p2-t1-u3-l2",
-    label: "شرح درس إنجليزي",
-    grade: 8,
-    unit: 3,
-    lesson: 2,
-    titleAr: "نصائح لمواجهة التحديات",
-    summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
-    uploadDate: "2026-12-05T15:31:56Z",
-    standalone: true,
-    // The book lesson's own page: the grammar row that used to sit beside it
-    // left the watch layer, so this row now stands alone for Unit 3 Lesson 2.
-    prev: "pr2-t1-u3-l1",
   },
   {
     id: "pr1-t1-sci-u1-l1",
