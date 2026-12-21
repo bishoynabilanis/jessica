@@ -1373,6 +1373,7 @@ export const VIDEOS = [
     titleAr: "المخترع الصغير",
     summaryAr: "وقت الحكاية: المخترع الصغير، الفصل التاني Never Stop Trying يعني متبطلش محاولة. أمل بتصلّح الروبوت قبل المعرض والكلمات المهمة: come closer يعني يقرب، وgive up يعني يستسلم، وpersevere يعني يثابر، وempathy يعني التعاطف، وtrustworthy يعني موثوق، وblink يعني يرمش. الدرس في الكتاب ص34.",
     uploadDate: "2026-12-21T07:58:58+04:00",
+    durationSec: 638,
   },
   {
     id: "pr2-t1-u2-l5",
