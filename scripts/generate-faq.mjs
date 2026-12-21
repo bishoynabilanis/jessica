@@ -83,7 +83,7 @@ const GROUPS = [
       {
         id: 'ads-tracking',
         q: 'هل فيه إعلانات أو تتبع؟',
-        a: 'مفيش إعلانات، ومفيش اشتراك، ومفيش بيع بيانات. الحاجة الوحيدة اللي بتتعدّ هي عداد: التطبيق بيبعت زيادة واحد كل مرة حد يفتح التطبيق، من غير اسم ولا حساب — والعداد شغّال افتراضيًا وتقدر تقفله من الإعدادات. النسخة الحالية من التطبيق مبتبعتش بلاغات أخطاء خالص؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
+        a: 'مفيش إعلانات، ومفيش اشتراك، ومفيش بيع بيانات. الحاجة الوحيدة اللي بتتعدّ عداد مجهول: كل جلسة بتزوّده مرة واحدة، وأول فتح من متصفح جديد وأول تثبيت بيزوّدوا مرة واحدة كمان. من غير اسم ولا حساب، وشغّال افتراضيًا وتقدر تقفله من الإعدادات. ومزوّد العداد بيشوف عنوان IP بتاع الاتصال زي أي طلب على الإنترنت، وجيسيكا مش بتخزّنه ومبتبعتش أي معرّف للجهاز. النسخة الحالية من التطبيق مبتبعتش بلاغات أخطاء خالص؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
       },
       {
         id: 'device-data',
@@ -138,7 +138,7 @@ const EN = {
   },
   'ads-tracking': {
     q: 'Are there ads or tracking?',
-    a: 'No ads, no subscription, no data selling. The only thing counted is a counter: the app sends an increment each time someone opens it, with no name and no account — the counter is on by default and you can turn it off in Settings. The current version of the app sends no crash reports at all; older versions may still send them until they are updated.',
+    a: 'No ads, no subscription, no data selling. The only thing counted is an anonymous counter: each session increments it once, and a first open in a new browser and a first install each add one more. No name, no account; it is on by default and you can turn it off in Settings. The counter provider sees the IP address of the connection like any request on the internet; Jessica does not store it and sends no device identifier. The current version of the app sends no crash reports at all; older versions may still send them until they are updated.',
   },
   'device-data': {
     q: 'Does my child\'s data leave the device?',
