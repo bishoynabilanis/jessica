@@ -53,6 +53,7 @@ export const VIDEOS = [
     titleAr: "التحية والتعارف",
     summaryAr: "لما نقابل حد نقول Hello. ولما نمشي نقول Goodbye. ولو عايزين نعرف اسمه نسأل What's your name؟ ونرد My name is Maya، ونحط اسمنا مكان مايا.",
     uploadDate: "2026-12-01T23:05:21+00:00",
+    durationSec: 120,
   },
   {
     id: "p1-t1-u1-l3",
@@ -66,6 +67,7 @@ export const VIDEOS = [
     titleAr: "حواليّا في الفصل",
     summaryAr: "في الفصل فيه حاجات كتير بنسميها بالإنجليزي. والمدرس ممكن يقولنا Stand up أو Sit down، فنقوم أو نقعد.",
     uploadDate: "2026-12-01T23:09:09+00:00",
+    durationSec: 125,
   },
   {
     id: "p1-t1-u2-l1",
@@ -79,6 +81,7 @@ export const VIDEOS = [
     titleAr: "في الجنينة",
     summaryAr: "لما نشوف حاجة نقول I can see a bird يعني أنا شايف عصفور. ولو سألونا What's this؟ نرد This is a butterfly. ولو عايزين نقول لونها نقول The grass is green.",
     uploadDate: "2026-12-01T23:10:32+00:00",
+    durationSec: 120,
   },
   {
     id: "p1-t1-u2-l3",
@@ -92,6 +95,7 @@ export const VIDEOS = [
     titleAr: "الأشكال والألوان",
     summaryAr: "بنسأل What shape is this؟ يعني ده شكل إيه؟ ونرد This is a circle. وبنسأل What color is the square؟ ونرد The square is blue.",
     uploadDate: "2026-12-01T23:12:00+00:00",
+    durationSec: 137,
   },
   {
     id: "p1-t1-u3-l1",
@@ -105,6 +109,7 @@ export const VIDEOS = [
     titleAr: "مين في عيلتي؟",
     summaryAr: "لما نشوف صورة ونسأل Who's this؟ يعني ده مين؟ نرد This is my father. ونغيّر الكلمة حسب الشخص اللي في الصورة.",
     uploadDate: "2026-12-01T23:14:15+00:00",
+    durationSec: 117,
   },
   {
     id: "p1-t1-u3-l3",
@@ -118,6 +123,7 @@ export const VIDEOS = [
     titleAr: "الأرقام من 1 لـ 5",
     summaryAr: "بنسأل How many books are there؟ يعني فيه كام كتاب؟ ولو واحد بس نقول There is 1 butterfly. ولو أكتر من واحد نقول There are 4 books. وممكن نقول I have 2 sisters يعني عندي أختين.",
     uploadDate: "2026-12-01T23:15:57+00:00",
+    durationSec: 135,
   },
   {
     id: "p1-t1-u4-l1",
@@ -131,6 +137,7 @@ export const VIDEOS = [
     titleAr: "من الراس للرجلين",
     summaryAr: "لما نعدّ أجزاء جسمنا نقول I have 2 eyes يعني عندي عينين. ولو حاجة واحدة نقول I have 1 nose يعني عندي مناخير واحدة.",
     uploadDate: "2026-12-01T23:17:11+00:00",
+    durationSec: 127,
   },
   {
     id: "p1-t1-u4-l3",
@@ -144,6 +151,7 @@ export const VIDEOS = [
     titleAr: "حواسّي الخمسة",
     summaryAr: "بنستخدم حواسّنا كل يوم. بنقول I can see with my eyes يعني بشوف بعينيا. وI can hear with my ears يعني بسمع بودني.",
     uploadDate: "2026-12-01T23:18:22+00:00",
+    durationSec: 114,
   },
   {
     id: "p1-t1-u5-l1",
@@ -157,6 +165,7 @@ export const VIDEOS = [
     titleAr: "أهلاً في المزرعة",
     summaryAr: "لما نشوف حيوان نقول Look at the cow! يعني بصّ على البقرة. وبنوصفه بكلمة big يعني كبير، أو small يعني صغير، زي The cow is big.",
     uploadDate: "2026-12-01T23:19:38+00:00",
+    durationSec: 120,
   },
   {
     id: "p1-t1-u5-l3",
@@ -170,6 +179,7 @@ export const VIDEOS = [
     titleAr: "الأرقام من 6 لـ 10",
     summaryAr: "بنسأل How many horses can you see? يعني تشوف كام حصان؟ ونرد I can see 7 horses يعني شايف 7 حصنة. ولو بنعدّ ناس أو حاجات كتير نقول There are 9 ducks.",
     uploadDate: "2026-12-02T09:12:49+00:00",
+    durationSec: 119,
   },
   {
     id: "p1-t1-u6-l1",
@@ -183,6 +193,7 @@ export const VIDEOS = [
     titleAr: "أهلاً في الغابة",
     summaryAr: "لما نشوف حيوان ونسأل What's this? يعني ده إيه؟ نرد It's a lion! وبنسأل How many lions can you see? ونرد I can see 2 lions.",
     uploadDate: "2026-12-02T09:15:14+00:00",
+    durationSec: 123,
   },
   {
     id: "p1-t1-u6-l3",
@@ -196,6 +207,7 @@ export const VIDEOS = [
     titleAr: "حيواناتي الأليفة",
     summaryAr: "لما نسأل Where is the dog? يعني الكلب فين؟ نرد بمكانه، زي The dog is on the couch يعني الكلب فوق الكنبة. وin يعني جوه، وunder يعني تحت.",
     uploadDate: "2026-12-02T09:20:45+00:00",
+    durationSec: 136,
   },
   {
     id: "p2-t1-u1-l1",
@@ -209,6 +221,7 @@ export const VIDEOS = [
     titleAr: "أهلاً، اسمي...",
     summaryAr: "لما نقابل حد نقول Hello. وبنعرّف نفسنا ونقول I'm Ali أو My name is Ali. ولو عايزين نعرف اسم صاحبنا نسأل What's your name؟",
     uploadDate: "2026-12-02T09:34:33+00:00",
+    durationSec: 131,
   },
   {
     id: "p2-t1-u1-l2",
@@ -222,6 +235,7 @@ export const VIDEOS = [
     titleAr: "ده كرسي",
     summaryAr: "لما الحاجة تبقى قريبة مننا نقول This is a chair يعني ده كرسي. وبنتعلم أسماء حاجات الفصل: desk المكتب، board السبورة، chair الكرسي، window الشباك، door الباب، pen القلم، book الكتاب.",
     uploadDate: "2026-12-02T09:22:35+00:00",
+    durationSec: 138,
   },
   {
     id: "p2-t1-u2-l1",
@@ -235,6 +249,7 @@ export const VIDEOS = [
     titleAr: "الألوان والأشكال",
     summaryAr: "لما نسأل What color is this؟ يعني ده لونه إيه؟ نرد It is blue. ولو عايزين نقول اللون والشكل مع بعض نقول This is a red circle، يعني دي دايرة حمرا.",
     uploadDate: "2026-12-02T09:36:53+00:00",
+    durationSec: 137,
   },
   {
     id: "p2-t1-u3-l1",
@@ -248,6 +263,7 @@ export const VIDEOS = [
     titleAr: "بتعمل إيه؟",
     summaryAr: "لما المدرس يسأل What do you do in the classroom؟ يعني بتعمل إيه في الفصل؟ نرد I read يعني بقرا، I write يعني بكتب، I play يعني بلعب، I draw يعني برسم.",
     uploadDate: "2026-12-02T09:39:55+00:00",
+    durationSec: 133,
   },
   {
     id: "p2-t1-u3-l2",
@@ -262,6 +278,7 @@ export const VIDEOS = [
     titleAr: "أوامر الفصل",
     summaryAr: "المدرس بيقولنا أوامر قصيرة، زي Stand up يعني قوم واقف، وSit down يعني اقعد، وOpen your book يعني افتح كتابك. وبنقول please عشان نبقى مؤدبين.",
     uploadDate: "2026-12-02T09:41:25+00:00",
+    durationSec: 128,
   },
   {
     id: "p2-t1-u5-l1",
@@ -275,6 +292,7 @@ export const VIDEOS = [
     titleAr: "هي فين؟",
     summaryAr: "لما نسأل Where is it؟ يعني هي فين؟ بنرد بكلمة تقول مكانها، زي on يعني فوق، وunder يعني تحت، وnext to يعني جنب، وin يعني جوه. مثلاً The lamp is on the table.",
     uploadDate: "2026-12-02T09:46:21+00:00",
+    durationSec: 128,
   },
   {
     id: "p2-t1-u6-l1",
@@ -288,6 +306,7 @@ export const VIDEOS = [
     titleAr: "أوض بيتي",
     summaryAr: "بنتعلم أسماء أوض البيت: bathroom يعني الحمام، kitchen المطبخ، living room الصالة، bedroom أوضة النوم، dining room أوضة السفرة، garden الجنينة، hall الممر، balcony البلكونة.",
     uploadDate: "2026-12-02T09:49:26+00:00",
+    durationSec: 136,
   },
   {
     id: "p2-t1-u6-l2",
@@ -301,6 +320,7 @@ export const VIDEOS = [
     titleAr: "فيه سرير في أوضتي",
     summaryAr: "بنقول I sleep in my bedroom at night يعني بنام في أوضة نومي بالليل، We cook dinner in the kitchen يعني بنطبخ العشا في المطبخ، I brush my teeth in the bathroom يعني بغسل سناني في الحمام، We watch TV in the living room يعني بنتفرج على التلفزيون في الصالة. ولو عايزين نقول في حاجة في الأوضة نقول There is a bed يعني في سرير، وWe sleep there يعني بنام فيها.",
     uploadDate: "2026-12-02T09:51:00+00:00",
+    durationSec: 124,
   },
   {
     id: "p3-t1-u1-l1",
@@ -755,6 +775,7 @@ export const VIDEOS = [
     titleAr: "يومي في العالم الرقمي",
     summaryAr: "مدونة طارق عن يومه مع الأجهزة الرقمية: night mode وebook وsmartboard، وتصنيف الكلمات لاسم وفعل وصفة.",
     uploadDate: "2026-12-05T18:20:50-08:00",
+    durationSec: 481,
   },
   {
     id: "pr1-t1-u1-l2",
@@ -767,6 +788,7 @@ export const VIDEOS = [
     titleAr: "إزاي بنستخدم التكنولوجيا",
     summaryAr: "المضارع البسيط للحقائق والعادات والروتين، وظروف التكرار من always لـnever ومكانها في الجملة.",
     uploadDate: "2026-12-05T18:33:01-08:00",
+    durationSec: 476,
   },
   {
     id: "pr1-t1-u1-l3",
@@ -779,6 +801,7 @@ export const VIDEOS = [
     titleAr: "الأجهزة الرقمية",
     summaryAr: "إيميل جوري عن أجهزتها: keyboard وmouse وheadphones وwebcam وmicrophone وsmartboard، وعائلات الكلمات.",
     uploadDate: "2026-12-05T18:40:14-08:00",
+    durationSec: 448,
   },
   {
     id: "pr1-t1-u1-l4",
@@ -791,6 +814,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: الفصل السحري",
     summaryAr: "قصة The Magic Classroom: سارة وعمر وزين وتحدي الصندوق المقفول، وكلمات زي cheerful وcurious وcollaborate وchallenge.",
     uploadDate: "2026-12-05T18:59:18-08:00",
+    durationSec: 430,
   },
   {
     id: "pr1-t1-u1-l5",
@@ -827,6 +851,7 @@ export const VIDEOS = [
     titleAr: "رحلة التعلّم",
     summaryAr: "أنماط التعلم التلاتة: visual وauditory وkinesthetic، وكلمات الدرس زي yellow وred في اختبار النمط.",
     uploadDate: "2026-12-05T19:31:54-08:00",
+    durationSec: 468,
   },
   {
     id: "pr1-t1-u2-l2",
@@ -839,6 +864,7 @@ export const VIDEOS = [
     titleAr: "تحديات التعلّم وحلولها",
     summaryAr: "can وcan't والمضارع المستمر، وكلمات techniques وreview وimprove وsuccessful.",
     uploadDate: "2026-12-05T19:48:24-08:00",
+    durationSec: 464,
   },
   {
     id: "pr1-t1-u2-l3",
@@ -851,6 +877,7 @@ export const VIDEOS = [
     titleAr: "فوايد التعلّم الجماعي",
     summaryAr: "فوايد التعلم الجماعي: مهارات وثقة وتعاون وقيادة، والتكنولوجيا بتخليه أمتع، والـspidergram لتنظيم الأفكار.",
     uploadDate: "2026-12-05T20:02:13-08:00",
+    durationSec: 520,
   },
   {
     id: "pr1-t1-u2-l4",
@@ -863,6 +890,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: الفصل التاني",
     summaryAr: "الفصل التاني من The Magic Classroom: الجسر غير المرئي وكلمات invisible وrespect وcourage وambition.",
     uploadDate: "2026-12-06T03:10:28-08:00",
+    durationSec: 445,
   },
   {
     id: "pr1-t1-u2-l5",
@@ -899,6 +927,7 @@ export const VIDEOS = [
     titleAr: "بطل مصري: د. سميرة موسى",
     summaryAr: "نص د. سميرة موسى: اتولدت في مصر سنة ١٩١٧ ودرست الفيزياء، وكلمات hero وkind وdetermined وachievement.",
     uploadDate: "2026-12-05T20:33:49-08:00",
+    durationSec: 513,
   },
   {
     id: "pr1-t1-u3-l2",
@@ -911,6 +940,7 @@ export const VIDEOS = [
     titleAr: "الأبطال والقدوة",
     summaryAr: "الماضي البسيط: didn't للنفي وdid للسؤال والفعل بعدهم أصلي، وكلمات القدوة.",
     uploadDate: "2026-12-05T20:43:59-08:00",
+    durationSec: 469,
   },
   {
     id: "pr1-t1-u3-l3",
@@ -923,6 +953,7 @@ export const VIDEOS = [
     titleAr: "مفكّر مصري عظيم: د. جمال حمدان",
     summaryAr: "نص د. جمال حمدان وكتابه The Personality of Egypt، والـprefix والـsuffix في بناء الكلمات.",
     uploadDate: "2026-12-05T21:04:07-08:00",
+    durationSec: 545,
   },
   {
     id: "pr1-t1-u3-l4",
@@ -935,6 +966,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: الفصل التالت",
     summaryAr: "الفصل التالت من The Magic Classroom: الكتاب اللي بيلمع ومستر آدم، وقيم زي Responsibility وTeamwork وCourage.",
     uploadDate: "2026-12-05T21:18:52-08:00",
+    durationSec: 523,
   },
   {
     id: "pr1-t1-u3-l5",
@@ -971,6 +1003,7 @@ export const VIDEOS = [
     titleAr: "فكّر قبل ما تختار",
     summaryAr: "قبل القرار نفكر في الإيجابي والسلبي، وكلمات decision وevaluate وresponsible وcareless، ونشاط Think-Pair-Share.",
     uploadDate: "2026-12-06T07:13:33Z",
+    durationSec: 476,
   },
   {
     id: "pr1-t1-u4-l2",
@@ -983,6 +1016,7 @@ export const VIDEOS = [
     titleAr: "القرارات ونتايجها",
     summaryAr: "الشرط الأول: if + مضارع وwill + فعل، وshould وshouldn't للنصيحة، والتصحيح بيراجع الزمن بعد if.",
     uploadDate: "2026-12-06T07:07:46Z",
+    durationSec: 447,
   },
   {
     id: "pr1-t1-u4-l3",
@@ -995,6 +1029,7 @@ export const VIDEOS = [
     titleAr: "مقابلة مع لاعب رياضي",
     summaryAr: "حوار عن قرار حكيم، وكلمات injury وrecover وimpact وrisk، والمرادف والعكس في الأسئلة.",
     uploadDate: "2026-12-06T07:39:18Z",
+    durationSec: 452,
   },
   {
     id: "pr1-t1-u4-l4",
@@ -1007,6 +1042,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: الفريق الحالم",
     summaryAr: "الفصل الأول من The Dream Team: فريق بيعمل اختراع، وقيم زي الاحترام والأمانة والإصرار، وكلمات create وignore.",
     uploadDate: "2026-12-06T08:36:26Z",
+    durationSec: 470,
   },
   {
     id: "pr1-t1-u4-l5",
@@ -1043,6 +1079,7 @@ export const VIDEOS = [
     titleAr: "اكتشف مستقبلك",
     summaryAr: "الإعلان اللي بيشجّع القارئ على خطوة، وكلمات المستقبل job وdream وplan وopportunity، ونشاط Think-Pair-Share.",
     uploadDate: "2026-12-06T08:31:38Z",
+    durationSec: 461,
   },
   {
     id: "pr1-t1-u5-l2",
@@ -1055,6 +1092,7 @@ export const VIDEOS = [
     titleAr: "مقابلة مع عالِم",
     summaryAr: "going to = am/is/are + going to + فعل أساسي، للخطة والنية والتوقع بدليل، والتصحيح بيراجع be.",
     uploadDate: "2026-12-06T09:04:49Z",
+    durationSec: 441,
   },
   {
     id: "pr1-t1-u5-l3",
@@ -1067,6 +1105,7 @@ export const VIDEOS = [
     titleAr: "خطتي لمهنة المستقبل",
     summaryAr: "عمر عايز يبقى دكتور وعنده خطة، وكلمات profession وmedicine وtraining وeducation والـcollocations.",
     uploadDate: "2026-12-06T09:10:28Z",
+    durationSec: 469,
   },
   {
     id: "pr1-t1-u5-l4",
@@ -1079,6 +1118,7 @@ export const VIDEOS = [
     titleAr: "وقت القصة: الفريق والمشكلة",
     summaryAr: "الفريق واجه مشكلة جديدة وحلّها بالتعاون، وكلمات purpose وaspiration وdiscouraged وblame.",
     uploadDate: "2026-12-06T09:24:30Z",
+    durationSec: 441,
   },
   {
     id: "pr1-t1-u5-l5",
