@@ -1640,7 +1640,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u2-l6/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3667,7 +3667,16 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u2-l6/</loc>
-  <lastmod>2026-12-20</lastmod>
+  <lastmod>2026-12-21</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/U50wLOhlKTQ/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 2 | محققو الإنترنت</video:title>
+    <video:description>Digital Detectives: درس كتابة، والمطلوب تكتب ٥ لـ ٧ نصايح لحماية خصوصيتك على النت مع جدول المخاطر وحلولها. القاعدة: المبني للمجهول، زي My homework is done every evening وPasswords should be changed often. وكلمات الدرس: privacy وpassword وdata وtrace وshare وtrusted وsecure وsettings وadult وfootprint وupdates وexperience. الدرس في الكتاب ص38.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/U50wLOhlKTQ</video:player_loc>
+    <video:duration>449</video:duration>
+    <video:publication_date>2026-12-21T10:37:48+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u3-l1/</loc>
