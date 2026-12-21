@@ -350,8 +350,15 @@ function renderPage(video) {
   // local file by coincidentally matching id: the grammar notebook owns
   // public/grammar/<id>.mp4 and its p3-t1-* ids are Primary 3, not Prep 3.
   // Only entries explicitly marked local (notebook-native media) may probe.
-  const sec = video.durationSec ?? (video.local ? mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) : null)
-  if (video.local && !sec) throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
+  // A YouTube-backed entry takes its duration from its own declared durationSec,
+  // never from public/grammar/<id>.mp4: the grammar notebook owns those files and
+  // its p3-t1-* ids are a different product, so a same-id file lent a lesson the
+  // wrong length. Only notebook-native entries (local, no youtubeId) probe.
+  const sec =
+    video.durationSec ??
+    (video.local && !video.youtubeId ? mp4DurationSec(path.join('public/grammar', `${video.id}.mp4`)) : null)
+  if (video.local && !video.youtubeId && !sec)
+    throw new Error(`generate-watch: no duration for ${video.id} (mp4 missing and no durationSec)`)
   const [prev, next] = neighbors(video)
   const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
   const title = String(video.titleAr)
@@ -676,8 +683,11 @@ function sitemapEntries() {
 </url>`)
       continue
     }
-    // Same rule as renderPage: declared durationSec wins; probing is for local entries only.
-    const sec = v.durationSec ?? (v.local ? mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) : null)
+    // Same rule as renderPage: declared durationSec wins; only a notebook entry
+    // (local, no youtubeId) may probe public/grammar/<id>.mp4.
+    const sec =
+      v.durationSec ??
+      (v.local && !v.youtubeId ? mp4DurationSec(path.join('public/grammar', `${v.id}.mp4`)) : null)
     const date = v.uploadDate.slice(0, 10)
     blocks.push(`<url>
   <loc>${BASE}/watch/${v.id}/</loc>

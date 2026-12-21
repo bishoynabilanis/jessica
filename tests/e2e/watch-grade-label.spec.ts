@@ -67,9 +67,10 @@ test('video sitemap carries declared durations', async ({ request }) => {
   expect(u3l1[0]).toContain('<video:duration>360</video:duration>')
 })
 
-// Legacy fallback coverage: a local entry without declared durationSec keeps
-// its duration probed from its own notebook mp4 (p1-t1-u2-l3 = PT2M17S).
-test('local notebook entry still probes its own mp4 duration', async ({ page }) => {
+// Declared durations only: every YouTube-backed entry now declares its own
+// durationSec, and no entry may fall back to a same-id notebook mp4. p1-t1-u2-l3
+// declares 137 s (PT2M17S), which is what the page must show.
+test('a lesson page shows its declared duration', async ({ page }) => {
   await page.goto('/watch/p1-t1-u2-l3/')
   const html = await page.content()
   expect(html).toContain('PT2M17S')
