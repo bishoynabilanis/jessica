@@ -255,8 +255,13 @@ function neighbors(video) {
   // the two cuts lives in each page's summary, so stepping onto the sibling cut
   // would trap a reader on the same lesson. Only rows that both carry a real
   // unit and lesson can be siblings — several entries have neither.
+  // A numbered lesson is what makes two rows versions of each other. A row with
+  // lesson 0 (a unit-closing review, a self-reflection) is its own page, and two
+  // such rows in the same unit are two pages, not two cuts of one — the same rule
+  // canonical() applies below.
+  const numbered = (v) => Number.isInteger(v.lesson) && v.lesson >= 1
   const sibling = (a, b) =>
-    a && b && Number.isInteger(a.unit) && Number.isInteger(a.lesson) &&
+    a && b && numbered(a) && numbered(b) && Number.isInteger(a.unit) &&
     a.grade === b.grade && a.subject === b.subject && a.unit === b.unit && a.lesson === b.lesson
   // The neighbour lesson can itself have two cuts; step onto one page per lesson,
   // the same one every time: the legacy row if it has no language suffix,
