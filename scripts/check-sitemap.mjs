@@ -17,6 +17,13 @@ const gitDate = (f) => {
 
 const problems = []
 const seen = new Set()
+// Every URL must carry a lastmod: an entry without one is dropped from
+// `entries` above and would otherwise never be checked. A page with no real
+// content date must be fixed at the source, not left silently dateless.
+const locCount = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].length
+if (locCount !== entries.length) {
+  problems.push(`${locCount - entries.length} url entr(ies) carry no <lastmod>`)
+}
 for (const [, loc, lastmod] of entries) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod)) { problems.push(`${loc}: lastmod not YYYY-MM-DD`); continue }
   seen.add(lastmod)
