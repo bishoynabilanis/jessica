@@ -1290,24 +1290,6 @@ export const VIDEOS = [
     durationSec: 753,
   },
   {
-    // Published on the Jessica channel at 2026-12-21T01:09:00+04:00, 12:11 long.
-    // The row stood unavailable only so the description's link resolved before
-    // the video went public; the page keeps naming what it is (a unit-closing
-    // review, not a lesson).
-    id: "pr2-t1-u1-assess",
-    youtubeId: "Lb5v5WCnFE0",
-    subject: "english",
-    label: "شرح درس إنجليزي",
-    local: true,
-    grade: 8,
-    unit: 1,
-    lesson: 0,
-    titleAr: "مراجعة الوحدة الأولى (Assessment Corner)",
-    summaryAr: "مراجعة شاملة للوحدة الأولى: نص القراءة والمفردات والاستماع والكتابة، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
-    uploadDate: "2026-12-21T01:09:00+04:00",
-    durationSec: 731,
-  },
-  {
     id: "pr2-extra-digital-balance",
     youtubeId: "lPKMuWZkiOM",
     subject: "english",
@@ -1356,6 +1338,24 @@ export const VIDEOS = [
     summaryAr: "Expressing Identity Online: إزاي تكتب بلوج ٩٠ لـ ١٠٠ كلمة بخطوات وأمثلة. الدرس في الكتاب ص24.",
     uploadDate: "2026-12-21T00:32:00+04:00",
     durationSec: 430,
+  },
+  {
+    // Published on the Jessica channel at 2026-12-21T01:09:00+04:00, 12:11 long.
+    // The row stood unavailable only so the description's link resolved before
+    // the video went public; the page keeps naming what it is (a unit-closing
+    // review, not a lesson).
+    id: "pr2-t1-u1-assess",
+    youtubeId: "Lb5v5WCnFE0",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 1,
+    lesson: 0,
+    titleAr: "مراجعة الوحدة الأولى (Assessment Corner)",
+    summaryAr: "مراجعة شاملة للوحدة الأولى: نص القراءة والمفردات والاستماع والكتابة، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
+    uploadDate: "2026-12-21T01:09:00+04:00",
+    durationSec: 731,
   },
   {
     id: "pr2-t1-u2-l1",

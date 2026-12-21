@@ -262,6 +262,10 @@ function neighbors(video) {
   // the same one every time: the legacy row if it has no language suffix,
   // otherwise the Arabic cut.
   const canonical = (v) => {
+    // A row with no numbered lesson (a unit-closing review, an extra-skills
+    // video) is its own page: it cannot be a language cut of another row, so
+    // two such rows in the same unit must not be collapsed into one step.
+    if (!Number.isInteger(v.lesson) || v.lesson < 1) return v
     // Only a cut that can actually play is a destination: the availability flag
     // here is the same one the page itself reads to show its pre-publish notice.
     const group = SEQUENTIAL_VIDEOS.filter((x) => sibling(x, v) && !x.unavailable)
