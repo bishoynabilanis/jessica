@@ -9,9 +9,9 @@
   "channel_url": "https://youtube.com/@JessicaEduEG",
   "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
  },
- "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+ "upload_date_source": "video_id a2EdUJXxcr8 published 2026-12-21T04:28:41+04:00 (channel RSS + oEmbed title, checked 2026-12-21); previous video nb1vNeyL-zI was 2026-12-05",
  "slug": "p2-t1-u2-l3",
- "video_id": "nb1vNeyL-zI",
+ "video_id": "a2EdUJXxcr8",
  "title": "Unit 2 Lesson 3 Managing Your Online Data | شرح إنجليزي تانية إعدادي ترم 1",
  "lesson": 3,
  "topic_en": "Managing Your Online Data",
@@ -132,5 +132,6 @@
   "next": "الدرس التالي",
   "hub": "مركز الصف الثاني الإعدادي",
   "all": "كل المقالات"
- }
+ },
+ "video_upload_date": "2026-12-21T04:28:41+04:00"
 }
