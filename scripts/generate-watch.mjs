@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
+import { playlistLink } from './watch-playlists.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS, REDIRECTS } from './watch-videos-data.mjs'
@@ -192,50 +193,6 @@ function articleIndexLink(video) {
     : ''
 }
 
-// Languages-track science is published twice per lesson and the channel keeps
-// one playlist per language, so a lesson page links the playlist of its own
-// language: the Arabic cut (or a legacy row with no suffix) takes the Arabic
-// playlist, the -en cut takes the English one. Verified from the playlist pages
-// on 2026-12-20: PLe9jUk6uY4-8 «ساينس | رابعة ابتدائي – الترم الأول | شرح عربي»
-// and PLX-qwlGhdSoU «… | شرح إنجليزي», 19 videos each, both holding this
-// grade's lessons. No other grade has a language-split pair yet, so no other
-// subject gets a link.
-const SCIENCE_PLAYLISTS = {
-  // Only Grade 4 has the language-split pair today; another grade gets a link
-  // here once its own pair is verified, not before.
-  4: {
-    ar: { id: 'PLe9jUk6uY4-8', label: 'شوف دروس الساينس كلها (شرح عربي) في قائمة تشغيل على يوتيوب' },
-    en: { id: 'PLX-qwlGhdSoU', label: 'شوف دروس الساينس كلها (شرح إنجليزي) في قائمة تشغيل على يوتيوب' },
-  },
-}
-// The channel keeps one English playlist per grade and term. Each entry here was
-// checked on the channel's own playlist page (title names the grade and the first
-// term) and matched against the site: the playlist contains at least one lesson
-// this data lists for the same grade whose video is publicly playable. Grades
-// without that match stay out - primary 3 has no English rows here at all.
-// The label names the playlist and claims nothing about covering every lesson.
-const ENGLISH_PLAYLISTS = {
-  1: 'PLKYHqy_O6Fec',
-  2: 'PLQNL6YJGQA3E',
-  4: 'PLDr_BZxgR87k',
-  5: 'PLJ1IQEEmFiAs',
-  7: 'PLDitHcU_pxM8',
-  8: 'PLXh4QGCgOKRg',
-  9: 'PLQoz2Xo64mu4',
-}
-
-function playlistLink(video) {
-  if (String(video.subject) === 'english') {
-    const id = ENGLISH_PLAYLISTS[Number(video.grade)]
-    if (!id) return null
-    const gradeAr = GRADE_AR[Number(video.grade)] ?? ''
-    return { url: `https://www.youtube.com/playlist?list=${id}`, label: `شوف قائمة تشغيل إنجليزي الصف ${gradeAr} على يوتيوب` }
-  }
-  const byLang = SCIENCE_PLAYLISTS[Number(video.grade)]
-  if (String(video.subject) !== 'science' || !byLang) return null
-  const pick = byLang[/-en$/.test(video.id) ? 'en' : 'ar']
-  return { url: `https://www.youtube.com/playlist?list=${pick.id}`, label: pick.label }
-}
 
 // A languages-track lesson is published twice, so the two pages of the same
 // lesson should reach each other on the site as well: prev/next steps over
@@ -487,7 +444,7 @@ function renderPage(video) {
     // A languages-track lesson is published twice and the channel keeps one
     // playlist per language, so the page links the playlist of its own cut.
     PLAYLIST_P: (() => {
-      const link = playlistLink(video)
+      const link = playlistLink(video, GRADE_AR[Number(video.grade)] ?? '')
       return link ? `<p><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
     })(),
     SUBJECT_LINK: (() => {
