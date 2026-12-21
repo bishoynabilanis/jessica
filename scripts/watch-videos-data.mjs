@@ -1509,9 +1509,17 @@ export const VIDEOS = [
     summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
     uploadDate: "2026-12-05T15:31:56Z",
   },
-{
+  {
+    // Unit 3 lessons 3-6 were held: their old ids answered 403 on YouTube's own
+    // oEmbed and served no thumbnail. Each now has a new, publicly playable video
+    // on the Jessica channel, confirmed three ways: oEmbed 200 naming the channel
+    // and the lesson ("Unit 3 Lesson 3 ... Facing Traffic Challenges"), the watch
+    // page's own player response returning status OK with isUnlisted false, and the
+    // duration and upload instant read from that same response. The old ids
+    // (K78q2pQTbWo, iZjn5Prp31s, ULH5VRZnPgQ, 5qIhg06bt3Q) are referenced nowhere
+    // on the site now.
     id: "pr2-t1-u3-l3",
-    youtubeId: "K78q2pQTbWo",
+    youtubeId: "hIgLHzjDj_0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1520,12 +1528,12 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "تحديات المرور",
     summaryAr: "تحديات المرور بتقابلنا كل يوم. traffic يعني مرور، وcrowded يعني زحمة، وsafe يعني آمن.",
-    uploadDate: "2026-12-02T13:28:58+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T19:36:19+04:00",
+    durationSec: 432
   },
   {
     id: "pr2-t1-u3-l4",
-    youtubeId: "iZjn5Prp31s",
+    youtubeId: "-QaHaohL9PI",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1534,12 +1542,12 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "نجاح ملهم",
     summaryAr: "المخترع الصغير، الفصل التالت: نجاح ملهم. inspire يعني يلهم، وsuccess يعني نجاح، وbelieve يعني يصدّق.",
-    uploadDate: "2026-12-02T13:04:51+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T19:41:18+04:00",
+    durationSec: 509
   },
   {
     id: "pr2-t1-u3-l5",
-    youtubeId: "ULH5VRZnPgQ",
+    youtubeId: "DZs3zLFPcyI",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1548,12 +1556,12 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: بنتكلم عن المشاكل وإزاي نواجهها. سؤال الكتاب: Is it good to give up when you face a problem? Why or why not? يعني هل كويس نستسلم لما نواجه مشكلة؟ وليه؟",
-    uploadDate: "2026-12-02T13:06:16+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T20:10:16+04:00",
+    durationSec: 457
   },
   {
     id: "pr2-t1-u3-l6",
-    youtubeId: "5qIhg06bt3Q",
+    youtubeId: "8jo5gdoENZ0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1562,8 +1570,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "قوة مواجهة التحديات",
     summaryAr: "درس الكتابة: بنكتب عن قوة مواجهة التحديات، وبنرتب أفكارنا في جمل مترابطة.",
-    uploadDate: "2026-12-02T13:29:56+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T20:13:42+04:00",
+    durationSec: 520
   },
   {
     // Unit 3's Assessment Corner, printed page 53. Same pre-publish pattern as the
