@@ -457,6 +457,12 @@ function renderPage(video) {
     })(),
     // Same lesson, other language: the site's own page for it, when there is one.
     SIBLING_P: siblingLanguageLink(video),
+    // The blog line promises "the same explanation, written". A page whose lesson
+    // has no written article must not carry it: an entry sets hideBlogLink for that,
+    // and every other page keeps the line exactly as it was.
+    BLOG_LINK: video.hideBlogLink
+      ? ''
+      : ' · <a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a>',
   })
 }
 
