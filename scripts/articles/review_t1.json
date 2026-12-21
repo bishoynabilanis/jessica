@@ -10,6 +10,8 @@
       "grade_hub_label": "كل دروس الصف الأول الابتدائي",
       "watch_hub": "../../watch/#grade-1",
       "watch_hub_label": "🎬 فيديوهات الصف",
+      "subject_hub": "../../welcome/grades/primary-1/english/",
+      "subject_hub_label": "كتاب إنجليزي أولى ابتدائي وشرحه",
       "units": [
         {
           "label": "الوحدة 1",
@@ -101,6 +103,8 @@
       "grade_hub_label": "كل دروس الصف الأول الإعدادي",
       "watch_hub": "../../watch/#grade-7",
       "watch_hub_label": "🎬 فيديوهات الصف",
+      "subject_hub": "../../welcome/grades/prep-1/english/",
+      "subject_hub_label": "كتاب إنجليزي أولى إعدادي وشرحه",
       "units": [
         {
           "label": "الوحدة 1",
@@ -314,6 +318,8 @@
       "grade_hub_label": "كل دروس الصف الثاني الإعدادي",
       "watch_hub": "../../watch/#grade-8",
       "watch_hub_label": "🎬 فيديوهات الصف",
+      "subject_hub": "../../welcome/grades/prep-2/english/",
+      "subject_hub_label": "كتاب إنجليزي تانية إعدادي وشرحه",
       "units": [
         {
           "label": "الوحدة 1",
@@ -501,6 +507,8 @@
       "grade_hub_label": "كل دروس الصف الثالث الإعدادي",
       "watch_hub": "../../watch/#grade-9",
       "watch_hub_label": "🎬 فيديوهات الصف",
+      "subject_hub": "../../welcome/grades/prep-3/english/",
+      "subject_hub_label": "كتاب إنجليزي تالتة إعدادي وشرحه",
       "units": [
         {
           "label": "الوحدة 1",
