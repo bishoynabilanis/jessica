@@ -22,7 +22,6 @@
 // (ERfi8k2o8TM, channel RSS 2026-12-21T03:58:58Z, oEmbed 200) and left this
 // list; the old dUvAtccFxb4 is no longer referenced anywhere.
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u3-l1', // -vgWQ9vXHEo
   'pr2-t1-u3-l3', // K78q2pQTbWo
   'pr2-t1-u3-l4', // iZjn5Prp31s
   'pr2-t1-u3-l5', // ULH5VRZnPgQ
@@ -33,14 +32,11 @@ export const HELD_LESSONS = new Set([
   'pr2-t1-u4-l4', // uo6463PAOTs
   'pr2-t1-u4-l5', // QsVbjPqVQfI
   'pr2-t1-u4-l6', // 2h-n-d4L-LE
-  'pr2-t1-u5-l1', // qVuK-3bUJxk
   'pr2-t1-u5-l2', // l4X4qQELjNY
   'pr2-t1-u5-l3', // V93Q-kpmGEM
   'pr2-t1-u5-l4', // SS6hKqXbHmg
   'pr2-t1-u5-l5', // InP94P-rWjQ
   'pr2-t1-u5-l6', // oZ_8o8tnFzg
-  'pr2-t1-u6-l1', // ZQCMpyflci8
-  'pr2-t1-u6-l2', // 9-uGnO56xvc
   'pr2-t1-u6-l3', // ZP2zZLQkInc
   'pr2-t1-u6-l4', // eiqx4O8_uL8
   'pr2-t1-u6-l5', // fxQgdbMGM6I
