@@ -711,22 +711,58 @@ function gitDate(file) {
 
 /**
  * Real last-modified date per page. A content source (article data JSON,
- * build_p1.py) wins over the generated html: its dateModified field first,
- * then its last commit date. Google uses lastmod only when it is consistently
- * and verifiably accurate, so a bulk rebuild must not bump every date.
+ * build_p1.py, or the generator that writes a generated page) wins over the
+ * generated html: its dateModified field first, then its newest commit date.
+ * Google uses lastmod only when it is consistently and verifiably accurate, so
+ * a bulk rebuild must not bump every date - and a page with no real content
+ * date gets no lastmod at all rather than today's build date.
  */
-function lastModified(file, source) {
-  if (source) {
+function newestGitDate(files) {
+  let best = null
+  for (const file of files) {
+    const d = gitDate(file)
+    if (d && (!best || d > best)) best = d
+  }
+  return best
+}
+
+function lastModified(file, sources) {
+  for (const source of sources) {
     try {
       const dm = JSON.parse(fs.readFileSync(source, 'utf8')).dateModified
       if (dm && /^\d{4}-\d{2}-\d{2}$/.test(dm)) return dm
     } catch {}
-    const d = gitDate(source)
-    if (d) return d
   }
-  return gitDate(file) || today
+  return newestGitDate(sources) || gitDate(file) || null
 }
-for (const url of urls) url.lastmod = lastModified(url.file, url.source)
+
+// A generated page has no git history of its own: its content date is the date
+// its inputs last changed. Each family names the generator (and data file) that
+// writes it, so a bulk rebuild moves nothing and a real edit moves one family.
+const GENERATOR_SOURCES = [
+  [/^\/welcome\/(en\/)?grades\//, ['scripts/generate-subjects.mjs', 'scripts/subjects-data.mjs']],
+  [/^\/welcome\/(en\/)?guides\/(?!download-ministry-books\/)/, ['scripts/generate-guides.mjs', 'scripts/generate-seasonal.mjs']],
+  [/^\/welcome\/(en\/)?quiz\//, ['scripts/generate-quiz.mjs']],
+  [/^\/welcome\/(en\/)?faq\//, ['scripts/generate-faq.mjs']],
+  [/^\/welcome\/(en\/)?install\//, ['scripts/generate-install.mjs']],
+  [/^\/welcome\/(en\/)?(bank|focus)\//, ['scripts/generate-seo.mjs']],
+  [/^\/welcome\/en\/topics\//, ['scripts/generate-topics-en.mjs']],
+  [/^\/welcome\/topics\//, ['scripts/generate-topics.mjs']],
+  [/^\/welcome\/(en\/)?features\//, ['scripts/generate-features.mjs', 'scripts/features-data.mjs']],
+  [/^\/welcome\/(en\/)?sitemap\//, ['scripts/generate-html-sitemap.mjs']],
+  [/^\/welcome\/(en\/)?monthly\//, ['scripts/generate-seasonal.mjs']],
+  [/^\/welcome\/en\/guides\/download-ministry-books\//, ['scripts/generate-seo.mjs', 'scripts/generate-subjects.mjs']],
+]
+function generatorSources(loc) {
+  const path = loc.startsWith(BASE) ? loc.slice(BASE.length) : loc
+  for (const [pattern, files] of GENERATOR_SOURCES) if (pattern.test(path)) return files
+  return []
+}
+
+for (const url of urls) {
+  const sources = url.source ? [url.source] : generatorSources(url.loc)
+  url.lastmod = lastModified(url.file, sources)
+}
 fs.writeFileSync(
   'public/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -734,8 +770,7 @@ fs.writeFileSync(
 ${urls
   .map(
     (url) => `  <url>
-    <loc>${url.loc}</loc>
-    <lastmod>${url.lastmod}</lastmod>
+    <loc>${url.loc}</loc>${url.lastmod ? `\n    <lastmod>${url.lastmod}</lastmod>` : ''}
     <changefreq>${url.freq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`,
