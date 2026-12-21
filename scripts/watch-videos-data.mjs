@@ -1592,7 +1592,11 @@ export const VIDEOS = [
     titleAr: "مراجعة الوحدة الثالثة (Assessment Corner)",
     summaryAr: "ركن التقييم في آخر الوحدة الثالثة: قطعة قراءة ومفردات وتكملة جمل. ده تقييم في آخر الوحدة، مش درس جديد.",
     uploadDate: "2026-12-21T22:15:18+04:00",
-    durationSec: 408
+    durationSec: 408,
+    // No written article exists for this page, so the page must not carry the
+    // blog line that promises the same explanation in writing. The wording fix
+    // for every page is a separate, reviewed change.
+    hideBlogLink: true
   },
   {
     // Unit 3's My Self-Reflection, printed page 54. Same pre-publish pattern: the
