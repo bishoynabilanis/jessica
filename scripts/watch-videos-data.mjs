@@ -1403,7 +1403,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u3-l1",
-    youtubeId: "-vgWQ9vXHEo",
+    youtubeId: "Y-_75hVnRc4",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1412,8 +1412,8 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "نتغلّب على التحديات",
     summaryAr: "بنتغلب على التحديات بالعزيمة. challenge يعني تحدي، وovercome يعني يتغلب على، وgive up يعني يستسلم.",
-    uploadDate: "2026-12-02T13:27:19+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T19:20:16+04:00",
+    durationSec: 461,
   },
 {
     id: "pr2-t1-u3-l3",
@@ -1557,7 +1557,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l1",
-    youtubeId: "qVuK-3bUJxk",
+    youtubeId: "WRrQqHV99wU",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1566,8 +1566,8 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "هل استكشفت العالم؟",
     summaryAr: "هل استكشفت العالم؟: مدونة Rokaya عن رحلتها لليابان والمغرب، والفرق بين fact (حقيقة) وopinion (رأي)، والمضارع التام مع ever وnever زي Have you ever visited…? كلمات الدرس: continent يعني قارة، وcapital يعني عاصمة، وpopulation يعني عدد السكان، وtradition يعني تقليد، وlandmark يعني معلم مشهور. الدرس في الكتاب ص73.",
-    uploadDate: "2026-12-02T13:47:34+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T23:11:26+04:00",
+    durationSec: 502,
   },
   {
     id: "pr2-t1-u5-l2",
@@ -1641,7 +1641,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u6-l1",
-    youtubeId: "ZQCMpyflci8",
+    youtubeId: "ly36la_oeUY",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1650,12 +1650,12 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "حوّل أفكارك لحقيقة",
     summaryAr: "كلمات الدرس: thought يعني فكرة، impact يعني تأثير قوي، step يعني خطوة، crowded يعني مزدحم، impressive يعني مبهر، مع تدريبات استماع واختيار الإجابة الصح.",
-    uploadDate: "2026-12-02T14:44:35+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T02:16:19+04:00",
+    durationSec: 479,
   },
   {
     id: "pr2-t1-u6-l2",
-    youtubeId: "9-uGnO56xvc",
+    youtubeId: "rhYSUb5f6J0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1664,8 +1664,8 @@ export const VIDEOS = [
     lesson: 2,
     titleAr: "مبتكرون ملهمون",
     summaryAr: "الحالة الشرطية if: بنستخدم if + مضارع + will للحاجة الممكنة زي If students work hard like Zewail, they will achieve great success يعني لو الطلبة اجتهدوا زي زويل هيحققوا نجاح كبير.",
-    uploadDate: "2026-12-02T14:51:11+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T02:52:13+04:00",
+    durationSec: 487,
   },
   {
     id: "pr2-t1-u6-l3",
