@@ -392,6 +392,7 @@ function renderPage(video) {
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
+    SHARE_URL_FB: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${BASE}/watch/${video.id}/`)}`,
     // A languages-track lesson is published twice and the channel keeps one
     // playlist per language, so the page links the playlist of its own cut.
     PLAYLIST_P: (() => {
