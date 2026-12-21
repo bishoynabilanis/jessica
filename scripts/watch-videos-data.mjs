@@ -1968,6 +1968,20 @@ export const VIDEOS = [
     uploadDate: "2026-12-19T10:34:04+00:00",
   },
   {
+    id: "p5-t1-u1-l4",
+    label: "شرح درس إنجليزي",
+    youtubeId: "v10y5mEmyNQ",
+    subject: "english",
+    grade: 5,
+    unit: 1,
+    lesson: 4,
+    titleAr: "كتابة وصفة",
+    summaryAr: "شرح درس Writing: Let's Make a Recipe! (ص ١٧–١٩): وصفة الكشري كاملة بقراية إنجليزية — المكوّنات، ونص الوصفة، وكلماتها، وأفعال الطبخ، وصندوق Tip لكلمات الترتيب، ونشاط ترتيب الخطوات، ونشاط كتابة وصفة الطالب، وشيك ليست المراجعة، والقاعدة من سطور النص نفسه.\nالشرح بالمصري، والإجابات كلها من الكتاب.",
+    uploadDate: "2026-12-22T00:47:55+04:00",
+    durationSec: 431,
+    hideBlogLink: true
+  },
+  {
     id: "p4-t1-sci-u1-l1",
     youtubeId: "ymrwAfT8a_E",
     subject: "science",
