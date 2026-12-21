@@ -9,7 +9,7 @@
     "channel_url": "https://youtube.com/@JessicaEduEG",
     "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
   },
-  "upload_date_source": "Channel publishedAt table from Yasser 2026-12-07 (L1 RSS-exact; L2-L4 Studio upload log, minute precision)",
+  "upload_date_source": "Channel RSS published (UTC), checked 2026-12-21",
   "slug": "p2-t1-u2-l4",
   "video_id": "ERfi8k2o8TM",
   "title": "Unit 2 Lesson 4 Story Time | شرح إنجليزي تانية إعدادي ترم 1",
@@ -126,7 +126,7 @@
   ],
   "speaking_html": "<p>اتدرّب مع زميلك: اسأله <span dir=\"ltr\">Is it the right thing to give up when you face a problem? Why / Why not?</span> وقول للفصل رأيه.</p>",
   "source_html": "كتاب الوزارة، الصف الثاني الإعدادي، الترم الأول، Unit 2: My Digital Footprint، الدرس 4، الصفحتان 34-35.",
-  "upload_date": "2026-12-05T13:24:00+00:00",
+  "upload_date": "2026-12-21T03:58:58+00:00",
   "link_labels": {
     "prev": "الدرس السابق",
     "next": "الدرس التالي",
