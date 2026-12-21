@@ -1565,7 +1565,7 @@ export const VIDEOS = [
     unit: 5,
     lesson: 1,
     titleAr: "هل استكشفت العالم؟",
-    summaryAr: "المضارع التام مع ever و never للتجارب: Have you ever visited",
+    summaryAr: "هل استكشفت العالم؟: مدونة Rokaya عن رحلتها لليابان والمغرب، والفرق بين fact (حقيقة) وopinion (رأي)، والمضارع التام مع ever وnever زي Have you ever visited…? كلمات الدرس: continent يعني قارة، وcapital يعني عاصمة، وpopulation يعني عدد السكان، وtradition يعني تقليد، وlandmark يعني معلم مشهور. الدرس في الكتاب ص73.",
     uploadDate: "2026-12-02T13:47:34+00:00",
     unavailable: true
   },
