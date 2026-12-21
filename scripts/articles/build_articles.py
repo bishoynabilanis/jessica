@@ -47,6 +47,7 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}")
 PRINT_BTN='<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>'
 SHARE_TXT='شارك على واتساب'
+SHARE_FB_TXT='شارك على فيسبوك'
 PRINT_JS = ('<script>(function(){var b=document.querySelector(".printbtn");'
  'if(b){b.addEventListener("click",function(){window.print();});}'
  'window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});'
@@ -198,7 +199,10 @@ def page(d, titles):
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
     share = 'https://wa.me/?text=' + quote(d['title'] + ' ' + url(s), safe='')
-    html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a></p>' % (share, SHARE_TXT), 1)
+    share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(url(s), safe='')
+    html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a>'
+                                ' <a class="share share-fb" href="%s" target="_blank" rel="noopener">%s</a></p>'
+                                % (share, SHARE_TXT, share_fb, SHARE_FB_TXT), 1)
     return html_page
 GRADE_EN = {1: 'Primary 1', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
 SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
@@ -230,8 +234,10 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     if watch_grade:
         share = 'https://wa.me/?text=' + quote(title + ' ' + canon, safe='')
+        share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(canon, safe='')
         watch += ('<p><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · '
-                  '<a href="../../welcome/grades/">كتب الصف</a></p>' % share)
+                  '<a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a> · '
+                  '<a href="../../welcome/grades/">كتب الصف</a></p>' % (share, share_fb))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
