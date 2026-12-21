@@ -1622,7 +1622,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u2-l3/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3608,7 +3608,16 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u2-l3/</loc>
-  <lastmod>2026-12-02</lastmod>
+  <lastmod>2026-12-21</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/a2EdUJXxcr8/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 2 | بياناتك أونلاين</video:title>
+    <video:description>بياناتك أونلاين: البصمة الرقمية digital footprint، ونوعاها active (اللي بتشاركها بنفسك) وpassive (اللي بتتسجل من غير ما تعرف)، وإزاي كل بوست أو لايك بيسيب clue عنك. كلمات الدرس: clue يعني دليل، وcollect يعني يجمع، وforever يعني للأبد، وonline identity يعني هويتك على النت، ومعاها synonyms وantonyms لـactive وadult وprivate وsecure وtrace وtrusted. الدرس في الكتاب ص32.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/a2EdUJXxcr8</video:player_loc>
+    <video:duration>795</video:duration>
+    <video:publication_date>2026-12-21T04:28:41+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u2-l4/</loc>
