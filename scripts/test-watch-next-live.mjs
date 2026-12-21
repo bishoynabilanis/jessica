@@ -30,10 +30,18 @@ for (const video of VIDEOS) {
 assert.ok(livePages > 0, 'no live lesson page was generated')
 assert.ok(steps.length > 0, 'no prev/next step was generated - the rule would never run')
 
+const byId = new Map(VIDEOS.map((v) => [v.id, v]))
 for (const step of steps) {
   assert.ok(
     !unavailable.has(step.to),
     `${step.from} steps ${step.dir} onto ${step.to}, which has no video to watch`,
+  )
+  // Stepping over a held block must not drop the reader into another grade.
+  const from = byId.get(step.from)
+  const to = byId.get(step.to)
+  assert.ok(
+    Number(from.grade) === Number(to.grade) && String(from.subject) === String(to.subject),
+    `${step.from} steps ${step.dir} into ${step.to}, which is another grade or subject`,
   )
 }
 

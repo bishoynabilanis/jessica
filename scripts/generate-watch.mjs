@@ -274,6 +274,12 @@ function neighbors(video) {
       // A lesson still waiting for its video keeps its page, but it is not a
       // next step: step over it and land on the next lesson that plays.
       if (candidate.unavailable) continue
+      // Stay inside the lesson's own grade and subject: stepping over a held
+      // block must not drop the reader into another grade's lesson. When the
+      // grade has no live lesson left on that side, the page keeps its grade
+      // link and shows no step at all.
+      if (Number(candidate.grade) !== Number(video.grade)) return undefined
+      if (String(candidate.subject) !== String(video.subject)) return undefined
       const target = canonical(candidate)
       if (!target) continue
       return target
