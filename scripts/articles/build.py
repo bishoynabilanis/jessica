@@ -23,11 +23,13 @@ def esc(s): return html.escape(s,quote=False)
 def escq(s): return html.escape(s)
 def cta(title,url):
     t=urllib.parse.quote(title+' '+url)
+    u=urllib.parse.quote(url,safe='')
     return f'''<div class="cta"><b>كمّل مع جيسيكا</b><br>
 <a href="{APP}">افتح الدرس في تطبيق جيسيكا</a>
 <a class="s" href="{CH}?sub_confirmation=1">اشترك في القناة</a>
 <a class="f" href="https://www.facebook.com/people/%D8%AC%D9%8A%D8%B3%D9%8A%D9%83%D8%A7-%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D9%83%D8%AA%D8%A8-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/61597390977074/">تابع صفحة فيسبوك</a>
-<a class="w" href="https://wa.me/?text={t}">شارك الدرس مع صاحبك</a></div>'''
+<a class="w" href="https://wa.me/?text={t}">شارك الدرس مع صاحبك</a>
+<a class="f" href="https://www.facebook.com/sharer/sharer.php?u={u}">شارك على فيسبوك</a></div>'''
 import re as _re
 LAT=_re.compile(r"[A-Za-z][A-Za-z0-9'’ /+&;.,-]*[A-Za-z0-9'][.,?!:;]?|[A-Za-z][.,?!:;]?")
 def bidi(h):

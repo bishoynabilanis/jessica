@@ -53,9 +53,8 @@ for (const file of ROOTS) {
   console.log(`${ok ? 'PASS' : 'FAIL'} ${file}`)
 }
 // Article pages carry both share routes next to the print button (sample per band).
-// Primary 1 pages come from build_p1.py, which writes its own CTA outside the
-// content chain: they are checked for the WhatsApp link only until that
-// generator gets the same Facebook route.
+// Primary 1 pages come from build_p1.py outside the content chain; their pages
+// carry the same pair and its CTA template now emits it too.
 const ARTICLE_SAMPLES = [
   'public/articles/p1-t1-u1-l1/index.html',
   'public/articles/p2-t1-u1-l1/index.html',
@@ -66,9 +65,8 @@ for (const file of ARTICLE_SAMPLES) {
   if (breakFile && file === breakFile) {
     html = html.replace(/wa\.me\/\?text=/g, 'about:blank')
   }
-  const primary = file.includes('/p1-')
   const ok = /class="share"/.test(html) && /wa\.me\/\?text=[^"\s]+/.test(html) &&
-    (primary || /facebook\.com\/sharer\/sharer\.php\?u=[^"\s]+/.test(html))
+    /facebook\.com\/sharer\/sharer\.php\?u=[^"\s]+/.test(html)
   if (!ok) failed++
   console.log(`${ok ? 'PASS' : 'FAIL'} ${file}`)
 }
