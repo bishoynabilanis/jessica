@@ -279,6 +279,7 @@ function videoPage(video, prev, next) {
 <meta property="og:description" content="${escAttr(video.summaryAr)}" />
 <meta property="og:image" content="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg" />
 <meta property="og:url" content="${BASE}/watch/grammar/${video.slug}/" />
+<meta name="twitter:card" content="summary_large_image" />
 ${videoJsonLd(video)}
 ${breadcrumbJson(video)}
 <style>
