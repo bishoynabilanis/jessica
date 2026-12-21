@@ -2,6 +2,24 @@
 src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'build.py'),encoding='utf-8').read().split('# ---------- L2')[0]
 exec(src)
 SRC1='كتاب اللغة الإنجليزية، الصف الأول الابتدائي، الترم الأول (وزارة التربية والتعليم)'
+# The title YouTube publishes for each lesson's video. The page title has to
+# match it, the channel renames videos, and scripts/check-article-title-drift.mjs
+# fails the build when it does not, so this is the one place to update.
+YT_TITLE = {
+    'p1-t1-u1-l1': "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1",
+    'p1-t1-u1-l3': "حواليّا في الفصل | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1",
+    'p1-t1-u2-l1': "في الجنينة In the Garden | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2",
+    'p1-t1-u2-l3': "الأشكال والألوان | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2",
+    'p1-t1-u3-l1': "مين في عيلتي؟ | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 3",
+    'p1-t1-u3-l3': "الأرقام من 1 لـ 5 Numbers 1 to 5 | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 3",
+    'p1-t1-u4-l1': "من الراس للرجلين Head to Toe | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 4",
+    'p1-t1-u4-l3': "حواسّي الخمسة My Five Senses | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 4",
+    'p1-t1-u5-l1': "أهلاً في المزرعة | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 5",
+    'p1-t1-u5-l3': "الأرقام من 6 لـ 10 | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 5",
+    'p1-t1-u6-l1': "أهلاً في الغابة | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 6",
+    'p1-t1-u6-l3': "حيواناتي الأليفة My Pets | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 6",
+}
+
 G='الصف الأول الابتدائي'
 HUB='primary-1'
 L=[]
@@ -105,7 +123,7 @@ def lesson_nav(d):
 
 def make(d):
     slug=d['slug']; url=BASE+slug+'/'
-    h1=f"شرح {d['te']}: {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} | الدرس {d['n']}"
+    h1 = d['ta']  # the heading the reader sees is the lesson name; the title carries the rest
     b=f'<p class="box"><b>الخلاصة:</b> {d["summary"]} الدرس في كتاب الوزارة {d["pages"]}.</p>'
     b+='<h2>1) الكلمات الجديدة (من الكتاب)</h2>'+tbl([[a,r] for a,r in d['vocab']],['الكلمة','المعنى'])
     if slug == 'p1-t1-u3-l3':
@@ -123,7 +141,7 @@ def make(d):
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
     b+=lesson_nav(d)
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
-    ttl=f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
+    ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
     meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
     return page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
                 navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
