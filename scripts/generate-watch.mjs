@@ -208,7 +208,29 @@ const SCIENCE_PLAYLISTS = {
     en: { id: 'PLX-qwlGhdSoU', label: 'شوف دروس الساينس كلها (شرح إنجليزي) في قائمة تشغيل على يوتيوب' },
   },
 }
+// The channel keeps one English playlist per grade and term. Each entry here was
+// checked on the channel's own playlist page (title names the grade and the first
+// term) and matched against the site: the playlist contains at least one lesson
+// this data lists for the same grade whose video is publicly playable. Grades
+// without that match stay out - primary 3 has no English rows here at all.
+// The label names the playlist and claims nothing about covering every lesson.
+const ENGLISH_PLAYLISTS = {
+  1: 'PLKYHqy_O6Fec',
+  2: 'PLQNL6YJGQA3E',
+  4: 'PLDr_BZxgR87k',
+  5: 'PLJ1IQEEmFiAs',
+  7: 'PLDitHcU_pxM8',
+  8: 'PLXh4QGCgOKRg',
+  9: 'PLQoz2Xo64mu4',
+}
+
 function playlistLink(video) {
+  if (String(video.subject) === 'english') {
+    const id = ENGLISH_PLAYLISTS[Number(video.grade)]
+    if (!id) return null
+    const gradeAr = GRADE_AR[Number(video.grade)] ?? ''
+    return { url: `https://www.youtube.com/playlist?list=${id}`, label: `شوف قائمة تشغيل إنجليزي الصف ${gradeAr} على يوتيوب` }
+  }
   const byLang = SCIENCE_PLAYLISTS[Number(video.grade)]
   if (String(video.subject) !== 'science' || !byLang) return null
   const pick = byLang[/-en$/.test(video.id) ? 'en' : 'ar']
