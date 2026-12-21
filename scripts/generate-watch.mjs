@@ -241,6 +241,23 @@ function siblingLanguageLink(video) {
   return `<p class="sibling-lang"><a href="../${escAttr(sibling.id)}/">${escText(label)}</a></p>`
 }
 
+// The term-review articles link out to every lesson in their grade, and nothing
+// linked back: a pupil who landed on one lesson from search or YouTube could not
+// find the review page. The line names the page by its own title and claims
+// nothing about covering the whole term. These are the review pages that exist
+// (scripts/articles/review_t1.json), keyed by grade; English only, because the
+// review articles are English.
+const REVIEW_T1 = { 1: 'review-t1-primary-1', 7: 'review-t1-prep-1', 8: 'review-t1-prep-2', 9: 'review-t1-prep-3' }
+
+function termReviewLink(video) {
+  if (String(video.subject) !== 'english') return ''
+  const slug = REVIEW_T1[Number(video.grade)]
+  if (!slug) return ''
+  const gradeAr = GRADE_AR[Number(video.grade)] ?? ''
+  // Starts with its own line break so a page without a review keeps its bytes.
+  return `\n  <p class="term-review"><a href="${BASE}/articles/${slug}/">مراجعة إنجليزي الصف ${escText(gradeAr)} للترم الأول</a></p>`
+}
+
 const SEQUENTIAL_VIDEOS = VIDEOS.filter((video) => !video.standalone)
 const BY_ID = new Map(VIDEOS.map((video) => [video.id, video]))
 function neighbors(video) {
@@ -457,6 +474,7 @@ function renderPage(video) {
     })(),
     // Same lesson, other language: the site's own page for it, when there is one.
     SIBLING_P: siblingLanguageLink(video),
+    REVIEW_P: termReviewLink(video),
     // The blog line promises "the same explanation, written". A page whose lesson
     // has no written article must not carry it: an entry sets hideBlogLink for that,
     // and every other page keeps the line exactly as it was.
