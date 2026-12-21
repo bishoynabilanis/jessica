@@ -18,8 +18,10 @@
 // Released 2026-12-21: pr2-t1-u2-l1 got a new, publicly playable video
 // (0TbMc7q3lFI, channel RSS 2026-12-20T21:55:59Z) and left this list; the old
 // private 2Fa_pN5VVlk is no longer referenced anywhere.
+// Released 2026-12-21: pr2-t1-u2-l4 got a new, publicly playable video
+// (ERfi8k2o8TM, channel RSS 2026-12-21T03:58:58Z, oEmbed 200) and left this
+// list; the old dUvAtccFxb4 is no longer referenced anywhere.
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u2-l4', // dUvAtccFxb4
   'pr2-t1-u3-l1', // -vgWQ9vXHEo
   'pr2-t1-u3-l3', // K78q2pQTbWo
   'pr2-t1-u3-l4', // iZjn5Prp31s

@@ -1363,7 +1363,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u2-l4",
-    youtubeId: "dUvAtccFxb4",
+    youtubeId: "ERfi8k2o8TM",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1371,9 +1371,8 @@ export const VIDEOS = [
     unit: 2,
     lesson: 4,
     titleAr: "المخترع الصغير",
-    summaryAr: "وقت الحكاية: المخترع الصغير، الفصل التاني Never Stop Trying يعني متبطلش محاولة. inventor يعني مخترع، وtry يعني يحاول.",
-    uploadDate: "2026-12-02T13:26:32+00:00",
-    unavailable: true
+    summaryAr: "وقت الحكاية: المخترع الصغير، الفصل التاني Never Stop Trying يعني متبطلش محاولة. أمل بتصلّح الروبوت قبل المعرض والكلمات المهمة: come closer يعني يقرب، وgive up يعني يستسلم، وpersevere يعني يثابر، وempathy يعني التعاطف، وtrustworthy يعني موثوق، وblink يعني يرمش. الدرس في الكتاب ص34.",
+    uploadDate: "2026-12-21T07:58:58+04:00",
   },
   {
     id: "pr2-t1-u2-l5",
