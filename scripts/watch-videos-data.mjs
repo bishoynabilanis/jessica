@@ -1599,13 +1599,15 @@ export const VIDEOS = [
     hideBlogLink: true
   },
   {
-    // Unit 3's My Self-Reflection, printed page 54. Same pre-publish pattern: the
-    // page and its row on /watch/ exist so a description's link can resolve, the
-    // page says the video is not here yet, and the id, upload time and duration
-    // land in this entry when it publishes. The summary is read off the page itself:
-    // its seven sections and eighteen tick-box statements, and the fact that it asks
-    // for no answers. It does not borrow the Unit 2 wording.
+    // Unit 3's My Self-Reflection, printed page 54, published 2026-12-21 at 23:39
+    // Dubai. Verified before the id went in: oEmbed 200 naming the channel and the
+    // lesson ("Unit 3 | تقييم ذاتي"), the watch page's own player response returning
+    // status OK with isUnlisted false, the duration and upload instant read from that
+    // response, and the video seen inside the grade's Term 1 playlist. The summary is
+    // read off the page itself: its seven sections and eighteen tick-box statements,
+    // and the fact that it asks for no answers. It does not borrow the Unit 2 wording.
     id: "pr2-t1-u3-self",
+    youtubeId: "54ek1N3R64M",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1614,8 +1616,10 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "تأمل الوحدة الثالثة (Self-Reflection)",
     summaryAr: "تأمل ذاتي في آخر الوحدة الثالثة: سبعة أقسام و١٨ جملة بتعلّم جنبها بنفسك — القراءة، والمفردات، والاستماع، والتحدث، واللغة، والكتابة، والمهارات الحياتية والقيم. مفيش أسئلة ولا إجابات في الصفحة دي، إنت اللي بتقيّم نفسك. ده تأمل في آخر الوحدة، مش درس جديد.",
-    pageUpdated: "2026-12-21",
-    unavailable: true
+    uploadDate: "2026-12-21T23:39:25+04:00",
+    durationSec: 528,
+    // No written article exists for this page, so it carries no blog line.
+    hideBlogLink: true
   },
   {
     id: "pr2-t1-u4-l1",
