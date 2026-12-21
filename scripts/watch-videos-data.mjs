@@ -1932,6 +1932,20 @@ export const VIDEOS = [
     hideBlogLink: true
   },
   {
+    id: "p4-t1-u2-l5",
+    youtubeId: "u_HSvX3e09E",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    grade: 4,
+    unit: 2,
+    lesson: 5,
+    titleAr: "اعمل بوستر",
+    summaryAr: "شرح درس Think and Create: A Poster (ص ٣٦–٣٧): بوستر عن تلوث الهوا بقراية إنجليزية، وشرح الحلول الأربعة، وكلمات الدرس، وخطوات عمل البوستر من تعليمات الكتاب، وقائمة اللي لازم يكون في البوستر، ومراجعة الوحدة كاملة على صفحة ٣٧: الصور والكتابة، والسؤال والنفي، والصح والغلط.\nالشرح بالمصري، والإجابات كلها من الكتاب.",
+    uploadDate: "2026-12-22T01:16:56+04:00",
+    durationSec: 431,
+    hideBlogLink: true
+  },
+  {
     id: "p5-t1-u1-l1",
     youtubeId: "8Bqwf2Jh07I",
     subject: "english",
