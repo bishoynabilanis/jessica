@@ -1379,6 +1379,7 @@ export const VIDEOS = [
     // Corner: the page and its index row exist so the description's link
     // resolves, and the id, upload time and duration land here when it publishes.
     id: "pr2-t1-u2-self",
+    youtubeId: "zv5RTUupFMg",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1387,8 +1388,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "تأمل الوحدة الثانية (Self-Reflection)",
     summaryAr: "تأمل ذاتي في آخر الوحدة الثانية: بتراجع اللي اتعلمته في القراءة والمفردات والاستماع والكتابة والتحدث واللغة والمهارات الحياتية والقيم، وتقيّم نفسك في كل مهارة لوحدك. ده تأمل في آخر الوحدة، مش درس جديد.",
-    pageUpdated: "2026-12-21",
-    unavailable: true
+    uploadDate: "2026-12-21T17:04:47+04:00",
+    durationSec: 464
   },
   {
     id: "pr2-t1-u2-l1",
