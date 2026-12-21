@@ -1362,6 +1362,7 @@ export const VIDEOS = [
     // in the description resolves; the production line's id, upload time and
     // duration land here and `unavailable` comes off when it goes public.
     id: "pr2-t1-u2-assess",
+    youtubeId: "b3j_N9YZdro",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1370,8 +1371,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "مراجعة الوحدة الثانية (Assessment Corner)",
     summaryAr: "مراجعة شاملة للوحدة الثانية: حماية خصوصيتك، وخليك آمن أونلاين، وبياناتك أونلاين، وقصة المخترع الصغير، وخلينا نتكلم، ومحققو الإنترنت، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
-    pageUpdated: "2026-12-21",
-    unavailable: true
+    uploadDate: "2026-12-21T15:53:00+04:00",
+    durationSec: 418
   },
   {
     id: "pr2-t1-u2-l1",
