@@ -1358,6 +1358,22 @@ export const VIDEOS = [
     durationSec: 731,
   },
   {
+    // Unit 2's Assessment Corner. The page exists ahead of the video so the link
+    // in the description resolves; the production line's id, upload time and
+    // duration land here and `unavailable` comes off when it goes public.
+    id: "pr2-t1-u2-assess",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 2,
+    lesson: 0,
+    titleAr: "مراجعة الوحدة الثانية (Assessment Corner)",
+    summaryAr: "مراجعة شاملة للوحدة الثانية: حماية خصوصيتك، وخليك آمن أونلاين، وبياناتك أونلاين، وقصة المخترع الصغير، وفي الآخر تقييم ذاتي. ده كورنر التقييم في آخر الوحدة، مش درس جديد.",
+    pageUpdated: "2026-12-21",
+    unavailable: true
+  },
+  {
     id: "pr2-t1-u2-l1",
     youtubeId: "0TbMc7q3lFI",
     subject: "english",
