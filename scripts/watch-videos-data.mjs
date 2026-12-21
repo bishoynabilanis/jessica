@@ -1574,14 +1574,15 @@ export const VIDEOS = [
     durationSec: 520
   },
   {
-    // Unit 3's Assessment Corner, printed page 53. Same pre-publish pattern as the
-    // two before it: the page and its row on /watch/ exist now so the description's
-    // link resolves, the page says the video is not here yet, and the id, upload
-    // time and duration land in this entry when it publishes. The summary names what
-    // the page itself asks (a reading passage, vocabulary, sentence completion) and
-    // not the unit's six lessons: the assessment does not teach those lessons, and a
-    // summary that listed them read as if it did.
+    // Unit 3's Assessment Corner, printed page 53, published 2026-12-21 at 22:15
+    // Dubai. Verified before the id went in: oEmbed 200 naming the channel and the
+    // lesson, the watch page's own player response returning status OK with
+    // isUnlisted false, and the duration and upload instant read from that response.
+    // The summary names what the page itself asks (a reading passage, vocabulary,
+    // sentence completion) and not the unit's six lessons: the assessment does not
+    // teach those lessons, and a summary that listed them read as if it did.
     id: "pr2-t1-u3-assess",
+    youtubeId: "VsnK14dVt4Y",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1590,8 +1591,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "مراجعة الوحدة الثالثة (Assessment Corner)",
     summaryAr: "ركن التقييم في آخر الوحدة الثالثة: قطعة قراءة ومفردات وتكملة جمل. ده تقييم في آخر الوحدة، مش درس جديد.",
-    pageUpdated: "2026-12-21",
-    unavailable: true
+    uploadDate: "2026-12-21T22:15:18+04:00",
+    durationSec: 408
   },
   {
     // Unit 3's My Self-Reflection, printed page 54. Same pre-publish pattern: the
