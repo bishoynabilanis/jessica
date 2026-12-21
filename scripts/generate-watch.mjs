@@ -248,8 +248,6 @@ function neighbors(video) {
     const next = pick(video.next, 'next')
     if (prev || next) return [prev, next]
   }
-  const index = SEQUENTIAL_VIDEOS.indexOf(video)
-  if (index < 0) return []
   // A languages-track lesson has two entries (Arabic and English cut) sitting
   // next to each other. Prev/next walks lessons, not versions: the link between
   // the two cuts lives in each page's summary, so stepping onto the sibling cut
@@ -263,6 +261,31 @@ function neighbors(video) {
   const sibling = (a, b) =>
     a && b && numbered(a) && numbered(b) && Number.isInteger(a.unit) &&
     a.grade === b.grade && a.subject === b.subject && a.unit === b.unit && a.lesson === b.lesson
+  // Learning order, not the order the rows happen to sit in the file. A unit-closing
+  // page (the assessment, the self-reflection) is the last thing a pupil meets in
+  // that unit, so it belongs after the unit's numbered lessons, not before them:
+  // from a self-reflection the next step is the next unit, not lesson 1 again.
+  // Only consecutive rows of one grade, subject and unit move; every other row
+  // keeps the file's order.
+  const navOrder = () => {
+    const out = []
+    let run = []
+    const key = (v) => `${v.grade}|${v.subject}|${v.unit}`
+    const numbered = (v) => Number.isInteger(v.lesson) && v.lesson >= 1
+    const flush = () => {
+      out.push(...run.filter(numbered), ...run.filter((v) => !numbered(v)))
+      run = []
+    }
+    for (const v of SEQUENTIAL_VIDEOS) {
+      if (run.length && key(run[0]) !== key(v)) flush()
+      run.push(v)
+    }
+    flush()
+    return out
+  }
+  const nav = navOrder()
+  const index = nav.indexOf(video)
+  if (index < 0) return []
   // The neighbour lesson can itself have two cuts; step onto one page per lesson,
   // the same one every time: the legacy row if it has no language suffix,
   // otherwise the Arabic cut.
@@ -277,8 +300,8 @@ function neighbors(video) {
     return group.find((x) => !/-en$|-ar$/.test(x.id)) || group.find((x) => /-ar$/.test(x.id)) || group[0]
   }
   const step = (dir) => {
-    for (let i = index + dir; i >= 0 && i < SEQUENTIAL_VIDEOS.length; i += dir) {
-      const candidate = SEQUENTIAL_VIDEOS[i]
+    for (let i = index + dir; i >= 0 && i < nav.length; i += dir) {
+      const candidate = nav[i]
       if (sibling(candidate, video)) continue
       // A lesson still waiting for its video keeps its page, but it is not a
       // next step: step over it and land on the next lesson that plays.
