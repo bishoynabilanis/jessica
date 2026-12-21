@@ -15,6 +15,16 @@ const gitDate = (f) => {
   } catch { return null }
 }
 
+// A shallow clone cannot answer "when did this file last change": every path
+// resolves to the single fetched commit, so the comparison below would report
+// the whole sitemap as wrong. That is a property of the checkout, not of the
+// sitemap, so say so and check only what a shallow clone can still prove.
+const shallow = (() => {
+  try {
+    return execSync('git rev-parse --is-shallow-repository', { encoding: 'utf8' }).trim() === 'true'
+  } catch { return false }
+})()
+
 const problems = []
 const seen = new Set()
 // Every URL must carry a lastmod: an entry without one is dropped from
@@ -40,9 +50,10 @@ for (const [, loc, lastmod] of entries) {
     const dm = JSON.parse(fs.readFileSync(source, 'utf8')).dateModified
     if (dm && /^\d{4}-\d{2}-\d{2}$/.test(dm)) expected = dm
   } catch {}
-  expected = expected || gitDate(source)
+  expected = expected || (shallow ? null : gitDate(source))
   if (expected && lastmod !== expected) problems.push(`${loc}: lastmod ${lastmod} != content change ${expected}`)
 }
 if (seen.size < 2) problems.push(`sitemap: all ${entries.length} lastmod values identical (${[...seen][0]}); a bulk rebuild date is not a content change`)
-console.log(problems.join('\n') || `sitemap lastmod: ok (${entries.length} urls, ${seen.size} distinct dates)`)
+const note = shallow ? ' (shallow clone: commit dates not compared — run in a full clone to check them)' : ''
+console.log(problems.join('\n') || `sitemap lastmod: ok (${entries.length} urls, ${seen.size} distinct dates)${note}`)
 process.exit(problems.length ? 1 : 0)
