@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const grades = [
   ['primary-1', 'الصف الأول الابتدائي', 'p1-'],
@@ -23,10 +23,21 @@ test('article index and grade hubs reach every lesson in the correct grade', asy
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${canonicalBase}${hub}/`)
     const expected = items.filter((slug) => slug.startsWith(prefix)).sort()
     expect(expected.length).toBeGreaterThan(0)
-    const found = await page.locator('main ul li a').evaluateAll((links) =>
+    const found = await page.locator('main ul li a:not(.vid)').evaluateAll((links) =>
       links.map((link) => link.getAttribute('href')).sort(),
     )
     expect(found).toEqual(expected.map((slug) => `../${slug}/`))
+    // A row may also carry a video shortcut. It must point at that lesson's own
+    // video page, never at another lesson and never at a page that does not exist.
+    const shortcuts = await page.locator('main ul li a.vid').evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href') ?? ''),
+    )
+    for (const href of shortcuts) {
+      expect(href).toMatch(/^\.\.\/\.\.\/watch\/[a-z0-9-]+\/$/)
+      const slug = href.replace(/^\.\.\/\.\.\/watch\//, '').replace(/\/$/, '')
+      expect(expected).toContain(slug)
+      expect(existsSync(`public/watch/${slug}/index.html`)).toBe(true)
+    }
     await page.getByRole('link', { name: 'رجوع', exact: true }).click()
     await expect(page).toHaveURL(/\/articles\/$/)
   }
