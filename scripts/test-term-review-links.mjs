@@ -1,0 +1,45 @@
+#!/usr/bin/env node
+// Every article page for a Term 1 lesson whose grade has a term-review page must
+// link that page, and no other article may link one. The twelve Primary 1 pages
+// are committed by hand (no generator in this repo writes them), so this check is
+// the only thing that keeps them in step with the rest.
+import fs from 'node:fs'
+import path from 'node:path'
+
+const REVIEW_T1 = { 1: 'review-t1-primary-1', 7: 'review-t1-prep-1', 8: 'review-t1-prep-2', 9: 'review-t1-prep-3' }
+// The slug carries both facts: p1/p4/p5/p6 are Primary 1/4/5/6, p2/p3 are Prep 2/3
+// (they were numbered on from the primary set), and pr1..pr3 are Prep 1..3.
+const GRADE_BY_PREFIX = { p1: 1, p2: 8, p3: 9, p4: 4, p5: 5, p6: 6, pr1: 7, pr2: 8, pr3: 9 }
+const dir = 'public/articles'
+const pages = fs.readdirSync(dir).filter((d) => fs.existsSync(path.join(dir, d, 'index.html')) && !d.startsWith('review-') && d !== 'index.html')
+
+let checked = 0
+let linked = 0
+const problems = []
+for (const slug of pages.sort()) {
+  const html = fs.readFileSync(path.join(dir, slug, 'index.html'), 'utf8')
+  const parts = slug.split('-')
+  const grade = GRADE_BY_PREFIX[parts[0]]
+  const wanted = parts[1] === 't1' && REVIEW_T1[grade] ? REVIEW_T1[grade] : null
+  const found = /class="term-review"[\s\S]{0,200}?href="\.\.\/(review-t1-[a-z0-9-]+)\/"/.exec(html)
+  checked += 1
+  if (wanted && !found) problems.push(`${slug}: missing the review link to ${wanted}`)
+  if (wanted && found && found[1] !== wanted) problems.push(`${slug}: links ${found[1]}, expected ${wanted}`)
+  if (!wanted && found) problems.push(`${slug}: has a review link but its grade or term has no review page`)
+  if (wanted && found) linked += 1
+}
+
+const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8')
+for (const slug of Object.values(REVIEW_T1)) {
+  if (!index.includes(`href="${slug}/"`)) problems.push(`articles index: missing ${slug}`)
+}
+const watch = fs.readFileSync('public/watch/index.html', 'utf8')
+for (const slug of Object.values(REVIEW_T1)) {
+  if (!watch.includes(`href="../articles/${slug}/"`)) problems.push(`watch index: missing ${slug}`)
+}
+
+if (problems.length) {
+  for (const p of problems) console.error(`FAIL ${p}`)
+  process.exit(1)
+}
+console.log(`term-review links: ${linked}/${checked} article pages linked, both indexes carry all four review pages`)

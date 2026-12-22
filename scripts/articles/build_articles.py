@@ -16,6 +16,10 @@ REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','m
        'common_mistake_html','practice','self_explain_html','self_explain_answer','summary','speaking_html','source_html','link_labels','cta','prev','next','pages']
 MAX_PRACTICE = 7  # default is 3-5; up to 7 when the book's exercises warrant it (Ibrahim gate, Dec 6). Never raise past 7.
 GRADE_NUM = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+# The term-review page each grade has, the same four the watch pages already
+# link (generate-watch.mjs keeps its own copy keyed by the same grade numbers).
+# A grade missing here has no review page, so its articles name none.
+REVIEW_T1 = {1: 'review-t1-primary-1', 7: 'review-t1-prep-1', 8: 'review-t1-prep-2', 9: 'review-t1-prep-3'}
 
 def watch_lesson_map():
     """(grade, unit, lesson) -> watch slug, read from the watch data.
@@ -152,6 +156,9 @@ def page(d, titles):
                   % (BASE, watch_slug)) if watch_slug else ''
 
     s = d['slug']; g = GRADE_NUM[d['grade']]; L = d['link_labels']; nav = []
+    review_slug = REVIEW_T1.get(g) if d['term'] == 1 else None
+    review_link = ('<p class="term-review"><a href="../%s/">مراجعة إنجليزي الصف %s للترم الأول</a></p>\n'
+                   % (review_slug, e(d['grade']))) if review_slug else ''
     if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
     if d['prev']: nav.append('<a rel="prev" href="../%s/">%s: %s</a>' % (d['prev'], e(L['prev']), e(titles.get(d['prev'], d['prev']))))
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
@@ -194,7 +201,7 @@ def page(d, titles):
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
-      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link,
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
@@ -227,7 +234,12 @@ def article_index(out, lessons, lessons_p1, links):
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
-      extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'), encoding='utf-8')
+      extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'
+            '<p class="review-links">مراجعة الترم الأول: '
+            '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
+            '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
+            '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
+            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>'), encoding='utf-8')
 
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra=''):
     lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)

@@ -139,6 +139,7 @@ def make(d):
         b+=f'<h2>3) من الحوار ({d["dpage"]})</h2>'+''.join(en(x) for x in d['dialog'])
     b+='<h2>تمارين الكتاب في الدرس ده</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['acts'])+'</ul><p>حلّ التمارين بنفسك في الكتاب، وراجع إجاباتك مع مدرسك.</p>'
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
+    b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>'
     b+=lesson_nav(d)
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"

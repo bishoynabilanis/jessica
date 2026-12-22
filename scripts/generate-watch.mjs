@@ -628,11 +628,24 @@ ${links}
     </div>
 `
       : ''
+  // The term review page is the one page a pupil opens before the exam; the
+  // index is where they browse the lessons, so a grade that has one names it.
+  // Same map the lesson pages already use, so the two can never disagree.
+  const reviewLinkFor = (items) => {
+    const grade = Number(items[0].grade)
+    const slug = REVIEW_T1[grade]
+    if (!slug) return ''
+    const gradeAr = GRADE_AR[grade] ?? ''
+    return `    <div class="review-more">
+      <a class="review-link" href="../articles/${slug}/">مراجعة إنجليزي الصف ${escText(gradeAr)} للترم الأول</a>
+    </div>
+`
+  }
   const sections = orderedGrades
     .map(
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
-${shortcutsFor(items, label)}${grammarLinkFor(items)}    <ul>
+${shortcutsFor(items, label)}${grammarLinkFor(items)}${reviewLinkFor(items)}    <ul>
 ${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${withEnLabel(rowTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
