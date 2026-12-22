@@ -26,8 +26,10 @@
 // response OK, isUnlisted false, uploaded 2026-12-05) and left this list; the old
 // K78q2pQTbWo, iZjn5Prp31s, ULH5VRZnPgQ and 5qIhg06bt3Q are no longer referenced
 // anywhere.
+// Released 2026-12-22: pr2-t1-u4-l1 got a new, publicly playable video
+// (RqEFGFK3ODw, channel RSS 2026-12-22T03:17:07Z, oEmbed 200, player response
+// OK) and left this list; the old rJxpWpeypNI is no longer referenced anywhere.
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u4-l1', // rJxpWpeypNI
   'pr2-t1-u4-l2', // E-u1i_fCDH4
   'pr2-t1-u4-l3', // 03JjWp4Dxug
   'pr2-t1-u4-l4', // uo6463PAOTs
