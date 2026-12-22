@@ -74,7 +74,49 @@ a:hover { color: #064e45; text-decoration: underline; }
 تسجيل الكتاب مش بيتشغّل جوّه الفيديو: عنوانه على السبورة وفي الوصف، والفيديو بيقول للتلميذ يفتحه ويسمع ويجاوب ويرجع للإجابات — فالفيديو بيعتمد على الصفحة دي، ولو اتغيّرت أو اتشالت مش هينفع نجاوب تدريبات الاستماع من الفيديو لوحده.
 الكتاب مابيطبعش إجابات، فكل إجابة في الفيديو من إعدادنا ومكتوب إنها من عندنا؛ وإجابات التدريبين ١ و٣ بتقتبس الجملة اللي بتحسم الإجابة من تسجيل الكتاب (من الـaudioscript المطبوع ص ١٠٥)، ومطابقة التدريب ٢ من إعدادنا ومش مقتبسة من حاجة.</p>
   <p>الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني الإعدادي، الوحدة 4، الدرس 2).</p>
-  <p><a href="https://bishoynabilanis.github.io/jessica/articles/p2-t1-u4-l2/">اقرا الشرح مكتوب: نستكشف الفن</a></p>
+  <section class="chapters"><style>
+.chapters{margin:18px 0}
+.chapters h2{font-size:1.05rem;margin:0 0 8px}
+.chapters ol{margin:0;padding-inline-start:1.1rem;columns:2;column-gap:22px}
+.chapters li{margin:0 0 6px;break-inside:avoid;font-size:.95rem}
+.chapters a{text-decoration:none}
+@media (max-width:520px){.chapters ol{columns:1}}
+</style><h2>افتح على الجزء اللي عايزه</h2><ol>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=0" data-chapter="0">0:00 — Meet the lesson</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=29" data-chapter="29">0:29 — Before you start | a busy city</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=51" data-chapter="51">0:51 — Speaking Tip</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=98" data-chapter="98">1:38 — Listening | task 1, the interview with Youssef</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=139" data-chapter="139">2:19 — Our answer | task 1</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=166" data-chapter="166">2:46 — Task 2 | column A, the six words</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=202" data-chapter="202">3:22 — Task 2 | column B, the six definitions</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=243" data-chapter="243">4:03 — Our answers | task 2</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=316" data-chapter="316">5:16 — Task 3 | true or false</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=372" data-chapter="372">6:12 — Our answers | task 3</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=455" data-chapter="455">7:35 — Speaking | Think–Pair–Share</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=504" data-chapter="504">8:24 — Language in Use | task 5, the gaps</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=565" data-chapter="565">9:25 — Our answers | task 5</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=609" data-chapter="609">10:09 — Tip | Connectors</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=663" data-chapter="663">11:03 — Task 6 | items 1 and 2</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=712" data-chapter="712">11:52 — Task 6 | items 3 and 4</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=751" data-chapter="751">12:31 — Our answers | task 6</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=796" data-chapter="796">13:16 — Task 7 | join the two sentences</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=846" data-chapter="846">14:06 — Our answers | task 7</a></li>
+      <li><a href="https://www.youtube.com/watch?v=ZLKOIDeZw3o&t=888" data-chapter="888">14:48 — Next</a></li>
+  </ol></section>
+  <script>
+(function () {
+  var player = document.querySelector('main iframe')
+  if (!player) return
+  var base = 'https://www.youtube-nocookie.com/embed/ZLKOIDeZw3o'
+  document.querySelectorAll('a[data-chapter]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault()
+    player.src = base + '?start=' + a.getAttribute('data-chapter') + '&autoplay=1'
+    player.scrollIntoView({ block: 'center' })
+  })
+  })
+})()
+  </script><p><a href="https://bishoynabilanis.github.io/jessica/articles/p2-t1-u4-l2/">اقرا الشرح مكتوب: نستكشف الفن</a></p>
   <p class="term-review"><a href="https://bishoynabilanis.github.io/jessica/articles/review-t1-prep-2/">مراجعة إنجليزي الصف الثاني الإعدادي للترم الأول</a></p>
   <p><a href="https://bishoynabilanis.github.io/jessica/">جرّب تطبيق جيسيكا مجاناً</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
   <p><a href="https://wa.me/?text=%D9%86%D8%B3%D8%AA%D9%83%D8%B4%D9%81%20%D8%A7%D9%84%D9%81%D9%86%20https%3A%2F%2Fbishoynabilanis.github.io%2Fjessica%2Fwatch%2Fpr2-t1-u4-l2%2F" target="_blank" rel="noopener">شارك الدرس على واتساب</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbishoynabilanis.github.io%2Fjessica%2Fwatch%2Fpr2-t1-u4-l2%2F" target="_blank" rel="noopener">شارك الدرس على فيسبوك</a> · <a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>
