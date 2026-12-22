@@ -451,6 +451,56 @@ ${items}
 })()
   </script>`
   })()
+  // The unit a lesson belongs to is the natural next step after it. The page
+  // already steps one lesson forward or back, but a pupil who finishes a lesson
+  // should see the rest of the unit without falling back to the grade index.
+  // Built from the same data, published entries only, one line per lesson, and
+  // silent for a unit that holds only this lesson.
+  const unitMoreHtml = (() => {
+    const grade = Number(video.grade)
+    const unit = Number(video.unit)
+    if (!Number.isInteger(grade) || !Number.isInteger(unit)) return ''
+    const subject = String(video.subject ?? '')
+    // A languages-track lesson is published in two cuts, and an id with no
+    // suffix is the Arabic cut: it must not count as a third, cut-less version.
+    const cut = (v) => {
+      const m = String(v.id).match(/-(en|ar)$/)
+      return m ? m[1] : 'ar'
+    }
+    const siblings = VIDEOS.filter((v) => v.youtubeId && !v.unavailable && v.id !== video.id &&
+      Number(v.grade) === grade && Number(v.unit) === unit && String(v.subject ?? '') === subject)
+    if (!siblings.length) return ''
+    // One line per lesson: a numbered lesson dedupes by its number, keeping the
+    // cut of the page the reader is on, and a lesson-0 row (a unit review, a
+    // self-reflection) keeps its own line. The page's own key goes in first so
+    // the reader's lesson can never reappear as its other cut.
+    const keyOf = (v) => (Number.isInteger(v.lesson) && v.lesson > 0 ? `n${v.lesson}` : `id${v.id}`)
+    const byKey = new Map([[keyOf(video), video]])
+    for (const v of siblings) {
+      const held = byKey.get(keyOf(v))
+      if (!held || held.id === video.id || (cut(v) === cut(video) && cut(held) !== cut(video))) byKey.set(keyOf(v), v)
+    }
+    byKey.delete(keyOf(video))
+    const list = [...byKey.values()].sort((a, b) => {
+      const la = Number.isInteger(a.lesson) && a.lesson > 0 ? a.lesson : 99
+      const lb = Number.isInteger(b.lesson) && b.lesson > 0 ? b.lesson : 99
+      return la - lb || String(a.id).localeCompare(String(b.id))
+    })
+    if (!list.length) return ''
+    const items = list.map((v) => {
+      const lessonNo = Number.isInteger(v.lesson) && v.lesson > 0 ? `الدرس ${v.lesson} · ` : ''
+      return `      <li><a href="../${escAttr(v.id)}/">${escText(lessonNo + displayTitle(v))}</a></li>`
+    }).join('\n')
+    return `<section class="unitmore"><style>
+.unitmore{margin:18px 0}
+.unitmore h2{font-size:1.05rem;margin:0 0 8px}
+.unitmore ol{margin:0;padding-inline-start:1.1rem}
+.unitmore li{margin:0 0 6px;font-size:.95rem}
+.unitmore a{text-decoration:none}
+</style><h2>باقي دروس ${escText(unitLabel(video))}</h2><ol>
+${items}
+  </ol></section>`
+  })()
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
@@ -476,7 +526,7 @@ ${items}
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
-    ARTICLE_P: chaptersHtml + articleP,
+    ARTICLE_P: chaptersHtml + articleP + unitMoreHtml,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
     SHARE_URL_FB: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${BASE}/watch/${video.id}/`)}`,
     // A languages-track lesson is published twice and the channel keeps one
