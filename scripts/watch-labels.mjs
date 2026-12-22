@@ -60,16 +60,20 @@ export function lessonNumberLabel(video) {
   return `الدرس ${video.lesson}`
 }
 
-/** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
-export function pageTitle(video, gradeAr) {
+/**
+ * The unit segment as one unbreakable run: «الوحدة 1 · الدرس 4». Non-breaking
+ * spaces keep the unit and its lesson number on the same line in a <title>, an
+ * <h1> or a social card, where a plain space lets the number wrap alone.
+ */
+export function unitSegment(video) {
   const unit = unitLabel(video)
   const lessonNo = lessonNumberLabel(video)
-  return [
-    video.label ?? LABEL_FALLBACK,
-    gradeAr,
-    lessonNo ? `${unit} · ${lessonNo}` : unit,
-    lessonTitle(video),
-  ]
+  return lessonNo ? `${unit}\u00A0·\u00A0${lessonNo}` : unit
+}
+
+/** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
+export function pageTitle(video, gradeAr) {
+  return [video.label ?? LABEL_FALLBACK, gradeAr, unitSegment(video), lessonTitle(video)]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
 }
@@ -77,7 +81,7 @@ export function pageTitle(video, gradeAr) {
 /** Social title: the lesson name (or its book place), the grade, and the unit when a lesson names it. */
 export function ogTitle(video, gradeAr) {
   const title = lessonTitle(video)
-  return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitLabel(video) : null]
+  return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitSegment(video) : null]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
 }
