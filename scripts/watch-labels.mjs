@@ -66,9 +66,15 @@ export function lessonNumberLabel(video) {
  * <h1> or a social card, where a plain space lets the number wrap alone.
  */
 export function unitSegment(video) {
-  const unit = unitLabel(video)
+  // Every space inside the labels is non-breaking too: «الوحدة 1» must not
+  // separate from its number, or the number wraps away from the word it belongs
+  // to even when the dot is bound.
+  const glue = (text) => String(text).replace(/ /g, '\u00A0')
   const lessonNo = lessonNumberLabel(video)
-  return lessonNo ? `${unit}\u00A0·\u00A0${lessonNo}` : unit
+  // A review segment carries no lesson number, so it keeps its plain spaces and
+  // stays byte-identical to what the review pages already publish.
+  if (!lessonNo) return unitLabel(video)
+  return `${glue(unitLabel(video))}\u00A0·\u00A0${glue(lessonNo)}`
 }
 
 /** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
