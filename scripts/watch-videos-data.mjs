@@ -1633,7 +1633,26 @@ export const VIDEOS = [
     titleAr: "رحلة في عالم الفن",
     summaryAr: "شرح درس A Journey Through Art (ص ٥٩–٦٠)، أول درس في الوحدة الرابعة (Art and Expression): سؤالَي المناقشة في الكتاب، ونص «A World of Imagination!» في ثلاث فقرات مع عشر كلمات بالخط العريض، وسؤالين اختيار من متعدد، وسؤالين كتابة، وصندوق Reading Tip عن الـscanning، ومطابقة خمس كلمات بمعانيها، وأربع جمل ناقصة مع صندوق الكلمات، ونشاط Think-Pair-Share بنموذج الحوار اللي في الكتاب.\nالكتاب مابيطبعش إجابات، فكل إجابة في الفيديو من إعدادنا ومبنية على جمل من النص نفسه.",
     uploadDate: "2026-12-22T07:17:07+04:00",
-    durationSec: 772
+    durationSec: 772,
+    chapters: [
+      "0:00 Meet the lesson",
+      "0:28 Before You start | the two questions",
+      "1:00 Reading | the text, part 1",
+      "2:10 Reading | the text, part 2",
+      "3:30 Task 3 | item 1, options a to d",
+      "4:14 Task 3 | item 2, options a to d",
+      "4:48 Our answers | task 3",
+      "5:46 Task 4 | the two questions",
+      "6:21 Our answers | task 4",
+      "7:16 Reading Tip | Scanning",
+      "8:06 Task 5 | column A, the five words",
+      "8:38 Task 5 | column B, the five meanings",
+      "9:12 Our answers | task 5",
+      "10:06 Task 6 | complete the sentences",
+      "11:00 Our answers | task 6",
+      "11:28 Speaking | Think–Pair–Share",
+      "12:29 Next"
+    ]
   },
   {
     id: "pr2-t1-u4-l2",
@@ -1647,7 +1666,29 @@ export const VIDEOS = [
     titleAr: "نستكشف الفن",
     summaryAr: "شرح درس Exploring Art: Listen up! (ص ٦١–٦٢): درس الاستماع في الوحدة الرابعة — سؤال لوحة المدينة المزدحمة، وصندوق Speaking Tip، وتلات تدريبات استماع على مقابلة يوسف الفنان، ونشاط Think–Pair–Share لوصف لوحة، وبلوك Language in Use كامل عن أدوات الربط because وso وbut وalthough مع صندوق Connectors.\nتسجيل الكتاب مش بيتشغّل جوّه الفيديو: عنوانه على السبورة وفي الوصف، والفيديو بيقول للتلميذ يفتحه ويسمع ويجاوب ويرجع للإجابات — فالفيديو بيعتمد على الصفحة دي، ولو اتغيّرت أو اتشالت مش هينفع نجاوب تدريبات الاستماع من الفيديو لوحده.\nالكتاب مابيطبعش إجابات، فكل إجابة في الفيديو من إعدادنا ومكتوب إنها من عندنا؛ وإجابات التدريبين ١ و٣ بتقتبس الجملة اللي بتحسم الإجابة من تسجيل الكتاب (من الـaudioscript المطبوع ص ١٠٥)، ومطابقة التدريب ٢ من إعدادنا ومش مقتبسة من حاجة.",
     uploadDate: "2026-12-22T08:34:07+04:00",
-    durationSec: 909
+    durationSec: 909,
+    chapters: [
+      "0:00 Meet the lesson",
+      "0:29 Before you start | a busy city",
+      "0:51 Speaking Tip",
+      "1:38 Listening | task 1, the interview with Youssef",
+      "2:19 Our answer | task 1",
+      "2:46 Task 2 | column A, the six words",
+      "3:22 Task 2 | column B, the six definitions",
+      "4:03 Our answers | task 2",
+      "5:16 Task 3 | true or false",
+      "6:12 Our answers | task 3",
+      "7:35 Speaking | Think–Pair–Share",
+      "8:24 Language in Use | task 5, the gaps",
+      "9:25 Our answers | task 5",
+      "10:09 Tip | Connectors",
+      "11:03 Task 6 | items 1 and 2",
+      "11:52 Task 6 | items 3 and 4",
+      "12:31 Our answers | task 6",
+      "13:16 Task 7 | join the two sentences",
+      "14:06 Our answers | task 7",
+      "14:48 Next"
+    ]
   },
   {
     id: "pr2-t1-u4-l3",

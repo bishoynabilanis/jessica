@@ -413,6 +413,44 @@ function renderPage(video) {
   // When a written article exists for this same lesson id, link it: the
   // written explanation helps readers and cross-links the two sections.
   const articleP = renderArticleLink(video, title)
+  // A long lesson can carry its own chapter list in the video description. The
+  // block is emitted only when the data carries that list, so a page is never
+  // built on a chapter list we cannot point at; the link falls back to YouTube's
+  // own timestamp URL when the embedded player cannot be re-pointed.
+  const chaptersHtml = (() => {
+    if (!Array.isArray(video.chapters) || !video.chapters.length) return ''
+    const items = video.chapters.map((line) => {
+      const m = String(line).match(/^(\d{1,2}):(\d{2})\s+(.*)$/)
+      if (!m) throw new Error(`generate-watch: bad chapter line for ${video.id}: ${line}`)
+      const sec = Number(m[1]) * 60 + Number(m[2])
+      const label = `${m[1]}:${m[2]} — ${escText(m[3])}`
+      return `      <li><a href="https://www.youtube.com/watch?v=${video.youtubeId}&t=${sec}" data-chapter="${sec}">${label}</a></li>`
+    }).join('\n')
+    return `<section class="chapters"><style>
+.chapters{margin:18px 0}
+.chapters h2{font-size:1.05rem;margin:0 0 8px}
+.chapters ol{margin:0;padding-inline-start:1.1rem;columns:2;column-gap:22px}
+.chapters li{margin:0 0 6px;break-inside:avoid;font-size:.95rem}
+.chapters a{text-decoration:none}
+@media (max-width:520px){.chapters ol{columns:1}}
+</style><h2>افتح على الجزء اللي عايزه</h2><ol>
+${items}
+  </ol></section>
+  <script>
+(function () {
+  var player = document.querySelector('main iframe')
+  if (!player) return
+  var base = 'https://www.youtube-nocookie.com/embed/${video.youtubeId}'
+  document.querySelectorAll('a[data-chapter]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault()
+    player.src = base + '?start=' + a.getAttribute('data-chapter') + '&autoplay=1'
+    player.scrollIntoView({ block: 'center' })
+  })
+  })
+})()
+  </script>`
+  })()
   return renderTemplate({
     ID: video.id,
     YOUTUBE_ID: video.youtubeId,
@@ -438,7 +476,7 @@ function renderPage(video) {
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
-    ARTICLE_P: articleP,
+    ARTICLE_P: chaptersHtml + articleP,
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
     SHARE_URL_FB: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${BASE}/watch/${video.id}/`)}`,
     // A languages-track lesson is published twice and the channel keeps one
