@@ -43,7 +43,7 @@ def watch_lesson_map():
 WATCH_BY_LESSON = watch_lesson_map()
 ALLOWED = {'span','b','i','em','strong','p','ul','ol','li','br','table','thead','tbody','tr','th','td'}
 CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;background:#fffaf2;color:#222}"
- "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
+ "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}.chapter{font-weight:700;color:#0a5b50;margin:6px 0 0}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
  "[dir=ltr]{unicode-bidi:isolate}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid #ddd;padding:6px 8px;font-size:15px;vertical-align:top}"
  "iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}details{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:8px 0}"
  "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
@@ -122,6 +122,11 @@ def h1_title(t):
     if m.group(2) == ' ' or not m.group(2).strip() and m.group(2):
         return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(1)]), e(t[m.end(1):]))
     return '<span dir="ltr">%s</span>%s' % (e(t[:m.end(2)].rstrip() if m.group(2).strip() else t[:m.end(1)]), e(t[m.end(2):]))
+def chapter_line(d):
+    """The two School Garden lessons share a video title; this keeps the chapter visible under the heading."""
+    label = d.get('chapter_label')
+    return ('<p class="chapter">%s</p>\n' % e(label)) if label else ''
+
 def content_date(d):
     if d.get('dateModified'): return d['dateModified']
     try:
@@ -191,6 +196,7 @@ def page(d, titles):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
+      '%s'
       '<p class="rt">⏱ قراءة حوالي %d دقايق</p>\n'
       '<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>\n'
       '<iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
@@ -201,7 +207,7 @@ def page(d, titles):
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
-      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link,
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
