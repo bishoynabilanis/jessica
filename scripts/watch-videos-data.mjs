@@ -1633,8 +1633,7 @@ export const VIDEOS = [
     titleAr: "رحلة في عالم الفن",
     summaryAr: "شرح درس A Journey Through Art (ص ٥٩–٦٠)، أول درس في الوحدة الرابعة (Art and Expression): سؤالَي المناقشة في الكتاب، ونص «A World of Imagination!» في ثلاث فقرات مع عشر كلمات بالخط العريض، وسؤالين اختيار من متعدد، وسؤالين كتابة، وصندوق Reading Tip عن الـscanning، ومطابقة خمس كلمات بمعانيها، وأربع جمل ناقصة مع صندوق الكلمات، ونشاط Think-Pair-Share بنموذج الحوار اللي في الكتاب.\nالكتاب مابيطبعش إجابات، فكل إجابة في الفيديو من إعدادنا ومبنية على جمل من النص نفسه.",
     uploadDate: "2026-12-22T07:17:07+04:00",
-    durationSec: 772,
-    hideBlogLink: true
+    durationSec: 772
   },
   {
     id: "pr2-t1-u4-l2",
