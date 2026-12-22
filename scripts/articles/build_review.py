@@ -88,10 +88,10 @@ EXTRA_CSS = ('.exam{background:#ffe3a3;border-radius:10px;padding:10px 14px;font
  'p.share{margin:6px 0 0;font-size:15px}'
  'p.share a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}'
  # A review page is what a parent prints before an exam, so it carries the same
- # print control the lesson articles already use, and the button itself never
+ # print control the lesson articles already use (its .printbtn rule comes from
+ # the shared CSS imported from build_articles), and the button itself never
  # reaches the paper.
  'p.printrow{margin:6px 0 0}'
- '.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}'
  # Printed review pages are a links sheet: the share row and the print button are
  # screen affordances, so they leave the paper exactly like the CTA line does.
  '@media print{p.share,.printrow{display:none}}')
@@ -159,11 +159,12 @@ def page(p):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
-      '<h1>%s</h1>\n<p class="exam">%s</p>\n%s\n'
+      '<h1>%s</h1>\n<p class="exam">%s</p>\n'
+      '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n%s\n'
       '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n'
       '<p class="share"><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · <a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>\n'
-      '<script>(function(){var b=document.querySelector(".printbtn");if(b){b.addEventListener("click",function(){window.print();});}})();</script>\n</main></body></html>\n') % (
+      '<script>(function(){document.querySelectorAll(".printbtn").forEach(function(b){b.addEventListener("click",function(){window.print();});});})();</script>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
       CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
       share_wa, share_fb)
