@@ -245,6 +245,15 @@ def article_index(out, lessons, lessons_p1, links):
 # video page. The third element adds the same small «فيديو» link the review pages
 # carry, so a parent browsing the grade's written lessons can jump straight to the
 # lesson's video instead of opening the article first.
+# Five Prep 3 lessons play a different video on their article than on their
+# lesson page (same lesson, different upload, and in one case a different
+# chapter), so production has to name the approved cut before either surface
+# moves. Until then their hub rows get no video button: the button would send a
+# reader to a video the article beside it does not play.
+HUB_VID_EXCLUDE = {
+    'p3-t1-u1-l3', 'p3-t1-u1-l4', 'p3-t1-u2-l2', 'p3-t1-u2-l3', 'p3-t1-u2-l4',
+}
+
 HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
   'li.hub-row>a:first-child{flex:1 1 auto;min-width:0}'
   'li.hub-row>a.vid{flex:0 0 auto;min-height:44px;line-height:44px;padding:0 10px;border-radius:8px;'
@@ -311,7 +320,7 @@ def main():
             path = out / ('grade-%d' % g) / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             its = [('../%s/' % d['slug'], d['title'],
-                    WATCH_BY_LESSON.get((g, d['unit'], d['lesson'])))
+                    None if d['slug'] in HUB_VID_EXCLUDE else WATCH_BY_LESSON.get((g, d['unit'], d['lesson'])))
                    for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
