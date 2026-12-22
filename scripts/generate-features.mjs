@@ -1,9 +1,27 @@
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { FEATURES } from './features-data.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
-const TODAY = new Date().toISOString().slice(0, 10)
+
+/**
+ * The real content date of these pages: the newest commit that touched the
+ * data file they are generated from. A build is not a content change, so the
+ * build day must never appear as a publication or modification date; when git
+ * cannot answer, the date is left out instead of invented.
+ */
+function contentDate() {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'scripts/features-data.mjs'], {
+      encoding: 'utf8',
+    }).trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
+  } catch {
+    return null
+  }
+}
+const CONTENT_DATE = contentDate()
 
 const esc = (value) =>
   String(value)
@@ -158,8 +176,7 @@ function featurePage(feature, lang) {
       headline: copy.title,
       description: copy.description,
       inLanguage: lang,
-      datePublished: TODAY,
-      dateModified: TODAY,
+      ...(CONTENT_DATE ? { datePublished: CONTENT_DATE, dateModified: CONTENT_DATE } : {}),
       image: `${BASE}/og.jpg`,
       author: { '@type': 'Organization', name: 'Jessica' },
       publisher: { '@type': 'Organization', name: 'Jessica', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-192.png` } },
