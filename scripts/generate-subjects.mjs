@@ -290,6 +290,14 @@ for (const [key, list] of [...combos.entries()].sort()) {
     { name: `كل كتب ${g.ar}`, item: `${BASE}/welcome/grades/${g.slug}/` },
     { name: `${meta.ar} ${g.colloq}`, item: arUrl },
   ])
+  // A study-method topic exists for four subjects; the rest fall back to the
+  // topics hub. One line, so a reader who lands on a grade+subject page from
+  // search can reach the method page for that subject (and from there the video
+  // lessons it links).
+  const topicSlug = { english: 'english', science: 'science', math: 'math', arabic: 'arabic' }[meta.slug]
+  const topicLine = topicSlug
+    ? `<p class="topic-more">المشكلة في الطريقة مش في المحتوى؟ <a href="../../../topics/${topicSlug}/">إزاي تذاكر ${meta.ar} صح — خطة يومية قصيرة</a></p>`
+    : `<p class="topic-more">نصايح مذاكرة لكل مادة: <a href="../../../topics/">مواضيع المذاكرة</a></p>`
   const relAr = [
     `<a href="../">📚 كل كتب ${g.ar}</a>`,
     ...[...combos.keys()].filter((k) => k.startsWith(`${gradeNum}|`) && k !== key).map((k) => {
@@ -324,7 +332,7 @@ ${crumbAr}
   <table class="books-table"><thead><tr><th>النسخة</th><th>الكتاب</th><th>الحجم</th><th>التحميل</th></tr></thead><tbody>${rows}</tbody></table>
   <p class="note">حقوق الطبع والنشر ملك وزارة التربية والتعليم. الاستخدام للمذاكرة الشخصية فقط.</p>
 </section>
-${midSections}<section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul></section>
+${midSections}<section class="tips"><h2>إزاي تذاكر ${meta.ar} في ${g.colloq}؟ نصائح ومراجعة نهائية</h2><ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul>${topicLine}</section>
 <section class="faq"><h2>أسئلة شائعة</h2>${faq.html}</section>
 <div class="rel-grid">${relAr}</div>
 </div></main>
