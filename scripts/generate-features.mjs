@@ -12,10 +12,15 @@ const BASE = 'https://bishoynabilanis.github.io/jessica'
  * cannot answer, the date is left out instead of invented.
  */
 function contentDate() {
+  // stderr stays quiet: outside a repository git's fatal message is expected,
+  // not a build error, and the page simply ships without a date.
+  const git = (args) =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
   try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'scripts/features-data.mjs'], {
-      encoding: 'utf8',
-    }).trim()
+    // A shallow clone answers from the grafted history and can hand back a
+    // plausible but wrong date, so it counts as no answer at all.
+    if (git(['rev-parse', '--is-shallow-repository']) === 'true') return null
+    const out = git(['log', '-1', '--format=%cs', '--', 'scripts/features-data.mjs'])
     return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
   } catch {
     return null
