@@ -87,4 +87,10 @@ for (const slug of pages.sort()) {
   }
 }
 console.log(`${checked} page(s) checked against live titles, ${skipped} without a video, ${drift} drift`)
+// The same run also guards the other article-page invariant that has no home in
+// CI: a Term 1 article whose grade has a review page links it, and no other
+// article does. The twelve Primary 1 pages are committed by hand, so this is the
+// only thing that keeps them in step with the generated ones.
+const { execFileSync } = await import('node:child_process')
+execFileSync('node', ['scripts/test-term-review-links.mjs'], { stdio: 'inherit' })
 process.exit(drift ? 1 : 0)
