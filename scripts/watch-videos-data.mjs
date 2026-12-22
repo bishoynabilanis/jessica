@@ -1692,7 +1692,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l3",
-    youtubeId: "03JjWp4Dxug",
+    youtubeId: "tRWFz8QN5hQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1701,12 +1701,12 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "مقال عن فنان",
     summaryAr: "بنقرا مقال عن الفنان محمود مختار، وبنتعلم إزاي نكتب مقال عن شخصية فنية بالترتيب الصح.",
-    uploadDate: "2026-12-02T13:44:58+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T21:16:15+04:00",
+    durationSec: 482
   },
   {
     id: "pr2-t1-u4-l4",
-    youtubeId: "uo6463PAOTs",
+    youtubeId: "gRB_CxcgUZ8",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1715,12 +1715,12 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "مختلفين لكن مترابطين",
     summaryAr: "وقت الحكاية: مغامرة الجزيرة المخفية، الفصل الأول مختلفين لكن مترابطين. adventure يعني مغامرة، وhidden يعني مخفي.",
-    uploadDate: "2026-12-02T13:45:48+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T21:49:48+04:00",
+    durationSec: 510
   },
   {
     id: "pr2-t1-u4-l5",
-    youtubeId: "QsVbjPqVQfI",
+    youtubeId: "knXawtIoD8s",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1729,12 +1729,12 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار في المتحف عن الفن الحديث، وبنتعلم نسأل ونعبّر عن رأينا زي What do you think of...?",
-    uploadDate: "2026-12-02T13:39:21+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T22:20:48+04:00",
+    durationSec: 484
   },
   {
     id: "pr2-t1-u4-l6",
-    youtubeId: "2h-n-d4L-LE",
+    youtubeId: "An0lHRHFLps",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1743,8 +1743,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "تقييم أدائي",
     summaryAr: "درس الكتابة: بنكتب إيميل عن الفن ونقيّم أداءنا، بصيغة إيميل صح: تحية وموضوع وخاتمة.",
-    uploadDate: "2026-12-02T13:46:46+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T22:46:41+04:00",
+    durationSec: 478
   },
   {
     id: "pr2-t1-u5-l1",
@@ -1762,7 +1762,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l2",
-    youtubeId: "l4X4qQELjNY",
+    youtubeId: "GMywgOP3gvg",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1771,12 +1771,12 @@ export const VIDEOS = [
     lesson: 2,
     titleAr: "جولة في القاهرة",
     summaryAr: "المقارنة والتفضيل: بنقارن بين حاجتين بـ more زي more intelligent يعني أذكى، وبنفضّل بـ the most زي the most intelligent يعني الأذكى.",
-    uploadDate: "2026-12-02T13:59:37+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T13:15:52+04:00",
+    durationSec: 449
   },
   {
     id: "pr2-t1-u5-l3",
-    youtubeId: "V93Q-kpmGEM",
+    youtubeId: "WSmhgkdaS8Q",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1785,12 +1785,12 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "حول العالم في أربع أماكن مذهلة",
     summaryAr: "حول العالم في أربع أماكن مذهلة. amazing يعني مذهل، وplace يعني مكان، وfamous يعني مشهور.",
-    uploadDate: "2026-12-02T14:00:25+00:00",
-    unavailable: true
+    uploadDate: "2026-12-05T23:55:41+04:00",
+    durationSec: 462
   },
   {
     id: "pr2-t1-u5-l4",
-    youtubeId: "SS6hKqXbHmg",
+    youtubeId: "mRDEP2wCrYU",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1799,12 +1799,12 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "الحرية والصداقة",
     summaryAr: "مغامرة الجزيرة المخفية، الفصل التاني: الحرية والصداقة. freedom يعني حرية، وfriendship يعني صداقة.",
-    uploadDate: "2026-12-02T14:01:16+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T00:07:20+04:00",
+    durationSec: 534
   },
   {
     id: "pr2-t1-u5-l5",
-    youtubeId: "InP94P-rWjQ",
+    youtubeId: "QHo0MNEWC3g",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1813,12 +1813,12 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار عن السفر وحول العالم، بنتعلم نسأل عن الأماكن ونحكي عن رحلاتنا.",
-    uploadDate: "2026-12-02T13:56:20+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T00:34:18+04:00",
+    durationSec: 495
   },
   {
     id: "pr2-t1-u5-l6",
-    youtubeId: "oZ_8o8tnFzg",
+    youtubeId: "_PLTBk7yYFM",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1827,8 +1827,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "تعالوا نستكشف مع بعض",
     summaryAr: "درس الكتابة: بنكتب بوست سوشيال ميديا يشجع الناس على الاستكشاف، بجمل قصيرة وجذابة.",
-    uploadDate: "2026-12-02T14:02:04+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T01:13:39+04:00",
+    durationSec: 478
   },
   {
     id: "pr2-t1-u6-l1",
@@ -1860,7 +1860,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u6-l3",
-    youtubeId: "ZP2zZLQkInc",
+    youtubeId: "ySN83mokZrs",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1869,12 +1869,12 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "رجل صنع تأثيرًا",
     summaryAr: "قصة المهندس المصري الشهير هاني عازر، وكلمات الوظائف والهندسة: engineer يعني مهندس، chief engineer يعني كبير المهندسين في المشروع، مع تدريبات استماع واختيار.",
-    uploadDate: "2026-12-02T14:52:58+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T03:15:20+04:00",
+    durationSec: 481
   },
   {
     id: "pr2-t1-u6-l4",
-    youtubeId: "eiqx4O8_uL8",
+    youtubeId: "OlC5C0VR2h0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1883,12 +1883,12 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "العمل بروح الفريق",
     summaryAr: "كلمات العمل الجماعي: leadership يعني القيادة، creativity يعني الإبداع واستخدام الخيال لعمل حاجات جديدة، sensors يعني أجهزة استشعار، مع تدريبات اختيار الكلمة الصح.",
-    uploadDate: "2026-12-02T14:54:33+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T04:04:19+04:00",
+    durationSec: 535
   },
   {
     id: "pr2-t1-u6-l5",
-    youtubeId: "fxQgdbMGM6I",
+    youtubeId: "Rs6QPO6wZyo",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1897,12 +1897,12 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "الحالة الشرطية التخيلية في الكلام: If I had more time, I would design a solar-powered backpack، وكلمة deadline يعني الموعد النهائي، مع تدريبات اختيار.",
-    uploadDate: "2026-12-02T14:55:59+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T04:14:51+04:00",
+    durationSec: 483
   },
   {
     id: "pr2-t1-u6-l6",
-    youtubeId: "BRmW2Xsz-ig",
+    youtubeId: "-MAA4Q9yRfQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1911,8 +1911,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "سيرة عن أحمد إدريس",
     summaryAr: "سيرة الجندي النوبي الشجاع أحمد إدريس في الجيش المصري، وكلمات: victory يعني نصر، feedback يعني رأي وتقييم، deadline يعني الموعد النهائي، مع تدريبات اختيار.",
-    uploadDate: "2026-12-02T14:58:44+00:00",
-    unavailable: true
+    uploadDate: "2026-12-06T04:32:58+04:00",
+    durationSec: 530
   },
   {
     id: "p4-t1-u2-l1",

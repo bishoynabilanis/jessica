@@ -33,18 +33,14 @@
 // (ZLKOIDeZw3o, channel RSS 2026-12-22T04:34:07Z, oEmbed 200, player response
 // OK, isUnlisted false, 15:09) and left this list; the old E-u1i_fCDH4 is no
 // longer referenced anywhere.
+// Released 2026-12-22: pr2-t1-u4-l3..l6, pr2-t1-u5-l2..l6 and pr2-t1-u6-l3..l6 each
+// got a publicly playable video (tRWFz8QN5hQ, gRB_CxcgUZ8, knXawtIoD8s, An0lHRHFLps,
+// GMywgOP3gvg, WSmhgkdaS8Q, mRDEP2wCrYU, QHo0MNEWC3g, _PLTBk7yYFM, ySN83mokZrs,
+// OlC5C0VR2h0, Rs6QPO6wZyo, -MAA4Q9yRfQ): each answers 200 on oEmbed, its player page
+// reports publishDate 2026-12-05/06 and a real duration, and the written article for the
+// same lesson already embedded it. The thirteen old ids (03JjWp4Dxug, uo6463PAOTs,
+// QsVbjPqVQfI, 2h-n-d4L-LE, l4X4qQELjNY, V93Q-kpmGEM, SS6hKqXbHmg, InP94P-rWjQ,
+// oZ_8o8tnFzg, ZP2zZLQkInc, eiqx4O8_uL8, fxQgdbMGM6I, BRmW2Xsz-ig) still answer 403 and
+// are no longer referenced anywhere.
 export const HELD_LESSONS = new Set([
-  'pr2-t1-u4-l3', // 03JjWp4Dxug
-  'pr2-t1-u4-l4', // uo6463PAOTs
-  'pr2-t1-u4-l5', // QsVbjPqVQfI
-  'pr2-t1-u4-l6', // 2h-n-d4L-LE
-  'pr2-t1-u5-l2', // l4X4qQELjNY
-  'pr2-t1-u5-l3', // V93Q-kpmGEM
-  'pr2-t1-u5-l4', // SS6hKqXbHmg
-  'pr2-t1-u5-l5', // InP94P-rWjQ
-  'pr2-t1-u5-l6', // oZ_8o8tnFzg
-  'pr2-t1-u6-l3', // ZP2zZLQkInc
-  'pr2-t1-u6-l4', // eiqx4O8_uL8
-  'pr2-t1-u6-l5', // fxQgdbMGM6I
-  'pr2-t1-u6-l6', // BRmW2Xsz-ig
 ])
