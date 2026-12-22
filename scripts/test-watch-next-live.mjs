@@ -18,8 +18,13 @@ const unavailable = new Set(VIDEOS.filter((v) => v.unavailable).map((v) => v.id)
 // still exist in the generator, so the guard checks the code instead of the data.
 if (unavailable.size === 0) {
   const generator = readFileSync('scripts/generate-watch.mjs', 'utf8')
+  console.log('next-live: no lesson is marked unavailable; the skip rule is checked against the generator code only')
   assert.ok(
-    generator.includes('v.unavailable') && generator.includes('target.unavailable'),
+    generator.includes('if (video.unavailable) return renderUnavailablePage(video)'),
+    'no lesson is marked unavailable and the generator lost its unavailable branch',
+  )
+  assert.ok(
+    generator.includes('return target.unavailable ? undefined : target'),
     'no lesson is marked unavailable and the generator lost its skip rule',
   )
 }

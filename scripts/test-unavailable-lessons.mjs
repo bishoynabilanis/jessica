@@ -22,8 +22,9 @@ const unavailable = VIDEOS.filter((v) => v.unavailable)
 // so the guard verifies the generator still renders the notice branch instead.
 if (!unavailable.length) {
   const generator = readFileSync('scripts/generate-watch.mjs', 'utf8')
+  console.log('unavailable-lessons: no lesson is marked unavailable; the notice branch is checked against the generator code only')
   assert.ok(
-    generator.includes('function renderUnavailablePage') && generator.includes('video.unavailable'),
+    generator.includes('if (video.unavailable) return renderUnavailablePage(video)'),
     'no lesson is marked unavailable and the generator lost its notice branch',
   )
 }
