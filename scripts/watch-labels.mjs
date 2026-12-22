@@ -49,9 +49,27 @@ export function displayTitle(video) {
 
 const LABEL_FALLBACK = 'شرح قواعد إنجليزي'
 
+/**
+ * «الدرس N» for a numbered lesson, so the page says which lesson of the unit it
+ * is. A review lesson has no lesson number and gets nothing here: its own label
+ * already carries «مراجعة N».
+ */
+export function lessonNumberLabel(video) {
+  if (video.review !== undefined && video.review !== null) return ''
+  if (!Number.isInteger(video.lesson) || video.lesson < 1) return ''
+  return `الدرس ${video.lesson}`
+}
+
 /** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
 export function pageTitle(video, gradeAr) {
-  return [video.label ?? LABEL_FALLBACK, gradeAr, unitLabel(video), lessonTitle(video)]
+  const unit = unitLabel(video)
+  const lessonNo = lessonNumberLabel(video)
+  return [
+    video.label ?? LABEL_FALLBACK,
+    gradeAr,
+    lessonNo ? `${unit} · ${lessonNo}` : unit,
+    lessonTitle(video),
+  ]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
 }
