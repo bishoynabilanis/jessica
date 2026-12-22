@@ -86,7 +86,10 @@ EXTRA_CSS = ('.exam{background:#ffe3a3;border-radius:10px;padding:10px 14px;font
  # Share links a reader chooses to use: no script, no third-party widget, just
  # the two official share URLs on this page's own canonical address.
  'p.share{margin:6px 0 0;font-size:15px}'
- 'p.share a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}')
+ 'p.share a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}'
+ # Printed review pages are a links sheet: the share row is a screen affordance,
+ # so it leaves the paper exactly like the CTA line does.
+ '@media print{p.share{display:none}}')
 
 def published_titles(data_dir):
     """Lesson title as published on the lesson page: data JSON for prep grades, build_p1.L for Primary 1."""
