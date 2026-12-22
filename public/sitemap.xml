@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -1142,7 +1142,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/prep-2/english/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3809,7 +3809,17 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-l1/</loc>
-  <lastmod>2026-12-02</lastmod>
+  <lastmod>2026-12-22</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/RqEFGFK3ODw/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 4 · الدرس 1 | رحلة في عالم الفن</video:title>
+    <video:description>شرح درس A Journey Through Art (ص ٥٩–٦٠)، أول درس في الوحدة الرابعة (Art and Expression): سؤالَي المناقشة في الكتاب، ونص «A World of Imagination!» في ثلاث فقرات مع عشر كلمات بالخط العريض، وسؤالين اختيار من متعدد، وسؤالين كتابة، وصندوق Reading Tip عن الـscanning، ومطابقة خمس كلمات بمعانيها، وأربع جمل ناقصة مع صندوق الكلمات، ونشاط Think-Pair-Share بنموذج الحوار اللي في الكتاب.
+الكتاب مابيطبعش إجابات، فكل إجابة في الفيديو من إعدادنا ومبنية على جمل من النص نفسه.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/RqEFGFK3ODw</video:player_loc>
+    <video:duration>772</video:duration>
+    <video:publication_date>2026-12-22T07:17:07+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-l2/</loc>
