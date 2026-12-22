@@ -93,4 +93,5 @@ console.log(`${checked} page(s) checked against live titles, ${skipped} without 
 // only thing that keeps them in step with the generated ones.
 const { execFileSync } = await import('node:child_process')
 execFileSync('node', ['scripts/test-term-review-links.mjs'], { stdio: 'inherit' })
+execFileSync('node', ['scripts/test-hub-links.mjs'], { stdio: 'inherit' })
 process.exit(drift ? 1 : 0)

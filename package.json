@@ -17,6 +17,7 @@
     "lint:fix": "eslint . --fix",
     "check:share": "node scripts/check-share.mjs",
     "check:term-review": "node scripts/test-term-review-links.mjs",
+    "check:hub-links": "node scripts/test-hub-links.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:seo-watch": "node scripts/test-seo-watch-retry.mjs && node scripts/test-title-drift.mjs && node scripts/check-watch-book-links.mjs && node scripts/test-unavailable-lessons.mjs && node scripts/test-watch-next-live.mjs && node scripts/test-held-lessons.mjs && node scripts/test-watch-playlist-term.mjs && node scripts/test-watch-grammar.mjs && node scripts/test-subject-grammar-link.mjs && node scripts/test-sibling-language-link.mjs && node scripts/test-faq-page.mjs && node scripts/test-faq-parity.mjs",
     "check:birthday": "node scripts/check-birthday.mjs",

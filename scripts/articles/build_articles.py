@@ -260,7 +260,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
         if vid:
             has_vid = True
             rows.append('<li class="hub-row"><a href="%s">%s</a>'
-                        '<a class="vid" href="../watch/%s/">فيديو</a></li>' % (h, e(t), e(vid)))
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), e(vid)))
         else:
             rows.append('<li><a href="%s">%s</a></li>' % (h, e(t)))
     lis = ''.join(rows)
