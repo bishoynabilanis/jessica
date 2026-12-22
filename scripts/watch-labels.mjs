@@ -49,9 +49,37 @@ export function displayTitle(video) {
 
 const LABEL_FALLBACK = 'شرح قواعد إنجليزي'
 
+/**
+ * «الدرس N» for a numbered lesson, so the page says which lesson of the unit it
+ * is. A review lesson has no lesson number and gets nothing here: its own label
+ * already carries «مراجعة N».
+ */
+export function lessonNumberLabel(video) {
+  if (video.review !== undefined && video.review !== null) return ''
+  if (!Number.isInteger(video.lesson) || video.lesson < 1) return ''
+  return `الدرس ${video.lesson}`
+}
+
+/**
+ * The unit segment as one unbreakable run: «الوحدة 1 · الدرس 4». Non-breaking
+ * spaces keep the unit and its lesson number on the same line in a <title>, an
+ * <h1> or a social card, where a plain space lets the number wrap alone.
+ */
+export function unitSegment(video) {
+  // Every space inside the labels is non-breaking too: «الوحدة 1» must not
+  // separate from its number, or the number wraps away from the word it belongs
+  // to even when the dot is bound.
+  const glue = (text) => String(text).replace(/ /g, '\u00A0')
+  const lessonNo = lessonNumberLabel(video)
+  // A review segment carries no lesson number, so it keeps its plain spaces and
+  // stays byte-identical to what the review pages already publish.
+  if (!lessonNo) return unitLabel(video)
+  return `${glue(unitLabel(video))}\u00A0·\u00A0${glue(lessonNo)}`
+}
+
 /** «label | grade | unit-or-review | lesson» with empty parts dropped, never a blank segment. */
 export function pageTitle(video, gradeAr) {
-  return [video.label ?? LABEL_FALLBACK, gradeAr, unitLabel(video), lessonTitle(video)]
+  return [video.label ?? LABEL_FALLBACK, gradeAr, unitSegment(video), lessonTitle(video)]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
 }
@@ -59,7 +87,7 @@ export function pageTitle(video, gradeAr) {
 /** Social title: the lesson name (or its book place), the grade, and the unit when a lesson names it. */
 export function ogTitle(video, gradeAr) {
   const title = lessonTitle(video)
-  return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitLabel(video) : null]
+  return [`شرح ${displayTitle(video)}`, gradeAr, title ? unitSegment(video) : null]
     .filter((part) => part !== undefined && part !== null && String(part).trim() !== '')
     .join(' | ')
 }
