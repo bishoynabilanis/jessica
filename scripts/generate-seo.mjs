@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 import { FEATURES } from './features-data.mjs'
+import { VIDEOS } from './watch-videos-data.mjs'
+import { GRADE_SLUG } from './subject-links.mjs'
 import { SUBJECT_META } from './subjects-data.mjs'
 import { TOC_UNITS } from './toc-units.mjs'
 import path from 'node:path'
@@ -429,7 +431,15 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
 </section>`
     : ''
 
-  const WATCH_GRADE = { 'primary-1': 1, 'primary-2': 2, 'primary-5': 5, 'prep-1': 7, 'prep-2': 8, 'prep-3': 9 }
+  // Derived from the lesson data, not typed by hand: a grade gets the link exactly
+  // when it has at least one published lesson. The hand-written map this replaces
+  // had frozen, so primary-4 sat with 30 published lessons and no link to them
+  // while grades with 8 lessons had one.
+  const WATCH_GRADE = Object.fromEntries(
+    [...new Set(VIDEOS.filter((video) => video.youtubeId && !video.unavailable).map((video) => Number(video.grade)))]
+      .map((grade) => [GRADE_SLUG[grade], grade])
+      .filter(([slug]) => slug)
+  )
   const watch = WATCH_GRADE[slug]
     ? `<a href="../../../watch/#grade-${WATCH_GRADE[slug]}">🎬 فيديوهات الصف</a>`
     : ''
