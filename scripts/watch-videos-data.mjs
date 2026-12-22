@@ -350,7 +350,7 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u1-l3",
-    youtubeId: "uGjT1ivfUW4",
+    youtubeId: "0gdZlG_Z554",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
@@ -358,12 +358,12 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "لحظة المراية",
     summaryAr: "درس فيه حوار قصير قدام المراية بنتعلم منه كلمات المشاعر وإزاي نحكي عن نفسنا. وبنشوف إزاي الكلام بيغيّر اللي إحنا شايفينه في المراية.",
-    uploadDate: "2026-12-08T07:00:12+00:00",
+    uploadDate: "2026-12-18T09:34:00+00:00",
     durationSec: 714,
   },
   {
     id: "p3-t1-u1-l4",
-    youtubeId: "jznoSYLPIZw",
+    youtubeId: "wPUPp1ZcsSc",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
@@ -371,7 +371,7 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "مشروع حديقة المدرسة - الجزء الأول",
     summaryAr: "أول جزء من قصة مشروع حديقة المدرسة، بنقراه فقرة فقرة بشرح مصري. وبنشوف إزاي صاحبة الفكرة بتبدأ وتحاول تقنع الناس بيها.",
-    uploadDate: "2026-12-08T07:08:36+00:00",
+    uploadDate: "2026-12-18T11:00:00+00:00",
     durationSec: 653,
   },
   {
