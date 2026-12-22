@@ -241,8 +241,38 @@ def article_index(out, lessons, lessons_p1, links):
             '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
             '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>'), encoding='utf-8')
 
+# A hub row is (href, text), or (href, text, watch_slug) when that lesson has a
+# video page. The third element adds the same small «فيديو» link the review pages
+# carry, so a parent browsing the grade's written lessons can jump straight to the
+# lesson's video instead of opening the article first.
+# Five Prep 3 lessons play a different video on their article than on their
+# lesson page (same lesson, different upload, and in one case a different
+# chapter), so production has to name the approved cut before either surface
+# moves. Until then their hub rows get no video button: the button would send a
+# reader to a video the article beside it does not play.
+HUB_VID_EXCLUDE = {
+    'p3-t1-u1-l3', 'p3-t1-u1-l4', 'p3-t1-u2-l2', 'p3-t1-u2-l3', 'p3-t1-u2-l4',
+}
+
+HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
+  'li.hub-row>a:first-child{flex:1 1 auto;min-width:0}'
+  'li.hub-row>a.vid{flex:0 0 auto;min-height:44px;line-height:44px;padding:0 10px;border-radius:8px;'
+  'background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}')
+
+
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra=''):
-    lis = ''.join('<li><a href="%s">%s</a></li>' % (h, e(t)) for h, t in items)
+    rows = []
+    has_vid = False
+    for item in items:
+        h, t = item[0], item[1]
+        vid = item[2] if len(item) > 2 and item[2] else None
+        if vid:
+            has_vid = True
+            rows.append('<li class="hub-row"><a href="%s">%s</a>'
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), e(vid)))
+        else:
+            rows.append('<li><a href="%s">%s</a></li>' % (h, e(t)))
+    lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     if watch_grade:
         share = 'https://wa.me/?text=' + quote(title + ' ' + canon, safe='')
@@ -253,7 +283,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
+      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
@@ -289,13 +319,16 @@ def main():
         for g, gar in grades:
             path = out / ('grade-%d' % g) / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
-            its = [('../%s/' % d['slug'], d['title']) for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
+            its = [('../%s/' % d['slug'], d['title'],
+                    None if d['slug'] in HUB_VID_EXCLUDE else WATCH_BY_LESSON.get((g, d['unit'], d['lesson'])))
+                   for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
               url('grade-%d' % g), '../', watch_grade=g), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
-            items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}") for d in lessons_p1]
+            items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}",
+                      WATCH_BY_LESSON.get((1, d['u'], d['n']))) for d in lessons_p1]
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
