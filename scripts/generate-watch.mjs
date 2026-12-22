@@ -370,7 +370,7 @@ function renderUnavailablePage(video) {
 // two items, and the last one carries no item URL.
 // Chapter-summary entries carry lesson 0: there is no "الجزء 0" to show.
 function partPhrase(video) {
-  return Number(video.lesson) > 0 ? ` · الجزء ${video.lesson}` : ''
+  return Number(video.lesson) > 0 ? ` · الدرس ${video.lesson}` : ''
 }
 
 function breadcrumbJson(video, title) {
@@ -423,7 +423,7 @@ function renderPage(video) {
     UNIT: String(video.unit),
     UNIT_LABEL: escText(unitLabel(video)),
     LESSON: String(video.lesson),
-    PART_PHRASE: video.lesson > 0 ? `، الجزء ${video.lesson}` : '',
+    PART_PHRASE: video.lesson > 0 ? `، الدرس ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(lessonTitle(video)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     H1_TEXT: escText(pageTitle(video, gradeAr)),
