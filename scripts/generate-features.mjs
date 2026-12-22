@@ -1,9 +1,32 @@
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { FEATURES } from './features-data.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
-const TODAY = new Date().toISOString().slice(0, 10)
+
+/**
+ * The real content date of these pages: the newest commit that touched the
+ * data file they are generated from. A build is not a content change, so the
+ * build day must never appear as a publication or modification date; when git
+ * cannot answer, the date is left out instead of invented.
+ */
+function contentDate() {
+  // stderr stays quiet: outside a repository git's fatal message is expected,
+  // not a build error, and the page simply ships without a date.
+  const git = (args) =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+  try {
+    // A shallow clone answers from the grafted history and can hand back a
+    // plausible but wrong date, so it counts as no answer at all.
+    if (git(['rev-parse', '--is-shallow-repository']) === 'true') return null
+    const out = git(['log', '-1', '--format=%cs', '--', 'scripts/features-data.mjs'])
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
+  } catch {
+    return null
+  }
+}
+const CONTENT_DATE = contentDate()
 
 const esc = (value) =>
   String(value)
@@ -158,8 +181,7 @@ function featurePage(feature, lang) {
       headline: copy.title,
       description: copy.description,
       inLanguage: lang,
-      datePublished: TODAY,
-      dateModified: TODAY,
+      ...(CONTENT_DATE ? { datePublished: CONTENT_DATE, dateModified: CONTENT_DATE } : {}),
       image: `${BASE}/og.jpg`,
       author: { '@type': 'Organization', name: 'Jessica' },
       publisher: { '@type': 'Organization', name: 'Jessica', logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-192.png` } },
