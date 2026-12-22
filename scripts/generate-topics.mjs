@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { VIDEOS } from './watch-videos-data.mjs'
+import { SUBJECT_AR } from './subject-links.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const OUT = 'public/welcome/topics'
@@ -363,6 +365,11 @@ const TOPICS = [
     description:
       'خطة عملية لمذاكرة الإنجليزي للمرحلة الابتدائية والإعدادية: ١٠ كلمات يوميًا، قاعدة واحدة، ١٠ دقايق استماع، وكتابة ٣ جمل — بدون حفظ قوائم طويلة.',
     keyword: 'ازاي اذاكر انجليزي',
+    video: {
+      subject: 'english',
+      heading: 'دروس الإنجليزي بالفيديو',
+      intro: 'الخطة دي بتشتغل أحسن لو في شرح جنبها. دروس الإنجليزي على الموقع فيديو، مرتّبة بالصف والوحدة — اختار صفك:',
+    },
     minutes: 5,
     intro:
       'الإنجليزي مادة مهارة، مش مادة حفظ. الطالب اللي بيحفظ كلمات من غير ما يستخدمها بينجح في الامتحان القصير وينسى بعد شهر. الخطة دي بتاخد ٢٥ دقيقة يوميًا وبتغطي الكلمات والجرامر والاستماع والكتابة.',
@@ -546,6 +553,11 @@ const TOPICS = [
     description:
       'طريقة مذاكرة العلوم (علوم، فيزياء، كيمياء، أحياء): ظاهرة + سبب + نتيجة، رسم بدل حفظ، ٥ مصطلحات في الجلسة، وأسئلة «ليه» بدل «إيه».',
     keyword: 'ازاي اذاكر علوم',
+    video: {
+      subject: 'science',
+      heading: 'دروس العلوم بالفيديو',
+      intro: 'لو محتاج تشوف الظاهرة مش تتخيلها، فيه دروس علوم فيديو على الموقع بنفس منهج الوزارة — اختار صفك:',
+    },
     minutes: 5,
     intro:
       'العلوم أكتر مادة بيتظلم فيها الطالب: بيحفظ نص الدرس ويطلع من الامتحان وهو مش فاهم الظاهرة. السبب إن العلوم مش معلومات متفرقة — هي سبب ونتيجة. لما تفهم السبب، النتيجة بتتحفظ لوحدها.',
@@ -894,6 +906,45 @@ const TOPICS = [
 
 const TOPIC_BY_SLUG = Object.fromEntries(TOPICS.map((topic) => [topic.slug, topic]))
 
+const GRADE_AR = {
+  1: 'أولى ابتدائي',
+  2: 'تانية ابتدائي',
+  3: 'تالتة ابتدائي',
+  4: 'رابعة ابتدائي',
+  5: 'خامسة ابتدائي',
+  6: 'سادسة ابتدائي',
+  7: 'أولى إعدادي',
+  8: 'تانية إعدادي',
+  9: 'تالتة إعدادي',
+}
+
+/**
+ * A topic that talks about studying a subject should reach the site's own video
+ * lessons for it. The block lists one link per grade that really has a public
+ * lesson of that subject, straight to that grade's section of /watch/, and is
+ * built from VIDEOS so a grade appears or disappears with the data instead of
+ * being written by hand. A subject with no public lesson gets no block at all.
+ */
+function videoBlock(topic) {
+  if (!topic.video) return ''
+  const { subject } = topic.video
+  const grades = [...new Set(
+    VIDEOS.filter((video) => video.youtubeId && !video.unavailable && video.subject === subject)
+      .map((video) => Number(video.grade))
+  )].filter((grade) => GRADE_AR[grade]).sort((a, b) => a - b)
+  if (!grades.length) return ''
+  const links = grades
+    .map((grade) => `<a href="../../../watch/#grade-${grade}">🎬 ${SUBJECT_AR[subject] ?? subject} ${GRADE_AR[grade]}</a>`)
+    .join('\n  ')
+  return `<h2>${topic.video.heading}</h2>
+<p>${topic.video.intro}</p>
+<div class="rel-grid">
+  ${links}
+  <a href="../../../watch/">كل دروس الفيديو ←</a>
+</div>
+`
+}
+
 /** Render a number with Arabic-Indic digits so the copy stays consistent. */
 function ar(value) {
   return String(value).replace(/[0-9]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'[Number(digit)])
@@ -1010,7 +1061,7 @@ function page(topic) {
 
   return `${head({ topic, ld })}
 ${body}
-<div class="cta-box">
+${videoBlock(topic)}<div class="cta-box">
   <p>${topic.cta}</p>
   <p style="font-weight:400;font-size:13px">Jessica مجانية، بدون حساب، وبتشتغل على كتب الوزارة الرسمية.</p>
   <a class="btn" href="../../../">افتح Jessica ←</a>
