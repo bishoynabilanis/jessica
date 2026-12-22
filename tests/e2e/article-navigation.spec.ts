@@ -23,20 +23,23 @@ test('article index and grade hubs reach every lesson in the correct grade', asy
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${canonicalBase}${hub}/`)
     const expected = items.filter((slug) => slug.startsWith(prefix)).sort()
     expect(expected.length).toBeGreaterThan(0)
-    const found = await page.locator('main ul li a:not(.vid)').evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href')).sort(),
+    const rows = await page.locator('main ul li').evaluateAll((items) =>
+      items.map((li) => {
+        const art = li.querySelector('a:not(.vid)')
+        const vid = li.querySelector('a.vid')
+        return { art: art?.getAttribute('href') ?? '', vid: vid?.getAttribute('href') ?? '' }
+      }),
     )
-    expect(found).toEqual(expected.map((slug) => `../${slug}/`))
-    // A row may also carry a video shortcut. It must point at that lesson's own
-    // video page, never at another lesson and never at a page that does not exist.
-    const shortcuts = await page.locator('main ul li a.vid').evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href') ?? ''),
-    )
-    for (const href of shortcuts) {
-      expect(href).toMatch(/^\.\.\/\.\.\/watch\/[a-z0-9-]+\/$/)
-      const slug = href.replace(/^\.\.\/\.\.\/watch\//, '').replace(/\/$/, '')
-      expect(expected).toContain(slug)
-      expect(existsSync(`public/watch/${slug}/index.html`)).toBe(true)
+    expect(rows.map((row) => row.art).sort()).toEqual(expected.map((slug) => `../${slug}/`))
+    // A row may also carry a video shortcut. It must point at an existing video
+    // page, and that page must belong to the same lesson: every video page links
+    // the article of the lesson it teaches.
+    for (const row of rows.filter((r) => r.vid)) {
+      expect(row.vid).toMatch(/^\.\.\/\.\.\/watch\/[a-z0-9-]+\/$/)
+      const watchSlug = row.vid.replace(/^\.\.\/\.\.\/watch\//, '').replace(/\/$/, '')
+      const file = `public/watch/${watchSlug}/index.html`
+      expect(existsSync(file)).toBe(true)
+      expect(readFileSync(file, 'utf8')).toContain(`/articles/${row.art.replace(/^\.\.\//, '').replace(/\/$/, '')}/`)
     }
     await page.getByRole('link', { name: 'رجوع', exact: true }).click()
     await expect(page).toHaveURL(/\/articles\/$/)
