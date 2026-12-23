@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/sitemap/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -866,7 +866,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/english/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -932,7 +932,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/english/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2330,11 +2330,11 @@
   </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/</loc>
-  <lastmod>2026-12-22</lastmod>
+  <lastmod>2026-12-23</lastmod>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/grammar/</loc>
-  <lastmod>2026-12-22</lastmod>
+  <lastmod>2026-12-23</lastmod>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u1-l1/</loc>
@@ -4112,6 +4112,20 @@
   </video:video>
 </url>
   <url>
+  <loc>https://bishoynabilanis.github.io/jessica/watch/p4-t1-u2-self/</loc>
+  <lastmod>2026-12-23</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/KQ9J6a-RW9I/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الرابع الابتدائي | الوحدة 2 | تقييم ذاتي للوحدة التانية</video:title>
+    <video:description>صفحة التقييم الذاتي آخر الوحدة التانية لرابعة ابتدائي (ص ٣٨): «Now I can …» والجملة المطبوعة، والصور الستة اللي من غير كابشن، ومقياس I got it / I'm not sure / I need help، وأصوات f و v بكلماتها، والمضارع البسيط في النفي والسؤال بأمثلة الكتاب. الصفحة مفيهاش إجابات ولا صندوق قواعد مطبوع: التلميذ هو اللي بيقيّم نفسه ويحط علامته.
+النصوص الإنجليزية المطبوعة كلها حرفية، ووصف الصور الستة من عندنا ومكتوب على اللوحة إنه قرايتنا مش مفتاح مطبوع، والشرح بالمصري وعناوين لوحاتنا ولوحة الملخص من إعدادنا. الدرس مفيهوش صندوق قواعد مطبوع.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/KQ9J6a-RW9I</video:player_loc>
+    <video:duration>222</video:duration>
+    <video:publication_date>2026-12-23T10:17:40+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>
+  <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/p5-t1-u1-l1/</loc>
   <lastmod>2026-12-19</lastmod>
   <video:video>
@@ -4161,6 +4175,20 @@
     <video:player_loc>https://www.youtube.com/embed/v10y5mEmyNQ</video:player_loc>
     <video:duration>431</video:duration>
     <video:publication_date>2026-12-22T00:47:55+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>
+  <url>
+  <loc>https://bishoynabilanis.github.io/jessica/watch/p5-t1-u1-l5/</loc>
+  <lastmod>2026-12-23</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/wrxt9_5Avp8/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الخامس الابتدائي | الوحدة 1 · الدرس 5 | اعمل فلاير</video:title>
+    <video:description>شرح درس Think and Create: A Flyer (ص ٢٠–٢٢) لخامسة ابتدائي: فلاير مطعم بقراية إنجليزية، وأجزاؤه الخمسة بأرقامها المطبوعة، وقائمة الأكل بأسعارها، والنصيحة بخمس نقاط، ومقياس النجوم للفيدباك، وبعدين التلميذ بيعمل الفلاير بتاعه على صفحة ٢٢.
+كل النصوص الإنجليزية منقولة حرفيًا من صفحات الدرس، أما الشرح بالمصري وعناوين اللوحات اللي من عندنا ونموذج الفلاير وقائمة التشيك ولوحة الملخص فمن إعدادنا، والنموذج مكتوب عليه إنه من عندنا مش من الكتاب. الدرس مفيهوش صندوق قواعد مطبوع، وجاوب قبل ما تظهر الإجابة.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/wrxt9_5Avp8</video:player_loc>
+    <video:duration>408</video:duration>
+    <video:publication_date>2026-12-23T10:13:17+04:00</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>
