@@ -18,7 +18,7 @@ test('root page: canonical points to the welcome page and matches og:url and hre
   expect(one(/<link rel="canonical" href="([^"]+)"/)).toBe(welcome)
   expect(one(/<meta property="og:url" content="([^"]+)"/)).toBe(welcome)
   expect(html).toContain('hreflang="x-default" href="' + welcome + '"')
-  expect(readFileSync('public/sitemap.xml', 'utf8')).toContain('<loc>' + welcome + '</loc>')
+  expect(readFileSync('public/sitemap-pages.xml', 'utf8')).toContain('<loc>' + welcome + '</loc>')
 })
 
 test('root page: the app still loads', async ({ page }) => {

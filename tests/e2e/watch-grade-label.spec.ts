@@ -56,7 +56,8 @@ test('unavailable watch pages have no iframe and no VideoObject', async ({ page,
 // for the corrected entry (564s, not the notebook mp4's 135s) and must list the
 // prep-3 Unit 3 Lesson 1 video with its own declared duration.
 test('video sitemap carries declared durations', async ({ request }) => {
-  const res = await request.get('/sitemap.xml')
+  // The video entries live in the watch child sitemap now.
+  const res = await request.get('/sitemap-watch.xml')
   const xml = await res.text()
   const u1l1 = xml.match(/<loc>[^<]*watch\/p3-t1-u1-l1\/<\/loc>[\s\S]*?<\/url>/)
   expect(u1l1).toBeTruthy()
