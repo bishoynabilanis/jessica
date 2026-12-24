@@ -83,6 +83,12 @@ _re_share = _re2.compile(r'\n<a class="f" href="https://www\.facebook\.com/share
 # Three pages carry a hand-tuned head: a longer description written for search and an
 # Article block. They are kept here verbatim so a regenerated page is byte-identical to
 # the live one; a page absent from this map gets the standard description and no Article.
+# These three pages carry seven hand-written sections each (text plus hidden answers)
+# that this file does not contain. Regenerating them would delete that teaching
+# material, so the publisher never writes them: their content is maintained by hand
+# in public/articles/<slug>/index.html until it is moved into this file as data.
+HAND_MAINTAINED = {'p1-t1-u1-l1', 'p1-t1-u1-l3', 'p1-t1-u2-l1'}
+
 HEAD_OVERRIDE = {
     'p1-t1-u1-l1': {'meta': "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What's your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.",
         'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What\'s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
@@ -251,6 +257,9 @@ if __name__ == '__main__':
     import sys as _sys, os as _os2
     out = _sys.argv[1] if len(_sys.argv) > 1 else None
     for d in L:
+        if d['slug'] in HAND_MAINTAINED:
+            print('skip (hand-maintained):', d['slug'])
+            continue
         page_html = make(d) + '\n'
         if out:
             dest = _os2.path.join(out, d['slug'])
