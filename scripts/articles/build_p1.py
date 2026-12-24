@@ -20,6 +20,68 @@ YT_TITLE = {
     'p1-t1-u6-l3': "حيواناتي الأليفة My Pets | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 6",
 }
 
+
+# The deployed p1 article pages carry a video block, a share row, a blog line and a
+# VideoObject, none of which the shared page() template emits. They were produced by
+# hand once and never had a generator, so this file now rebuilds exactly that shape
+# from the watch data. A regenerated page must come out byte-identical to the live one.
+import json as _json, subprocess as _sp, os as _os, urllib.parse as _up
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+def _watch_index():
+    try:
+        raw = _sp.run(
+            ['node', '-e', 'import(%r).then(m=>console.log(JSON.stringify('
+             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.id,v.uploadDate,v.durationSec||null]))))'
+             % ('file://' + _os.path.join(_ROOT, 'scripts/watch-videos-data.mjs'))],
+            capture_output=True, text=True, check=True, cwd=_ROOT).stdout
+        return {wid: (up, dur) for wid, up, dur in _json.loads(raw)}
+    except Exception:
+        return {}
+
+WATCH = _watch_index()
+
+def iso_duration(sec):
+    h, m, s = sec // 3600, (sec % 3600) // 60, sec % 60
+    return 'PT' + (('%dH' % h) if h else '') + '%dM%dS' % (m, s)
+
+def video_jsonld(slug, ttl, meta):
+    """The VideoObject the live p1 pages carry, from the lesson's own watch entry."""
+    up, dur = WATCH.get(slug, (None, None))
+    if not up or slug not in VID:
+        return ''
+    obj = {"@context": "https://schema.org", "@type": "VideoObject", "name": ttl, "description": meta,
+           "thumbnailUrl": ["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % VID[slug]],
+           "uploadDate": up}
+    if dur:
+        obj["duration"] = iso_duration(dur)
+    obj.update({"embedUrl": "https://www.youtube-nocookie.com/embed/" + VID[slug],
+                "contentUrl": "https://www.youtube.com/watch?v=" + VID[slug],
+                "inLanguage": "ar", "isFamilyFriendly": True})
+    return '<script type="application/ld+json">' + _json.dumps(obj, ensure_ascii=False) + '</script>'
+
+def video_block(slug, title_ar):
+    """The player and its link row: YouTube always, the watch page when one is live."""
+    if slug not in VID:
+        return ''
+    vid = VID[slug]
+    has_watch = _os.path.exists(_os.path.join(_ROOT, 'public/watch', slug, 'index.html'))
+    watch = (' · <a href="%swatch/%s/">صفحة المشاهدة</a>' % (SITE, slug)) if has_watch else ''
+    return ('<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div>\n'
+            '<p class="box"><a href="https://www.youtube.com/watch?v=%s">شاهد على يوتيوب</a>%s</p>' % (vid, esc(title_ar), vid, watch))
+
+def share_row(ttl, url):
+    wa = 'https://wa.me/?text=' + _up.quote(ttl + ' ' + url, safe='/')
+    fb = 'https://www.facebook.com/sharer/sharer.php?u=' + _up.quote(url, safe='')
+    return ('<p><button type="button" class="printbtn">اطبع المقال</button>'
+            ' <a class="share" href="%s" target="_blank" rel="noopener">شارك على واتساب</a>'
+            ' <a class="share share-fb" href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>' % (wa, fb))
+
+import re as _re2
+_re_share = _re2.compile(r'\n<a class="f" href="https://www\.facebook\.com/sharer/sharer\.php[^"]*">شارك على فيسبوك</a>')
+
+BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>'
+
 G='الصف الأول الابتدائي'
 HUB='primary-1'
 L=[]
@@ -139,13 +201,26 @@ def make(d):
         b+=f'<h2>3) من الحوار ({d["dpage"]})</h2>'+''.join(en(x) for x in d['dialog'])
     b+='<h2>تمارين الكتاب في الدرس ده</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['acts'])+'</ul><p>حلّ التمارين بنفسك في الكتاب، وراجع إجاباتك مع مدرسك.</p>'
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
-    b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>'
-    b+=lesson_nav(d)
+    b+=lesson_nav(d)+'\n'
+    b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>\n'
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
     meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
-    return page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
+    html = page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
                 navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
+    # The live shape: VideoObject in the head, the player and its link row where the
+    # plain template had a bare link, a share row beside the print button, and the
+    # blog line above the print script.
+    html = html.replace('</style>', '</style>' + video_jsonld(slug, ttl, meta), 1)
+    html = html.replace('<p><button type="button" class="printbtn">اطبع المقال</button></p>',
+                        share_row(h1, url), 1)
+    html = html.replace(vlink(slug), video_block(slug, d['ta']), 1)
+    # The live pages' call to action ends at the WhatsApp share; the newer template
+    # adds a Facebook sharer anchor that no p1 page ever carried.
+    html = _re_share.sub('', html, 1)
+    html = html.replace('\n<script>(function(){var b=document.querySelector(".printbtn")',
+                        '\n' + BLOG_LINE + '\n<script>(function(){var b=document.querySelector(".printbtn")', 1)
+    return html
 if __name__ == '__main__':
     for d in L:
         open(d['slug']+'.html','w',encoding='utf-8').write(make(d) + '\n')
