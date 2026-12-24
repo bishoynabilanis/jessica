@@ -333,6 +333,7 @@ export const VIDEOS = [
     titleAr: "The Gifts of Nature",
     summaryAr: "شرح درس The Gifts of Nature للصف الخامس الابتدائي ترم أول: ا",
     uploadDate: "2026-12-11T11:09:58+04:00",
+    durationSec: 608,
   },
   {
     id: "p5-t1-u5-l2",
@@ -345,6 +346,7 @@ export const VIDEOS = [
     titleAr: "Metals and Minerals in Our World",
     summaryAr: "شرح درس Metals and Minerals in Our World لخامسة ابتدائي ترم ",
     uploadDate: "2026-12-11T11:29:08+04:00",
+    durationSec: 874,
   },
   {
     id: "pr1-t1-r1-l1",
@@ -357,6 +359,7 @@ export const VIDEOS = [
     titleAr: "Review 1 Lesson 1",
     summaryAr: "شرح Review 1 Lesson 1 للصف الأول الإعدادي الترم الأول: مراجع",
     uploadDate: "2026-12-06T13:53:20+04:00",
+    durationSec: 485,
   },
   {
     id: "pr1-t1-r1-l2",
@@ -369,6 +372,7 @@ export const VIDEOS = [
     titleAr: "Review 1 Lesson 2",
     summaryAr: "شرح Review 1 Lesson 2 للصف الأول الإعدادي الترم الأول: تصنيف",
     uploadDate: "2026-12-06T13:57:33+04:00",
+    durationSec: 529,
   },
   {
     id: "pr1-t1-r2-l1",
@@ -381,6 +385,7 @@ export const VIDEOS = [
     titleAr: "Review 2 Lesson 1",
     summaryAr: "شرح Review 2 Lesson 1 للصف الأول الإعدادي الترم الأول: مراجع",
     uploadDate: "2026-12-06T14:22:59+04:00",
+    durationSec: 477,
   },
   {
     id: "pr1-t1-r2-l2",
@@ -393,6 +398,7 @@ export const VIDEOS = [
     titleAr: "Review 2 Lesson 2",
     summaryAr: "شرح Review 2 Lesson 2 للصف الأول الإعدادي الترم الأول: مراجع",
     uploadDate: "2026-12-06T14:43:40+04:00",
+    durationSec: 491,
   },
   {
     id: "p3-t1-u1-l1",
@@ -548,6 +554,7 @@ export const VIDEOS = [
     titleAr: "Staying Close",
     summaryAr: "شرح درس Staying Close للصف الثالث الإعدادي ترم أول (المنهج ا",
     uploadDate: "2026-12-07T12:45:16+04:00",
+    durationSec: 444,
   },
   {
     id: "p3-t1-u2-l7",
@@ -716,6 +723,7 @@ export const VIDEOS = [
     titleAr: "Let's Talk",
     summaryAr: "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجد",
     uploadDate: "2026-12-06T14:05:00+04:00",
+    durationSec: 493,
   },
   {
     id: "p3-t1-u4-l7",
@@ -793,6 +801,7 @@ export const VIDEOS = [
     titleAr: "Let's Talk",
     summaryAr: "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجد",
     uploadDate: "2026-12-07T18:17:00+04:00",
+    durationSec: 384,
   },
   {
     id: "p3-t1-u5-l6",
@@ -805,6 +814,7 @@ export const VIDEOS = [
     titleAr: "Try, Learn, and Improve",
     summaryAr: "شرح درس Try, Learn, and Improve للصف الثالث الإعدادي ترم أول",
     uploadDate: "2026-12-07T18:39:00+04:00",
+    durationSec: 394,
   },
   {
     id: "p3-t1-u5-l7",
@@ -882,6 +892,7 @@ export const VIDEOS = [
     titleAr: "Let's Talk",
     summaryAr: "شرح درس Let's Talk للصف الثالث الإعدادي ترم أول (المنهج الجد",
     uploadDate: "2026-12-07T21:52:38+04:00",
+    durationSec: 458,
   },
   {
     id: "p3-t1-u6-l6",
@@ -894,6 +905,7 @@ export const VIDEOS = [
     titleAr: "My Own Story",
     summaryAr: "شرح درس My Own Story للصف الثالث الإعدادي ترم أول (المنهج ال",
     uploadDate: "2026-12-07T22:27:29+04:00",
+    durationSec: 401,
   },
   {
     id: "p3-t1-u6-l7",
@@ -971,6 +983,7 @@ export const VIDEOS = [
     titleAr: "إيميل لصاحبك",
     summaryAr: "إزاي تكتب إيميل لصاحبك عن يومك الرقمي من ٨٠ لـ١٠٠ كلمة: تحية وسبب الكتابة وجمل قصيرة وخاتمة، وقواعد الحروف الكبيرة.",
     uploadDate: "2026-12-05T19:05:26-08:00",
+    durationSec: 464,
   },
   {
     id: "pr1-t1-u1-l6",
@@ -983,6 +996,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "نشاط Circle Sharing وقواعد المائدة المستديرة الأربعة، وبوستر الأمان الرقمي بخمس نصايح على الأقل.",
     uploadDate: "2026-12-05T19:19:16-08:00",
+    durationSec: 418,
   },
   {
     id: "pr1-t1-u2-l1",
@@ -1047,6 +1061,7 @@ export const VIDEOS = [
     titleAr: "خطة التعلّم بتاعتي",
     summaryAr: "إزاي تكتب فقرة عن عادات تعلمك، وعلامات الترقيم: النقطة آخر الجملة وعلامة الاستفهام آخر السؤال.",
     uploadDate: "2026-12-05T20:11:22-08:00",
+    durationSec: 462,
   },
   {
     id: "pr1-t1-u2-l6",
@@ -1059,6 +1074,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "أسئلة النقاش وجمل البداية (sentence starters) ومشروع Learning Journal اللي بتشاركه مع مجموعتك.",
     uploadDate: "2026-12-05T20:24:13-08:00",
+    durationSec: 476,
   },
   {
     id: "pr1-t1-u3-l1",
@@ -1123,6 +1139,7 @@ export const VIDEOS = [
     titleAr: "بطل عمل فرق: د. محمد غنيم",
     summaryAr: "إزاي تكتب سيرة شخص بتحترمه بالماضي البسيط وصفاته، واستخدام الفاصلة في القوايم والربط والمناداة.",
     uploadDate: "2026-12-05T21:28:32-08:00",
+    durationSec: 524,
   },
   {
     id: "pr1-t1-u3-l6",
@@ -1135,6 +1152,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "أسئلة النقاش عن القدوة، وبوستر My Role Model: اسم وصورة وحقايق وصفات وجملة إلهام.",
     uploadDate: "2026-12-05T21:52:08-08:00",
+    durationSec: 442,
   },
   {
     id: "pr1-t1-u4-l1",
@@ -1199,6 +1217,7 @@ export const VIDEOS = [
     titleAr: "إزاي تطلب نصيحة وتديها",
     summaryAr: "النصيحة بـshould وshouldn't، وكتابة بلوج بوست بعنوان وتفاصيل ودعوة، واستخدام علامة التعجب للانفعال القوي بس.",
     uploadDate: "2026-12-06T08:25:07Z",
+    durationSec: 462,
   },
   {
     id: "pr1-t1-u4-l6",
@@ -1211,6 +1230,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "نقاش جماعي عن القرارات الذكية بجمل كاملة وسبب، وبوستر فيه ٣ should و٣ shouldn't.",
     uploadDate: "2026-12-06T08:40:33Z",
+    durationSec: 446,
   },
   {
     id: "pr1-t1-u5-l1",
@@ -1275,6 +1295,7 @@ export const VIDEOS = [
     titleAr: "وظيفة أحلامي",
     summaryAr: "كتابة review بوصف وجوانب حلوة وصعبة ورأي، وgoing to للخطة، والأبوستروف للملكية والاختصار.",
     uploadDate: "2026-12-06T09:28:32Z",
+    durationSec: 430,
   },
   {
     id: "pr1-t1-u5-l6",
@@ -1287,6 +1308,7 @@ export const VIDEOS = [
     titleAr: "المائدة المستديرة للمشروع",
     summaryAr: "نقاش بجمل كاملة، والـmind map بأربع فروع، والتدريب على العرض.",
     uploadDate: "2026-12-06T10:52:22Z",
+    durationSec: 364,
   },
   {
     id: "pr1-t1-u6-l1",
@@ -1652,6 +1674,7 @@ export const VIDEOS = [
     titleAr: "نصائح لمواجهة التحديات",
     summaryAr: "اسمع قصة ليلى وركّز على نبرة الصوت عشان تفهم إحساسها وهي بتواجه التحدي. راجع ترتيب الأحداث، وجرّب تستخدم كلمات الدرس عشان تصف التحدي وطريقة التعامل معاه.",
     uploadDate: "2026-12-05T15:31:56Z",
+    durationSec: 460,
   },
   {
     // Unit 3 lessons 3-6 were held: their old ids answered 403 on YouTube's own
@@ -2095,6 +2118,7 @@ export const VIDEOS = [
     titleAr: "مساعدة المجتمع",
     summaryAr: "شرح درس Helping the Community (ص ٢٤–٢٦): نص الدرس، كلماته، وأسئلة الكتاب مع الإجابات.\nالشرح بالمصري خطوة خطوة، وجاوب قبل ما تظهر الإجابة.",
     uploadDate: "2026-12-19T06:55:48+00:00",
+    durationSec: 456,
   },
   {
     id: "p4-t1-u2-l2",
@@ -2107,6 +2131,7 @@ export const VIDEOS = [
     titleAr: "مشاكل المجتمع وحلولها",
     summaryAr: "شرح درس Community Problems and Solutions (ص ٢٧–٢٩): الحوار والكلمات، وصندوق القواعد المطبوع في آخر صفحة.\nالشرح بالمصري مع وقفة للإجابة قبل الكشف.",
     uploadDate: "2026-12-19T09:03:33+00:00",
+    durationSec: 649,
   },
   {
     id: "p4-t1-u2-l3",
@@ -2119,6 +2144,7 @@ export const VIDEOS = [
     titleAr: "مصر، ثقافتنا",
     summaryAr: "شرح درس Egypt, My Culture (ص ٣٠–٣٣): الدلتا والصعيد والعادات، وصفحة النطق (f و v) وصفحة البادئات.\nأسئلة القراءة من عندنا وإجاباتها من النص نفسه، مع الشرح بالمصري.",
     uploadDate: "2026-12-19T10:29:46+00:00",
+    durationSec: 666,
   },
   {
     // Primary 4's Writing: A Diary Entry, printed pp.34-35, published 2026-12-21 at
@@ -2193,6 +2219,7 @@ export const VIDEOS = [
     titleAr: "الحياة على النيل",
     summaryAr: "شرح درس Life Along The Nile (ص ٨–١٠): نص الدرس وكلماته وأسئلة الكتاب مع الإجابات.\nالشرح بالمصري خطوة خطوة، وجاوب قبل ما تظهر الإجابة.",
     uploadDate: "2026-12-19T06:59:07+00:00",
+    durationSec: 574,
   },
   {
     id: "p5-t1-u1-l2",
@@ -2205,6 +2232,7 @@ export const VIDEOS = [
     titleAr: "أكل في الصحراء الحارة",
     summaryAr: "شرح درس Food in the Hot Desert (ص ١١–١٢): نص «Animals in the Desert»، وكلماته، وصندوق ظروف التكرار.\nالشرح بالمصري مع تمرين الترتيب والإكمال.",
     uploadDate: "2026-12-19T08:54:53+00:00",
+    durationSec: 546,
   },
   {
     id: "p5-t1-u1-l3",
@@ -2217,6 +2245,7 @@ export const VIDEOS = [
     titleAr: "قصة الشجرة المعطاءة",
     summaryAr: "شرح قصة The Giving Tree (ص ١٣–١٦): القصة وكلماتها، والمغزى، والملخّص، وصفحة النطق (consonant clusters).\nالشرح بالمصري، والإجابات كلها من الكتاب.",
     uploadDate: "2026-12-19T10:34:04+00:00",
+    durationSec: 490,
   },
   {
     id: "p5-t1-u1-l4",
@@ -2270,6 +2299,7 @@ export const VIDEOS = [
     titleAr: "الكائنات الحية",
     summaryAr: "الدرس بيورّينا مين الكائنات الحية ومين الأشياء غير الحية، وإن الكائنات الحية بتاكل وتتنفس وتكبر. وبنعرف كلمة habitat يعني الموطن، ونلاقي كائنات حية جنب العشب والشجر، وتحت الحجارة، وفي الصحرا.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=hWdxSVd0kqg",
     uploadDate: "2026-12-17T09:02:03+00:00",
+    durationSec: 261,
   },
   {
     id: "p4-t1-sci-u1-l2",
@@ -2282,6 +2312,7 @@ export const VIDEOS = [
     titleAr: "إزاي نلاحظ؟",
     summaryAr: "بنتعلم نلاحظ الكائن الحي بشكله ولونه وحجمه، ونستخدم العدسة المكبّرة بأمان، ونرسم اللي شفناه بخطوط واضحة. وفي الآخر نقرأ بطاقة ملاحظة خنفسة الروث ونحل أسئلة الدرس.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=87eFGmIA3mI",
     uploadDate: "2026-12-17T11:26:11+00:00",
+    durationSec: 326,
   },
   {
     id: "p4-t1-sci-u1-l3",
@@ -2294,6 +2325,7 @@ export const VIDEOS = [
     titleAr: "الألوان والأشكال",
     summaryAr: "الدرس بيصنّف الكائنات الحية حسب اللون والشكل والحجم. بنشوف الحيوانات ومواطنها، والنباتات ومواطنها، وإزاي اللون والشكل بيساعدوا الكائن يعيش في مكانه.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=P8e10Yl6MSs",
     uploadDate: "2026-12-18T08:12:48+00:00",
+    durationSec: 349,
   },
   {
     id: "p4-t1-sci-u1-l4",
@@ -2306,6 +2338,7 @@ export const VIDEOS = [
     titleAr: "أماكن مختلفة، كائنات مختلفة",
     summaryAr: "بنقارن بين الكائنات اللي على النيل والكائنات اللي في الصحرا. وبنعرف معنى الموطن والتكيّف، وبنعمل جدول مقارنة بين الموطنين، وبنشوف نبات الصحرا بيتكيّف إزاي.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=oAAD8zmdPr4",
     uploadDate: "2026-12-18T11:20:21+00:00",
+    durationSec: 418,
   },
   {
     id: "p4-t1-sci-u1-l5",
@@ -2318,6 +2351,7 @@ export const VIDEOS = [
     titleAr: "كائنات الصحرا",
     summaryAr: "إزاي الكائنات بتعيش في الصحرا: ودن الفنك الكبيرة والفراء تحت رجليه، ورجل الجربوع الطويلة، والخروج بالليل والجحور الباردة بالنهار، والجمل ومية الأكل.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=Dm0d9fj4kYg",
     uploadDate: "2026-12-18T10:54:34+00:00",
+    durationSec: 422,
   },
   {
     id: "p4-t1-sci-u2-l1",
@@ -2330,6 +2364,7 @@ export const VIDEOS = [
     titleAr: "البيض واليرقات",
     summaryAr: "أول درس في الشابتر التاني How Insects Grow?: البيضة واليرقة، ومعنى الانسلاخ، وإزاي ندور على البيض واليرقات تحت ورق النبات.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=hmurK7ZfD-U",
     uploadDate: "2026-12-18T11:54:15+00:00",
+    durationSec: 219,
   },
   {
     id: "p4-t1-sci-u2-l2",
@@ -2342,6 +2377,7 @@ export const VIDEOS = [
     titleAr: "العذارى والحشرات البالغة",
     summaryAr: "بنمشي مع الفراشة في مراحل نموها: من البيضة للي رقة للعذراء للحشرة البالغة. وبنعرف إزاي نتابع العذراء ونشوف اللي بيطلع منها.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=oWPVHRJ-3bo",
     uploadDate: "2026-12-18T12:59:26+00:00",
+    durationSec: 395,
   },
   {
     id: "p4-t1-sci-u2-l3",
@@ -2354,6 +2390,7 @@ export const VIDEOS = [
     titleAr: "جسم الحشرة",
     summaryAr: "بنعرف أجزاء جسم الحشرة: الرأس والصدر والبطن، والأرجل الستة على الصدر، وقرون الاستشعار. وكمان إزاي نفرّق بين الحشرة والعنكبوت.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=b14RdKn5pHo",
     uploadDate: "2026-12-19T06:25:55+00:00",
+    durationSec: 286,
   },
   {
     id: "p4-t1-sci-u2-summary",
@@ -2366,6 +2403,7 @@ export const VIDEOS = [
     titleAr: "ملخص الشابتر التاني",
     summaryAr: "مراجعة سريعة على الفراشة البالغة والعذراء: الحجم واللون والشكل والمكان. وبعدها Let's Expand: إزاي نربّي فراشات من البيض خطوة بخطوة.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=7luzuLarVAc",
     uploadDate: "2026-12-19T07:06:24+00:00",
+    durationSec: 250,
   },
   {
     id: "p4-t1-sci-u3-l1",
@@ -2378,6 +2416,7 @@ export const VIDEOS = [
     titleAr: "زراعة البذور",
     summaryAr: "الدرس بيشرح زراعة البذور: أشكال البذور وألوانها وأحجامها، وأحسن وقت للزراعة، وخطوات الزراعة التلاتة. وفي الآخر بنقيس الطول ونكتب على كارت التسجيل.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=DpsYlM-8Qog",
     uploadDate: "2026-12-19T07:22:53+00:00",
+    durationSec: 227,
   },
   {
     id: "p4-t1-sci-u3-l2",
@@ -2390,6 +2429,7 @@ export const VIDEOS = [
     titleAr: "بعد الإنبات",
     summaryAr: "اللي بيحصل بعد الإنبات: الأوراق البذرية (cotyledons) والأوراق الحقيقية والفرق بينهم، وطول النبات، وإزاي نلاحظ ونسجّل ونقيس، مع Try وExercise وإجاباتهم.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=FyKLbFpuQ4c",
     uploadDate: "2026-12-19T08:01:29+00:00",
+    durationSec: 613,
   },
   {
     id: "p4-t1-sci-u3-l3",
@@ -2402,6 +2442,7 @@ export const VIDEOS = [
     titleAr: "الأزهار والثمار",
     summaryAr: "اللي بيحصل بعد التزهير: البراعم والأزهار والثمار، والذبول وانتفاخ القاعدة، والبذور جوّه الثمرة، وإزاي البذور بتعمل نباتات جديدة.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=bgB8ktZRZj8",
     uploadDate: "2026-12-19T11:27:20+00:00",
+    durationSec: 368,
   },
   {
     id: "p4-t1-sci-u3-l4",
@@ -2414,6 +2455,7 @@ export const VIDEOS = [
     titleAr: "جسم النبات",
     summaryAr: "أجزاء جسم النبات التلاتة ووظيفة كل جزء: الجذور بتمسّك النبات وبتشرب الماية، والساق بتنقل الماية للأوراق والأزهار، والأوراق العريضة بتمسك ضوء الشمس.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=Eh_pXUCPsKM",
     uploadDate: "2026-12-19T11:39:20+00:00",
+    durationSec: 388,
   },
   {
     id: "p4-t1-sci-u4-l1",
@@ -2426,6 +2468,7 @@ export const VIDEOS = [
     titleAr: "إزاي بيوصل ضوء الشمس؟",
     summaryAr: "مصادر الضوء، والانعكاس، والفرق بين الأسطح الناعمة اللامعة والأسطح الخشنة، وإن الضوء بيمشي في خطوط مستقيمة. ومعاه تجربة تتابع الضوء بالمراية وتحذيرات استخدامها.\\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=dYds-YIVXzE",
     uploadDate: "2026-12-19T12:08:42+00:00",
+    durationSec: 397,
   },
   {
     // The legacy row p4-t1-sci-u4-l1 is the Arabic cut and keeps its URL; this is the English one, 3:34 long.
@@ -2649,6 +2692,7 @@ export const VIDEOS = [
     summaryAr: "الدرس بيبدأ من إن الذرة وحدة بناء أي مادة، والمادة أي حاجة ليها كتلة ومساحة. وبنشوف نموذج رذرفورد اللي اكتشف النواة، وإن النواة فيها بروتونات ونيوترونات والإلكترونات بتلف حواليها، مع جدول شحنة وكتلة كل جسيم دون ذري. وبعدها مستويات الطاقة K وL وM وN وقاعدة 2n² وأقصى 8 إلكترونات في المستوى الأخير. وفي الآخر رموز العناصر وأسمائها اللاتينية وأسمدة NPK كمثال من الحياة.\nالنسخة الإنجليزية: https://www.youtube.com/watch?v=Fyttq-EeJpo",
     standalone: true,
     uploadDate: "2026-12-11T14:19:27+04:00",
+    durationSec: 290,
   },
   {
     id: "p3-t1-r1-l1",
@@ -2661,6 +2705,7 @@ export const VIDEOS = [
     titleAr: "Review 1 Lesson 1",
     summaryAr: "شرح Review 1 Lesson 1 للصف الثالث الإعدادي ترم أول (المنهج ا",
     uploadDate: "2026-12-07T23:46:45+04:00",
+    durationSec: 400,
   },
   {
     id: "p3-t1-r1-l2",
@@ -2673,6 +2718,7 @@ export const VIDEOS = [
     titleAr: "Review 1 Lesson 2",
     summaryAr: "شرح Review 1 Lesson 2 للصف الثالث الإعدادي ترم أول (المنهج ا",
     uploadDate: "2026-12-07T23:55:44+04:00",
+    durationSec: 380,
   },
   {
     id: "p3-t1-r1-l3",
@@ -2685,6 +2731,7 @@ export const VIDEOS = [
     titleAr: "Review 1 The Story",
     summaryAr: "شرح Review 1 The Story للصف الثالث الإعدادي ترم أول (المنهج ",
     uploadDate: "2026-12-08T00:02:27+04:00",
+    durationSec: 356,
   },
   {
     id: "p3-t1-r2-l1",
@@ -2697,6 +2744,7 @@ export const VIDEOS = [
     titleAr: "Review 2 Lesson 1",
     summaryAr: "شرح Review 2 Lesson 1 للصف الثالث الإعدادي ترم أول (المنهج ا",
     uploadDate: "2026-12-07T22:55:27+04:00",
+    durationSec: 468,
   },
   {
     id: "p3-t1-r2-l2",
@@ -2709,6 +2757,7 @@ export const VIDEOS = [
     titleAr: "Review 2 Lesson 2",
     summaryAr: "شرح Review 2 Lesson 2 للصف الثالث الإعدادي ترم أول (المنهج ا",
     uploadDate: "2026-12-07T23:16:31+04:00",
+    durationSec: 398,
   },
   {
     id: "p3-t1-r2-l3",
@@ -2721,6 +2770,7 @@ export const VIDEOS = [
     titleAr: "Review 2 The Story",
     summaryAr: "شرح Review 2 The Story للصف الثالث الإعدادي ترم أول (المنهج ",
     uploadDate: "2026-12-07T23:34:34+04:00",
+    durationSec: 430,
   },
 ];
 
