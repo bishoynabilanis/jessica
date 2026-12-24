@@ -1891,11 +1891,17 @@ export const VIDEOS = [
     durationSec: 448
   },
   {
-    // Unit 4's Assessment Corner, printed page 70. The page exists ahead of the
-    // video so the description's link resolves: no iframe, no VideoObject, and
-    // excluded from the video sitemap while `unavailable` stands. The id, upload
-    // instant and duration replace this block when the video goes public.
+    // Unit 4's Assessment Corner, printed page 70, published 2026-12-24 at 22:11:53
+    // Dubai (channel feed: 2026-12-24T18:11:53Z). Verified before the id went in:
+    // oEmbed 200 naming the channel and the lesson, the video present as the newest
+    // entry in the channel's public Atom feed (so public, not unlisted), all ten
+    // chapter labels in the watch page, the playlist position read from the public
+    // playlist page, and maxresdefault matching our own thumbnail. The summary names
+    // what the page itself asks (vocabulary, the adjectives, the connectors, the
+    // writing task) and not the unit's six lessons: the assessment does not teach
+    // those lessons.
     id: "pr2-t1-u4-assess",
+    youtubeId: "FnGaQDNTKfA",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1904,10 +1910,10 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "ركن التقييم في الوحدة الرابعة (Assessment Corner)",
     summaryAr: "ركن التقييم في آخر الوحدة الرابعة: أربع أسئلة مفردات، وتلات جمل بصفات، وأربع جمل بروابط، وبعدهم مهمة كتابة إيميل. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة. ده تقييم في آخر الوحدة، مش درس جديد.",
-    unavailable: true,
-    // The page exists before its video, so its sitemap lastmod is the day the
-    // page itself last changed (the generator requires one of the two).
-    pageUpdated: "2026-12-24",
+    uploadDate: "2026-12-24T22:11:53+04:00",
+    durationSec: 528,
+    // No written article exists for this page, so the page must not carry the
+    // blog line that promises the same explanation in writing.
     hideBlogLink: true
   },
   {
