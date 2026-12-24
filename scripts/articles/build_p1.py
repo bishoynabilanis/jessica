@@ -80,6 +80,18 @@ def share_row(ttl, url):
 import re as _re2
 _re_share = _re2.compile(r'\n<a class="f" href="https://www\.facebook\.com/sharer/sharer\.php[^"]*">شارك على فيسبوك</a>')
 
+# Three pages carry a hand-tuned head: a longer description written for search and an
+# Article block. They are kept here verbatim so a regenerated page is byte-identical to
+# the live one; a page absent from this map gets the standard description and no Article.
+HEAD_OVERRIDE = {
+    'p1-t1-u1-l1': {'meta': 'درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What&#x27;s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.',
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What\'s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+    'p1-t1-u1-l3': {'meta': 'درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "حواليّا في الفصل | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+    'p1-t1-u2-l1': {'meta': 'درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "في الجنينة In the Garden | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2", "description": "درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+}
+
 BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>'
 
 G='الصف الأول الابتدائي'
@@ -205,13 +217,17 @@ def make(d):
     b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>\n'
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
-    meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
+    meta=(HEAD_OVERRIDE.get(slug, {}).get('meta')
+          or f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}.")
     html = page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
                 navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
     # The live shape: VideoObject in the head, the player and its link row where the
     # plain template had a bare link, a share row beside the print button, and the
     # blog line above the print script.
-    html = html.replace('</style>', '</style>' + video_jsonld(slug, ttl, meta), 1)
+    head_extra = video_jsonld(slug, ttl, meta)
+    if HEAD_OVERRIDE.get(slug, {}).get('article'):
+        head_extra += '<script type="application/ld+json">' + HEAD_OVERRIDE[slug]['article'] + '</script>'
+    html = html.replace('</style>', '</style>' + head_extra, 1)
     html = html.replace('<p><button type="button" class="printbtn">اطبع المقال</button></p>',
                         share_row(h1, url), 1)
     html = html.replace(vlink(slug), video_block(slug, d['ta']), 1)
