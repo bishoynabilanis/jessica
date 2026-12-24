@@ -8,6 +8,7 @@
 import { execFileSync } from 'node:child_process'
 import { copyFileSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { readSitemapXml } from './sitemap-files.mjs'
 
 const DATA = 'scripts/watch-videos-data.mjs'
 const BACKUP = '/tmp/watch-videos-data.review-render.bak'
@@ -63,7 +64,7 @@ try {
 
   const page = readFileSync(`public/watch/${IDS[0]}/index.html`, 'utf8')
   const page2 = readFileSync(`public/watch/${IDS[1]}/index.html`, 'utf8')
-  const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+  const sitemap = readSitemapXml()
 
   for (const [name, html] of [[IDS[0], page], [IDS[1], page2]]) {
     assert.ok(!/undefined/.test(html), `${name}: page contains "undefined"`)

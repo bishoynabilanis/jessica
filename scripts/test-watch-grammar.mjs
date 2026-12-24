@@ -9,10 +9,11 @@ import assert from 'node:assert'
 import fs from 'node:fs'
 
 import { PREP1_LEAVING } from './watch-grammar-data.mjs'
+import { readSitemapXml } from './sitemap-files.mjs'
 
 const page = fs.readFileSync('public/watch/grammar/index.html', 'utf8')
 const index = fs.readFileSync('public/watch/index.html', 'utf8')
-const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8')
+const sitemap = readSitemapXml()
 
 // The sitemap is one long string, so a bare includes() proves only that a value
 // exists somewhere in it: a duration sitting in another page's entry would pass.

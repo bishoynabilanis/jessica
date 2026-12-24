@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { SITEMAP_ARTICLES, SITEMAP_PAGES, urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
 import { FEATURES } from './features-data.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { GRADE_SLUG } from './subject-links.mjs'
@@ -773,20 +774,15 @@ for (const url of urls) {
   const sources = url.source ? [url.source] : generatorSources(url.loc)
   url.lastmod = lastModified(url.file, sources)
 }
-fs.writeFileSync(
-  'public/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (url) => `  <url>
-    <loc>${url.loc}</loc>${url.lastmod ? `\n    <lastmod>${url.lastmod}</lastmod>` : ''}
-    <changefreq>${url.freq}</changefreq>
-    <priority>${url.priority}</priority>
-  </url>`,
-  )
-  .join('\n')}
-</urlset>
-`,
-)
-console.log('index + sitemap done')
+// One child sitemap per page family; /sitemap.xml is only the index over them.
+const block = (url) => `<url>
+  <loc>${url.loc}</loc>${url.lastmod ? `\n  <lastmod>${url.lastmod}</lastmod>` : ''}
+  <changefreq>${url.freq}</changefreq>
+  <priority>${url.priority}</priority>
+</url>`
+const isArticle = (url) => /\/articles\//.test(url.loc)
+fs.writeFileSync(SITEMAP_PAGES, urlsetDocument(urls.filter((u) => !isArticle(u)).map(block)))
+fs.writeFileSync(SITEMAP_ARTICLES, urlsetDocument(urls.filter(isArticle).map(block)))
+// The watch child is written by generate-watch.mjs, which owns the video entries.
+const children = writeSitemapIndex()
+console.log(`index + sitemap done (${children} child sitemap(s))`)

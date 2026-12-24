@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
 import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
 import { playlistLink } from './watch-playlists.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
@@ -34,7 +35,7 @@ function subjectLink(video) {
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
 const UNAVAILABLE_TEMPLATE = fs.readFileSync('scripts/watch-unavailable-template.html', 'utf8')
-const SITEMAP = 'public/sitemap.xml'
+const SITEMAP = 'public/sitemap-watch.xml'
 
 // id and youtubeId go unescaped into URLs, uploadDate raw into JSON-LD/XML:
 // they must be provably safe before a page builds.
@@ -873,18 +874,11 @@ ${Number.isInteger(item.durationSec) ? `    <video:duration>${item.durationSec}<
 }
 
 function updateSitemap() {
-  let xml = fs.readFileSync(SITEMAP, 'utf8')
-  // Drop previously generated watch entries (idempotent regeneration).
-  xml = xml.replace(/[ \t]*<url>\s*<loc>https:\/\/bishoynabilanis\.github\.io\/jessica\/watch\/[\s\S]*?<\/url>\n?/g, '')
-  if (VIDEOS.length && !xml.includes('xmlns:video=')) {
-    xml = xml.replace(
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"',
-    )
-  }
-  const entries = sitemapEntries().map((b) => `  ${b}\n`).join('')
-  xml = xml.replace('</urlset>', `${entries}</urlset>`)
-  fs.writeFileSync(SITEMAP, xml)
+  // The watch URLs live in their own child sitemap (the video entries are the
+  // largest block in the URL set), written whole on every run so regeneration
+  // stays idempotent. /sitemap.xml is only the index over the children.
+  fs.writeFileSync(SITEMAP, urlsetDocument(sitemapEntries(), { withVideo: VIDEOS.length > 0 }))
+  writeSitemapIndex()
 }
 
 fs.mkdirSync('public/watch', { recursive: true })

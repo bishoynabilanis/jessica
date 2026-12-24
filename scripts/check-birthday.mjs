@@ -8,6 +8,7 @@
  * leaves the device, nothing is stored, and no field asks more than the name.
  */
 import { readFileSync, existsSync } from 'node:fs'
+import { readSitemapXml } from './sitemap-files.mjs'
 import vm from 'node:vm'
 
 const [pagePath, tplPath, fontsDir, sitemapPath] = process.argv.slice(2).length === 4
@@ -77,7 +78,10 @@ if (fontCount < 2) P.push('no local @font-face fonts wired')
 if (/src:url\((?!\.\/fonts\/)/.test(h.replace(/\n/g, ''))) P.push('@font-face src outside ./fonts/')
 
 // 9. Sitemap includes the page.
-const sm = readFileSync(sitemapPath, 'utf8')
+// The URL set is split across child sitemaps; read them all.
+const sm = sitemapPath === 'public/sitemap.xml'
+  ? readSitemapXml()
+  : readFileSync(sitemapPath, 'utf8')
 if (!sm.includes('<loc>https://bishoynabilanis.github.io/jessica/birthday/</loc>')) P.push('sitemap.xml missing /birthday/ entry')
 
 if (P.length) { console.error(P.join('\n')); process.exit(1) }

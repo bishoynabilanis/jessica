@@ -44,7 +44,7 @@ test('article index and grade hubs reach every lesson in the correct grade', asy
     await page.getByRole('link', { name: 'رجوع', exact: true }).click()
     await expect(page).toHaveURL(/\/articles\/$/)
   }
-  expect(readFileSync('public/sitemap.xml', 'utf8')).toContain(`<loc>${canonicalBase}primary-1/</loc>`)
+  expect(readFileSync('public/sitemap-articles.xml', 'utf8')).toContain(`<loc>${canonicalBase}primary-1/</loc>`)
 })
 
 test('first-primary lessons return to primary, and first-prep stays in prep', async ({ page }) => {
