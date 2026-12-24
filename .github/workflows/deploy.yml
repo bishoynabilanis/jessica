@@ -93,9 +93,24 @@ jobs:
             exit 1
           fi
           python3 - <<'PYIN' > /tmp/indexnow.json
-          import json, re
-          xml = open('dist/sitemap.xml', encoding='utf-8').read()
-          urls = re.findall(r'<loc>(.*?)</loc>', xml)
+          import json, os, re
+          # /sitemap.xml is an index over per-family child sitemaps: the page URLs
+          # are in the children, and submitting the index itself would ping three
+          # sitemap files instead of the pages. Expand it, and fall back to reading
+          # the index as a urlset if it ever ships unsplit again.
+          def locs(path):
+              try:
+                  return re.findall(r'<loc>(.*?)</loc>', open(path, encoding='utf-8').read())
+              except FileNotFoundError:
+                  return []
+          index_xml = open('dist/sitemap.xml', encoding='utf-8').read()
+          children = re.findall(r'<sitemap>[\s\S]*?<loc>(.*?)</loc>[\s\S]*?</sitemap>', index_xml)
+          if children:
+              urls = []
+              for child in children:
+                  urls += locs(os.path.join('dist', child.rsplit('/', 1)[-1]))
+          else:
+              urls = locs('dist/sitemap.xml')
           print(json.dumps({
               'host': 'bishoynabilanis.github.io',
               'key': '8f3c1d7a9b2e6f405a1c8d3e7b9f2a64',
@@ -105,4 +120,4 @@ jobs:
           PYIN
           curl -sS --fail --connect-timeout 5 --max-time 30 -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            --data @/tmp/indexnow.json || true
+            --data @/tmp/indexnow.json || echo "::warning::IndexNow ping failed (non-fatal)"
