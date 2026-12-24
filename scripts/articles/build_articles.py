@@ -229,6 +229,31 @@ SEARCH_CSS = ('#article-search{margin:20px 0;padding:12px 16px;border:1px solid 
   '#article-search label{font-weight:600}#article-search-hint{font-size:.9em;margin:6px 0}#article-search-status:empty{margin:0}'
   '#article-search-results{padding-inline-start:20px;overflow-wrap:anywhere}')
 
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+LATEST_N = 10
+
+def latest_block(lessons, n=LATEST_N):
+    """The newest dated articles, so the hub that advertises «أحدث الدروس والمقالات»
+    actually shows some. The date is the same one the article's own dateModified uses."""
+    dated = []
+    for d in lessons:
+        dt = content_date(d)
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
+            dated.append((dt, d['slug'], d['title'], d['grade']))
+    dated.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    rows = []
+    for dt, slug, title, grade in dated[:n]:
+        _y, m, day = dt.split('-')
+        rows.append('<li><a href="%s/">%s</a> <span style="color:#6b7280;font-size:15px">%s · %d %s</span></li>'
+                    % (e(slug), e(title), e(grade), int(day), AR_MONTHS[int(m) - 1]))
+    if not rows: return ''
+    return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
+            'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">أحدث المقالات</h2>'
+            '<ul style="list-style:none;padding:0;display:grid;gap:8px">%s</ul>'
+            '<p style="margin:8px 0 0;font-size:15px"><a href="../welcome/">صفحة الترحيب</a> · '
+            '<a href="../welcome/feed.xml">تابع الجديد من الفيد</a></p></section>' % ''.join(rows))
+
 def article_index(out, lessons, lessons_p1, links):
     entries = [dict(slug=d['slug'], title=f"{d['ta']} | {d['te']}", grade=1, grade_ar=build_p1.G,
                     grade_en=GRADE_EN[1], unit=d['u']) for d in lessons_p1]
@@ -245,7 +270,7 @@ def article_index(out, lessons, lessons_p1, links):
             '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
             '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
             '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
-            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>'), encoding='utf-8')
+            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons)), encoding='utf-8')
 
 # A hub row is (href, text), or (href, text, watch_slug) when that lesson has a
 # video page. The third element adds the same small «فيديو» link the review pages
@@ -266,7 +291,7 @@ HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
   'background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}')
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra=''):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top=''):
     rows = []
     has_vid = False
     for item in items:
@@ -289,7 +314,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p><ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
