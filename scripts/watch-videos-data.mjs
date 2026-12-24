@@ -1836,7 +1836,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l3",
-    youtubeId: "tRWFz8QN5hQ",
+    youtubeId: "aQHynKEd-Zc",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1845,8 +1845,8 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "مقال عن فنان",
     summaryAr: "بنقرا مقال عن الفنان محمود مختار، وبنتعلم إزاي نكتب مقال عن شخصية فنية بالترتيب الصح.",
-    uploadDate: "2026-12-05T21:16:15+04:00",
-    durationSec: 482
+    uploadDate: "2026-12-23T18:05:54+04:00",
+    durationSec: 785
   },
   {
     id: "pr2-t1-u4-l4",
@@ -1878,7 +1878,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l6",
-    youtubeId: "An0lHRHFLps",
+    youtubeId: "G7gy1fi8AE8",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1887,8 +1887,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "تقييم أدائي",
     summaryAr: "درس الكتابة: بنكتب إيميل عن الفن ونقيّم أداءنا، بصيغة إيميل صح: تحية وموضوع وخاتمة.",
-    uploadDate: "2026-12-05T22:46:41+04:00",
-    durationSec: 478
+    uploadDate: "2026-12-24T09:56:20+04:00",
+    durationSec: 448
   },
   {
     id: "pr2-t1-u5-l1",

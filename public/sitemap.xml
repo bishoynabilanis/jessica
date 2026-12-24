@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/en/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -530,7 +530,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/welcome/sitemap/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1472,19 +1472,19 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/grade-5/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/grade-7/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1496,7 +1496,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/grade-9/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1694,7 +1694,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u4-l3/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1712,7 +1712,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/p2-t1-u4-l6/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2288,7 +2288,7 @@
   </url>
   <url>
     <loc>https://bishoynabilanis.github.io/jessica/articles/review-t1-prep-3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2330,11 +2330,11 @@
   </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/</loc>
-  <lastmod>2026-12-23</lastmod>
+  <lastmod>2026-12-24</lastmod>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/grammar/</loc>
-  <lastmod>2026-12-23</lastmod>
+  <lastmod>2026-12-24</lastmod>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/p1-t1-u1-l1/</loc>
@@ -3982,14 +3982,14 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-l3/</loc>
-  <lastmod>2026-12-05</lastmod>
+  <lastmod>2026-12-23</lastmod>
   <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/tRWFz8QN5hQ/maxresdefault.jpg</video:thumbnail_loc>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/aQHynKEd-Zc/maxresdefault.jpg</video:thumbnail_loc>
     <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 4 · الدرس 3 | مقال عن فنان</video:title>
     <video:description>بنقرا مقال عن الفنان محمود مختار، وبنتعلم إزاي نكتب مقال عن شخصية فنية بالترتيب الصح.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/tRWFz8QN5hQ</video:player_loc>
-    <video:duration>482</video:duration>
-    <video:publication_date>2026-12-05T21:16:15+04:00</video:publication_date>
+    <video:player_loc>https://www.youtube.com/embed/aQHynKEd-Zc</video:player_loc>
+    <video:duration>785</video:duration>
+    <video:publication_date>2026-12-23T18:05:54+04:00</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>
@@ -4021,14 +4021,14 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-l6/</loc>
-  <lastmod>2026-12-05</lastmod>
+  <lastmod>2026-12-24</lastmod>
   <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/An0lHRHFLps/maxresdefault.jpg</video:thumbnail_loc>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/G7gy1fi8AE8/maxresdefault.jpg</video:thumbnail_loc>
     <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 4 · الدرس 6 | تقييم أدائي</video:title>
     <video:description>درس الكتابة: بنكتب إيميل عن الفن ونقيّم أداءنا، بصيغة إيميل صح: تحية وموضوع وخاتمة.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/An0lHRHFLps</video:player_loc>
-    <video:duration>478</video:duration>
-    <video:publication_date>2026-12-05T22:46:41+04:00</video:publication_date>
+    <video:player_loc>https://www.youtube.com/embed/G7gy1fi8AE8</video:player_loc>
+    <video:duration>448</video:duration>
+    <video:publication_date>2026-12-24T09:56:20+04:00</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>
