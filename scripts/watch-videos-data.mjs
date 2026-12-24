@@ -1891,6 +1891,26 @@ export const VIDEOS = [
     durationSec: 448
   },
   {
+    // Unit 4's Assessment Corner, printed page 70. The page exists ahead of the
+    // video so the description's link resolves: no iframe, no VideoObject, and
+    // excluded from the video sitemap while `unavailable` stands. The id, upload
+    // instant and duration replace this block when the video goes public.
+    id: "pr2-t1-u4-assess",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 4,
+    lesson: 0,
+    titleAr: "ركن التقييم في الوحدة الرابعة (Assessment Corner)",
+    summaryAr: "ركن التقييم في آخر الوحدة الرابعة: أربع أسئلة مفردات، وتلات جمل بصفات، وأربع جمل بروابط، وبعدهم مهمة كتابة إيميل. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة. ده تقييم في آخر الوحدة، مش درس جديد.",
+    unavailable: true,
+    // The page exists before its video, so its sitemap lastmod is the day the
+    // page itself last changed (the generator requires one of the two).
+    pageUpdated: "2026-12-24",
+    hideBlogLink: true
+  },
+  {
     id: "pr2-t1-u5-l1",
     youtubeId: "WRrQqHV99wU",
     subject: "english",
