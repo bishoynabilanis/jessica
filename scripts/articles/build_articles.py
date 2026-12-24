@@ -32,15 +32,31 @@ def watch_lesson_map():
     try:
         raw = subprocess.run(
             ['node', '-e', 'import("./scripts/watch-videos-data.mjs").then(m=>console.log(JSON.stringify('
-             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.grade,v.unit,v.lesson,v.id]))))'],
+             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.grade,v.unit,v.lesson,v.id,v.uploadDate]))))'],
             capture_output=True, text=True, check=True).stdout
-        for grade, unit, lesson, wid in json.loads(raw):
-            out[(int(grade), int(unit), int(lesson))] = wid
+        for grade, unit, lesson, wid, uploaded in json.loads(raw):
+            out[(int(grade), int(unit), int(lesson))] = (wid, uploaded)
     except Exception:
         return {}
     return out
 
 WATCH_BY_LESSON = watch_lesson_map()
+
+
+def watch_upload_date(d):
+    """The lesson video's own upload instant, from the watch data.
+
+    The article's own upload_date is minute-precision, and the watch page's
+    VideoObject already carries the exact second, so the two disagreed on the
+    same lesson. One source: the watch entry wins whenever the lesson has one.
+    """
+    hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
+    return hit[1] if hit else None
+
+
+def watch_id(grade, unit, lesson):
+    hit = WATCH_BY_LESSON.get((grade, unit, lesson))
+    return hit[0] if hit else None
 ALLOWED = {'span','b','i','em','strong','p','ul','ol','li','br','table','thead','tbody','tr','th','td'}
 CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;background:#fffaf2;color:#222}"
  "main{max-width:760px;margin:0 auto;padding:16px}h1{font-size:26px;line-height:1.5}h1>span[dir=ltr]{display:block;text-align:right}.chapter{font-weight:700;color:#0a5b50;margin:6px 0 0}h2{font-size:21px;margin-top:28px}h3{font-size:18px}"
@@ -156,7 +172,8 @@ def word_count(d):
 def reading_minutes(d):
     return max(1, -(-word_count(d) // 120))  # ~120 Arabic words a minute, rounded up
 def page(d, titles):
-    watch_slug = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
+    hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
+    watch_slug = hit[0] if hit else None
     watch_link = ('<p class="box"><a href="%s/watch/%s/">صفحة الدرس على Jessica</a></p>\n'
                   % (BASE, watch_slug)) if watch_slug else ''
 
@@ -172,7 +189,7 @@ def page(d, titles):
       "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"wordCount":word_count(d),"timeRequired":"PT%dM" % reading_minutes(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
       "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
-      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":d.get('video_upload_date') or d['upload_date'],
+      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":watch_upload_date(d) or d.get('video_upload_date') or d['upload_date'],
       "embedUrl":"https://www.youtube-nocookie.com/embed/"+d['video_id'],"contentUrl":"https://www.youtube.com/watch?v="+d['video_id'],
       "inLanguage":"ar","isFamilyFriendly":True}
     crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -351,7 +368,7 @@ def main():
             path = out / ('grade-%d' % g) / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             its = [('../%s/' % d['slug'], d['title'],
-                    None if d['slug'] in HUB_VID_EXCLUDE else WATCH_BY_LESSON.get((g, d['unit'], d['lesson'])))
+                    None if d['slug'] in HUB_VID_EXCLUDE else watch_id(g, d['unit'], d['lesson']))
                    for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
@@ -359,7 +376,7 @@ def main():
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
             items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}",
-                      WATCH_BY_LESSON.get((1, d['u'], d['n']))) for d in lessons_p1]
+                      watch_id(1, d['u'], d['n'])) for d in lessons_p1]
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
