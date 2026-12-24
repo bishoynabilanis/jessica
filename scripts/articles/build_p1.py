@@ -84,12 +84,15 @@ _re_share = _re2.compile(r'\n<a class="f" href="https://www\.facebook\.com/share
 # Article block. They are kept here verbatim so a regenerated page is byte-identical to
 # the live one; a page absent from this map gets the standard description and no Article.
 HEAD_OVERRIDE = {
-    'p1-t1-u1-l1': {'meta': 'درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What&#x27;s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.',
-        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What\'s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+    'p1-t1-u1-l1': {'meta': "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What's your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.",
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What\'s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 1 الدرس 1: التحية والتعارف", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/"}]}'},
     'p1-t1-u1-l3': {'meta': 'درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
-        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "حواليّا في الفصل | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "حواليّا في الفصل | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 1 الدرس 3: حواليّا في الفصل", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/"}]}'},
     'p1-t1-u2-l1': {'meta': 'درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
-        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "في الجنينة In the Garden | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2", "description": "درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}'},
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "في الجنينة In the Garden | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2", "description": "درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 2 الدرس 1: في الجنينة", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/"}]}'},
 }
 
 BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>'
@@ -224,9 +227,13 @@ def make(d):
     # The live shape: VideoObject in the head, the player and its link row where the
     # plain template had a bare link, a share row beside the print button, and the
     # blog line above the print script.
-    head_extra = video_jsonld(slug, ttl, meta)
-    if HEAD_OVERRIDE.get(slug, {}).get('article'):
-        head_extra += '<script type="application/ld+json">' + HEAD_OVERRIDE[slug]['article'] + '</script>'
+    ov = HEAD_OVERRIDE.get(slug, {})
+    head_extra = ''
+    if ov.get('article'):
+        head_extra += '<script type="application/ld+json">' + ov['article'] + '</script>'
+    head_extra += video_jsonld(slug, ttl, meta)
+    if ov.get('crumbs'):
+        head_extra += '<script type="application/ld+json">' + ov['crumbs'] + '</script>'
     html = html.replace('</style>', '</style>' + head_extra, 1)
     html = html.replace('<p><button type="button" class="printbtn">اطبع المقال</button></p>',
                         share_row(h1, url), 1)
@@ -238,6 +245,17 @@ def make(d):
                         '\n' + BLOG_LINE + '\n<script>(function(){var b=document.querySelector(".printbtn")', 1)
     return html
 if __name__ == '__main__':
+    # With an output directory this is the publisher: each page lands where the site
+    # serves it, public/articles/<slug>/index.html. Without one it still writes flat
+    # files into the current directory, which is how the pages used to be previewed.
+    import sys as _sys, os as _os2
+    out = _sys.argv[1] if len(_sys.argv) > 1 else None
     for d in L:
-        open(d['slug']+'.html','w',encoding='utf-8').write(make(d) + '\n')
-    print(len(L),'pages')
+        page_html = make(d) + '\n'
+        if out:
+            dest = _os2.path.join(out, d['slug'])
+            _os2.makedirs(dest, exist_ok=True)
+            open(_os2.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(page_html)
+        else:
+            open(d['slug'] + '.html', 'w', encoding='utf-8').write(page_html)
+    print(len(L), 'pages' + (' into ' + out if out else ''))
