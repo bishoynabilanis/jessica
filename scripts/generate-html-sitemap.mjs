@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { readSitemapXml } from './sitemap-files.mjs'
 
 /**
  * Builds the two HTML site maps from public/sitemap.xml.
@@ -10,7 +11,7 @@ import path from 'node:path'
  */
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
-const xml = fs.readFileSync('public/sitemap.xml', 'utf8')
+const xml = readSitemapXml()
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
 
 function titleOf(url) {

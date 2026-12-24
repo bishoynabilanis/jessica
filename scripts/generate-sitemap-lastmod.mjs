@@ -23,9 +23,11 @@
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import { writeSitemapIndex } from './sitemap-files.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
-const SITEMAP = 'public/sitemap.xml'
+// The /welcome/ pages live in the pages child; the index carries no URL entries.
+const SITEMAP_FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml']
 const MANIFEST = 'scripts/sitemap-lastmod.json'
 
 const today = new Date().toISOString().slice(0, 10)
@@ -46,7 +48,6 @@ function hashOf(file) {
   }
 }
 
-const xml = fs.readFileSync(SITEMAP, 'utf8')
 let manifest = {}
 try {
   manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'))
@@ -57,12 +58,14 @@ let pinned = 0
 let changed = 0
 let skipped = 0
 
-const updated = xml.replace(
-  /(<url>\s*<loc>([^<]+)<\/loc>)(\s*<lastmod>([^<]+)<\/lastmod>)?/g,
-  (match, head, loc, lastmodBlock, lastmod) => {
+const URL_RE = /(<url>\s*<loc>([^<]+)<\/loc>)(\s*<lastmod>([^<]+)<\/lastmod>)?/g
+for (const file of SITEMAP_FILES) {
+  if (!fs.existsSync(file)) continue
+  const original = fs.readFileSync(file, 'utf8')
+  const updated = original.replace(URL_RE, (match, head, loc) => {
     if (!loc.includes('/welcome/')) return match
-    const file = pageFile(loc)
-    const hash = file ? hashOf(file) : null
+    const page = pageFile(loc)
+    const hash = page ? hashOf(page) : null
     if (!hash) {
       skipped += 1
       return match
@@ -78,10 +81,12 @@ const updated = xml.replace(
     }
     next[loc] = { hash, date }
     return `${head}\n    <lastmod>${date}</lastmod>`
-  },
-)
+  })
+  if (updated !== original) fs.writeFileSync(file, updated)
+}
 
-fs.writeFileSync(SITEMAP, updated)
+// The index over the children describes what is on disk now.
+writeSitemapIndex()
 fs.writeFileSync(MANIFEST, JSON.stringify(next, null, 1) + '\n')
 console.log(
   `sitemap lastmod: ${Object.keys(next).length} welcome page(s) — ${pinned} unchanged, ${changed} changed, ${skipped} without a file`,

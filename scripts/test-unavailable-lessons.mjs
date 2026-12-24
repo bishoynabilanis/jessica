@@ -10,11 +10,12 @@ import { existsSync, readFileSync } from 'node:fs'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { HELD_LESSONS } from './held-lessons.mjs'
 import { subjectDestination } from './subject-links.mjs'
+import { readSitemapXml } from './sitemap-files.mjs'
 
 execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
 
 const index = readFileSync('public/watch/index.html', 'utf8')
-const sitemap = readFileSync('public/sitemap.xml', 'utf8')
+const sitemap = readSitemapXml()
 const unavailable = VIDEOS.filter((v) => v.unavailable)
 
 // The data may legitimately hold no unavailable lesson: every lesson then has a

@@ -3,8 +3,9 @@
 // Exits 1 with one line per problem.
 import fs from 'fs'
 import { execSync } from 'child_process'
+import { readSitemapXml } from './sitemap-files.mjs'
 
-const xml = fs.readFileSync('public/sitemap.xml', 'utf8')
+const xml = readSitemapXml()
 const entries = [...xml.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)]
 if (!entries.length) { console.log('sitemap: no url entries'); process.exit(1) }
 

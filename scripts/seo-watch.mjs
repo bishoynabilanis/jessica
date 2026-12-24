@@ -74,13 +74,30 @@ const lastmods = new Map()
 async function checkSitemap() {
   try {
     const res = await get(SITEMAP_URL)
-    const urls = [...res.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
-    for (const block of res.text.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-      const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim()
-      const mod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim()
-      if (loc && mod) lastmods.set(loc, mod)
+    // /sitemap.xml is an index over per-family child sitemaps. Expand it, so the
+    // watchdog still counts and checks every page URL rather than three files.
+    const children = [...res.text.matchAll(/<sitemap>[\s\S]*?<loc>([^<]+)<\/loc>[\s\S]*?<\/sitemap>/g)].map((match) => match[1].trim())
+    const docs = [res.text]
+    for (const child of children) {
+      try {
+        docs.push((await get(child)).text)
+      } catch {
+        /* a child that will not load shows up as missing URLs below */
+      }
     }
-    record('Sitemap', res.status === 200 && res.type.includes('xml') && urls.length > 0, `${res.status} · ${urls.length} URLs · ${res.type || 'no type'}`)
+    const urls = []
+    for (const doc of docs) {
+      for (const match of doc.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+        const loc = match[1].trim()
+        if (!children.includes(loc)) urls.push(loc)
+      }
+      for (const block of doc.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+        const loc = block[1].match(/<loc>([^<]+)<\/loc>/)?.[1]?.trim()
+        const mod = block[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.trim()
+        if (loc && mod) lastmods.set(loc, mod)
+      }
+    }
+    record('Sitemap', res.status === 200 && res.type.includes('xml') && urls.length > 0, `${res.status} · ${urls.length} URLs in ${docs.length} file(s) · ${res.type || 'no type'}`)
     return urls
   } catch (error) {
     record('Sitemap', false, error.message)
