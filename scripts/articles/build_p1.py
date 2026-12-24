@@ -223,13 +223,17 @@ def make(d):
     b+='<h2>تمارين الكتاب في الدرس ده</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['acts'])+'</ul><p>حلّ التمارين بنفسك في الكتاب، وراجع إجاباتك مع مدرسك.</p>'
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
     b+=lesson_nav(d)+'\n'
+    # The three hand-maintained articles end their navigation with a second nav that
+    # names the grade hub «مركز الصف الأول الابتدائي»; the generated pages carry it too
+    # so every Primary 1 article offers the same way back to the hub.
+    b+='<nav class="lessons"><a href="../%s/">مركز %s</a><a href="%s">كل المقالات</a></nav>\n' % (HUB, G, BASE)
     b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>\n'
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
     meta=(HEAD_OVERRIDE.get(slug, {}).get('meta')
           or f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}.")
     html = page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
-                navigation=f' · <a href="../{HUB}/">مركز {G}</a> · <a href="../">كل المقالات</a>')
+                navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
     # The live shape: VideoObject in the head, the player and its link row where the
     # plain template had a bare link, a share row beside the print button, and the
     # blog line above the print script.
