@@ -20,6 +20,89 @@ YT_TITLE = {
     'p1-t1-u6-l3': "حيواناتي الأليفة My Pets | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 6",
 }
 
+
+# The deployed p1 article pages carry a video block, a share row, a blog line and a
+# VideoObject, none of which the shared page() template emits. They were produced by
+# hand once and never had a generator, so this file now rebuilds exactly that shape
+# from the watch data. A regenerated page must come out byte-identical to the live one.
+import json as _json, subprocess as _sp, os as _os, urllib.parse as _up
+_ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+def _watch_index():
+    try:
+        raw = _sp.run(
+            ['node', '-e', 'import(%r).then(m=>console.log(JSON.stringify('
+             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.id,v.uploadDate,v.durationSec||null]))))'
+             % ('file://' + _os.path.join(_ROOT, 'scripts/watch-videos-data.mjs'))],
+            capture_output=True, text=True, check=True, cwd=_ROOT).stdout
+        return {wid: (up, dur) for wid, up, dur in _json.loads(raw)}
+    except Exception:
+        return {}
+
+WATCH = _watch_index()
+
+def iso_duration(sec):
+    h, m, s = sec // 3600, (sec % 3600) // 60, sec % 60
+    return 'PT' + (('%dH' % h) if h else '') + '%dM%dS' % (m, s)
+
+def video_jsonld(slug, ttl, meta):
+    """The VideoObject the live p1 pages carry, from the lesson's own watch entry."""
+    up, dur = WATCH.get(slug, (None, None))
+    if not up or slug not in VID:
+        return ''
+    obj = {"@context": "https://schema.org", "@type": "VideoObject", "name": ttl, "description": meta,
+           "thumbnailUrl": ["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % VID[slug]],
+           "uploadDate": up}
+    if dur:
+        obj["duration"] = iso_duration(dur)
+    obj.update({"embedUrl": "https://www.youtube-nocookie.com/embed/" + VID[slug],
+                "contentUrl": "https://www.youtube.com/watch?v=" + VID[slug],
+                "inLanguage": "ar", "isFamilyFriendly": True})
+    return '<script type="application/ld+json">' + _json.dumps(obj, ensure_ascii=False) + '</script>'
+
+def video_block(slug, title_ar):
+    """The player and its link row: YouTube always, the watch page when one is live."""
+    if slug not in VID:
+        return ''
+    vid = VID[slug]
+    has_watch = _os.path.exists(_os.path.join(_ROOT, 'public/watch', slug, 'index.html'))
+    watch = (' · <a href="%swatch/%s/">صفحة المشاهدة</a>' % (SITE, slug)) if has_watch else ''
+    return ('<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/%s" title="%s" loading="lazy" allowfullscreen></iframe></div>\n'
+            '<p class="box"><a href="https://www.youtube.com/watch?v=%s">شاهد على يوتيوب</a>%s</p>' % (vid, esc(title_ar), vid, watch))
+
+def share_row(ttl, url):
+    wa = 'https://wa.me/?text=' + _up.quote(ttl + ' ' + url, safe='/')
+    fb = 'https://www.facebook.com/sharer/sharer.php?u=' + _up.quote(url, safe='')
+    return ('<p><button type="button" class="printbtn">اطبع المقال</button>'
+            ' <a class="share" href="%s" target="_blank" rel="noopener">شارك على واتساب</a>'
+            ' <a class="share share-fb" href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>' % (wa, fb))
+
+import re as _re2
+_re_share = _re2.compile(r'\n<a class="f" href="https://www\.facebook\.com/sharer/sharer\.php[^"]*">شارك على فيسبوك</a>')
+
+# Three pages carry a hand-tuned head: a longer description written for search and an
+# Article block. They are kept here verbatim so a regenerated page is byte-identical to
+# the live one; a page absent from this map gets the standard description and no Article.
+# These three pages carry seven hand-written sections each (text plus hidden answers)
+# that this file does not contain. Regenerating them would delete that teaching
+# material, so the publisher never writes them: their content is maintained by hand
+# in public/articles/<slug>/index.html until it is moved into this file as data.
+HAND_MAINTAINED = {'p1-t1-u1-l1', 'p1-t1-u1-l3', 'p1-t1-u2-l1'}
+
+HEAD_OVERRIDE = {
+    'p1-t1-u1-l1': {'meta': "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What's your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.",
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "التحية والتعارف Greetings | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس التحية والتعارف للصف الأول الابتدائي الترم الأول: قول Hello وGoodbye واسأل What\'s your name؟ بخطوات سهلة وأمثلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 1 الدرس 1: التحية والتعارف", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/"}]}'},
+    'p1-t1-u1-l3': {'meta': 'درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "حواليّا في الفصل | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 1", "description": "درس حواليّا في الفصل للصف الأول الابتدائي: اتعلم book وbag وpencil وchair وdesk وboard وتعليمات المعلمة بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 1 الدرس 3: حواليّا في الفصل", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l3/"}]}'},
+    'p1-t1-u2-l1': {'meta': 'درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.',
+        'article': '{"@context": "https://schema.org", "@type": "Article", "headline": "في الجنينة In the Garden | شرح إنجليزي أولى ابتدائي ترم 1 | الوحدة 2", "description": "درس في الجنينة للصف الأول الابتدائي: اتعلم bird وbutterfly وtree وflower وgrass وsky وقول The grass is green بخطوات سهلة وأسئلة تجرّب بيها نفسك.", "inLanguage": "ar", "mainEntityOfPage": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/", "datePublished": "2026-12-06T20:00:00+04:00", "author": {"@type": "Organization", "name": "Jessica جيسيكا"}, "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}',
+        'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 2 الدرس 1: في الجنينة", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/"}]}'},
+}
+
+BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>'
+
 G='الصف الأول الابتدائي'
 HUB='primary-1'
 L=[]
@@ -139,14 +222,49 @@ def make(d):
         b+=f'<h2>3) من الحوار ({d["dpage"]})</h2>'+''.join(en(x) for x in d['dialog'])
     b+='<h2>تمارين الكتاب في الدرس ده</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['acts'])+'</ul><p>حلّ التمارين بنفسك في الكتاب، وراجع إجاباتك مع مدرسك.</p>'
     b+='<h2>إزاي تذاكر الدرس</h2><ul>'+''.join(f'<li>{x}</li>' for x in d['tips'])+'</ul>'
-    b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>'
-    b+=lesson_nav(d)
+    b+=lesson_nav(d)+'\n'
+    b+='<p class="term-review"><a href="../review-t1-primary-1/">مراجعة إنجليزي الصف الأول الابتدائي للترم الأول</a></p>\n'
     b+=f'<p class="page">المصدر: {SRC1}، {d["pages"]}.</p>'
     ttl = YT_TITLE.get(slug) or f"{d['te']} {d['ta']} | {G} | الترم الأول | الوحدة {d['u']} الدرس {d['n']}"
-    meta=f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}."
-    return page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
+    meta=(HEAD_OVERRIDE.get(slug, {}).get('meta')
+          or f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}.")
+    html = page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
                 navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
+    # The live shape: VideoObject in the head, the player and its link row where the
+    # plain template had a bare link, a share row beside the print button, and the
+    # blog line above the print script.
+    ov = HEAD_OVERRIDE.get(slug, {})
+    head_extra = ''
+    if ov.get('article'):
+        head_extra += '<script type="application/ld+json">' + ov['article'] + '</script>'
+    head_extra += video_jsonld(slug, ttl, meta)
+    if ov.get('crumbs'):
+        head_extra += '<script type="application/ld+json">' + ov['crumbs'] + '</script>'
+    html = html.replace('</style>', '</style>' + head_extra, 1)
+    html = html.replace('<p><button type="button" class="printbtn">اطبع المقال</button></p>',
+                        share_row(h1, url), 1)
+    html = html.replace(vlink(slug), video_block(slug, d['ta']), 1)
+    # The live pages' call to action ends at the WhatsApp share; the newer template
+    # adds a Facebook sharer anchor that no p1 page ever carried.
+    html = _re_share.sub('', html, 1)
+    html = html.replace('\n<script>(function(){var b=document.querySelector(".printbtn")',
+                        '\n' + BLOG_LINE + '\n<script>(function(){var b=document.querySelector(".printbtn")', 1)
+    return html
 if __name__ == '__main__':
+    # With an output directory this is the publisher: each page lands where the site
+    # serves it, public/articles/<slug>/index.html. Without one it still writes flat
+    # files into the current directory, which is how the pages used to be previewed.
+    import sys as _sys, os as _os2
+    out = _sys.argv[1] if len(_sys.argv) > 1 else None
     for d in L:
-        open(d['slug']+'.html','w',encoding='utf-8').write(make(d) + '\n')
-    print(len(L),'pages')
+        if d['slug'] in HAND_MAINTAINED:
+            print('skip (hand-maintained):', d['slug'])
+            continue
+        page_html = make(d) + '\n'
+        if out:
+            dest = _os2.path.join(out, d['slug'])
+            _os2.makedirs(dest, exist_ok=True)
+            open(_os2.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(page_html)
+        else:
+            open(d['slug'] + '.html', 'w', encoding='utf-8').write(page_html)
+    print(len(L), 'pages' + (' into ' + out if out else ''))
