@@ -229,7 +229,7 @@ def make(d):
     meta=(HEAD_OVERRIDE.get(slug, {}).get('meta')
           or f"شرح درس {d['te']} ({d['ta']}) للصف الأول الابتدائي بالعربي: الكلمات والجمل وتمارين الكتاب. المصدر: كتاب وزارة التربية والتعليم، {d['pages']}.")
     html = page(slug,ttl,h1,meta,f'{G} · الترم الأول · الوحدة {d["u"]} · الدرس {d["n"]}',b,url,
-                navigation=f' · <a href="../{HUB}/">{G}</a> · <a href="../">كل المقالات</a>')
+                navigation=f' · <a href="../{HUB}/">مركز {G}</a> · <a href="../">كل المقالات</a>')
     # The live shape: VideoObject in the head, the player and its link row where the
     # plain template had a bare link, a share row beside the print button, and the
     # blog line above the print script.
