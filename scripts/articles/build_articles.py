@@ -314,7 +314,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul>%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'

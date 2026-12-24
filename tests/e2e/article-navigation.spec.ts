@@ -15,7 +15,7 @@ const canonicalBase = 'https://bishoynabilanis.github.io/jessica/articles/'
 test('article index and grade hubs reach every lesson in the correct grade', async ({ page }) => {
   for (const [hub, grade, prefix] of grades) {
     expect((await page.goto('./articles/'))?.status()).toBe(200)
-    const gradeLinks = page.locator('main ul li a')
+    const gradeLinks = page.locator('main ul.hub-links > li > a')
     await expect(gradeLinks).toHaveCount(grades.length)
     await gradeLinks.getByText(`دروس ${grade}`, { exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`/articles/${hub}/$`))
