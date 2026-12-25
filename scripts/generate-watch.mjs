@@ -126,8 +126,12 @@ function isoDuration(sec) {
 function shortSummary(full, max = 155) {
   const flat = String(full).replace(/\s+/g, ' ').trim()
   if (flat.length <= max) return flat
-  const cut = flat.slice(0, max)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+  // Cut on a sentence end when there is one inside the window: a description
+  // that stops mid-clause («… وفي») reads like a broken page, not a summary.
+  const window = flat.slice(0, max)
+  const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('؟ '), window.lastIndexOf('! '))
+  if (sentence > max * 0.5) return window.slice(0, sentence + 1)
+  return `${window.slice(0, window.lastIndexOf(' '))}…`
 }
 
 function renderTemplate(map, template = TEMPLATE) {
@@ -280,8 +284,14 @@ function neighbors(video) {
     let run = []
     const key = (v) => `${v.grade}|${v.subject}|${v.unit}`
     const numbered = (v) => Number.isInteger(v.lesson) && v.lesson >= 1
+    // A unit opener is the first thing a pupil meets in that unit, so it leads
+    // its unit's run even though it carries no lesson number. Without the flag
+    // the unnumbered rows trail the run, which is right for the assessment and
+    // the self-reflection and wrong for an opener.
     const flush = () => {
-      out.push(...run.filter(numbered), ...run.filter((v) => !numbered(v)))
+      const first = run.filter((v) => v.navFirst)
+      const rest = run.filter((v) => !v.navFirst)
+      out.push(...first, ...rest.filter(numbered), ...rest.filter((v) => !numbered(v)))
       run = []
     }
     for (const v of SEQUENTIAL_VIDEOS) {

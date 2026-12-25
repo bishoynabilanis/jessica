@@ -57,6 +57,14 @@ for (const step of steps) {
     Number(from.grade) === Number(to.grade) && String(from.subject) === String(to.subject),
     `${step.from} steps ${step.dir} into ${step.to}, which is another grade or subject`,
   )
+  // An opener opens its unit: stepping back from it must leave the unit, never
+  // land on a lesson of the same unit that the opener is supposed to precede.
+  if (from.navFirst && step.dir === 'السابق') {
+    assert.ok(
+      Number(to.unit) !== Number(from.unit) || String(to.subject) !== String(from.subject),
+      `${step.from} is a unit opener but its previous step is ${step.to}, another page of the same unit`,
+    )
+  }
 }
 
 console.log(`watch prev/next: ${steps.length} step(s) checked, none lands on an unavailable lesson`)
