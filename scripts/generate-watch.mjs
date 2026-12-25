@@ -905,6 +905,42 @@ for (const video of VIDEOS) {
   if (usedIds.has(video.id)) throw new Error(`generate-watch: duplicate watch slug ${video.id}`)
   usedIds.add(video.id)
 }
+// summaryAr lands verbatim in the page's meta description, the video sitemap's
+// video:description and the feed, so a bad value ships three times. Two defects
+// reached production that way: one summary reused by three different lessons
+// (three results competing for one query with one identical snippet), and a
+// batch of rows whose summary was cut at exactly 60 characters mid-word, which
+// is why a cut shows up as an unclosed bracket and a missing full stop rather
+// than as a short text. Both are checked across every row before anything is
+// written, so a new row cannot ship either one.
+const summaryOwner = new Map()
+for (const video of VIDEOS) {
+  const summary = String(video.summaryAr ?? '').trim()
+  if (!summary) continue
+  const owner = summaryOwner.get(summary)
+  if (owner) throw new Error(`generate-watch: ${video.id} reuses the summary of ${owner}`)
+  summaryOwner.set(summary, video.id)
+  const opens = (summary.match(/[([]/g) || []).length
+  const closes = (summary.match(/[)\]]/g) || []).length
+  if (opens !== closes) {
+    throw new Error(`generate-watch: summary for ${video.id} has an unclosed bracket, which is how a truncated summary shows up`)
+  }
+  // The cut itself: every row that arrived truncated landed at 59 or 60
+  // characters, and no legitimate summary in the data is anywhere near that
+  // short, so the length is the fingerprint that catches a cut which happens
+  // not to leave a bracket open. Some cuts closed their bracket before the
+  // guillotine, which is why the length check exists as well.
+  if (summary.length <= 60) {
+    throw new Error(`generate-watch: summary for ${video.id} is ${summary.length} characters, which is the length of a summary cut at 60`)
+  }
+  // A prose summary that stops on a letter is a cut the first three checks can
+  // miss. Summaries that end in a bare URL are exempt: those 26 science rows
+  // carry a link instead of prose (a separate defect, logged in
+  // PENDING-followups), and a link is not a sentence that lost its full stop.
+  if (!/https?:\/\/\S+$/.test(summary) && !/[.؟?!»)\]"”]$/.test(summary)) {
+    throw new Error(`generate-watch: summary for ${video.id} ends on a letter, which is how a cut shows up`)
+  }
+}
 for (const video of VIDEOS) {
   const dir = path.join('public/watch', video.id)
   fs.mkdirSync(dir, { recursive: true })
