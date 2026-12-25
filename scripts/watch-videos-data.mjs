@@ -1873,7 +1873,9 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l4",
-    youtubeId: "gRB_CxcgUZ8",
+    // Replaced 2026-12-25: re-published as a longer cut (10:23 against the old
+    // 8:30). The old id stays public, superseded, so no redirect is needed.
+    youtubeId: "kV37rQvehbQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1882,8 +1884,8 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "مختلفين لكن مترابطين",
     summaryAr: "وقت الحكاية: مغامرة الجزيرة المخفية، الفصل الأول مختلفين لكن مترابطين. adventure يعني مغامرة، وhidden يعني مخفي.",
-    uploadDate: "2026-12-05T21:49:48+04:00",
-    durationSec: 510
+    uploadDate: "2026-12-25T21:50:12+04:00",
+    durationSec: 623
   },
   {
     id: "pr2-t1-u4-l5",
