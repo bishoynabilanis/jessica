@@ -1873,7 +1873,9 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l4",
-    youtubeId: "gRB_CxcgUZ8",
+    // Replaced 2026-12-25: re-published as a longer cut (10:23 against the old
+    // 8:30). The old id stays public, superseded, so no redirect is needed.
+    youtubeId: "kV37rQvehbQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1882,8 +1884,8 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "مختلفين لكن مترابطين",
     summaryAr: "وقت الحكاية: مغامرة الجزيرة المخفية، الفصل الأول مختلفين لكن مترابطين. adventure يعني مغامرة، وhidden يعني مخفي.",
-    uploadDate: "2026-12-05T21:49:48+04:00",
-    durationSec: 510
+    uploadDate: "2026-12-25T21:50:12+04:00",
+    durationSec: 623
   },
   {
     id: "pr2-t1-u4-l5",
@@ -1967,7 +1969,10 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l1",
-    youtubeId: "WRrQqHV99wU",
+    // Replaced 2026-12-25: the lesson was re-published as a longer cut (15:50
+    // against the old 8:22). The old id stays public, superseded, so no
+    // redirect is needed; the page and the video sitemap point at the new one.
+    youtubeId: "w-Z1rnIDlIA",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1976,8 +1981,8 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "هل استكشفت العالم؟",
     summaryAr: "هل استكشفت العالم؟: مدونة Rokaya عن رحلتها لليابان والمغرب، والفرق بين fact (حقيقة) وopinion (رأي)، والمضارع التام مع ever وnever زي Have you ever visited…? كلمات الدرس: continent يعني قارة، وcapital يعني عاصمة، وpopulation يعني عدد السكان، وtradition يعني تقليد، وlandmark يعني معلم مشهور. الدرس في الكتاب ص73.",
-    uploadDate: "2026-12-05T23:11:26+04:00",
-    durationSec: 502,
+    uploadDate: "2026-12-25T21:43:41+04:00",
+    durationSec: 950,
   },
   {
     id: "pr2-t1-u5-l2",
@@ -2048,6 +2053,32 @@ export const VIDEOS = [
     summaryAr: "درس الكتابة: بنكتب بوست سوشيال ميديا يشجع الناس على الاستكشاف، بجمل قصيرة وجذابة.",
     uploadDate: "2026-12-06T01:13:39+04:00",
     durationSec: 478
+  },
+  {
+    // The unit opener gets its page before its video is published, so the link
+    // the master carries in its description resolves from the moment it goes
+    // live. No iframe and no VideoObject while the row is unavailable, and the
+    // video sitemap entry is dropped; the page and its URL stay.
+    id: "pr2-t1-u6-opener",
+    subject: "english",
+    // No lesson number on this page, so the label drops «درس» too.
+    label: "شرح إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 6,
+    lesson: 0,
+    // The page title is composed from the grade, the unit and this line, so the
+    // row carries only the part that is not already in the prefix.
+    titleAr: "المبتكرين الشباب: خريطة الوحدة وإيه اللي هتتعلمه",
+    summaryAr: "الوحدة السادسة اسمها Young Innovators، يعني المبتكرين الشباب. الصفحة دي بتعرض مخرجات التعلم في خمسة أقسام: القراءة والاستماع والتحدث واللغة والكتابة. ومخرج الكتابة إن الطالب يكتب بايو منظم عن مبتكر بالكلمات والقواعد اللي اتعلمها. الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني الإعدادي، الوحدة 6).",
+    unavailable: true,
+    // An opener leads its unit, so the prev/next chain puts it before the
+    // numbered lessons instead of after them.
+    navFirst: true,
+    // No video means no upload instant to borrow for the sitemap lastmod.
+    pageUpdated: "2026-12-25",
+    // No written article exists for this page, so it must not promise one.
+    hideBlogLink: true
   },
   {
     id: "pr2-t1-u6-l1",

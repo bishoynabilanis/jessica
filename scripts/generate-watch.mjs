@@ -126,8 +126,19 @@ function isoDuration(sec) {
 function shortSummary(full, max = 155) {
   const flat = String(full).replace(/\s+/g, ' ').trim()
   if (flat.length <= max) return flat
-  const cut = flat.slice(0, max)
-  return `${cut.slice(0, cut.lastIndexOf(' '))}…`
+  // Cut on a sentence end, but only inside a bounded band: the last sentence end
+  // between 120 and 175 characters. With no sentence end there, take the first
+  // one after 155 up to 200. Anything else keeps the old word-boundary cut. The
+  // band is what stops one page's tidy ending from stretching every description
+  // on the site.
+  const ends = []
+  for (const m of flat.matchAll(/[.؟!](?= |$)/g)) ends.push(m.index + 1)
+  const inBand = ends.filter((i) => i >= 120 && i <= 175).pop()
+  if (inBand) return flat.slice(0, inBand)
+  const afterBand = ends.find((i) => i > 155 && i <= 200)
+  if (afterBand) return flat.slice(0, afterBand)
+  const window = flat.slice(0, max)
+  return `${window.slice(0, window.lastIndexOf(' '))}…`
 }
 
 function renderTemplate(map, template = TEMPLATE) {
@@ -280,8 +291,14 @@ function neighbors(video) {
     let run = []
     const key = (v) => `${v.grade}|${v.subject}|${v.unit}`
     const numbered = (v) => Number.isInteger(v.lesson) && v.lesson >= 1
+    // A unit opener is the first thing a pupil meets in that unit, so it leads
+    // its unit's run even though it carries no lesson number. Without the flag
+    // the unnumbered rows trail the run, which is right for the assessment and
+    // the self-reflection and wrong for an opener.
     const flush = () => {
-      out.push(...run.filter(numbered), ...run.filter((v) => !numbered(v)))
+      const first = run.filter((v) => v.navFirst)
+      const rest = run.filter((v) => !v.navFirst)
+      out.push(...first, ...rest.filter(numbered), ...rest.filter((v) => !numbered(v)))
       run = []
     }
     for (const v of SEQUENTIAL_VIDEOS) {

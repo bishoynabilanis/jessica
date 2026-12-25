@@ -25,7 +25,7 @@
     "test:review-render": "node scripts/test-review-render.mjs",
     "test:subject-links": "node scripts/test-subject-links.mjs && node scripts/test-watch-book-shortcut.mjs",
     "test:book-shortcut": "node scripts/test-watch-book-shortcut.mjs",
-    "test:watch": "node scripts/test-review-labels.mjs && node scripts/test-review-render.mjs && node scripts/test-subject-links.mjs && node scripts/test-watch-book-shortcut.mjs && node scripts/test-held-lessons.mjs && node scripts/test-watch-playlist-term.mjs && node scripts/test-watch-next-live.mjs && node scripts/test-unavailable-lessons.mjs && node scripts/test-watch-grammar.mjs && node scripts/test-subject-grammar-link.mjs && node scripts/test-sibling-language-link.mjs && node scripts/test-faq-page.mjs && node scripts/test-faq-parity.mjs",
+    "test:watch": "node scripts/test-article-video-match.mjs && node scripts/test-review-labels.mjs && node scripts/test-review-render.mjs && node scripts/test-subject-links.mjs && node scripts/test-watch-book-shortcut.mjs && node scripts/test-held-lessons.mjs && node scripts/test-watch-playlist-term.mjs && node scripts/test-watch-next-live.mjs && node scripts/test-unavailable-lessons.mjs && node scripts/test-watch-grammar.mjs && node scripts/test-subject-grammar-link.mjs && node scripts/test-sibling-language-link.mjs && node scripts/test-faq-page.mjs && node scripts/test-faq-parity.mjs",
     "test:unavailable-lessons": "node scripts/test-unavailable-lessons.mjs",
     "test:held-lessons": "node scripts/test-held-lessons.mjs"
   },
