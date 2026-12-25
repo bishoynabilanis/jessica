@@ -891,6 +891,12 @@ for (const video of VIDEOS) {
 for (const video of VIDEOS) {
   const dir = path.join('public/watch', video.id)
   fs.mkdirSync(dir, { recursive: true })
+  // A customPage entry is one whose HTML is written by hand (the placeholder a
+  // lesson gets before its video exists, with the slot the publish step fills).
+  // The entry still feeds the index and the sitemaps; only the file is left
+  // alone. The flag never survives a publish: the entry that carries the video
+  // renders normally and the generator takes the page back.
+  if (video.customPage) continue
   fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video))
 }
 fs.writeFileSync('public/watch/index.html', renderIndex())
