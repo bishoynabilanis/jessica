@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: title-sync
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -26,8 +29,13 @@ jobs:
         run: node scripts/sync-article-titles.mjs
       - name: Regenerate the pages, feeds and sitemaps
         run: npm run content
+      # A pull request opened with GITHUB_TOKEN starts no CI, so this step is the
+      # only gate the bot's own pull request gets: a sync that left drift behind
+      # fails the job here instead of opening an unchecked pull request.
+      - name: Check the sync actually landed
+        run: node scripts/check-article-title-drift.mjs
       - name: Open a pull request when anything moved
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c # v6
         with:
           branch: title-sync/daily
           delete-branch: true
