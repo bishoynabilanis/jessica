@@ -2016,7 +2016,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l6",
-    youtubeId: "_PLTBk7yYFM",
+    youtubeId: "71T1zWm8FCk",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2025,8 +2025,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "تعالوا نستكشف مع بعض",
     summaryAr: "درس الكتابة: بنكتب بوست سوشيال ميديا يشجع الناس على الاستكشاف، بجمل قصيرة وجذابة.",
-    uploadDate: "2026-12-06T01:13:39+04:00",
-    durationSec: 478
+    uploadDate: "2026-12-25T23:16:57+04:00",
+    durationSec: 451
   },
   {
     // The unit opener gets its page before its video is published, so the link
