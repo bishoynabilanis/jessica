@@ -2060,6 +2060,7 @@ export const VIDEOS = [
     // live. No iframe and no VideoObject while the row is unavailable, and the
     // video sitemap entry is dropped; the page and its URL stay.
     id: "pr2-t1-u6-opener",
+    youtubeId: "ZUyjRPKWtL4",
     subject: "english",
     // No lesson number on this page, so the label drops «درس» too.
     label: "شرح إنجليزي",
@@ -2071,12 +2072,11 @@ export const VIDEOS = [
     // row carries only the part that is not already in the prefix.
     titleAr: "المبتكرين الشباب: خريطة الوحدة وإيه اللي هتتعلمه",
     summaryAr: "الوحدة السادسة اسمها Young Innovators، يعني المبتكرين الشباب. الصفحة دي بتعرض مخرجات التعلم في خمسة أقسام: القراءة والاستماع والتحدث واللغة والكتابة. ومخرج الكتابة إن الطالب يكتب بايو منظم عن مبتكر بالكلمات والقواعد اللي اتعلمها. الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني الإعدادي، الوحدة 6).",
-    unavailable: true,
+    uploadDate: "2026-12-26T01:00:50+04:00",
+    durationSec: 166,
     // An opener leads its unit, so the prev/next chain puts it before the
     // numbered lessons instead of after them.
     navFirst: true,
-    // No video means no upload instant to borrow for the sitemap lastmod.
-    pageUpdated: "2026-12-25",
     // No written article exists for this page, so it must not promise one.
     hideBlogLink: true
   },
