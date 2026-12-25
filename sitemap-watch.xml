@@ -1742,7 +1742,16 @@
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-self/</loc>
-  <lastmod>2026-12-25</lastmod>
+  <lastmod>2026-12-26</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/EE88-0_9OWk/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | الوحدة 4 | تأمل الوحدة الرابعة (Self-Reflection)</video:title>
+    <video:description>تأمل ذاتي في آخر الوحدة الرابعة: سبعة أقسام وجمل «I can» بتعلّم جنبها بنفسك — القراءة، والمفردات، والاستماع، والتحدث، واللغة، والكتابة، والمهارات الحياتية والقيم. مفيش أسئلة ولا إجابات في الصفحة دي، إنت اللي بتقيّم نفسك. ده تأمل في آخر الوحدة، مش درس جديد.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/EE88-0_9OWk</video:player_loc>
+    <video:duration>277</video:duration>
+    <video:publication_date>2026-12-26T01:05:55+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
 </url>
   <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u5-l1/</loc>
