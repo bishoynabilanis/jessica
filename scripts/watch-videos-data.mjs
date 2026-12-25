@@ -1986,7 +1986,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l2",
-    youtubeId: "GMywgOP3gvg",
+    youtubeId: "9QqLP0PBF6k",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1994,9 +1994,9 @@ export const VIDEOS = [
     unit: 5,
     lesson: 2,
     titleAr: "جولة في القاهرة",
-    summaryAr: "المقارنة والتفضيل: بنقارن بين حاجتين بـ more زي more intelligent يعني أذكى، وبنفضّل بـ the most زي the most intelligent يعني الأذكى.",
-    uploadDate: "2026-12-05T13:15:52+04:00",
-    durationSec: 449
+    summaryAr: "درس استماع: جولة في القاهرة مع المرشد كريم — الأهرامات وأبو الهول والمتحف المصري الكبير والعاصمة الإدارية وخان الخليلي — وإجابات الأسئلة من الأوديو سكريبت المطبوع في آخر الكتاب، وبعدها المقارنة والتفضيل بجمل وفراغات. الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني إعدادي، الوحدة 5، الدرس 2).",
+    uploadDate: "2026-12-26T00:00:23+04:00",
+    durationSec: 958
   },
   {
     id: "pr2-t1-u5-l3",
