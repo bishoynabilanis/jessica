@@ -126,11 +126,19 @@ function isoDuration(sec) {
 function shortSummary(full, max = 155) {
   const flat = String(full).replace(/\s+/g, ' ').trim()
   if (flat.length <= max) return flat
-  // Cut on a sentence end when there is one inside the window: a description
-  // that stops mid-clause («… وفي») reads like a broken page, not a summary.
+  // Cut on a sentence end: a description that stops mid-clause («… وفي») reads
+  // like a broken page, not a summary. Take the last sentence end inside the
+  // window; when the only one there is too short to carry the point, reach for
+  // the next sentence end instead, up to a hard cap. A word-boundary cut is the
+  // last resort for text with no sentence end at all.
+  const ends = []
+  for (const m of flat.matchAll(/[.؟!](?= |$)/g)) ends.push(m.index + 1)
+  const inside = ends.filter((i) => i <= max).pop()
+  if (inside && inside > max * 0.5) return flat.slice(0, inside)
+  const next = ends.find((i) => i > max)
+  if (next && next <= max * 2) return flat.slice(0, next)
+  if (inside) return flat.slice(0, inside)
   const window = flat.slice(0, max)
-  const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('؟ '), window.lastIndexOf('! '))
-  if (sentence > max * 0.5) return window.slice(0, sentence + 1)
   return `${window.slice(0, window.lastIndexOf(' '))}…`
 }
 

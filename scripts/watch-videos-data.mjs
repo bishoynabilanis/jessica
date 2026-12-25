@@ -2044,7 +2044,7 @@ export const VIDEOS = [
     // The page title is composed from the grade, the unit and this line, so the
     // row carries only the part that is not already in the prefix.
     titleAr: "المبتكرين الشباب: خريطة الوحدة وإيه اللي هتتعلمه",
-    summaryAr: "الوحدة السادسة اسمها Young Innovators، يعني المبتكرين الشباب. الصفحة دي بتعرض مخرجات التعلم في خمس أقسام: القراءة والاستماع والتحدث واللغة والكتابة. والكتابة: تكتب سيرة منظمة عن مبتكر، وتستخدم كلمات الوحدة وقواعدها في مهام الكتابة. الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني الإعدادي، الوحدة 6).",
+    summaryAr: "الوحدة السادسة اسمها Young Innovators، يعني المبتكرين الشباب. الصفحة دي بتعرض مخرجات التعلم في خمسة أقسام: القراءة والاستماع والتحدث واللغة والكتابة، ومخرج الكتابة إن الطالب يكتب بايو منظم عن مبتكر بالكلمات والقواعد اللي اتعلمها. الفيديو ده حسب منهج وزارة التربية والتعليم المصرية (الثاني إعدادي، الوحدة 6).",
     unavailable: true,
     // An opener leads its unit, so the prev/next chain puts it before the
     // numbered lessons instead of after them.
