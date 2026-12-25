@@ -126,18 +126,17 @@ function isoDuration(sec) {
 function shortSummary(full, max = 155) {
   const flat = String(full).replace(/\s+/g, ' ').trim()
   if (flat.length <= max) return flat
-  // Cut on a sentence end: a description that stops mid-clause («… وفي») reads
-  // like a broken page, not a summary. Take the last sentence end inside the
-  // window; when the only one there is too short to carry the point, reach for
-  // the next sentence end instead, up to a hard cap. A word-boundary cut is the
-  // last resort for text with no sentence end at all.
+  // Cut on a sentence end, but only inside a bounded band: the last sentence end
+  // between 120 and 175 characters. With no sentence end there, take the first
+  // one after 155 up to 200. Anything else keeps the old word-boundary cut. The
+  // band is what stops one page's tidy ending from stretching every description
+  // on the site.
   const ends = []
   for (const m of flat.matchAll(/[.؟!](?= |$)/g)) ends.push(m.index + 1)
-  const inside = ends.filter((i) => i <= max).pop()
-  if (inside && inside > max * 0.5) return flat.slice(0, inside)
-  const next = ends.find((i) => i > max)
-  if (next && next <= max * 2) return flat.slice(0, next)
-  if (inside) return flat.slice(0, inside)
+  const inBand = ends.filter((i) => i >= 120 && i <= 175).pop()
+  if (inBand) return flat.slice(0, inBand)
+  const afterBand = ends.find((i) => i > 155 && i <= 200)
+  if (afterBand) return flat.slice(0, afterBand)
   const window = flat.slice(0, max)
   return `${window.slice(0, window.lastIndexOf(' '))}…`
 }
