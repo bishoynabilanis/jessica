@@ -1873,7 +1873,9 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l4",
-    youtubeId: "gRB_CxcgUZ8",
+    // Replaced 2026-12-25: re-published as a longer cut (10:23 against the old
+    // 8:30). The old id stays public, superseded, so no redirect is needed.
+    youtubeId: "kV37rQvehbQ",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1882,8 +1884,8 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "مختلفين لكن مترابطين",
     summaryAr: "وقت الحكاية: مغامرة الجزيرة المخفية، الفصل الأول مختلفين لكن مترابطين. adventure يعني مغامرة، وhidden يعني مخفي.",
-    uploadDate: "2026-12-05T21:49:48+04:00",
-    durationSec: 510
+    uploadDate: "2026-12-25T21:50:12+04:00",
+    durationSec: 623
   },
   {
     id: "pr2-t1-u4-l5",
@@ -1941,7 +1943,10 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l1",
-    youtubeId: "WRrQqHV99wU",
+    // Replaced 2026-12-25: the lesson was re-published as a longer cut (15:50
+    // against the old 8:22). The old id stays public, superseded, so no
+    // redirect is needed; the page and the video sitemap point at the new one.
+    youtubeId: "w-Z1rnIDlIA",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1950,8 +1955,8 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "هل استكشفت العالم؟",
     summaryAr: "هل استكشفت العالم؟: مدونة Rokaya عن رحلتها لليابان والمغرب، والفرق بين fact (حقيقة) وopinion (رأي)، والمضارع التام مع ever وnever زي Have you ever visited…? كلمات الدرس: continent يعني قارة، وcapital يعني عاصمة، وpopulation يعني عدد السكان، وtradition يعني تقليد، وlandmark يعني معلم مشهور. الدرس في الكتاب ص73.",
-    uploadDate: "2026-12-05T23:11:26+04:00",
-    durationSec: 502,
+    uploadDate: "2026-12-25T21:43:41+04:00",
+    durationSec: 950,
   },
   {
     id: "pr2-t1-u5-l2",
