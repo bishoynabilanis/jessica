@@ -1947,6 +1947,7 @@ export const VIDEOS = [
     // excluded from the video sitemap while `unavailable` stands. The id, upload
     // instant and duration replace this block when the video goes public.
     id: "pr2-t1-u4-self",
+    youtubeId: "EE88-0_9OWk",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -1955,17 +1956,9 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "تأمل الوحدة الرابعة (Self-Reflection)",
     summaryAr: "تأمل ذاتي في آخر الوحدة الرابعة: سبعة أقسام وجمل «I can» بتعلّم جنبها بنفسك — القراءة، والمفردات، والاستماع، والتحدث، واللغة، والكتابة، والمهارات الحياتية والقيم. مفيش أسئلة ولا إجابات في الصفحة دي، إنت اللي بتقيّم نفسك. ده تأمل في آخر الوحدة، مش درس جديد.",
-    unavailable: true,
-    // No video means no upload instant to borrow for the sitemap lastmod, so the
-    // row declares the day the page itself last changed (the generator requires
-    // one of the two for an unavailable entry).
-    pageUpdated: "2026-12-25",
-    hideBlogLink: true,
-    // The page the production line built for this placeholder is hand-written:
-    // it carries the VIDEO_EMBED_SLOT marker the publish step fills. The
-    // generator keeps it out of its own render loop, and takes the page back the
-    // moment the entry stops being unavailable.
-    customPage: true
+    uploadDate: "2026-12-26T01:05:55+04:00",
+    durationSec: 277,
+    hideBlogLink: true
   },
   {
     id: "pr2-t1-u5-l1",
