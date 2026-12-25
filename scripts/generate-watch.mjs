@@ -908,6 +908,15 @@ for (const video of VIDEOS) {
 for (const video of VIDEOS) {
   const dir = path.join('public/watch', video.id)
   fs.mkdirSync(dir, { recursive: true })
+  // A customPage entry is one whose HTML is written by hand (the placeholder a
+  // lesson gets before its video exists, with the slot the publish step fills).
+  // The entry still feeds the index and the sitemaps; only the file is left
+  // alone. The flag never survives a publish: the entry that carries the video
+  // renders normally and the generator takes the page back. So the skip holds
+  // only while the row is still unavailable; a row that has a video and still
+  // says customPage would otherwise pin hand-written HTML on a live lesson for
+  // good, which is the one way this flag could outlive its purpose.
+  if (video.customPage && video.unavailable) continue
   fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video))
 }
 fs.writeFileSync('public/watch/index.html', renderIndex())
