@@ -1993,7 +1993,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l3",
-    youtubeId: "WSmhgkdaS8Q",
+    youtubeId: "AOhrGQfs0YM",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2002,8 +2002,8 @@ export const VIDEOS = [
     lesson: 3,
     titleAr: "حول العالم في أربع أماكن مذهلة",
     summaryAr: "حول العالم في أربع أماكن مذهلة. amazing يعني مذهل، وplace يعني مكان، وfamous يعني مشهور.",
-    uploadDate: "2026-12-05T23:55:41+04:00",
-    durationSec: 462
+    uploadDate: "2026-12-26T15:52:54+04:00",
+    durationSec: 791
   },
   {
     id: "pr2-t1-u5-l4",
