@@ -2007,7 +2007,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l4",
-    youtubeId: "PqY-q3YGx3A",
+    youtubeId: "0Pvmn_OZHb0",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2016,12 +2016,12 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "الحرية والصداقة",
     summaryAr: "مغامرة الجزيرة المخفية، الفصل التاني: الحرية والصداقة. freedom يعني حرية، وfriendship يعني صداقة.",
-    uploadDate: "2026-12-26T07:11:22+04:00",
-    durationSec: 631
+    uploadDate: "2026-12-26T13:08:45+04:00",
+    durationSec: 633
   },
   {
     id: "pr2-t1-u5-l5",
-    youtubeId: "yFNSs_fC96g",
+    youtubeId: "TU4bFcYN7Fo",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2030,8 +2030,8 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار عن السفر وحول العالم، بنتعلم نسأل عن الأماكن ونحكي عن رحلاتنا.",
-    uploadDate: "2026-12-26T07:51:49+04:00",
-    durationSec: 879
+    uploadDate: "2026-12-26T13:11:30+04:00",
+    durationSec: 881
   },
   {
     id: "pr2-t1-u5-l6",
@@ -2051,7 +2051,7 @@ export const VIDEOS = [
     // The assessment corner closes its unit, so it sits after the last lesson
     // and before the next unit's opener in the prev/next chain.
     id: "pr2-t1-u5-assess",
-    youtubeId: "n7UwKfAlnXA",
+    youtubeId: "qslY6PT7fXA",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2060,8 +2060,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "ركن التقييم في الوحدة الخامسة (Assessment Corner)",
     summaryAr: "ركن التقييم في آخر الوحدة الخامسة: قراءة نص عن السفر والثقافة بأربع جمل صح أو خطأ، ومفردات بخمس جمل تتكمّل من صندوق كلمات، ولغة بتفرّق المقارنة من التفضيل في خمس جمل، وكتابة فقرة من ٩٠ لـ١٠٠ كلمة عن بلد بتحبه. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة.",
-    uploadDate: "2026-12-26T08:20:43+04:00",
-    durationSec: 483,
+    uploadDate: "2026-12-26T13:13:28+04:00",
+    durationSec: 485,
     // No written article exists for this page, so the page must not carry the
     // blog line that promises the same explanation in writing.
     hideBlogLink: true
@@ -2180,7 +2180,7 @@ export const VIDEOS = [
     // The assessment corner closes its unit, so it sits after the last lesson
     // and before whatever follows Unit 6 in the prev/next chain.
     id: "pr2-t1-u6-assess",
-    youtubeId: "yxdWOAmILSg",
+    youtubeId: "R8az_KgmCqA",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2189,8 +2189,8 @@ export const VIDEOS = [
     lesson: 0,
     titleAr: "ركن التقييم في الوحدة السادسة (Assessment Corner)",
     summaryAr: "ركن التقييم في آخر الوحدة السادسة: مفردات بأربع أسئلة اختيار من متعدد على test وinnovator وimprove وimpact، ولغة بأربع جمل شرطية تتكمّل بالصيغة الصح للفعل، وكتابة سيرة من ٩٠ لـ١٠٠ كلمة عن مخترع مشهور. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة.",
-    uploadDate: "2026-12-26T08:46:32+04:00",
-    durationSec: 373,
+    uploadDate: "2026-12-26T13:15:21+04:00",
+    durationSec: 375,
     // No written article exists for this page, so the page must not carry the
     // blog line that promises the same explanation in writing.
     hideBlogLink: true
