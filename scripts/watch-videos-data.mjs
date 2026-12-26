@@ -467,7 +467,7 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u1-l6",
-    youtubeId: "k0o4-tM1FrU",
+    youtubeId: "BYDApzUzc_Q",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
@@ -475,12 +475,12 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "ده أنا - This Is Me",
     summaryAr: "بنعرف فيه إزاي نعرّف عن نفسنا: اسمنا، وسنّنا، وحاجات بنحبها. وفي الآخر بنكتب فقرة قصيرة عن نفسنا بنفس الكلمات.",
-    uploadDate: "2026-12-08T07:40:56+00:00",
-    durationSec: 509,
+    uploadDate: "2026-12-18T17:30:40+04:00",
+    durationSec: 459
   },
   {
     id: "p3-t1-u2-l1",
-    youtubeId: "jfpkbC19Sk8",
+    youtubeId: "8Tx1xxtAqbs",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
@@ -488,8 +488,8 @@ export const VIDEOS = [
     lesson: 1,
     titleAr: "خليك على تواصل",
     summaryAr: "أول درس في الوحدة التانية، وموضوعه التواصل مع الناس ووسائل الاتصال في حياتنا. بنتعلم كلمات الدرس ونستخدمها في جُمل عن نفسنا.",
-    uploadDate: "2026-12-07T07:22:06+00:00",
-    durationSec: 394,
+    uploadDate: "2026-12-19T10:34:38+04:00",
+    durationSec: 796
   },
   {
     id: "p3-t1-u2-l2",
@@ -545,7 +545,7 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u2-l6",
-    youtubeId: "A8u6wF6Jmt0",
+    youtubeId: "zgGo-otMyMU",
     subject: "english",
     label: "شرح درس إنجليزي",
     grade: 9,
@@ -553,8 +553,8 @@ export const VIDEOS = [
     lesson: 6,
     titleAr: "Staying Close",
     summaryAr: "كتابة فقرة رأي عن أهمية التواصل مع العيلة والأصحاب، افتتاحية وشرح ومشاعر ودرس وختام، مع Third Conditional كامل وست كلمات من قائمة الدرس.",
-    uploadDate: "2026-12-07T12:45:16+04:00",
-    durationSec: 444,
+    uploadDate: "2026-12-20T02:15:50+04:00",
+    durationSec: 422
   },
   {
     id: "p3-t1-u2-l7",
