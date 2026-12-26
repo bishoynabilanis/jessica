@@ -371,6 +371,7 @@ function renderUnavailablePage(video) {
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: articleP,
+    LEARN_HUB_P: learnHubLink(video),
     // The one surface with no path to the subject page: with no video to watch,
     // the book for the same subject and grade is the next useful step.
     PLAYLIST_P: '',
@@ -381,6 +382,20 @@ function renderUnavailablePage(video) {
     SIBLING_P: '',
     BREADCRUMB_JSON: breadcrumbJson(video, title),
   }, UNAVAILABLE_TEMPLATE)
+}
+
+// The grade's /learn/ hub is the full ordered lesson list for one grade and
+// term. Only two grades have a hub today, so a lesson in any other grade gets
+// no link at all rather than a link to a page that does not exist.
+const LEARN_HUB = { 5: 'prim5-english-t1', 9: 'prep3-english-t1' }
+
+function learnHubLink(video) {
+  // The watch data carries no term field: every hub that exists today is Term 1,
+  // and the hub map is keyed by grade only, so no term check is needed here.
+  if (video.subject !== 'english') return ''
+  const hub = LEARN_HUB[Number(video.grade)]
+  if (!hub) return ''
+  return `<p class="learn-hub"><a href="../../learn/${hub}/">شوف كل دروس الصف بالترتيب</a></p>`
 }
 
 // Breadcrumb markup for the path a reader actually takes to a lesson: the
@@ -545,6 +560,7 @@ ${items}
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: chaptersHtml + articleP + unitMoreHtml,
+    LEARN_HUB_P: learnHubLink(video),
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
     SHARE_URL_FB: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${BASE}/watch/${video.id}/`)}`,
     // A languages-track lesson is published twice and the channel keeps one
