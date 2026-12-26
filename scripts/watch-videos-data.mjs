@@ -2130,7 +2130,7 @@ export const VIDEOS = [
     unit: 6,
     lesson: 3,
     titleAr: "رجل صنع تأثيرًا",
-    summaryAr: "قصة المهندس المصري الشهير هاني عازر، وكلمات الوظائف والهندسة: engineer يعني مهندس، chief engineer يعني كبير المهندسين في المشروع، مع تدريبات استماع واختيار.",
+    summaryAr: "قصة المهندس المصري الشهير هاني عازر، ومفردات الدرس: engineer يعني مهندس، chief engineer يعني كبير المهندسين في المشروع، biomedical وsensors وinventors، مع جمل أمثلة وتمرين تكملة فراغات واختبار قصير.",
     uploadDate: "2026-12-06T03:15:20+04:00",
     durationSec: 481
   },
