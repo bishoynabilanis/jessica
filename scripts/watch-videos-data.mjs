@@ -2021,7 +2021,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l5",
-    youtubeId: "QHo0MNEWC3g",
+    youtubeId: "yFNSs_fC96g",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2030,8 +2030,8 @@ export const VIDEOS = [
     lesson: 5,
     titleAr: "يلا نتكلم",
     summaryAr: "درس المحادثة: حوار عن السفر وحول العالم، بنتعلم نسأل عن الأماكن ونحكي عن رحلاتنا.",
-    uploadDate: "2026-12-06T00:34:18+04:00",
-    durationSec: 495
+    uploadDate: "2026-12-26T07:51:49+04:00",
+    durationSec: 879
   },
   {
     id: "pr2-t1-u5-l6",
