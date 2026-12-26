@@ -2052,6 +2052,23 @@ export const VIDEOS = [
     // the master carries in its description resolves from the moment it goes
     // live. No iframe and no VideoObject while the row is unavailable, and the
     // video sitemap entry is dropped; the page and its URL stay.
+    id: "pr2-t1-u5-assess",
+    youtubeId: "n7UwKfAlnXA",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 5,
+    lesson: 0,
+    titleAr: "ركن التقييم في الوحدة الخامسة (Assessment Corner)",
+    summaryAr: "ركن التقييم في آخر الوحدة الخامسة: قراءة نص عن السفر والثقافة بأربع جمل صح أو خطأ، ومفردات بخمس جمل تتكمّل من صندوق كلمات، ولغة بتفرّق المقارنة من التفضيل في خمس جمل، وكتابة فقرة من ٩٠ لـ١٠٠ كلمة عن بلد بتحبه. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة.",
+    uploadDate: "2026-12-26T08:20:43+04:00",
+    durationSec: 483,
+    // No written article exists for this page, so the page must not carry the
+    // blog line that promises the same explanation in writing.
+    hideBlogLink: true
+  },
+  {
     id: "pr2-t1-u6-opener",
     youtubeId: "ZUyjRPKWtL4",
     subject: "english",
