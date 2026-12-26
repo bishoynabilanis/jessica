@@ -32,10 +32,10 @@ def watch_lesson_map():
     try:
         raw = subprocess.run(
             ['node', '-e', 'import("./scripts/watch-videos-data.mjs").then(m=>console.log(JSON.stringify('
-             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.grade,v.unit,v.lesson,v.id,v.uploadDate]))))'],
+             'm.VIDEOS.filter(v=>v.subject==="english").map(v=>[v.grade,v.unit,v.lesson,v.id,v.uploadDate,v.durationSec]))))'],
             capture_output=True, text=True, check=True).stdout
-        for grade, unit, lesson, wid, uploaded in json.loads(raw):
-            out[(int(grade), int(unit), int(lesson))] = (wid, uploaded)
+        for grade, unit, lesson, wid, uploaded, dur in json.loads(raw):
+            out[(int(grade), int(unit), int(lesson))] = (wid, uploaded, dur)
     except Exception:
         return {}
     return out
@@ -52,6 +52,21 @@ def watch_upload_date(d):
     """
     hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
     return hit[1] if hit else None
+
+
+def watch_duration(d):
+    """The lesson video's own length as an ISO 8601 duration, from the watch data.
+
+    Only a real durationSec counts: a lesson without one keeps no duration in
+    its VideoObject rather than a made-up number.
+    """
+    hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
+    dur = hit[2] if hit else None
+    if not isinstance(dur, int) or isinstance(dur, bool) or dur <= 0:
+        return None
+    h, rem = divmod(dur, 3600)
+    m, sec = divmod(rem, 60)
+    return 'PT%s%dM%dS' % ('%dH' % h if h else '', m, sec)
 
 
 def watch_id(grade, unit, lesson):
@@ -192,9 +207,12 @@ def page(d, titles):
       "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"wordCount":word_count(d),"timeRequired":"PT%dM" % reading_minutes(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
       "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
-      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":watch_upload_date(d) or d.get('video_upload_date') or d['upload_date'],
-      "embedUrl":"https://www.youtube-nocookie.com/embed/"+d['video_id'],"contentUrl":"https://www.youtube.com/watch?v="+d['video_id'],
-      "inLanguage":"ar","isFamilyFriendly":True}
+      "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":watch_upload_date(d) or d.get('video_upload_date') or d['upload_date']}
+    vdur = watch_duration(d)
+    if vdur:
+        video["duration"] = vdur
+    video.update({"embedUrl":"https://www.youtube-nocookie.com/embed/"+d['video_id'],"contentUrl":"https://www.youtube.com/watch?v="+d['video_id'],
+      "inLanguage":"ar","isFamilyFriendly":True})
     crumbs = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Jessica جيسيكا","item":BASE+"/"},
       {"@type":"ListItem","position":2,"name":L['all'],"item":BASE+"/articles/"},
