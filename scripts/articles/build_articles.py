@@ -183,6 +183,9 @@ def page(d, titles):
                    % (review_slug, e(d['grade']))) if review_slug else ''
     if d['next']: nav.append('<a rel="next" href="../%s/">%s: %s</a>' % (d['next'], e(L['next']), e(titles.get(d['next'], d['next']))))
     if d['prev']: nav.append('<a rel="prev" href="../%s/">%s: %s</a>' % (d['prev'], e(L['prev']), e(titles.get(d['prev'], d['prev']))))
+    LEARN_HUB = {5: 'prim5-english-t1', 9: 'prep3-english-t1'}
+    if d['term'] == 1 and g in LEARN_HUB:
+        nav.append('<a href="../../learn/%s/">شوف كل دروس الصف بالترتيب</a>' % LEARN_HUB[g])
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
