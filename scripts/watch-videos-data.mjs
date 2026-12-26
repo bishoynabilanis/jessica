@@ -2007,7 +2007,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u5-l4",
-    youtubeId: "mRDEP2wCrYU",
+    youtubeId: "PqY-q3YGx3A",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2016,8 +2016,8 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "الحرية والصداقة",
     summaryAr: "مغامرة الجزيرة المخفية، الفصل التاني: الحرية والصداقة. freedom يعني حرية، وfriendship يعني صداقة.",
-    uploadDate: "2026-12-06T00:07:20+04:00",
-    durationSec: 534
+    uploadDate: "2026-12-26T07:11:22+04:00",
+    durationSec: 631
   },
   {
     id: "pr2-t1-u5-l5",
