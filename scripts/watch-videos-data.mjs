@@ -2108,7 +2108,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u6-l2",
-    youtubeId: "rhYSUb5f6J0",
+    youtubeId: "bQcFtsZs-_Y",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2117,8 +2117,8 @@ export const VIDEOS = [
     lesson: 2,
     titleAr: "مبتكرون ملهمون",
     summaryAr: "الحالة الشرطية if: بنستخدم if + مضارع + will للحاجة الممكنة زي If students work hard like Zewail, they will achieve great success يعني لو الطلبة اجتهدوا زي زويل هيحققوا نجاح كبير.",
-    uploadDate: "2026-12-06T02:52:13+04:00",
-    durationSec: 487,
+    uploadDate: "2026-12-26T20:07:26+04:00",
+    durationSec: 937,
   },
   {
     id: "pr2-t1-u6-l3",
