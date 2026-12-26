@@ -2177,6 +2177,25 @@ export const VIDEOS = [
     durationSec: 530
   },
   {
+    // The assessment corner closes its unit, so it sits after the last lesson
+    // and before whatever follows Unit 6 in the prev/next chain.
+    id: "pr2-t1-u6-assess",
+    youtubeId: "yxdWOAmILSg",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    local: true,
+    grade: 8,
+    unit: 6,
+    lesson: 0,
+    titleAr: "ركن التقييم في الوحدة السادسة (Assessment Corner)",
+    summaryAr: "ركن التقييم في آخر الوحدة السادسة: مفردات بأربع أسئلة اختيار من متعدد على test وinnovator وimprove وimpact، ولغة بأربع جمل شرطية تتكمّل بالصيغة الصح للفعل، وكتابة سيرة من ٩٠ لـ١٠٠ كلمة عن مخترع مشهور. الكتاب ما فيهوش مفتاح إجابات، فكل الإجابات من عندنا ومشروحة.",
+    uploadDate: "2026-12-26T08:46:32+04:00",
+    durationSec: 373,
+    // No written article exists for this page, so the page must not carry the
+    // blog line that promises the same explanation in writing.
+    hideBlogLink: true
+  },
+  {
     id: "p4-t1-u2-l1",
     youtubeId: "PXKmIwRxgVA",
     subject: "english",
