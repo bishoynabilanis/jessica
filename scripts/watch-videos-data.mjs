@@ -2094,7 +2094,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u6-l1",
-    youtubeId: "ly36la_oeUY",
+    youtubeId: "WMwBAKtlgiU",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2102,9 +2102,9 @@ export const VIDEOS = [
     unit: 6,
     lesson: 1,
     titleAr: "حوّل أفكارك لحقيقة",
-    summaryAr: "كلمات الدرس: thought يعني فكرة، impact يعني تأثير قوي، step يعني خطوة، crowded يعني مزدحم، impressive يعني مبهر، مع تدريبات استماع واختيار الإجابة الصح.",
-    uploadDate: "2026-12-06T02:16:19+04:00",
-    durationSec: 479,
+    summaryAr: "كلمات الدرس: thought يعني فكرة، impact يعني تأثير قوي، step يعني خطوة، crowded يعني مزدحم، impressive يعني مبهر، مع تدريبات اختيار الإجابة ومطابقة الكلمات.",
+    uploadDate: "2026-12-26T19:02:29+04:00",
+    durationSec: 760,
   },
   {
     id: "pr2-t1-u6-l2",
