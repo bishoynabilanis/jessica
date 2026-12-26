@@ -2048,10 +2048,8 @@ export const VIDEOS = [
     durationSec: 451
   },
   {
-    // The unit opener gets its page before its video is published, so the link
-    // the master carries in its description resolves from the moment it goes
-    // live. No iframe and no VideoObject while the row is unavailable, and the
-    // video sitemap entry is dropped; the page and its URL stay.
+    // The assessment corner closes its unit, so it sits after the last lesson
+    // and before the next unit's opener in the prev/next chain.
     id: "pr2-t1-u5-assess",
     youtubeId: "n7UwKfAlnXA",
     subject: "english",
@@ -2069,6 +2067,10 @@ export const VIDEOS = [
     hideBlogLink: true
   },
   {
+    // The unit opener gets its page before its video is published, so the link
+    // the master carries in its description resolves from the moment it goes
+    // live. No iframe and no VideoObject while the row is unavailable, and the
+    // video sitemap entry is dropped; the page and its URL stay.
     id: "pr2-t1-u6-opener",
     youtubeId: "ZUyjRPKWtL4",
     subject: "english",
