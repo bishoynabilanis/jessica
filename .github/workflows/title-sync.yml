@@ -18,6 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A shallow clone answers git log from the grafted history and hands back a
+          # plausible but wrong date for every file. That is how the 27 Dec sync
+          # rewrote 96 dateModified values and 133 sitemap lastmods to one date.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22

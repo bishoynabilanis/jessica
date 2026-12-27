@@ -158,8 +158,26 @@ def chapter_line(d):
     label = d.get('chapter_label')
     return ('<p class="chapter">%s</p>\n' % e(label)) if label else ''
 
+_SHALLOW_BY_CWD = {}
+def is_shallow_repo():
+    """True when git can only see grafted history, which makes every file's date a lie."""
+    cwd = os.getcwd()
+    if cwd not in _SHALLOW_BY_CWD:
+        try:
+            out = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], capture_output=True, text=True).stdout.strip()
+            _SHALLOW_BY_CWD[cwd] = (out == 'true')
+        except Exception:
+            _SHALLOW_BY_CWD[cwd] = False
+    return _SHALLOW_BY_CWD[cwd]
+
 def content_date(d):
     if d.get('dateModified'): return d['dateModified']
+    # A shallow clone answers `git log` from the grafted history, so every file comes
+    # back with the same date. generate-features.mjs treats that as no answer and
+    # returns null; here it would be written straight into the page, so refuse loudly
+    # instead of publishing a date nobody can stand behind. Fix the checkout, not this.
+    if is_shallow_repo():
+        raise SystemExit('build_articles: refusing to derive dates from a shallow clone; check out with fetch-depth: 0')
     try:
         out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', d.get('_file', '')], capture_output=True, text=True).stdout.strip()
         if re.match(r'^\d{4}-\d{2}-\d{2}$', out): return out
