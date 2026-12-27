@@ -6,6 +6,7 @@ import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from '.
 import path from 'node:path'
 import { VIDEOS, REDIRECTS } from './watch-videos-data.mjs'
 import { PREP1_LEAVING } from './watch-grammar-data.mjs'
+import { durationBadge } from './watch-duration-label.mjs'
 
 /**
  * Builds the static /watch/<id>/ pages (one per published YouTube lesson
@@ -406,6 +407,7 @@ function partPhrase(video) {
   return Number(video.lesson) > 0 ? ` · الدرس ${video.lesson}` : ''
 }
 
+
 function breadcrumbJson(video, title) {
   return JSON.stringify({
     '@context': 'https://schema.org',
@@ -680,7 +682,7 @@ ${links}
       ([label, items]) => `  <section>
     <h2 id="${gradeId(items)}" tabindex="-1">${label}</h2>
 ${shortcutsFor(items, label)}${grammarLinkFor(items)}${reviewLinkFor(items)}    <ul>
-${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}"><a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${withEnLabel(rowTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
+${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" data-grade="${escAttr(label)}" ${shortcutSubject(v) ? `data-subject="${escAttr(shortcutSubject(v))}" ` : ''}data-unit="${v.unit ?? ''}" ${Number.isInteger(v.lesson) ? `data-part="${v.lesson}" ` : ''}data-slug="${escAttr(v.id)}">${durationBadge(v)}<a href="./${v.id}/">${unitLabel(v)}${partPhrase(v)}${withEnLabel(rowTitle(v))}</a>${articleIndexLink(v)}${v.unavailable ? ' (الفيديو غير متاح)' : ''}</li>`).join('\n')}
     </ul>
   </section>`,
     )
@@ -713,6 +715,7 @@ ${gradeTargetCss}
 .lesson-search-status{margin:0;font-size:.9rem;color:#555}
 .subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
 .subj-lead{white-space:nowrap}
+.dur{display:inline-block;padding:0 .35rem;border:1px solid #ddd;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#666;white-space:nowrap;vertical-align:.05em}
 .book-shortcuts{margin:.1rem 0 .75rem}
 .book-shortcuts[hidden]{display:none}
 .book-shortcut{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #0b7d6e;border-radius:.4rem;background:#e6f7f3;color:#0a5b50;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
