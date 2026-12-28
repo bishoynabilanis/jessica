@@ -56,7 +56,7 @@ const shareUrl = (what, url) => `https://wa.me/?text=${encodeURIComponent(`${wha
 // The label names what is being sent, not "the lesson": a rule page is not a
 // lesson, and the blog link makes no promise about a written version of it.
 const shareLine = (what, url) =>
-  `<p class="share"><a href="${escAttr(shareUrl(what, url))}" target="_blank" rel="noopener">شارك على واتساب: ${escText(what)}</a> · <a href="${BLOG}">مدونة جيسيكا</a></p>`
+  `<p class="share"><a href="${escAttr(shareUrl(what, url))}" target="_blank" rel="noopener">شارك على واتساب: ${escText(what)}</a> · <a href="${BLOG}">مدونة جيسيكا</a> · <a href="https://bishoynabilanis.github.io/jessica/welcome/install/">ثبّت جيسيكا على جهازك</a></p>`
 
 function durationLine(video) {
   // A row without a measured duration simply omits the key, exactly like a

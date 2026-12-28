@@ -101,7 +101,7 @@ HEAD_OVERRIDE = {
         'crumbs': '{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://bishoynabilanis.github.io/jessica/"}, {"@type": "ListItem", "position": 2, "name": "المقالات", "item": "https://bishoynabilanis.github.io/jessica/articles/"}, {"@type": "ListItem", "position": 3, "name": "الصف الأول الابتدائي", "item": "https://bishoynabilanis.github.io/jessica/articles/primary-1/"}, {"@type": "ListItem", "position": 4, "name": "الوحدة 2 الدرس 1: في الجنينة", "item": "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u2-l1/"}]}'},
 }
 
-BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a></p>'
+BLOG_LINE = '<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>'
 
 G='الصف الأول الابتدائي'
 HUB='primary-1'
