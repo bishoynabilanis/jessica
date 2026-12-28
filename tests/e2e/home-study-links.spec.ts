@@ -22,7 +22,18 @@ const profile = {
       shareCounts: false,
       shareErrors: false,
     },
-    customBooks: [],
+    customBooks: [
+      {
+        id: 'test-book',
+        title: 'Test Book',
+        subject: 'English',
+        grade: 7,
+        term: 'Term 1',
+        pageCount: 10,
+        custom: true,
+        units: [],
+      },
+    ],
   },
   version: 3,
 }
