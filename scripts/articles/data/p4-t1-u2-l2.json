@@ -50,7 +50,7 @@
     {
       "title": "الخطوة ٣: المضارعة البسيطة في النفي",
       "explain_html": "<p>المضارعة البسيطة (<span dir=\"ltr\">Present Simple</span>) بنستخدمها للعادات والروتين اليومي. في النفي:</p><table><thead><tr><th>مع</th><th>النفي</th><th>مثال</th></tr></thead><tbody><tr><td><span dir=\"ltr\">I / you / we / they</span></td><td><span dir=\"ltr\">don't</span></td><td><span dir=\"ltr\">They don't throw trash.</span></td></tr><tr><td><span dir=\"ltr\">he / she / it</span></td><td><span dir=\"ltr\">doesn't</span></td><td><span dir=\"ltr\">She doesn't use the car every day.</span></td></tr></tbody></table><p>بعد <span dir=\"ltr\">doesn't</span> الفعل بيرجع مصدر من غير <span dir=\"ltr\">s</span>.</p>",
-      "worked_html": "<p><b>من الكتاب ص 29:</b> <span dir=\"ltr\">We don't need to use cars every day.</span></p>",
+      "worked_html": "<p><b>المثال المطبوع ص 29:</b> <span dir=\"ltr\">She doesn't need to use cars every day.</span> وفي تدريب ص 29 المطلوب تحويل <span dir=\"ltr\">We need to use cars every day.</span> للنفي، فتبقى إجابتنا <span dir=\"ltr\">We don't need to use cars every day.</span></p>",
       "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">She ___ use the car every day.</span></p>",
       "complete_answer": {
         "summary": "الإجابة",
