@@ -1,5 +1,7 @@
 /** Spanish UI dictionary. Machine-translated, with reviewed core terms. */
 export const spanish: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "¿Aún no tienes un libro? Las explicaciones gratuitas están abiertas:",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "Páginas de estudio fuera de la app",
   "Written explanations, video lessons and the official books, all on the site.": "Explicaciones escritas, lecciones en vídeo y los libros oficiales, todo en el sitio.",

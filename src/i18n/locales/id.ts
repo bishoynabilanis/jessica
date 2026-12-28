@@ -1,5 +1,7 @@
 /** Indonesian UI dictionary. Machine-translated, with reviewed core terms. */
 export const indonesian: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "Belum siap menambah buku? Penjelasan gratisnya terbuka:",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "Halaman belajar di luar aplikasi",
   "Written explanations, video lessons and the official books, all on the site.": "Penjelasan tertulis, pelajaran video, dan buku resmi, semuanya di situs.",
