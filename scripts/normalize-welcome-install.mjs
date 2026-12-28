@@ -44,8 +44,9 @@ for (const file of pages(ROOT)) {
     continue
   }
   checked += 1
-  // The install page is the destination; it does not link to itself.
-  if (path.dirname(file) === path.join(ROOT, 'install')) {
+  // The install pages are the destination; they do not link to themselves.
+  const dir = path.dirname(file)
+  if (dir === path.join(ROOT, 'install') || dir === path.join(ROOT, 'en/install')) {
     skipped += 1
     continue
   }

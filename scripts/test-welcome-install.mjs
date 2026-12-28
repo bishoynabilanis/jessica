@@ -56,7 +56,8 @@ const walk = (dir) => {
 }
 let checked = 0
 for (const file of walk(ROOT)) {
-  if (path.dirname(file) === path.join(ROOT, 'install')) continue
+  const dir = path.dirname(file)
+  if (dir === path.join(ROOT, 'install') || dir === path.join(ROOT, 'en/install')) continue
   checked += 1
   const html = fs.readFileSync(file, 'utf8')
   const lang = /<html[^>]+lang=["']en["']/i.test(html) ? 'en' : 'ar'
