@@ -52,6 +52,16 @@ export const SHARED_HEAD_TAGS = [
   ['manifest', /<link[^>]+rel=["']manifest["'][^>]*>/i, (up) => `<link rel="manifest" href="${up}manifest.webmanifest">`],
   ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["'][^>]*>/i, (up) => `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
   ['theme-color', /<meta[^>]+name=["']theme-color["'][^>]*>/i, () => '<meta name="theme-color" content="#05070f">'],
+  // Analytics. One line on purpose: the strip regex below has to remove the
+  // whole blob from the fingerprint, or adding it would re-date all 612 pages.
+  // Loaded only when the usage-counter switch in Settings is on, so the switch
+  // stops GA4 instead of merely changing what it reports. Child-directed:
+  // no Google signals, no ad personalisation, restricted data processing, and
+  // client_storage 'none' so GA4 writes no cookie and keeps no identifier.
+  // The birthday card page is excluded on purpose: its own check bans every
+  // network call and every storage API on that page, and analytics on a page
+  // that takes a child's first name would break the promise it makes.
+  ['ga4', /<script>\/\*jessica-analytics\*\/[\s\S]*?<\/script>/i, () => "<script>/*jessica-analytics*/(function(){var on=true;try{var p=JSON.parse(localStorage.getItem('jessica-profile-v1')||'{}');on=!(p&&p.state&&p.state.settings&&p.state.settings.shareCounts===false)}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:on?'granted':'denied'});gtag('js',new Date());if(!on)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BQLSH38EKT';document.head.appendChild(s);gtag('config','G-BQLSH38EKT',{allow_google_signals:false,allow_ad_personalization_signals:false,restricted_data_processing:true,client_storage:'none'});})();</script>", (file) => /(^|\/)birthday\//.test(file.replace(/\\/g, '/'))],
   // Per-language, not one value for the whole site: the English pages declare
   // lang="en" and must not claim an Arabic locale. The generators that already
   // wrote a locale used en_GB, so that is what a missing English one gets.

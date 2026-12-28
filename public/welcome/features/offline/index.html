@@ -6,6 +6,7 @@
 <title>بدون إنترنت — التطبيق كله في جيبك</title>
 <link rel="manifest" href="../../../manifest.webmanifest">
 <meta name="theme-color" content="#05070f">
+<script>/*jessica-analytics*/(function(){var on=true;try{var p=JSON.parse(localStorage.getItem('jessica-profile-v1')||'{}');on=!(p&&p.state&&p.state.settings&&p.state.settings.shareCounts===false)}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:on?'granted':'denied'});gtag('js',new Date());if(!on)return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-BQLSH38EKT';document.head.appendChild(s);gtag('config','G-BQLSH38EKT',{allow_google_signals:false,allow_ad_personalization_signals:false,restricted_data_processing:true,client_storage:'none'});})();</script>
 <meta name="description" content="بعد أول تحميل، الكتب وبنك الأسئلة والبطاقات والامتحانات بتشتغل أوفلاين. مفيش حساب ومفيش سيرفر.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://bishoynabilanis.github.io/jessica/welcome/features/offline/">
@@ -29,7 +30,7 @@
 <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../../icons/icon-192.png">
 <link rel="stylesheet" href="../../style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"بدون إنترنت — التطبيق كله في جيبك","description":"بعد أول تحميل، الكتب وبنك الأسئلة والبطاقات والامتحانات بتشتغل أوفلاين. مفيش حساب ومفيش سيرفر.","inLanguage":"ar","datePublished":"2026-12-01","dateModified":"2026-12-01","image":"https://bishoynabilanis.github.io/jessica/og.jpg","author":{"@type":"Organization","name":"Jessica"},"publisher":{"@type":"Organization","name":"Jessica","logo":{"@type":"ImageObject","url":"https://bishoynabilanis.github.io/jessica/icons/icon-192.png"}},"mainEntityOfPage":"https://bishoynabilanis.github.io/jessica/welcome/features/offline/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"بدون إنترنت — التطبيق كله في جيبك","description":"بعد أول تحميل، الكتب وبنك الأسئلة والبطاقات والامتحانات بتشتغل أوفلاين. مفيش حساب ومفيش سيرفر.","inLanguage":"ar","datePublished":"2026-12-28","dateModified":"2026-12-28","image":"https://bishoynabilanis.github.io/jessica/og.jpg","author":{"@type":"Organization","name":"Jessica"},"publisher":{"@type":"Organization","name":"Jessica","logo":{"@type":"ImageObject","url":"https://bishoynabilanis.github.io/jessica/icons/icon-192.png"}},"mainEntityOfPage":"https://bishoynabilanis.github.io/jessica/welcome/features/offline/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل كل حاجة شغالة أوفلاين؟","acceptedAnswer":{"@type":"Answer","text":"الكتب المستوردة، بنك الأسئلة، البطاقات، الامتحانات المحفوظة، والتصحيح — أوفلاين. الذكاء الاصطناعي وقراءة صفحات جديدة محتاجين نت."}},{"@type":"Question","name":"هل بيفضل شغال بعد ما أقفل التطبيق؟","acceptedAnswer":{"@type":"Answer","text":"أيوه، لأن الملفات محفوظة على الجهاز ومحمية بـService Worker. بيفضل شغال لحد ما تمسح بيانات الموقع."}}]}</script>
 <style>
   .feature-hero { max-width: 860px; padding: 44px 0 10px; }
@@ -93,7 +94,7 @@
     <h2>الحل في جيسيكا</h2>
     <p>أول مرة تنزّل الكتاب وتستورده، جيسيكا بتخزّنه على الجهاز (IndexedDB). بعد كده القراءة والبحث وبنك الأسئلة والبطاقات كلها محلية.</p>
 <p>التطبيق نفسه PWA: بتثبّته على الشاشة الرئيسية، وبيقفل النت ويشتغل. ميزات الذكاء الاصطناعي بس هي اللي محتاجة اتصال ومفتاح.</p>
-    <ul><li>كتبك محفوظة على الجهاز، مش على سيرفر.</li><li>بنك الأسئلة والامتحانات والبطاقات شغالين أوفلاين.</li><li>تثبيت على أندرويد وآيفون والكمبيوتر.</li><li>مفيش حساب، مفيش تتبع، ومفيش بيانات بتطلع.</li></ul>
+    <ul><li>كتبك محفوظة على الجهاز، مش على سيرفر.</li><li>بنك الأسئلة والامتحانات والبطاقات شغالين أوفلاين.</li><li>تثبيت على أندرويد وآيفون والكمبيوتر.</li><li>مفيش حساب، ومفيش بيانات شخصية بتطلع. فيه عدّاد استخدام مجهول وGoogle Analytics، والاتنين بيتقفلوا من الإعدادات.</li></ul>
     <h2>خطوة بخطوة</h2>
     <div class="steps"><div class="step"><b>1. ثبّت التطبيق</b><p>من المتصفح: «إضافة إلى الشاشة الرئيسية» على الآيفون، أو «تثبيت التطبيق» على أندرويد وChrome.</p></div><div class="step"><b>2. استورد كتاب</b><p>نزّل كتاب الوزارة مرة، واستورده. الكتاب بيتخزن على الجهاز.</p></div><div class="step"><b>3. اقفل النت</b><p>افتح التطبيق واشتغل عادي: قراءة، تدريب، بطاقات، وتصحيح.</p></div></div>
     <h2>لمين؟</h2>

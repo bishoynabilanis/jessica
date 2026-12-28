@@ -37,7 +37,9 @@ test('article search matches Arabic and English without sending query text', asy
   await search.fill('')
   await expect(results).toBeHidden()
   expect(new URL(page.url()).search).toBe('')
-  expect(requests.every((url) => new URL(url).origin === new URL(page.url()).origin)).toBe(true)
+  // The analytics loader is the only off-origin request this page may make.
+  const analytics = (url: string) => /(^|\.)google-analytics\.com$/.test(new URL(url).hostname) || new URL(url).hostname === 'www.googletagmanager.com'
+  expect(requests.every((url) => new URL(url).origin === new URL(page.url()).origin || analytics(url))).toBe(true)
   expect(requests.some((url) => url.includes('privacy-sentinel-84z'))).toBe(false)
 })
 

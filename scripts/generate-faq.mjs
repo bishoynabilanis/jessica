@@ -83,12 +83,12 @@ const GROUPS = [
       {
         id: 'ads-tracking',
         q: 'هل فيه إعلانات أو تتبع؟',
-        a: 'مفيش إعلانات، ومفيش اشتراك، ومفيش بيع بيانات. الحاجة الوحيدة اللي بتتعدّ عداد مجهول: كل جلسة بتزوّده مرة واحدة، وأول فتح من متصفح جديد وأول تثبيت بيزوّدوا مرة واحدة كمان. من غير اسم ولا حساب، وشغّال افتراضيًا وتقدر تقفله من الإعدادات. ومزوّد العداد بيشوف عنوان IP بتاع الاتصال زي أي طلب على الإنترنت، وجيسيكا مش بتخزّنه ومبتبعتش أي معرّف للجهاز. النسخة الحالية من التطبيق مبتبعتش بلاغات أخطاء خالص؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
+        a: 'مفيش إعلانات، ومفيش اشتراك، ومفيش بيع بيانات. فيه عدّاد استخدام مجهول، شغّال افتراضيًا وتقدر تقفله من الإعدادات. وفيه كمان Google Analytics بيقيس: فتح الصفحات والدروس، ونوع الجهاز، والمنطقة التقريبية، ومصدر الزيارة، والتفاعل والتمرير جوّه الصفحة. مفيش كوكيز ومفيش معرّف ثابت على الجهاز، ومفيش اسم ولا حساب ولا أي نص بيتكتب، والإعلانات وتتبع الأشخاص مقفولين. البيانات بتتحفظ 14 شهر. مزوّد العدّاد وGoogle Analytics بيشوفوا عنوان IP بتاع الاتصال زي أي طلب على الإنترنت، وجيسيكا مش بتخزّنه. ولما تقفل العدّاد، Google Analytics مبتحمّلش أصلًا. النسخة الحالية من التطبيق مبتبعتش بلاغات أخطاء خالص؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
       },
       {
         id: 'device-data',
         q: 'بيانات ابني بتطلع من الجهاز؟',
-        a: 'مفيش حساب ومفيش سيرفر لجيسيكا. اللي متخزّن على جهازك: كتبك ومفتاحك وتقدمك. واللي بيتبعت وقت الاستخدام محدود، ومنه: مزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات، وبيتبعتله نص السؤال من الكتاب أو اللي بتكتبه، وصورة الواجب لو استخدمت الحل بالكاميرا؛ وتنزيل ملفات كتب الوزارة؛ وتنزيل بيانات لغة لميزة قراءة الصور أول مرة تستخدمها؛ والعداد — شغّال افتراضيًا وتقفله من الإعدادات. النسخة الحالية مبتبعتش بلاغات أخطاء؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
+        a: 'مفيش حساب ومفيش سيرفر لجيسيكا. اللي متخزّن على جهازك: كتبك ومفتاحك وتقدمك. واللي بيتبعت وقت الاستخدام محدود، ومنه: مزوّد الذكاء الاصطناعي اللي تختاره في الإعدادات، وبيتبعتله نص السؤال من الكتاب أو اللي بتكتبه، وصورة الواجب لو استخدمت الحل بالكاميرا؛ وتنزيل ملفات كتب الوزارة؛ وتنزيل بيانات لغة لميزة قراءة الصور أول مرة تستخدمها؛ والعداد وGoogle Analytics — شغّالين افتراضيًا وتقفلهم من الإعدادات. النسخة الحالية مبتبعتش بلاغات أخطاء؛ النسخ الأقدم ممكن تبقى لسه بتبعت لحد ما تتحدّث.',
       },
       {
         id: 'more-than-one-child',
@@ -138,11 +138,11 @@ const EN = {
   },
   'ads-tracking': {
     q: 'Are there ads or tracking?',
-    a: 'No ads, no subscription, no data selling. The only thing counted is an anonymous counter: each session increments it once, and a first open in a new browser and a first install each add one more. No name, no account; it is on by default and you can turn it off in Settings. The counter provider sees the IP address of the connection like any request on the internet; Jessica does not store it and sends no device identifier. The current version of the app sends no crash reports at all; older versions may still send them until they are updated.',
+    a: 'No ads, no subscription, no data selling. There is an anonymous usage counter, on by default and switched off in Settings. Google Analytics also measures: page and lesson opens, device type, approximate area, traffic source, and engagement and scrolling on the page. No cookies and no persistent identifier on the device, no name, no account, nothing a child types; ads and personalised tracking are off. Data is kept for 14 months. The counter provider and Google Analytics see the IP address of the connection like any request on the internet; Jessica does not store it. When the counter is switched off, Google Analytics is not loaded at all. The current version of the app sends no crash reports at all; older versions may still send them until they are updated.',
   },
   'device-data': {
     q: 'Does my child\'s data leave the device?',
-    a: 'There is no account and no Jessica server. What stays on your device: your books, your key and your progress. What is sent while you use it is limited, and includes: the AI provider you choose in Settings, which receives the question text from the book or what you type, and the homework photo if you use the camera answer; downloads of the Ministry book files; a one-time download of language data for the image-reading feature; and the counter — on by default, switched off in Settings. The current version sends no crash reports; older versions may still send them until they are updated.',
+    a: 'There is no account and no Jessica server. What stays on your device: your books, your key and your progress. What is sent while you use it is limited, and includes: the AI provider you choose in Settings, which receives the question text from the book or what you type, and the homework photo if you use the camera answer; downloads of the Ministry book files; a one-time download of language data for the image-reading feature; and the counter and Google Analytics — both on by default, switched off in Settings. The current version sends no crash reports; older versions may still send them until they are updated.',
   },
   'more-than-one-child': {
     q: 'Can more than one child use the same device?',

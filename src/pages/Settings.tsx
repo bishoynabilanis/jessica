@@ -1,4 +1,5 @@
 import { exportablePayload } from '@/lib/backupSafe'
+import { syncAnalyticsConsent } from '@/lib/analytics'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -1219,11 +1220,14 @@ export function Settings() {
             <div className="mt-3 border-t border-line pt-3">
               <Toggle
                 checked={settings.shareCounts}
-                onChange={(value) => updateSettings({ shareCounts: value })}
-                label={tr('Contribute to the anonymous counter')}
-                description={tr('Session opens and new browser/install signals increment public totals without sending a device identifier. Local flags reduce repeats; these are estimates, not a user census.')}
+                onChange={(value) => {
+                  updateSettings({ shareCounts: value })
+                  syncAnalyticsConsent(value)
+                }}
+                label={tr('Contribute to usage counting and analytics')}
+                description={tr('Session opens and new browser/install signals increment public totals without sending a device identifier. Local flags reduce repeats; these are estimates, not a user census. The same switch turns Google Analytics on or off.')}
               />
-              <p className="mt-2 text-[10px] text-muted">{tr("The counter provider receives normal connection metadata, including your IP address. Jessica does not store an IP address or send a device ID. Turn off the anonymous counter to stop these requests.")}</p>
+              <p className="mt-2 text-[10px] text-muted">{tr("The counter provider and Google Analytics receive normal connection metadata, including your IP address. Jessica does not store an IP address or send a device ID. Turn off this switch to stop both.")}</p>
               <p className="mt-2 text-[10px] text-muted-2">{tr('This version of Jessica does not send crash reports.')}</p>
             </div>
           </Card>
@@ -1360,7 +1364,7 @@ export function Settings() {
             </div>
             <div className="mt-2 space-y-1 text-[10px] leading-relaxed text-muted">
               <p className="flex items-center gap-1.5"><ShieldCheck className="h-3 w-3 text-aurora-300" /> {tr("BYOK — bring your own Gemini key.")}</p>
-              <p className="flex items-center gap-1.5"><Lock className="h-3 w-3 text-aurora-300" /> {tr("No accounts, no tracking, no server.")}</p>
+              <p className="flex items-center gap-1.5"><Lock className="h-3 w-3 text-aurora-300" /> {tr("No accounts, no server.")}</p>
               <p className="flex items-center gap-1.5"><GraduationCap className="h-3 w-3 text-aurora-300" /> {tr("Built for Egyptian First Preparatory students.")}</p>
               {!onboarded && <p className="text-sun">{tr("Onboarding is still available from the home page.")}</p>}
             </div>

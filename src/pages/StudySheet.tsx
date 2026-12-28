@@ -103,7 +103,7 @@ export function StudySheet() {
       <Card className="flex items-start gap-3 border-aurora-400/25 bg-aurora-400/5 p-4" data-testid="sheet-privacy">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-aurora-300" aria-hidden />
         <p className="text-[12px] leading-relaxed text-main" dir="auto">
-          {tr('No account, no tracking, no server. The sheet is drawn on this device. It leaves the device only if you press Share, and then you choose who gets it.')}
+          {tr('No account, no server. The sheet is drawn on this device. It leaves the device only if you press Share, and then you choose who gets it.')}
         </p>
       </Card>
 

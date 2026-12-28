@@ -26,7 +26,7 @@ const run = () => execFileSync('node', RUN, { encoding: 'utf8' })
 const count = (html, re) => (html.match(re) || []).length
 /* One counter per shared head tag, derived from the same list the normalizer
    writes, so a new shared tag is guarded the moment it is added. */
-const SHARED = SHARED_HEAD_TAGS.map(([name, re]) => [name, new RegExp(re.source, 'gi')])
+const SHARED = SHARED_HEAD_TAGS.map(([name, re, , skip]) => [name, new RegExp(re.source, 'gi'), skip])
 const counterFor = (name) => (SHARED.find(([n]) => n === name) || [null, /(?!)/g])[1]
 const MANIFEST = counterFor('manifest')
 
@@ -88,7 +88,11 @@ for (const file of files) {
   const html = fs.readFileSync(file, 'utf8')
   if (!/<head[^>]*>/i.test(html)) continue
   checked += 1
-  const bad = SHARED.map(([name, re]) => [name, count(html, re)]).filter(([, n]) => n !== 1)
+  /* A tag may declare itself inapplicable to a page (the analytics tag on the
+     birthday card page, which bans every network call). Those pages expect 0. */
+  const bad = SHARED
+    .map(([name, re, skip]) => [name, count(html, re), skip && skip(file) ? 0 : 1])
+    .filter(([, n, want]) => n !== want)
   if (bad.length) wrong.push(`${file}: ${bad.map(([name, n]) => `${name} ${n}`).join(', ')}`)
   /* Presence is not enough: the locale has to match the page's own language.
      A page that says lang="en" carrying an Arabic locale is the mistake this
