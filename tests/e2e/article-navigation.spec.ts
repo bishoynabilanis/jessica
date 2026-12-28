@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const grades = [
   ['primary-1', 'الصف الأول الابتدائي', 'p1-'],
+  ['grade-4', 'رابعة ابتدائي', 'p4-'],
   ['grade-5', 'خامسة ابتدائي', 'p5-'],
   ['grade-7', 'أولى إعدادي', 'pr1-'],
   ['grade-8', 'تانية إعدادي', 'p2-'],

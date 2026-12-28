@@ -1,0 +1,111 @@
+{
+  "grade": "رابعة ابتدائي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "My Community",
+  "book": "English Language, Primary 4, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-21 22:40:35 Asia/Dubai",
+  "slug": "p4-t1-u2-l4",
+  "video_id": "L4hY6kbsbQ4",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 4 | Writing: A Diary Entry ص 34–35",
+  "lesson": 4,
+  "topic_en": "A Diary Entry",
+  "prev": "p4-t1-u2-l3",
+  "next": "p4-t1-u2-l5",
+  "pages": "34-35",
+  "source_html": "كتاب الوزارة، الصف الرابع الابتدائي، الترم الأول، Unit 2: My Community، الدرس 4 «A Diary Entry» وصفحة «How to Write a Diary Entry»، صفحات 34-35 من كتاب الوزارة المطبوع (نسخة 2026-2027).",
+  "meta_description": "شرح درس A Diary Entry للصف الرابع الابتدائي: خطوات مذكرة اليوميات الأربعة، نموذج هناء عن تاريخ المجتمع، وتدريبات صفحات 34-35.",
+  "goals": [
+    "هتقدر تكتب مذكرة يوميات (<span dir=\"ltr\">diary entry</span>) بالخطوات الأربعة: التاريخ، التحية، التفاصيل، الخاتمة.",
+    "هتقدر تفهم نموذج هناء عن تاريخ المجتمع وتجاوب على أسئلة الكتاب عنه.",
+    "هتقدر تكتب أربع فقرات عن تاريخ مجتمعك: إيه اللي اتعلمته، إيه اللي اتغيّر، إيه اللي بيخليك فخور، وإيه اللي عايز تعرفه."
+  ],
+  "think_first": "سؤال الكتاب ص 34: <span dir=\"ltr\">What stories do old buildings tell us?</span> المباني القديمة بتحكيلنا أنهي حكايات؟ فكّر في مبنى قديم في منطقتك قبل ما تقرا النموذج.",
+  "steps": [
+    {
+      "title": "الخطوة ١: شكل المذكرة",
+      "explain_html": "<table><thead><tr><th>الخطوة</th><th>إيه اللي تكتبه</th></tr></thead><tbody><tr><td>1</td><td><span dir=\"ltr\">Start with the date</span> — اكتب التاريخ في أول الصفحة.</td></tr><tr><td>2</td><td><span dir=\"ltr\">Write a greeting</span> — <span dir=\"ltr\">Dear diary,</span> أو <span dir=\"ltr\">Hello diary,</span></td></tr><tr><td>3</td><td><span dir=\"ltr\">Add details</span> — اتكلمت مع مين، سمعت إيه، وحسّيت بإيه.</td></tr><tr><td>4</td><td><span dir=\"ltr\">End with a closing</span> — <span dir=\"ltr\">Yours truly,</span> واسمك.</td></tr></tbody></table>",
+      "worked_html": "<p><b>من نموذج الكتاب ص 34:</b> <span dir=\"ltr\">March 15, 2025</span> ثم <span dir=\"ltr\">Dear diary,</span> وفي الآخر <span dir=\"ltr\">Yours truly, Hana</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أول حاجة في مذكرة اليوميات هي ___ .</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">the date</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: نموذج هناء",
+      "explain_html": "<p>هناء كتبت إن جدها حكاها حكايات عن تاريخ المجتمع:</p><p>Fifty years ago, our neighborhood was very different! Where our big supermarket stands now, there was a beautiful old market with wooden stalls.<br>The tall buildings weren't here then. Instead, there were small houses with beautiful gardens.<br>There was even a small train station where our park is now!</p><p>وبتقول إن جدها وراها صور قديمة، وشافت المدرسة القديمة اللي لسه موجودة، والناس ساعدوا يبنوها مع بعض زمان.</p>",
+      "worked_html": "<p><b>سؤال ص 34:</b> شكل الحي من ٥٠ سنة؟ الإجابة <span dir=\"ltr\">Small houses with beautiful gardens.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Fifty years ago, there were small houses with beautiful ___ .</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">gardens</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٣: اكتب مذكرتك",
+      "explain_html": "<p>الكتاب ص 35 بيديك أربع فقرات جاهزة تكتب بيهم:</p><table><tbody><tr><td>فقرة ١</td><td><span dir=\"ltr\">What did you learn about your community's past?</span></td></tr><tr><td>فقرة ٢</td><td><span dir=\"ltr\">What was different then? What buildings or places changed?</span></td></tr><tr><td>فقرة ٣</td><td><span dir=\"ltr\">What makes you proud of your community's history?</span></td></tr><tr><td>فقرة ٤</td><td><span dir=\"ltr\">What more do you want to know?</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>بعد ما تخلص:</b> بدّل المذكرة مع زميل وراجعوا أربع نقط: التاريخ، التحية، التفاصيل، الخاتمة.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> الخاتمة بتكون <span dir=\"ltr\">___</span> واسمك.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Yours truly,</span>"
+      }
+    }
+  ],
+  "note_html": "<p>أرقام الصفحات المذكورة هي أرقام الصفحات المطبوعة في كتاب الوزارة (نسخة 2026-2027)، وهي نفسها أرقام صفحات ملف الكتاب. الحوار والنصوص في الفيديو قراءة تعليمية من المطبوع، مش التسجيل الرسمي للكتاب.</p>",
+  "common_mistake_html": "<p><b>الغلطة:</b> نكتب المذكرة من غير تاريخ أو من غير خاتمة، أو نحكي أحداث ماحدثتش.</p><p><b>إزاي تتجنبها:</b> المذكرة لازم فيها التاريخ والتحية والتفاصيل والخاتمة، والتفاصيل تكون حصلت فعلًا معاك أو سمعتها من حد في عيلتك.</p>",
+  "self_explain_html": "<p>بكلماتك: إيه الحاجات اللي اتغيّرت في حي هناء في ٥٠ سنة؟</p>",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "كان فيه سوق قديم خشب مكان السوبر ماركت، وبيوت صغيرة بجناين مكان العمارات العالية، وكان فيه محطة قطار صغيرة مكان الجنينة دلوقتي."
+  },
+  "practice": [
+    {
+      "q_html": "جاوب من النموذج: <span dir=\"ltr\">What did the neighborhood look like 50 years ago?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 34",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Small houses with beautiful gardens.</span>"
+      }
+    },
+    {
+      "q_html": "جاوب من النموذج: <span dir=\"ltr\">What did the community do together many years ago?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 34",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">They built the school.</span>"
+      }
+    },
+    {
+      "q_html": "إيه أول حاجة بتتكتب في مذكرة اليوميات؟",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 35",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">The date</span> — التاريخ في أول الصفحة."
+      }
+    }
+  ],
+  "summary": [
+    "مذكرة اليوميات بتتكتب بأربع خطوات: التاريخ، التحية (<span dir=\"ltr\">Dear diary,</span>)، التفاصيل، والخاتمة (<span dir=\"ltr\">Yours truly,</span> والاسم).",
+    "نموذج هناء بيحكي إزاي الحي اتغيّر في ٥٠ سنة: سوق قديم مكان السوبر ماركت، وبيوت بجناين مكان العمارات، ومحطة قطار مكان الجنينة.",
+    "الكتاب بيسألك تكتب أربع فقرات عن تاريخ مجتمعك، وبعدها تراجع المذكرة مع زميل على النقط الأربعة."
+  ],
+  "speaking_html": "<p>اسأل حد من عيلتك عن حاجة في منطقتك زمان، واكتب عنها مذكرة يوميات بالخطوات الأربعة. متكتبش أي بيانات شخصية.</p>",
+  "upload_date": "2026-12-21T22:40:35+04:00",
+  "dateModified": "2026-12-21",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الرابع الابتدائي",
+    "all": "كل المقالات"
+  }
+}
