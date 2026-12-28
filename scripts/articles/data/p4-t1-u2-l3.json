@@ -1,0 +1,121 @@
+{
+  "grade": "رابعة ابتدائي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "My Community",
+  "book": "English Language, Primary 4, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 14:29:46 Asia/Dubai",
+  "slug": "p4-t1-u2-l3",
+  "video_id": "3jUyj67SHX8",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 3: My Culture",
+  "lesson": 3,
+  "topic_en": "My Culture",
+  "prev": "p4-t1-u2-l2",
+  "next": "p4-t1-u2-l4",
+  "pages": "30-33",
+  "source_html": "كتاب الوزارة، الصف الرابع الابتدائي، الترم الأول، Unit 2: My Community، الدرس 3 «My Culture» مع صفحتَي المفردات والصوتيات والسوابق، صفحات 30-33 من كتاب الوزارة المطبوع (نسخة 2026-2027).",
+  "meta_description": "شرح درس My Culture للصف الرابع الابتدائي: الدلتا والصعيد وعاداتهم، نص عن الثقافة المصرية، والسوابق dis وil وir، وتدريبات صفحات 30-33.",
+  "goals": [
+    "هتقدر تفرّق بين <span dir=\"ltr\">the Delta</span> في الشمال و<span dir=\"ltr\">Upper Egypt</span> في الجنوب، وتحكي عادات كل منطقة.",
+    "هتقدر تفهم نص <span dir=\"ltr\">My Culture</span> وتجاوب على أسئلة الكتاب عنه.",
+    "هتقدر تكوّن الكلمة العكسية بالسوابق <span dir=\"ltr\">dis- / il- / ir-</span> وتحل تدريبات صفحات 30-33."
+  ],
+  "think_first": "سؤال الكتاب ص 30: <span dir=\"ltr\">Which part of Egypt are you from? Do you live in a city or a village?</span> إنت من أنهي جزء في مصر؟ وساكن في مدينة ولا قرية؟ فكّر قبل ما تقرا.",
+  "steps": [
+    {
+      "title": "الخطوة ١: منطقتين وثقافتين",
+      "explain_html": "<table><thead><tr><th>المنطقة</th><th>مكانها</th><th>من النص</th></tr></thead><tbody><tr><td><span dir=\"ltr\">the Delta</span></td><td>الشمال</td><td><span dir=\"ltr\">They celebrate the Spring Festival with colorful decorations and special foods. Farmers grow rice and cotton.</span></td></tr><tr><td><span dir=\"ltr\">Upper Egypt</span></td><td>الجنوب</td><td><span dir=\"ltr\">People celebrate the sugar cane harvest with big festivals. They make pottery and weave colorful carpets by hand.</span></td></tr></tbody></table><p>وفي <span dir=\"ltr\">Nubia</span> البيوت مطبوعة بألوان زاهية وليها رسومات خاصة.</p>",
+      "worked_html": "<p><b>مشترك بين المنطقتين:</b> <span dir=\"ltr\">Even though the two places have some differences, they share many of the same traditions.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The Delta is in the ___ of Egypt.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">north</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: نص My Culture",
+      "explain_html": "<p>النص بيقول إن مصر فيها منطقتين مميزتين، ولكل واحدة تقاليدها. في الدلتا: مهرجان الربيع، والفلاحين بيزرعوا رز وقطن، وناس كتير بتشتغل في المصانع وبتعمل حرف، والستات معروفين بخياطة الهدوم. وفي الصعيد: مهرجان حصاد القصب، والفخار والسجاد الملوّن باليد، وأغاني وحكايات قديمة.</p><p>اللبس كمان مختلف: في الدلتا الجلابية أو الهدوم الحديثة زي البنطلون والقميص، وفي الصعيد الجلابية وأحيانًا العمامة، والستات بيلبسوا فساتين ملوّنة.</p>",
+      "worked_html": "<p><b>من أسئلة ص 31:</b> <span dir=\"ltr\">People in Upper Egypt celebrate the sugar cane harvest.</span> و<span dir=\"ltr\">The houses in Nubia have special designs.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">People in Upper Egypt celebrate the ___ harvest.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">sugar cane</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٣: السوابق dis و il و ir",
+      "explain_html": "<p>السابقة (<span dir=\"ltr\">prefix</span>) حروف بتتضاف في أول الكلمة فتغيّر معناها للنفي أو العكس:</p><table><thead><tr><th>السابقة</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td><span dir=\"ltr\">dis-</span></td><td>مش / العكس</td><td><span dir=\"ltr\">like → dislike</span></td></tr><tr><td><span dir=\"ltr\">il-</span></td><td>مش</td><td><span dir=\"ltr\">legal → illegal</span></td></tr><tr><td><span dir=\"ltr\">ir-</span></td><td>مش</td><td><span dir=\"ltr\">regular → irregular</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>من تدريب ص 33:</b> <span dir=\"ltr\">appear → disappear</span>، <span dir=\"ltr\">logical → illogical</span>، <span dir=\"ltr\">responsible → irresponsible</span>، <span dir=\"ltr\">honest → dishonest</span>، <span dir=\"ltr\">legal → illegal</span>، <span dir=\"ltr\">relevant → irrelevant</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">regular → ___</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">irregular</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٤: أصوات /f/ و /v/",
+      "explain_html": "<p>صفحة 32 بتدرّب على صوتين متشابهين:</p><table><thead><tr><th>الصوت</th><th>كلمات</th></tr></thead><tbody><tr><td><span dir=\"ltr\">/f/</span></td><td><span dir=\"ltr\">frog, forest, factory, flag</span></td></tr><tr><td><span dir=\"ltr\">/v/</span></td><td><span dir=\"ltr\">van, violin, view, vest</span></td></tr></tbody></table><p>لاحظ الفرق: /f/ الشفة والسنان، /v/ فيها صوت من الحلق.</p>",
+      "worked_html": "<p><b>تدريب ص 32:</b> وصّل الكلمة بالصورة — <span dir=\"ltr\">frog, view, factory, van</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> كلمة <span dir=\"ltr\">van</span> فيها صوت /f/ ولا /v/؟</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">/v/</span>"
+      }
+    }
+  ],
+  "note_html": "<p>أرقام الصفحات المذكورة هي أرقام الصفحات المطبوعة في كتاب الوزارة (نسخة 2026-2027)، وهي نفسها أرقام صفحات ملف الكتاب. الحوار والنصوص في الفيديو قراءة تعليمية من المطبوع، مش التسجيل الرسمي للكتاب.</p>",
+  "common_mistake_html": "<p><b>الغلطة:</b> نظن إن كل الكلمات بتنفي بنفس السابقة، فنقول <span dir=\"ltr\">unlegal</span> أو <span dir=\"ltr\">disregular</span>.</p><p><b>إزاي تتجنبها:</b> السابقة بتتحدد بالكلمة نفسها: <span dir=\"ltr\">illegal</span> و<span dir=\"ltr\">irregular</span> زي ما الكتاب كتبهم.</p>",
+  "self_explain_html": "<p>بكلماتك: إيه الفرق بين الدلتا والصعيد زي ما النص بيقول؟</p>",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "الدلتا في الشمال وبيحتفلوا بمهرجان الربيع وبيزرعوا رز وقطن وبيشتغلوا في مصانع وحرف. الصعيد في الجنوب وبيحتفلوا بحصاد القصب وبيعملوا فخار وسجاد ملوّن، وفي نوبيا البيوت بألوان زاهية."
+  },
+  "practice": [
+    {
+      "q_html": "جاوب من النص: <span dir=\"ltr\">Where is Upper Egypt?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 31",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">In the south.</span>"
+      }
+    },
+    {
+      "q_html": "جاوب من النص: <span dir=\"ltr\">What do people in the Delta grow?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 30",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Rice and cotton.</span>"
+      }
+    },
+    {
+      "q_html": "اكتب العكس بالسابقة: <span dir=\"ltr\">regular → ?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 33",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">irregular</span>"
+      }
+    }
+  ],
+  "summary": [
+    "مصر فيها منطقتين: <span dir=\"ltr\">the Delta</span> في الشمال و<span dir=\"ltr\">Upper Egypt</span> في الجنوب، ولكل واحدة تقاليد وثقافة مختلفة.",
+    "الدلتا: مهرجان الربيع، رز وقطن، مصانع وحرف. الصعيد: حصاد القصب، فخار وسجاد ملوّن، أغاني وحكايات، ونوبيا بيوتها بألوان زاهية.",
+    "السوابق <span dir=\"ltr\">dis- / il- / ir-</span> بتنفي الكلمة: <span dir=\"ltr\">dislike, illegal, irregular</span>."
+  ],
+  "speaking_html": "<p>اتكلم في الفصل: <span dir=\"ltr\">What festivals do you celebrate? How do you celebrate with your family?</span> — احكي عن عادة واحدة في منطقتك من غير بيانات شخصية.</p>",
+  "upload_date": "2026-12-19T14:29:46+04:00",
+  "dateModified": "2026-12-19",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الرابع الابتدائي",
+    "all": "كل المقالات"
+  }
+}

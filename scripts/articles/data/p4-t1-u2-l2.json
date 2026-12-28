@@ -1,0 +1,121 @@
+{
+  "grade": "رابعة ابتدائي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "My Community",
+  "book": "English Language, Primary 4, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 13:03:33 Asia/Dubai",
+  "slug": "p4-t1-u2-l2",
+  "video_id": "TFOW9HdTbdc",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 2: Community Problems and Solutions",
+  "lesson": 2,
+  "topic_en": "Community Problems and Solutions",
+  "prev": "p4-t1-u2-l1",
+  "next": "p4-t1-u2-l3",
+  "pages": "27-29",
+  "source_html": "كتاب الوزارة، الصف الرابع الابتدائي، الترم الأول، Unit 2: My Community، الدرس 2 «Community Problems and Solutions» وصفحة «Language in use: Present Simple»، صفحات 27-29 من كتاب الوزارة المطبوع (نسخة 2026-2027).",
+  "meta_description": "شرح درس Community Problems and Solutions للصف الرابع: الزحمة والزبالة وحلولها، نص Ali and Mona، والنفي don't وdoesn't، وتدريبات صفحات 27-29.",
+  "goals": [
+    "هتقدر تسمّي مشاكل المجتمع (<span dir=\"ltr\">traffic</span>, <span dir=\"ltr\">trash</span>) وتقترح حل مناسب لكل مشكلة.",
+    "هتقدر تفهم نص <span dir=\"ltr\">Ali and Mona Make a Difference</span> وتعرف الحلول اللي اقترحوها.",
+    "هتقدر تنفي بالمضارعة البسيطة بـ<span dir=\"ltr\">don't</span> و<span dir=\"ltr\">doesn't</span> وتحل تدريبات صفحات 27-29."
+  ],
+  "think_first": "سؤال الكتاب ص 27: <span dir=\"ltr\">What is the best way to reduce traffic?</span> إيه أحسن طريقة نقلل بيها الزحمة؟ فكّر واختار بنفسك قبل ما تشوف الإجابة.",
+  "steps": [
+    {
+      "title": "الخطوة ١: كلمات المشكلة والحل",
+      "explain_html": "<table><thead><tr><th>الكلمة</th><th>المعنى</th></tr></thead><tbody><tr><td><span dir=\"ltr\">traffic</span></td><td>زحمة / مرور</td></tr><tr><td><span dir=\"ltr\">trash</span></td><td>زبالة</td></tr><tr><td><span dir=\"ltr\">bins</span></td><td>سلال زبالة</td></tr><tr><td><span dir=\"ltr\">solution</span></td><td>حل</td></tr><tr><td><span dir=\"ltr\">reduce</span></td><td>يقلّل</td></tr><tr><td><span dir=\"ltr\">ground</span></td><td>الأرض</td></tr></tbody></table><p>سؤال الكتاب ص 27 إجابته الصح: <span dir=\"ltr\">Walk or cycle for short distances.</span> نمشي أو نركب عجلة للمسافات القصيرة.</p>",
+      "worked_html": "<p><b>من تدريب ص 28:</b> <span dir=\"ltr\">The bus helps reduce traffic.</span> الأتوبيس بيساعد يقلّل الزحمة.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">The bus helps reduce ___ .</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">traffic</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: نص Ali and Mona Make a Difference",
+      "explain_html": "<p>علي ومنا بيتكلموا عن مشكلتين في المجتمع وحلّهم:</p><table><thead><tr><th>المشكلة</th><th>الحل في النص</th></tr></thead><tbody><tr><td><span dir=\"ltr\">Traffic — cars don't move quickly in the morning, especially near schools.</span></td><td><span dir=\"ltr\">We can take the school bus instead. There will be fewer cars on the road.</span></td></tr><tr><td><span dir=\"ltr\">Trash — some people don't put trash in bins, so the streets look dirty.</span></td><td><span dir=\"ltr\">Our neighbors don't throw trash on the ground. We put new bins everywhere.</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>جملة مهمة:</b> <span dir=\"ltr\">Our neighbors don't throw trash on the ground.</span> جيرانّا مابيرموش زبالة على الأرض.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">Our neighbors don't throw trash on the ___ .</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">ground</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٣: المضارعة البسيطة في النفي",
+      "explain_html": "<p>المضارعة البسيطة (<span dir=\"ltr\">Present Simple</span>) بنستخدمها للعادات والروتين اليومي. في النفي:</p><table><thead><tr><th>مع</th><th>النفي</th><th>مثال</th></tr></thead><tbody><tr><td><span dir=\"ltr\">I / you / we / they</span></td><td><span dir=\"ltr\">don't</span></td><td><span dir=\"ltr\">They don't throw trash.</span></td></tr><tr><td><span dir=\"ltr\">he / she / it</span></td><td><span dir=\"ltr\">doesn't</span></td><td><span dir=\"ltr\">She doesn't use the car every day.</span></td></tr></tbody></table><p>بعد <span dir=\"ltr\">doesn't</span> الفعل بيرجع مصدر من غير <span dir=\"ltr\">s</span>.</p>",
+      "worked_html": "<p><b>من الكتاب ص 29:</b> <span dir=\"ltr\">We don't need to use cars every day.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">She ___ use the car every day.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">doesn't</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٤: تدريبات الكتاب",
+      "explain_html": "<p><b>Read and match</b> ص 28: <span dir=\"ltr\">Traffic is bad near schools</span> ← <span dir=\"ltr\">Use the school bus instead of cars</span>، و<span dir=\"ltr\">Trash is thrown on the ground</span> ← <span dir=\"ltr\">Put bins everywhere</span>.</p><p><b>Read and complete</b> ص 28 بالكلمات <span dir=\"ltr\">ground / bins / schools / traffic</span>:</p><table><tbody><tr><td><span dir=\"ltr\">The bus helps reduce ___ .</span></td><td><span dir=\"ltr\">traffic</span></td></tr><tr><td><span dir=\"ltr\">Our neighbors don't throw trash on the ___ .</span></td><td><span dir=\"ltr\">ground</span></td></tr><tr><td><span dir=\"ltr\">Cars don't move quickly near ___ .</span></td><td><span dir=\"ltr\">schools</span></td></tr><tr><td><span dir=\"ltr\">Everyone uses trash ___ in my community.</span></td><td><span dir=\"ltr\">bins</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>True/False ص 28:</b> الزحمة بتحصل لأن فيه عربيات كتير ← <span dir=\"ltr\">True</span>؛ رمي الزبالة على الأرض بيخلي الشارع نضيف ← <span dir=\"ltr\">False</span>؛ الزحمة مش مشكلة قرب المدارس الصبح ← <span dir=\"ltr\">False</span>؛ شارع علي فيه سلال جديدة والكل بيستخدمها ← <span dir=\"ltr\">True</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">Everyone uses trash ___ in my community.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">bins</span>"
+      }
+    }
+  ],
+  "note_html": "<p>أرقام الصفحات المذكورة هي أرقام الصفحات المطبوعة في كتاب الوزارة (نسخة 2026-2027)، وهي نفسها أرقام صفحات ملف الكتاب. الحوار والنصوص في الفيديو قراءة تعليمية من المطبوع، مش التسجيل الرسمي للكتاب.</p>",
+  "common_mistake_html": "<p><b>الغلطة:</b> نقول <span dir=\"ltr\">She don't throw trash</span> أو <span dir=\"ltr\">He doesn't throws</span>.</p><p><b>إزاي تتجنبها:</b> مع <span dir=\"ltr\">she / he / it</span> النفي بـ<span dir=\"ltr\">doesn't</span> والفعل بعدها مصدر: <span dir=\"ltr\">She doesn't throw trash.</span></p>",
+  "self_explain_html": "<p>بكلماتك: إيه المشكلتين اللي اتكلم عنهم علي ومنا، وإيه الحل بتاع كل واحدة؟</p>",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "الزحمة — والحل نستخدم الأتوبيس المدرسي بدل العربيات. والزبالة — والحل نحط سلال في كل مكان والناس ترمي فيها بدل الأرض."
+  },
+  "practice": [
+    {
+      "q_html": "جاوب من النص: <span dir=\"ltr\">Why is traffic a problem in the morning?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 27",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Because cars don't move quickly, especially near schools.</span>"
+      }
+    },
+    {
+      "q_html": "جاوب من النص: <span dir=\"ltr\">How does Ali's street stay clean?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 27",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">The neighbors don't throw trash on the ground, and everyone uses the new bins.</span>"
+      }
+    },
+    {
+      "q_html": "اختار: <span dir=\"ltr\">What is the best way to reduce traffic?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 27",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Walk or cycle for short distances.</span>"
+      }
+    }
+  ],
+  "summary": [
+    "مشاكل المجتمع في الدرس: <span dir=\"ltr\">traffic</span> و<span dir=\"ltr\">trash</span>، وكل مشكلة ليها حل عملي.",
+    "حل الزحمة: الأتوبيس المدرسي أو المشي والعجلة للمسافات القصيرة. حل الزبالة: سلال في كل مكان والناس ترمي فيها.",
+    "النفي في المضارعة البسيطة: <span dir=\"ltr\">don't</span> مع <span dir=\"ltr\">I / you / we / they</span>، و<span dir=\"ltr\">doesn't</span> مع <span dir=\"ltr\">he / she / it</span> والفعل بعدها مصدر."
+  ],
+  "speaking_html": "<p>اتكلم في الفصل: <span dir=\"ltr\">Can you think of a solution to another problem in your community?</span> — اقترح حل واحد واشرح ليه هينفع.</p>",
+  "upload_date": "2026-12-19T13:03:33+04:00",
+  "dateModified": "2026-12-19",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الرابع الابتدائي",
+    "all": "كل المقالات"
+  }
+}

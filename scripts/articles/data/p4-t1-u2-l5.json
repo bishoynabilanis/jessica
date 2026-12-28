@@ -1,0 +1,111 @@
+{
+  "grade": "رابعة ابتدائي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "My Community",
+  "book": "English Language, Primary 4, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-22 01:16:56 Asia/Dubai",
+  "slug": "p4-t1-u2-l5",
+  "video_id": "u_HSvX3e09E",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 5: A Poster and Present Simple Questions",
+  "lesson": 5,
+  "topic_en": "A Poster",
+  "prev": "p4-t1-u2-l4",
+  "next": null,
+  "pages": "36-37",
+  "source_html": "كتاب الوزارة، الصف الرابع الابتدائي، الترم الأول، Unit 2: My Community، الدرس 5 «A Poster» وصفحة تدريبات do/does، صفحات 36-37 من كتاب الوزارة المطبوع (نسخة 2026-2027).",
+  "meta_description": "شرح درس A Poster للصف الرابع الابتدائي: بوستر Let's Stop Air Pollution، خطوات عمل بوستر، وتدريبات do/does وdon't/doesn't، صفحات 36-37.",
+  "goals": [
+    "هتقدر تعمل بوستر عن مشكلة في المجتمع فيه عنوان واضح وصور و٢-٣ حلول.",
+    "هتقدر تفهم بوستر <span dir=\"ltr\">Let's Stop Air Pollution</span> وتستخدم أفكاره.",
+    "هتقدر تكمّل الجمل بـ<span dir=\"ltr\">do / does / don't / doesn't</span> صح وتحل تدريبات صفحة 37."
+  ],
+  "think_first": "سؤال الكتاب ص 36: <span dir=\"ltr\">Look at the poster about ways to stop air pollution.</span> إيه الحلول اللي شايفها في البوستر؟ فكّر فيها قبل ما تقرا الشرح.",
+  "steps": [
+    {
+      "title": "الخطوة ١: بوستر الكتاب",
+      "explain_html": "<p>بوستر ص 36 عنوانه <span dir=\"ltr\">Let's Stop Air Pollution</span> وفيه أربع حلول:</p><table><tbody><tr><td>1</td><td><span dir=\"ltr\">Walk or cycle to school.</span></td></tr><tr><td>2</td><td><span dir=\"ltr\">Plant trees in your community.</span></td></tr><tr><td>3</td><td><span dir=\"ltr\">Use less plastic.</span></td></tr><tr><td>4</td><td><span dir=\"ltr\">Keep your community clean.</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>من أسئلة ص 37:</b> <span dir=\"ltr\">You should walk or cycle to school to stop air pollution.</span> ← <span dir=\"ltr\">True</span>.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Plant ___ in your community.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">trees</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: اعمل بوستر بنفسك",
+      "explain_html": "<p>الكتاب بيقول اشتغل في مجموعات واعمل بوستر عن حل مشكلة في المجتمع:</p><table><thead><tr><th>الخطوة</th><th>إيه اللي تعمله</th></tr></thead><tbody><tr><td>1</td><td><span dir=\"ltr\">Choose a problem in your community.</span></td></tr><tr><td>2</td><td><span dir=\"ltr\">Find information for your poster.</span></td></tr><tr><td>3</td><td><span dir=\"ltr\">Design your poster.</span></td></tr></tbody></table><p>والبوستر لازم يكون فيه: عنوان واضح، صور أو رسومات، و٢-٣ حلول.</p>",
+      "worked_html": "<p><b>مثال:</b> مشكلة الزبالة ← عنوان <span dir=\"ltr\">Keep Our Street Clean</span> ← حلول: <span dir=\"ltr\">Put trash in bins. / Don't throw trash on the ground. / Clean with your friends.</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> البوستر لازم فيه عنوان واضح و ___ و٢-٣ حلول.</p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "صور أو رسومات (<span dir=\"ltr\">pictures or drawings</span>)"
+      }
+    },
+    {
+      "title": "الخطوة ٣: do / does / don't / doesn't",
+      "explain_html": "<table><thead><tr><th>الجملة</th><th>التكملة الصح</th></tr></thead><tbody><tr><td><span dir=\"ltr\">I ___ go to school by car.</span></td><td><span dir=\"ltr\">don't</span></td></tr><tr><td><span dir=\"ltr\">___ they collect plastic bottles from the street?</span></td><td><span dir=\"ltr\">Do</span></td></tr><tr><td><span dir=\"ltr\">He ___ throw trash in the bin.</span></td><td><span dir=\"ltr\">doesn't</span></td></tr><tr><td><span dir=\"ltr\">___ she help her community?</span></td><td><span dir=\"ltr\">Does</span></td></tr><tr><td><span dir=\"ltr\">___ you volunteer?</span></td><td><span dir=\"ltr\">Do</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>القاعدة:</b> سؤال ← <span dir=\"ltr\">Do / Does</span> في الأول. نفي ← <span dir=\"ltr\">don't / doesn't</span> بعد الفاعل.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">___ you volunteer?</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Do</span>"
+      }
+    }
+  ],
+  "note_html": "<p>أرقام الصفحات المذكورة هي أرقام الصفحات المطبوعة في كتاب الوزارة (نسخة 2026-2027)، وهي نفسها أرقام صفحات ملف الكتاب. الحوار والنصوص في الفيديو قراءة تعليمية من المطبوع، مش التسجيل الرسمي للكتاب.</p>",
+  "common_mistake_html": "<p><b>الغلطة:</b> نحط <span dir=\"ltr\">doesn't</span> مع <span dir=\"ltr\">I / they</span>، أو <span dir=\"ltr\">don't</span> مع <span dir=\"ltr\">he / she</span>.</p><p><b>إزاي تتجنبها:</b> <span dir=\"ltr\">I / you / we / they</span> ← <span dir=\"ltr\">don't</span> و<span dir=\"ltr\">Do</span>. و<span dir=\"ltr\">he / she / it</span> ← <span dir=\"ltr\">doesn't</span> و<span dir=\"ltr\">Does</span>.</p>",
+  "self_explain_html": "<p>بكلماتك: إيه الحاجات اللي لازم تكون في البوستر عشان يوصل الفكرة؟</p>",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "عنوان واضح، وصور أو رسومات، و٢-٣ حلول للمشكلة."
+  },
+  "practice": [
+    {
+      "q_html": "جاوب من البوستر: <span dir=\"ltr\">What are three ways to stop air pollution?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 36",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Walk or cycle to school, plant trees, and use less plastic.</span>"
+      }
+    },
+    {
+      "q_html": "كمّل: <span dir=\"ltr\">___ she help her community?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 37",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Does</span>"
+      }
+    },
+    {
+      "q_html": "كمّل: <span dir=\"ltr\">He ___ throw trash in the bin.</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 37",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">doesn't</span>"
+      }
+    }
+  ],
+  "summary": [
+    "البوستر لازم يكون فيه عنوان واضح وصور أو رسومات و٢-٣ حلول للمشكلة.",
+    "بوستر الكتاب عن تلوث الهوا فيه أربع حلول: المشي أو العجلة، زراعة شجر، تقليل البلاستيك، والحفاظ على نظافة المجتمع.",
+    "أسئلة <span dir=\"ltr\">Do / Does</span> والنفي <span dir=\"ltr\">don't / doesn't</span>: <span dir=\"ltr\">Do</span> مع <span dir=\"ltr\">I / you / we / they</span>، و<span dir=\"ltr\">Does</span> مع <span dir=\"ltr\">he / she / it</span>."
+  ],
+  "speaking_html": "<p>اختار مشكلة واحدة في منطقتك واعمل بوستر صغير: عنوان + رسمة + حلّين. اكتب بالعربي والإنجليزي من غير أي بيانات شخصية.</p>",
+  "upload_date": "2026-12-22T01:16:56+04:00",
+  "dateModified": "2026-12-22",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الرابع الابتدائي",
+    "all": "كل المقالات"
+  }
+}

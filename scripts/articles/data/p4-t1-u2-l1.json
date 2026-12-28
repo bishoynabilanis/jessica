@@ -1,0 +1,121 @@
+{
+  "grade": "رابعة ابتدائي",
+  "term": 1,
+  "unit": 2,
+  "unit_title_en": "My Community",
+  "book": "English Language, Primary 4, Term 1 (Ministry of Education)",
+  "cta": {
+    "app_url": "https://bishoynabilanis.github.io/jessica/",
+    "channel_url": "https://youtube.com/@JessicaEduEG",
+    "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+  },
+  "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 10:55:48 Asia/Dubai",
+  "slug": "p4-t1-u2-l1",
+  "video_id": "PXKmIwRxgVA",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 1: Helping Hands",
+  "lesson": 1,
+  "topic_en": "Helping Hands",
+  "prev": null,
+  "next": "p4-t1-u2-l2",
+  "pages": "24-26",
+  "source_html": "كتاب الوزارة، الصف الرابع الابتدائي، الترم الأول، Unit 2: My Community، الدرس 1 «Helping Hands»، صفحات 24-26 من كتاب الوزارة المطبوع (نسخة 2026-2027).",
+  "meta_description": "شرح درس Helping Hands للصف الرابع الابتدائي ترم أول: كلمات plant وfeed وcollect وvolunteer، حوار أميرة وآدم، وأسئلة Do/Does وتدريبات صفحات 24-26.",
+  "goals": [
+    "هتقدر تستخدم كلمات <span dir=\"ltr\">plant</span>, <span dir=\"ltr\">feed</span>, <span dir=\"ltr\">collect</span>, <span dir=\"ltr\">help</span>, <span dir=\"ltr\">clean</span>, <span dir=\"ltr\">volunteer</span> في جمل عن مساعدة المجتمع.",
+    "هتقدر تفهم حوار <span dir=\"ltr\">Helping Hands</span> بين أميرة وآدم وتعرف كل واحد بيساعد إزاي.",
+    "هتقدر تسأل بـ<span dir=\"ltr\">Do you…?</span> و<span dir=\"ltr\">Does she…?</span> وتجاوب بالإجابة القصيرة الصح، وتحل تدريبات صفحات 24-26."
+  ],
+  "think_first": "سؤال الكتاب المفتوح ص 24: <span dir=\"ltr\">How can we help others?</span> إزاي نقدر نساعد غيرنا؟ فكّر في مثالين من حياتك قبل ما تقرا الحوار.",
+  "steps": [
+    {
+      "title": "الخطوة ١: كلمات المساعدة",
+      "explain_html": "<table><thead><tr><th>الكلمة</th><th>المعنى</th></tr></thead><tbody><tr><td><span dir=\"ltr\">plant</span></td><td>يزرع</td></tr><tr><td><span dir=\"ltr\">feed</span></td><td>يطعّم / يدّي أكل</td></tr><tr><td><span dir=\"ltr\">collect</span></td><td>يجمع</td></tr><tr><td><span dir=\"ltr\">help</span></td><td>يساعد</td></tr><tr><td><span dir=\"ltr\">clean</span></td><td>ينضّف</td></tr><tr><td><span dir=\"ltr\">volunteer</span></td><td>يتطوّع</td></tr></tbody></table><p>الست كلمات دول كلها أفعال بنقول بيها إحنا بنعمل إيه عشان نساعد.</p>",
+      "worked_html": "<p><b>مثال من تدريب الكتاب ص 24:</b> <span dir=\"ltr\">We clean the streets and collect bottles.</span> إحنا نضّف الشوارع ونجمع الأزايز.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">We ___ flowers and trees.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">plant</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٢: حوار Helping Hands",
+      "explain_html": "<p>Amira: Hello, Adam! What do you do to help our community?<br>Adam: I clean trash from the streets with my friends every Saturday.<br>Amira: That's cool! Do you plant trees?<br>Adam: Yes, I do. I plant trees in the park.<br>Adam: Sometimes, I feed the dogs and cats.<br>Amira: Does your sister help too?<br>Adam: Yes, she does! She helps our neighbors, and she volunteers at the community park.<br>Amira: I collect clothes and give them to people who need them.</p><p>آدم بينضّف الشوارع كل سبت، وبيزرع شجر في الجنينة، وساعات بيطعّم الكلاب والقطط. أخته بتساعد الجيران وبتتطوّع في جنينة المجتمع، وأميرة بتجمع هدوم وبتديها لناس محتاجاها.</p>",
+      "worked_html": "<p><b>الجملة اللي بتقفل الحوار:</b> <span dir=\"ltr\">When we all help, we make our community great.</span> لما كلنا نساعد، بنخلي مجتمعنا أحسن.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">Adam ___ trees in the park.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">plants</span> — لأن الفاعل <span dir=\"ltr\">Adam</span> = <span dir=\"ltr\">he</span>."
+      }
+    },
+    {
+      "title": "الخطوة ٣: أسئلة Do و Does",
+      "explain_html": "<p>عشان نسأل عن حاجة بيعملها حد بنستخدم <span dir=\"ltr\">Do</span> مع <span dir=\"ltr\">I / you / we / they</span>، و<span dir=\"ltr\">Does</span> مع <span dir=\"ltr\">he / she / it</span>.</p><table><thead><tr><th>السؤال</th><th>الإجابة القصيرة</th></tr></thead><tbody><tr><td><span dir=\"ltr\">Do you plant trees?</span></td><td><span dir=\"ltr\">Yes, I do. / No, I don't.</span></td></tr><tr><td><span dir=\"ltr\">Does your sister help?</span></td><td><span dir=\"ltr\">Yes, she does. / No, she doesn't.</span></td></tr></tbody></table><p>لاحظ إن الفعل بعد <span dir=\"ltr\">Does</span> بيرجع للمصدر من غير <span dir=\"ltr\">s</span>.</p>",
+      "worked_html": "<p><b>من الكتاب ص 25:</b> <span dir=\"ltr\">Does your sister help too?</span> → <span dir=\"ltr\">Yes, she does!</span></p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل السؤال: <span dir=\"ltr\">___ your sister help?</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">Does</span>"
+      }
+    },
+    {
+      "title": "الخطوة ٤: تدريبات الكتاب",
+      "explain_html": "<p>تدريب <span dir=\"ltr\">Read and complete</span> ص 26 بيكمّل الجمل بالفعل المناسب في المضارع البسيط:</p><table><thead><tr><th>الجملة</th><th>التكملة</th></tr></thead><tbody><tr><td><span dir=\"ltr\">They ___ the park on Fridays.</span></td><td><span dir=\"ltr\">clean</span></td></tr><tr><td><span dir=\"ltr\">She ___ at the community garden.</span></td><td><span dir=\"ltr\">volunteers</span></td></tr><tr><td><span dir=\"ltr\">They ___ flowers and trees in the park.</span></td><td><span dir=\"ltr\">plant</span></td></tr><tr><td><span dir=\"ltr\">We ___ our neighbors.</span></td><td><span dir=\"ltr\">help</span></td></tr><tr><td><span dir=\"ltr\">He ___ the dogs in his street.</span></td><td><span dir=\"ltr\">feeds</span></td></tr><tr><td><span dir=\"ltr\">Hana and Youssef ___ clothes from people.</span></td><td><span dir=\"ltr\">collect</span></td></tr></tbody></table>",
+      "worked_html": "<p><b>خد بالك:</b> مع <span dir=\"ltr\">she / he</span> الفعل بياخد <span dir=\"ltr\">s</span> — <span dir=\"ltr\">volunteers</span>, <span dir=\"ltr\">feeds</span> — لكن مع <span dir=\"ltr\">they / we</span> بيفضل زي ما هو.</p>",
+      "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">She ___ at the community garden.</span></p>",
+      "complete_answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">volunteers</span>"
+      }
+    }
+  ],
+  "note_html": "<p>أرقام الصفحات المذكورة هي أرقام الصفحات المطبوعة في كتاب الوزارة (نسخة 2026-2027)، وهي نفسها أرقام صفحات ملف الكتاب. الحوار والنصوص في الفيديو قراءة تعليمية من المطبوع، مش التسجيل الرسمي للكتاب.</p>",
+  "common_mistake_html": "<p><b>الغلطة:</b> نقول <span dir=\"ltr\">He feed the dogs</span> أو <span dir=\"ltr\">Does she helps?</span></p><p><b>إزاي تتجنبها:</b> بعد <span dir=\"ltr\">he / she / it</span> الفعل بياخد <span dir=\"ltr\">s</span> (<span dir=\"ltr\">He feeds</span>)، لكن بعد <span dir=\"ltr\">Does</span> الفعل بيرجع مصدر (<span dir=\"ltr\">Does she help?</span>).</p>",
+  "self_explain_html": "<p>بكلماتك: ليه الحوار بيقول <span dir=\"ltr\">When we all help, we make our community great</span>؟</p>",
+  "self_explain_answer": {
+    "summary": "الإجابة النموذجية",
+    "answer_html": "لأن كل واحد بيعمل حاجة صغيرة — ينضّف، يزرع، يطعّم، يجمع هدوم — ومجموع الشغل ده بيخلي المكان أنضف وأحسن لكل الناس."
+  },
+  "practice": [
+    {
+      "q_html": "جاوب من الحوار: <span dir=\"ltr\">What does Adam do on Saturdays?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 25",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">He cleans trash from the streets with his friends.</span>"
+      }
+    },
+    {
+      "q_html": "جاوب من الحوار: <span dir=\"ltr\">What does Adam plant?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 25",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">He plants trees in the park.</span>"
+      }
+    },
+    {
+      "q_html": "جاوب من الحوار: <span dir=\"ltr\">What does Amira do with clothes?</span>",
+      "origin": "book",
+      "origin_label": "من الكتاب ص 25",
+      "answer": {
+        "summary": "الإجابة",
+        "answer_html": "<span dir=\"ltr\">She collects clothes and gives them to people who need them.</span>"
+      }
+    }
+  ],
+  "summary": [
+    "كلمات الدرس: <span dir=\"ltr\">plant, feed, collect, help, clean, volunteer</span> — أفعال بنحكي بيها إزاي بنساعد.",
+    "حوار <span dir=\"ltr\">Helping Hands</span>: آدم بينضّف الشوارع وبيزرع شجر وبيطعّم الحيوانات، وأخته بتساعد الجيران وبتتطوّع، وأميرة بتجمع هدوم للمحتاجين.",
+    "أسئلة <span dir=\"ltr\">Do / Does</span> وإجاباتها القصيرة، والفعل بياخد <span dir=\"ltr\">s</span> مع <span dir=\"ltr\">he / she / it</span> وبيرجع مصدر بعد <span dir=\"ltr\">Does</span>."
+  ],
+  "speaking_html": "<p>جاوب بصوت عالي: <span dir=\"ltr\">What do you do to help your community?</span> و<span dir=\"ltr\">Where do you help?</span> — اكتب إجابتك في الكشكول من غير أي بيانات شخصية.</p>",
+  "upload_date": "2026-12-19T10:55:48+04:00",
+  "dateModified": "2026-12-19",
+  "link_labels": {
+    "prev": "الدرس السابق",
+    "next": "الدرس التالي",
+    "hub": "مركز الصف الرابع الابتدائي",
+    "all": "كل المقالات"
+  }
+}

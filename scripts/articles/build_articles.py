@@ -15,7 +15,7 @@ SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
 REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','meta_description','goals','think_first','steps',
        'common_mistake_html','practice','self_explain_html','self_explain_answer','summary','speaking_html','source_html','link_labels','cta','prev','next','pages']
 MAX_PRACTICE = 7  # default is 3-5; up to 7 when the book's exercises warrant it (Ibrahim gate, Dec 6). Never raise past 7.
-GRADE_NUM = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
+GRADE_NUM = {'رابعة ابتدائي': 4, 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 # The term-review page each grade has, the same four the watch pages already
 # link (generate-watch.mjs keeps its own copy keyed by the same grade numbers).
 # A grade missing here has no review page, so its articles name none.
@@ -273,7 +273,7 @@ def page(d, titles):
                                 ' <a class="share share-fb" href="%s" target="_blank" rel="noopener">%s</a></p>'
                                 % (share, SHARE_TXT, share_fb, SHARE_FB_TXT), 1)
     return html_page
-GRADE_EN = {1: 'Primary 1', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
+GRADE_EN = {1: 'Primary 1', 4: 'Primary 4', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
 SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
   '<label for="article-query">ابحث في المقالات <span lang="en" dir="ltr">/ Search articles</span></label>'
   '<input id="article-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="article-search-hint">'
@@ -322,6 +322,8 @@ def article_index(out, lessons, lessons_p1, links):
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
       extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'
+            '<p class="yt-links"><a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a>'
+            ' · <a href="https://www.youtube.com/@JessicaEduEG/playlists" target="_blank" rel="noopener">كل قوائم التشغيل بالترتيب</a></p>'
             '<p class="review-links">مراجعة الترم الأول: '
             '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
             '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
@@ -347,6 +349,23 @@ HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
   'background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}')
 
 
+def english_playlist(grade):
+    """The grade's English Term 1 playlist, read from the one place it is verified.
+
+    scripts/watch-playlists.mjs owns the map (each id checked on the channel's own
+    playlist page), so the hub asks it instead of keeping a second copy.
+    """
+    try:
+        raw = subprocess.run(
+            ['node', '-e', 'import("./scripts/watch-playlists.mjs").then(m=>console.log(JSON.stringify('
+             'm.playlistLink({id:"p%d-t1-u1-l1",subject:"english",grade:%d}))))' % (grade, grade)],
+            capture_output=True, text=True, timeout=60, check=True).stdout.strip()
+        hit = json.loads(raw) if raw else None
+        return hit['url'] if hit else None
+    except Exception:
+        return None
+
+
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top=''):
     rows = []
     has_vid = False
@@ -361,6 +380,10 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
             rows.append('<li><a href="%s">%s</a></li>' % (h, e(t)))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
+    pl = english_playlist(watch_grade) if watch_grade else None
+    if pl:
+        watch += ('<p><a href="%s" target="_blank" rel="noopener">شوف فيديوهات إنجليزي الصف بالترتيب على يوتيوب</a>'
+                  ' · <a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a></p>' % pl)
     if watch_grade:
         share = 'https://wa.me/?text=' + quote(title + ' ' + canon, safe='')
         share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(canon, safe='')
