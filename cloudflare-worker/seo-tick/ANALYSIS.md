@@ -11,7 +11,7 @@
 
 - `worker.js` is a Cloudflare Worker with a single `scheduled` handler. It posts `{"ref":"main"}` to
   `POST /repos/bishoynabilanis/jessica/actions/workflows/seo-watchdog.yml/dispatches`.
-- Cron `*/30 9-14 * * *` in UTC. 09:10 UTC is the first moment recovery can act; the window ends at 14:59 UTC. Twelve ticks a day, inside the free plan.
+- Cron `*/30 9-14 * * *` in UTC. 09:10 UTC is the first moment recovery can act; the last tick of the day is 14:30 UTC, so the window closes there (not 14:59). Twelve ticks a day, inside the free plan.
 - The tick decides nothing. It only asks the watchdog to evaluate, so `scripts/seo-fresh.sh recovery` stays the single rule: active-run check, freshness, failed-recovery backoff, then dispatch `seo-watch.yml` with `source=watchdog`.
 - No existing workflow file changes. `seo-watchdog.yml` already exposes `workflow_dispatch` and already gates it to `refs/heads/main`, so the external trigger needs no new event and no new job.
 
