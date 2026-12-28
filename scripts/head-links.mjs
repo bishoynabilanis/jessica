@@ -15,13 +15,18 @@ import path from 'node:path'
  * that just changed with yesterday's date. A lastmod that is a day old on the
  * day of the change is the kind of drift this whole file exists to avoid.
  */
-export function todayDubai() {
-  return new Intl.DateTimeFormat('en-CA', {
+export function todayDubai(instant = new Date()) {
+  // formatToParts rather than trusting a locale's own layout: en-CA happens to
+  // render YYYY-MM-DD today, and a locale data change would quietly break the
+  // format the sitemap needs.
+  const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Dubai',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date())
+  }).formatToParts(instant)
+  const part = (type) => parts.find((p) => p.type === type)?.value || ''
+  return `${part('year')}-${part('month')}-${part('day')}`
 }
 
 export const SHARED_HEAD_TAGS = [

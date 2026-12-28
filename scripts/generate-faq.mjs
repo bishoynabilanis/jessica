@@ -179,7 +179,7 @@ const AR = {
   headerBtn: 'افتح التطبيق',
   footerBrand: '© Jessica — صُنع في مصر 🇪🇬',
   footerLinks: (up) =>
-    `<a href="${up}">الرئيسية</a> · <a href="${up}sitemap/">خريطة الموقع</a> · <a href="${up}grades/">كتب الوزارة</a> · <a href="${up}guides/">أدلة المذاكرة</a> · <a href="${up}install/">التثبيت</a> · <a href="${up}../">التطبيق</a>`,
+    `<a href="${up}">الرئيسية</a> · <a href="${up}sitemap/">خريطة الموقع</a> · <a href="${up}grades/">كتب الوزارة</a> · <a href="${up}guides/">أدلة المذاكرة</a> · <a href="${up}../">التطبيق</a>`,
   otherLocale: { href: '../en/faq/', label: 'English' },
   groups: GROUPS,
 }
@@ -207,7 +207,7 @@ const EN_LOCALE = {
   headerBtn: 'Open the app',
   footerBrand: '© Jessica — made in Egypt 🇪🇬',
   footerLinks: (up) =>
-    `<a href="${up}">Home</a> · <a href="${up}sitemap/">Site map</a> · <a href="${up}grades/">Ministry books</a> · <a href="${up}en/install/">Install</a> · <a href="${up}../">App</a>`,
+    `<a href="${up}">Home</a> · <a href="${up}sitemap/">Site map</a> · <a href="${up}grades/">Ministry books</a> · <a href="${up}en/install/">Install Jessica</a> · <a href="${up}../">App</a>`,
   otherLocale: { href: '../../faq/', label: 'العربية' },
   groups: EN_GROUPS,
   en: true,
