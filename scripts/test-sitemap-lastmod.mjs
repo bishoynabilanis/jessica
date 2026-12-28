@@ -62,8 +62,16 @@ if (shellFingerprint() !== shell) failures.push('shell fingerprint is not stable
 //    must not stamp yesterday
 const dubai = todayDubai()
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dubai)) failures.push(`Dubai date is not YYYY-MM-DD: ${dubai}`)
-const expected = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
-if (dubai !== expected) failures.push(`Dubai date ${dubai} != ${expected}`)
+// Fixed instants, not a second copy of the same expression: 21:30Z is already
+// the next day in Dubai, and 20:30Z is the boundary that used to be wrong.
+for (const [instant, want] of [
+  ['2026-12-27T21:30:00Z', '2026-12-28'],
+  ['2026-12-28T20:30:00Z', '2026-12-29'],
+  ['2026-12-28T19:59:59Z', '2026-12-28'],
+]) {
+  const got = todayDubai(new Date(instant))
+  if (got !== want) failures.push(`todayDubai(${instant}) = ${got}, expected ${want}`)
+}
 
 // 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']
