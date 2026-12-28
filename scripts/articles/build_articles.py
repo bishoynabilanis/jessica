@@ -204,6 +204,18 @@ def word_count(d):
     return n + sum(_words(x) for x in d['summary'])
 def reading_minutes(d):
     return max(1, -(-word_count(d) // 120))  # ~120 Arabic words a minute, rounded up
+QUIZ_SLUG = {1: 'primary-1', 2: 'primary-2', 3: 'primary-3', 4: 'primary-4', 5: 'primary-5',
+             6: 'primary-6', 7: 'prep-1', 8: 'prep-2', 9: 'prep-3'}
+
+def quiz_link(grade, grade_ar):
+    """The grade's 60-second quiz, linked only when that page was actually built."""
+    slug = QUIZ_SLUG.get(grade)
+    if not slug or not os.path.exists('public/welcome/quiz/%s/index.html' % slug):
+        return ''
+    return ('<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار %s في ٦٠ ثانية</a></p>\n'
+            % (slug, e(grade_ar)))
+
+
 def page(d, titles):
     hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
     watch_slug = hit[0] if hit else None
@@ -219,6 +231,7 @@ def page(d, titles):
     LEARN_HUB = {5: 'prim5-english-t1', 9: 'prep3-english-t1'}
     if d['term'] == 1 and g in LEARN_HUB:
         nav.append('<a href="../../learn/%s/">شوف كل دروس الصف بالترتيب</a>' % LEARN_HUB[g])
+    quiz = quiz_link(g, d['grade'])
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
@@ -263,7 +276,7 @@ def page(d, titles):
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
-      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link,
+      e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link + quiz,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
       ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)

@@ -186,6 +186,18 @@ function articleIdFor(video) {
   return fs.existsSync(path.join('scripts/articles/data', `${video.id}.json`)) ? null : video.id
 }
 
+// The grade's 60-second quiz, linked only when that quiz page was actually built.
+const QUIZ_SLUG = {
+  1: 'primary-1', 2: 'primary-2', 3: 'primary-3', 4: 'primary-4', 5: 'primary-5', 6: 'primary-6',
+  7: 'prep-1', 8: 'prep-2', 9: 'prep-3',
+}
+function renderQuizLink(video) {
+  const slug = QUIZ_SLUG[Number(video.grade)]
+  if (!slug) return ''
+  if (!fs.existsSync(path.join('public/welcome/quiz', slug, 'index.html'))) return ''
+  return `<p class="quiz-link"><a href="../../welcome/quiz/${slug}/">جرّب اختبار ${escText(GRADE_AR[Number(video.grade)] ?? '')} في ٦٠ ثانية</a></p>`
+}
+
 function renderArticleLink(video, title) {
   const articleId = articleIdFor(video)
   if (!articleId) return ''
@@ -357,6 +369,7 @@ function renderUnavailablePage(video) {
   if (next) nav.push(`<a href="../${next.id}/">الفيديو التالي</a>`)
   nav.push(`<a href="../#grade-${Number(video.grade)}">كل فيديوهات ${escText(gradeAr)}</a>`)
   const articleP = renderArticleLink(video, title)
+  const quizP = renderQuizLink(video)
   return renderTemplate({
     ID: video.id,
     GRADE_AR_TEXT: escText(gradeAr),
@@ -371,7 +384,7 @@ function renderUnavailablePage(video) {
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     NAV_LINKS: nav.join(' | '),
-    ARTICLE_P: articleP,
+    ARTICLE_P: articleP + quizP,
     LEARN_HUB_P: learnHubLink(video),
     // The one surface with no path to the subject page: with no video to watch,
     // the book for the same subject and grade is the next useful step.
@@ -448,6 +461,7 @@ function renderPage(video) {
   // When a written article exists for this same lesson id, link it: the
   // written explanation helps readers and cross-links the two sections.
   const articleP = renderArticleLink(video, title)
+  const quizP = renderQuizLink(video)
   // A long lesson can carry its own chapter list in the video description. The
   // block is emitted only when the data carries that list, so a page is never
   // built on a chapter list we cannot point at; the link falls back to YouTube's
@@ -561,7 +575,7 @@ ${items}
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
-    ARTICLE_P: chaptersHtml + articleP + unitMoreHtml,
+    ARTICLE_P: chaptersHtml + articleP + unitMoreHtml + quizP,
     LEARN_HUB_P: learnHubLink(video),
     SHARE_URL: `https://wa.me/?text=${encodeURIComponent(`${title} ${BASE}/watch/${video.id}/`)}`,
     SHARE_URL_FB: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${BASE}/watch/${video.id}/`)}`,
