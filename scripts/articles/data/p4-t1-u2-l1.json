@@ -12,7 +12,7 @@
   "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 10:55:48 Asia/Dubai",
   "slug": "p4-t1-u2-l1",
   "video_id": "PXKmIwRxgVA",
-  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 1: Helping the Community",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 1 | Helping the Community ص ٢٤–٢٦",
   "lesson": 1,
   "topic_en": "Helping the Community",
   "prev": null,
@@ -39,7 +39,7 @@
     },
     {
       "title": "الخطوة ٢: حوار Helping Hands",
-      "explain_html": "<p>Amira: Hello, Adam! What do you do to help our community?<br>Adam: I clean trash from the streets with my friends every Saturday.<br>Amira: That's cool! Do you plant trees?<br>Adam: Yes, I do. I plant trees in the park.<br>Adam: Sometimes, I feed the dogs and cats.<br>Amira: Does your sister help too?<br>Adam: Yes, she does! She helps our neighbors, and she volunteers at the community park.<br>Amira: I collect clothes and give them to people who need them.</p><p>آدم بينضّف الشوارع كل سبت، وبيزرع شجر في الجنينة، وساعات بيطعّم الكلاب والقطط. أخته بتساعد الجيران وبتتطوّع في جنينة المجتمع، وأميرة بتجمع هدوم وبتديها لناس محتاجاها.</p>",
+      "explain_html": "<p>Amira: Hello, Adam! What do you do to help our community?<br>Adam: Hello, Amira! I clean trash from the streets with my friends every Saturday.<br>Amira: That's cool! Do you plant trees?<br>Adam: Yes, I do. I plant trees in the park.<br>Amira: That's nice! Do you do other things to help?<br>Adam: Yes! Sometimes, I feed the dogs and cats. I feel so happy when I give them food!<br>Amira: Does your sister help too?<br>Adam: Yes, she does! She helps our neighbors, and she volunteers at the community park.<br>Amira: Wow! You both do a great job!<br>Adam: Thanks! What about you? How do you help?<br>Amira: I collect clothes and give them to people who need them.<br>Adam: That's great! When we all help, we make our community great.</p><p>آدم بينضّف الشوارع كل سبت، وبيزرع شجر في الجنينة، وساعات بيطعّم الكلاب والقطط. أخته بتساعد الجيران وبتتطوّع في جنينة المجتمع، وأميرة بتجمع هدوم وبتديها لناس محتاجاها. ودي كل سطور الحوار اللي في ص 25 من غير أي قطع.</p>",
       "worked_html": "<p><b>الجملة اللي بتقفل الحوار:</b> <span dir=\"ltr\">When we all help, we make our community great.</span> لما كلنا نساعد، بنخلي مجتمعنا أحسن.</p>",
       "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">Adam ___ trees in the park.</span></p>",
       "complete_answer": {

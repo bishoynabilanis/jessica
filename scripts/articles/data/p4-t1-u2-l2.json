@@ -12,7 +12,7 @@
   "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 13:03:33 Asia/Dubai",
   "slug": "p4-t1-u2-l2",
   "video_id": "TFOW9HdTbdc",
-  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 2: Community Problems and Solutions",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 2 | Community Problems and Solutions ص ٢٧–٢٩",
   "lesson": 2,
   "topic_en": "Community Problems and Solutions",
   "prev": "p4-t1-u2-l1",
@@ -23,7 +23,7 @@
   "goals": [
     "هتقدر تسمّي مشاكل المجتمع (<span dir=\"ltr\">traffic</span>, <span dir=\"ltr\">trash</span>) وتقترح حل مناسب لكل مشكلة.",
     "هتقدر تفهم نص <span dir=\"ltr\">Ali and Mona Make a Difference</span> وتعرف الحلول اللي اقترحوها.",
-    "هتقدر تنفي بالمضارعة البسيطة بـ<span dir=\"ltr\">don't</span> و<span dir=\"ltr\">doesn't</span> وتحل تدريبات صفحات 27-29."
+    "هتقدر تنفي بالمضارع البسيط بـ<span dir=\"ltr\">don't</span> و<span dir=\"ltr\">doesn't</span> وتحل تدريبات صفحات 27-29."
   ],
   "think_first": "سؤال الكتاب ص 27: <span dir=\"ltr\">What is the best way to reduce traffic?</span> إيه أحسن طريقة نقلل بيها الزحمة؟ فكّر واختار بنفسك قبل ما تشوف الإجابة.",
   "steps": [
@@ -48,8 +48,8 @@
       }
     },
     {
-      "title": "الخطوة ٣: المضارعة البسيطة في النفي",
-      "explain_html": "<p>المضارعة البسيطة (<span dir=\"ltr\">Present Simple</span>) بنستخدمها للعادات والروتين اليومي. في النفي:</p><table><thead><tr><th>مع</th><th>النفي</th><th>مثال</th></tr></thead><tbody><tr><td><span dir=\"ltr\">I / you / we / they</span></td><td><span dir=\"ltr\">don't</span></td><td><span dir=\"ltr\">They don't throw trash.</span></td></tr><tr><td><span dir=\"ltr\">he / she / it</span></td><td><span dir=\"ltr\">doesn't</span></td><td><span dir=\"ltr\">She doesn't use the car every day.</span></td></tr></tbody></table><p>بعد <span dir=\"ltr\">doesn't</span> الفعل بيرجع مصدر من غير <span dir=\"ltr\">s</span>.</p>",
+      "title": "الخطوة ٣: المضارع البسيط في النفي",
+      "explain_html": "<p>المضارع البسيط (<span dir=\"ltr\">Present Simple</span>) بنستخدمها للعادات والروتين اليومي. في النفي:</p><table><thead><tr><th>مع</th><th>النفي</th><th>مثال</th></tr></thead><tbody><tr><td><span dir=\"ltr\">I / you / we / they</span></td><td><span dir=\"ltr\">don't</span></td><td><span dir=\"ltr\">They don't throw trash.</span></td></tr><tr><td><span dir=\"ltr\">he / she / it</span></td><td><span dir=\"ltr\">doesn't</span></td><td><span dir=\"ltr\">She doesn't use the car every day.</span></td></tr></tbody></table><p>بعد <span dir=\"ltr\">doesn't</span> الفعل بيرجع مصدر من غير <span dir=\"ltr\">s</span>.</p>",
       "worked_html": "<p><b>المثال المطبوع ص 29:</b> <span dir=\"ltr\">She doesn't need to use cars every day.</span> وفي تدريب ص 29 المطلوب تحويل <span dir=\"ltr\">We need to use cars every day.</span> للنفي، فتبقى إجابتنا <span dir=\"ltr\">We don't need to use cars every day.</span></p>",
       "complete_html": "<p><b>كمّل إنت:</b> أكمل: <span dir=\"ltr\">She ___ use the car every day.</span></p>",
       "complete_answer": {
@@ -107,7 +107,7 @@
   "summary": [
     "مشاكل المجتمع في الدرس: <span dir=\"ltr\">traffic</span> و<span dir=\"ltr\">trash</span>، وكل مشكلة ليها حل عملي.",
     "حل الزحمة: الأتوبيس المدرسي أو المشي والعجلة للمسافات القصيرة. حل الزبالة: سلال في كل مكان والناس ترمي فيها.",
-    "النفي في المضارعة البسيطة: <span dir=\"ltr\">don't</span> مع <span dir=\"ltr\">I / you / we / they</span>، و<span dir=\"ltr\">doesn't</span> مع <span dir=\"ltr\">he / she / it</span> والفعل بعدها مصدر."
+    "النفي في المضارع البسيط: <span dir=\"ltr\">don't</span> مع <span dir=\"ltr\">I / you / we / they</span>، و<span dir=\"ltr\">doesn't</span> مع <span dir=\"ltr\">he / she / it</span> والفعل بعدها مصدر."
   ],
   "speaking_html": "<p>اتكلم في الفصل: <span dir=\"ltr\">Can you think of a solution to another problem in your community?</span> — اقترح حل واحد واشرح ليه هينفع.</p>",
   "upload_date": "2026-12-19T13:03:33+04:00",

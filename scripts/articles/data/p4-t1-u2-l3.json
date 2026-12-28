@@ -12,7 +12,7 @@
   "upload_date_source": "Watch data (scripts/watch-videos-data.mjs): public on YouTube 2026-12-19 14:29:46 Asia/Dubai",
   "slug": "p4-t1-u2-l3",
   "video_id": "3jUyj67SHX8",
-  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 3: Egypt / My Culture",
+  "title": "شرح إنجليزي رابعة ابتدائي الترم الأول | Unit 2 Lesson 3 | Egypt, My Culture ص ٣٠–٣٣",
   "lesson": 3,
   "topic_en": "Egypt / My Culture",
   "prev": "p4-t1-u2-l2",
@@ -29,7 +29,7 @@
   "steps": [
     {
       "title": "الخطوة ١: منطقتين وثقافتين",
-      "explain_html": "<table><thead><tr><th>المنطقة</th><th>مكانها</th><th>من النص</th></tr></thead><tbody><tr><td><span dir=\"ltr\">the Delta</span></td><td>الشمال</td><td><span dir=\"ltr\">They celebrate the Spring Festival with colorful decorations and special foods. Farmers grow rice and cotton.</span></td></tr><tr><td><span dir=\"ltr\">Upper Egypt</span></td><td>الجنوب</td><td><span dir=\"ltr\">People celebrate the sugar cane harvest with big festivals. They make pottery and weave colorful carpets by hand.</span></td></tr></tbody></table><p>وفي <span dir=\"ltr\">Nubia</span> البيوت مطبوعة بألوان زاهية وليها رسومات خاصة.</p>",
+      "explain_html": "<table><thead><tr><th>المنطقة</th><th>مكانها</th><th>من النص</th></tr></thead><tbody><tr><td><span dir=\"ltr\">the Delta</span></td><td>الشمال</td><td><span dir=\"ltr\">They celebrate the Spring Festival with colorful decorations and special foods. Farmers grow rice and cotton.</span></td></tr><tr><td><span dir=\"ltr\">Upper Egypt</span></td><td>الجنوب</td><td><span dir=\"ltr\">People celebrate the sugar cane harvest with big festivals. They make pottery and weave colorful carpets by hand.</span></td></tr></tbody></table><p>وفي <span dir=\"ltr\">Nubia</span> البيوت مدهونة بألوان زاهية وليها رسومات خاصة.</p>",
       "worked_html": "<p><b>مشترك بين المنطقتين:</b> <span dir=\"ltr\">Even though the two places have some differences, they share many of the same traditions.</span></p>",
       "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">The Delta is in the ___ of Egypt.</span></p>",
       "complete_answer": {
@@ -59,7 +59,7 @@
     },
     {
       "title": "الخطوة ٤: أصوات /f/ و /v/",
-      "explain_html": "<p>صفحة 32 بتدرّب على صوتين متشابهين:</p><table><thead><tr><th>الصوت</th><th>كلمات</th></tr></thead><tbody><tr><td><span dir=\"ltr\">/f/</span></td><td><span dir=\"ltr\">frog, forest, factory, flag</span></td></tr><tr><td><span dir=\"ltr\">/v/</span></td><td><span dir=\"ltr\">van, violin, view, vest</span></td></tr></tbody></table><p>لاحظ الفرق: /f/ الشفة والسنان، /v/ فيها صوت من الحلق.</p>",
+      "explain_html": "<p>صفحة 32 بتدرّب على صوتين متشابهين:</p><table><thead><tr><th>الصوت</th><th>كلمات</th></tr></thead><tbody><tr><td><span dir=\"ltr\">/f/</span></td><td><span dir=\"ltr\">frog, forest, factory, flag</span></td></tr><tr><td><span dir=\"ltr\">/v/</span></td><td><span dir=\"ltr\">van, violin, view, vest</span></td></tr></tbody></table><p>لاحظ الفرق: /f/ صوت مهموس (الشفة مع السنان)، و/v/ صوت <span dir=\"ltr\">voiced</span> بتهتز معاها الأحبال الصوتية.</p>",
       "worked_html": "<p><b>تدريب ص 32:</b> وصّل الكلمة بالصورة — <span dir=\"ltr\">frog, view, factory, van</span>.</p>",
       "complete_html": "<p><b>كمّل إنت:</b> كلمة <span dir=\"ltr\">van</span> فيها صوت /f/ ولا /v/؟</p>",
       "complete_answer": {
