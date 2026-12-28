@@ -44,6 +44,14 @@ if (BAD ? sameAfterTags : !sameAfterTags) {
   failures.push(`shared head tags ${BAD ? 'did not change' : 'changed'} the content fingerprint`)
 }
 
+// 1b. the feed link is shared head markup too: adding it must not move the
+//     fingerprint (it is in SHARED_HEAD_STRIP, not written by any normalizer)
+const feedLink = '<link rel="alternate" type="application/rss+xml" title="Jessica" href="../../feed.xml">'
+const withFeed = base.replace('</title>', `</title>\n${feedLink}`)
+if (contentFingerprint(base) !== contentFingerprint(withFeed)) {
+  failures.push('the feed link changed the content fingerprint')
+}
+
 // 2. real changes do
 for (const [what, changed] of [
   ['body', base.replace('المحتوى', 'محتوى تاني')],

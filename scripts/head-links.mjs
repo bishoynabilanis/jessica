@@ -29,6 +29,16 @@ export function todayDubai(instant = new Date()) {
   return `${part('year')}-${part('month')}-${part('day')}`
 }
 
+/**
+ * Shared head tags that no normalizer writes: the fingerprint must ignore them
+ * too. A tag the site adds to every page in one commit is not a content change
+ * on any of them, and treating it as one re-stamps the whole sitemap with the
+ * build day — the #409 regression class this file exists to prevent.
+ */
+export const SHARED_HEAD_STRIP = [
+  ['feed', /<link[^>]+rel=["']alternate["'][^>]+type=["']application\/rss\+xml["'][^>]*>/i],
+]
+
 export const SHARED_HEAD_TAGS = [
   ['manifest', /<link[^>]+rel=["']manifest["'][^>]*>/i, (up) => `<link rel="manifest" href="${up}manifest.webmanifest">`],
   ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["'][^>]*>/i, (up) => `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
@@ -40,13 +50,15 @@ export const SHARED_HEAD_TAGS = [
  *
  * Every other byte still counts, so a real edit — a title, a description, a
  * paragraph, a date in the body — moves the fingerprint, and so does any tag a
- * generator writes for one page only. Adding, removing or moving the shared
- * tags does not, which is the whole point: PR #409 added them to 612 pages and
- * stamped every sitemap entry with the build day.
+ * generator writes for one page only. Adding, removing or moving a shared head
+ * tag does not, whether a normalizer writes it (SHARED_HEAD_TAGS) or the site
+ * ships it another way (SHARED_HEAD_STRIP) — the whole point, since #409 added
+ * three of them to 612 pages and stamped every sitemap entry with the build
+ * day, and the feed link on 245 pages would have done the same.
  */
 export function stripShared(html) {
   let stripped = html
-  for (const [, re] of SHARED_HEAD_TAGS) {
+  for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
     stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')

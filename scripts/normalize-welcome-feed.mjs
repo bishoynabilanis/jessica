@@ -5,7 +5,9 @@
  * of the 245 /welcome/ pages did: someone landing on a book or topic page from
  * search had no way to follow what gets added. This puts the same
  * <link rel="alternate"> the rest of the site uses on the pages that lacked it,
- * with the title those pages already use.
+ * named with the feed's own <title> so the link names the document it points
+ * at. The link is listed in SHARED_HEAD_STRIP: it is shared head markup, not
+ * content, so it must not move any page's lastmod.
  *
  * Runs at the end of `npm run content`, after the welcome generators, and never
  * touches a page that already announces the feed. Idempotent: a second run
@@ -16,8 +18,10 @@ import path from 'node:path'
 
 const ROOT = 'public/welcome'
 const FEED = 'https://bishoynabilanis.github.io/jessica/welcome/feed.xml'
-const TAG = `<link rel="alternate" type="application/rss+xml" title="Jessica — صفحات المذاكرة" href="${FEED}">`
+const TITLE = 'Jessica — كتب الوزارة، مدرس ذكي، واختبار ٦٠ ثانية'
+const TAG = `<link rel="alternate" type="application/rss+xml" title="${TITLE}" href="${FEED}">`
 const HAS_FEED = /<link[^>]+rel=["']alternate["'][^>]+type=["']application\/rss\+xml["']/i
+const FEED_TAG_RE = /<link[^>]+rel=["']alternate["'][^>]+type=["']application\/rss\+xml["'][^>]*>/gi
 
 function pages(dir) {
   const out = []
@@ -31,6 +35,7 @@ function pages(dir) {
 
 let checked = 0
 let added = 0
+let renamed = 0
 let already = 0
 let skipped = 0
 
@@ -38,7 +43,16 @@ for (const file of pages(ROOT)) {
   const html = fs.readFileSync(file, 'utf8')
   checked += 1
   if (HAS_FEED.test(html)) {
-    already += 1
+    // One feed, one name: pages that already announced it carried two other
+    // titles for the same document. Rewrite the attribute only; the tag is
+    // stripped from the content fingerprint, so this moves no lastmod.
+    const fixed = html.replace(FEED_TAG_RE, (m) => (/title=["'][^"']*["']/.test(m) ? m.replace(/title=["'][^"']*["']/, `title="${TITLE}"`) : m))
+    if (fixed !== html) {
+      fs.writeFileSync(file, fixed)
+      renamed += 1
+    } else {
+      already += 1
+    }
     continue
   }
   if (!/<\/title>/i.test(html)) {
@@ -49,4 +63,6 @@ for (const file of pages(ROOT)) {
   added += 1
 }
 
-console.log(`welcome feed link: ${checked} page(s) checked — ${added} added, ${already} already there, ${skipped} skipped`)
+console.log(
+  `welcome feed link: ${checked} page(s) checked — ${added} added, ${renamed} renamed, ${already} already right, ${skipped} skipped`,
+)
