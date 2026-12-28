@@ -1,5 +1,12 @@
 /** Turkish UI dictionary. Machine-translated, with reviewed core terms. */
 export const turkish: Record<string, string> = {
+  /* ---------------------- Home study-page links ---------------------- */
+  "Study pages outside the app": "Uygulama dışındaki çalışma sayfaları",
+  "Written explanations, video lessons and the official books, all on the site.": "Yazılı anlatımlar, video dersler ve resmî kitaplar, hepsi sitede.",
+  "Written explanation for every lesson": "Her ders için yazılı anlatım",
+  "All video lessons, explained": "Tüm video dersler, anlatımlı",
+  "Grammar explained on video": "Dil bilgisi videoda anlatıldı",
+  "Ministry books for every grade (official PDF)": "Her sınıf için bakanlık kitapları (resmî PDF)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Dilbilgisi defteri",
   "A short video and a notebook page for every English lesson.": "Her İngilizce dersi için kısa bir video ve bir defter sayfası.",

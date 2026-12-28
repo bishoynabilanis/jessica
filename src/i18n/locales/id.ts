@@ -1,5 +1,12 @@
 /** Indonesian UI dictionary. Machine-translated, with reviewed core terms. */
 export const indonesian: Record<string, string> = {
+  /* ---------------------- Home study-page links ---------------------- */
+  "Study pages outside the app": "Halaman belajar di luar aplikasi",
+  "Written explanations, video lessons and the official books, all on the site.": "Penjelasan tertulis, pelajaran video, dan buku resmi, semuanya di situs.",
+  "Written explanation for every lesson": "Penjelasan tertulis untuk setiap pelajaran",
+  "All video lessons, explained": "Semua pelajaran video, dijelaskan",
+  "Grammar explained on video": "Tata bahasa dijelaskan lewat video",
+  "Ministry books for every grade (official PDF)": "Buku kementerian untuk setiap kelas (PDF resmi)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Buku tata bahasa",
   "A short video and a notebook page for every English lesson.": "Video singkat dan halaman buku untuk setiap pelajaran bahasa Inggris.",

@@ -1,5 +1,12 @@
 /** French UI dictionary. Machine-translated, with reviewed core terms. */
 export const french: Record<string, string> = {
+  /* ---------------------- Home study-page links ---------------------- */
+  "Study pages outside the app": "Pages d’étude hors de l’application",
+  "Written explanations, video lessons and the official books, all on the site.": "Explications écrites, leçons en vidéo et les livres officiels, tout sur le site.",
+  "Written explanation for every lesson": "Explication écrite de chaque leçon",
+  "All video lessons, explained": "Toutes les leçons en vidéo, expliquées",
+  "Grammar explained on video": "Grammaire expliquée en vidéo",
+  "Ministry books for every grade (official PDF)": "Livres du ministère pour chaque classe (PDF officiel)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Cahier de grammaire",
   "A short video and a notebook page for every English lesson.": "Une courte vidéo et une page de cahier pour chaque leçon d'anglais.",

@@ -1,5 +1,12 @@
 /** Spanish UI dictionary. Machine-translated, with reviewed core terms. */
 export const spanish: Record<string, string> = {
+  /* ---------------------- Home study-page links ---------------------- */
+  "Study pages outside the app": "Páginas de estudio fuera de la app",
+  "Written explanations, video lessons and the official books, all on the site.": "Explicaciones escritas, lecciones en vídeo y los libros oficiales, todo en el sitio.",
+  "Written explanation for every lesson": "Explicación escrita de cada lección",
+  "All video lessons, explained": "Todas las lecciones en vídeo, explicadas",
+  "Grammar explained on video": "Gramática explicada en vídeo",
+  "Ministry books for every grade (official PDF)": "Libros del Ministerio para cada curso (PDF oficial)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Cuaderno de gramática",
   "A short video and a notebook page for every English lesson.": "Un vídeo corto y una página de cuaderno para cada lección de inglés.",
