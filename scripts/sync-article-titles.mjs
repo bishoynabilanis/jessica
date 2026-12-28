@@ -15,14 +15,18 @@
 import fs from 'node:fs'
 
 const dry = process.argv.includes('--dry')
-const dir = 'scripts/articles/data'
+// Overridable so tests/sync-article-titles.test.mjs can drive the real script
+// against a throwaway data dir and a local oEmbed stub. Defaults are the real
+// paths, so a normal run behaves exactly as before.
+const dir = process.env.ARTICLES_DATA_DIR || 'scripts/articles/data'
+const oembedBase = process.env.OEMBED_BASE || 'https://www.youtube.com/oembed'
 const norm = (s) => (s || '').normalize('NFKC').replace(/\s+/g, ' ').trim()
 
 const oembed = async (id) => {
   for (let attempt = 0; attempt < 3; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, 800 * attempt))
     try {
-      const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`)
+      const res = await fetch(`${oembedBase}?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}&format=json`)
       if (res.status === 401 || res.status === 404) return { gone: res.status }
       if (!res.ok) continue
       const j = await res.json()
@@ -57,7 +61,7 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
   changed++
 }
 
-const cfgPath = 'scripts/articles/review_t1.json'
+const cfgPath = process.env.ARTICLES_REVIEW_CFG || 'scripts/articles/review_t1.json'
 const raw = fs.readFileSync(cfgPath, 'utf8')
 const cfg = JSON.parse(raw)
 let texts = 0
