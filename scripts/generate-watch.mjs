@@ -154,7 +154,7 @@ function renderTemplate(map, template = TEMPLATE) {
 // copying the slug: the article layer names Prep 2 "p2-*", while the watch
 // layer uses that same prefix for Primary 2, so a copy would land on another
 // grade's lesson.
-const ARTICLE_GRADE = { 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9 }
+const ARTICLE_GRADE = { 'رابعة ابتدائي': 4, 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9 }
 const ARTICLE_BY_LESSON = (() => {
   const map = new Map()
   let files = []
