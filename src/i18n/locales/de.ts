@@ -1,5 +1,7 @@
 /** German UI dictionary. Machine-translated, with reviewed core terms. */
 export const german: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "Noch kein Buch bereit? Die kostenlosen Erklärungen sind offen:",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "Lernseiten außerhalb der App",
   "Written explanations, video lessons and the official books, all on the site.": "Schriftliche Erklärungen, Videolektionen und die offiziellen Bücher, alles auf der Website.",

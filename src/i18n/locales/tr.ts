@@ -1,5 +1,7 @@
 /** Turkish UI dictionary. Machine-translated, with reviewed core terms. */
 export const turkish: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "Kitap eklemeye hazır değil misin? Ücretsiz anlatımlar açık:",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "Uygulama dışındaki çalışma sayfaları",
   "Written explanations, video lessons and the official books, all on the site.": "Yazılı anlatımlar, video dersler ve resmî kitaplar, hepsi sitede.",

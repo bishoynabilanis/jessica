@@ -213,6 +213,25 @@ export function SetupGate() {
             {tr(done ? 'App unlocked' : 'Add a book')}
           </span>
         </div>
+
+        <div className="mt-4 border-t border-line pt-4">
+          <p className="text-[10px] text-muted-2">{tr('Not ready to add a book? The free explanations are open:')}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {[
+              { label: 'Written explanation for every lesson', href: './articles/' },
+              { label: 'All video lessons, explained', href: './watch/' },
+              { label: 'Ministry books for every grade (official PDF)', href: './welcome/grades/' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center rounded-xl border border-line bg-white/[0.03] px-3 py-2 text-[11px] font-bold text-main transition hover:border-aurora-400/40"
+              >
+                {tr(item.label)}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       <input

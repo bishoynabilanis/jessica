@@ -1,5 +1,7 @@
 /** French UI dictionary. Machine-translated, with reviewed core terms. */
 export const french: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "Pas encore de livre ? Les explications gratuites sont ouvertes :",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "Pages d’étude hors de l’application",
   "Written explanations, video lessons and the official books, all on the site.": "Explications écrites, leçons en vidéo et les livres officiels, tout sur le site.",

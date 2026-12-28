@@ -14,6 +14,8 @@ import type { UiLanguage } from '@/types'
 export type Language = UiLanguage
 
 export const arabic: Record<string, string> = {
+  /* ---------------------- Setup gate links ---------------------- */
+  "Not ready to add a book? The free explanations are open:": "مش جاهز تضيف كتاب دلوقتي؟ الشرح المجاني مفتوح:",
   /* ---------------------- Home study-page links ---------------------- */
   "Study pages outside the app": "صفحات المذاكرة خارج التطبيق",
   "Written explanations, video lessons and the official books, all on the site.": "الشرح المكتوب ودروس الفيديو وكتب الوزارة الرسمية، كلهم على الموقع.",
