@@ -7,6 +7,23 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
+/**
+ * Today's date in Dubai, as YYYY-MM-DD.
+ *
+ * The blog and the audience are in Egypt and the Gulf, and the build machine
+ * runs in UTC: between 00:00 and 04:00 Dubai a UTC "today" would stamp a page
+ * that just changed with yesterday's date. A lastmod that is a day old on the
+ * day of the change is the kind of drift this whole file exists to avoid.
+ */
+export function todayDubai() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Dubai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
+}
+
 export const SHARED_HEAD_TAGS = [
   ['manifest', /<link[^>]+rel=["']manifest["'][^>]*>/i, (up) => `<link rel="manifest" href="${up}manifest.webmanifest">`],
   ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["'][^>]*>/i, (up) => `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
