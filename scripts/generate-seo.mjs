@@ -444,8 +444,17 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   const watch = WATCH_GRADE[slug]
     ? `<a href="../../../watch/#grade-${WATCH_GRADE[slug]}">🎬 فيديوهات الصف</a>`
     : ''
-  // Only grades that actually have a written-articles hub get the link.
-  const ARTICLES_HUB = { 'primary-1': 'primary-1', 'primary-5': 'grade-5', 'prep-1': 'grade-7', 'prep-2': 'grade-8', 'prep-3': 'grade-9' }
+  // Derived from the hubs that exist on disk, not typed by hand: the hand-written
+  // map this replaces had frozen, so primary-4 sat with five published articles and
+  // no link to them. A grade gets the link exactly when its hub page is there.
+  const ARTICLES_HUB = Object.fromEntries(
+    Object.entries(GRADE_SLUG)
+      .map(([num, gradeSlug]) => {
+        const hub = Number(num) === 1 ? 'primary-1' : `grade-${num}`
+        return fs.existsSync(path.join('public/articles', hub, 'index.html')) ? [gradeSlug, hub] : null
+      })
+      .filter(Boolean)
+  )
   const articles = ARTICLES_HUB[slug]
     ? `<a href="../../../articles/${ARTICLES_HUB[slug]}/">📝 مقالات شرح نفس الصف</a>`
     : ''
