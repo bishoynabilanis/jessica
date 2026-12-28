@@ -58,7 +58,7 @@ test('the sheet is drawn from what the child did and says it stays on the device
   await page.goto('/#/report')
   await page.getByTestId('sheet-link').click()
   await expect(page).toHaveURL(/#\/sheet/)
-  await expect(page.getByTestId('sheet-privacy')).toContainText('No account, no tracking, no server')
+  await expect(page.getByTestId('sheet-privacy')).toContainText('No account, no server')
   const image = page.getByTestId('sheet-image')
   await expect(image).toBeVisible()
   const box = await image.boundingBox()

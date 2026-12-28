@@ -56,6 +56,9 @@ function buildVersion(): Plugin {
  * cannot send headers). The two small inline scripts in index.html are allowed
  * by hash, computed here so the policy always matches what ships.
  *
+ * script-src names exactly one https origin: the analytics loader. Everything
+ * else that can run code stays on this origin and by hash.
+ *
  * connect-src allows any https host on purpose: the "custom AI provider" setting
  * lets people type their own endpoint. Everything that can run code stays tight.
  */
@@ -71,7 +74,7 @@ function contentSecurityPolicy(): Plugin {
         )
         const policy = [
           "default-src 'self'",
-          `script-src 'self' 'wasm-unsafe-eval' ${hashes.join(' ')}`,
+          `script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com ${hashes.join(' ')}`,
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: blob: https:",
           "media-src 'self' data: blob: https:",

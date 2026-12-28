@@ -29,7 +29,9 @@ const ROOT = process.env.PUBLIC_DIR || 'public'
 const tagsFor = (file, html) => {
   const dir = path.relative(ROOT, path.dirname(file)).replace(/\\/g, '/')
   const up = dir ? '../'.repeat(dir.split('/').length) : ''
-  return SHARED_HEAD_TAGS.map(([name, re, tag]) => [name, re, tag(up, html)])
+  return SHARED_HEAD_TAGS
+    .filter(([, , , skip]) => !(skip && skip(file)))
+    .map(([name, re, tag]) => [name, re, tag(up, html)])
 }
 
 function htmlFiles(dir) {

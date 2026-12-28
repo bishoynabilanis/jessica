@@ -12,7 +12,7 @@ const TOPICS = [
       'What Jessica does, how to set it up for your child in five minutes, the weekly routine that works, and exactly what stays on your device.',
     h1: 'A parent’s guide to Jessica',
     lead:
-      'Jessica is a study app built on the Egyptian Ministry books: it reads the page your child is on, explains it, builds questions and keeps a plan. No account, no subscription, and nothing leaves the device.',
+      'Jessica is a study app built on the Egyptian Ministry books: it reads the page your child is on, explains it, builds questions and keeps a plan. No account and no subscription. An anonymous counter and Google Analytics measure page opens; both are switched off in Settings.',
     sections: [
       {
         h: 'What it actually does — in plain terms',

@@ -277,7 +277,7 @@ export const FEATURES = [
       audience:
         'لولي الأمر اللي عايز يعرف الحقيقة بالأرقام، وللمدرس اللي بيطلب تقرير شهري، ولأي أسرة عندها أكتر من طفل على نفس الجهاز.',
       faq: [
-        { q: 'الأرقام بتتحسب من إيه؟', a: 'من نشاط التطبيق على الجهاز: الدقايق وXP والمواد والمهارات والأخطاء والامتحانات. مفيش تتبع خارجي ولا سيرفر.' },
+        { q: 'الأرقام بتتحسب من إيه؟', a: 'من نشاط التطبيق على الجهاز: الدقايق وXP والمواد والمهارات والأخطاء والامتحانات. مفيش تتبع إعلاني ولا سيرفر: فيه عدّاد استخدام مجهول وGoogle Analytics.' },
         { q: 'هل التقرير بيتأثر لو الطفل غيّر الجهاز؟', a: 'أيوه، التقرير محلي. لو غيّر الجهاز أو مسح بيانات المتصفح، الأرقام بتبدأ من جديد.' },
       ],
     },
@@ -495,7 +495,7 @@ export const FEATURES = [
         'كتبك محفوظة على الجهاز، مش على سيرفر.',
         'بنك الأسئلة والامتحانات والبطاقات شغالين أوفلاين.',
         'تثبيت على أندرويد وآيفون والكمبيوتر.',
-        'مفيش حساب، مفيش تتبع، ومفيش بيانات بتطلع.',
+        'مفيش حساب، ومفيش بيانات شخصية بتطلع. فيه عدّاد استخدام مجهول وGoogle Analytics، والاتنين بيتقفلوا من الإعدادات.',
       ],
       steps: [
         { title: 'ثبّت التطبيق', text: 'من المتصفح: «إضافة إلى الشاشة الرئيسية» على الآيفون، أو «تثبيت التطبيق» على أندرويد وChrome.' },
@@ -529,7 +529,7 @@ export const FEATURES = [
         'Your books live on the device, not on a server.',
         'The question bank, exams and flashcards work offline.',
         'Install on Android, iPhone and desktop.',
-        'No account, no tracking, no data leaving the device.',
+        'No account, no personal data leaving the device. An anonymous counter and Google Analytics, both switched off in Settings.',
       ],
       steps: [
         { title: 'Install', text: 'From the browser: add to home screen on iPhone, or install app on Android and Chrome.' },
