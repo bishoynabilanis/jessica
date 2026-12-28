@@ -50,9 +50,16 @@ for (const file of pages(ROOT)) {
     continue
   }
   const footer = FOOTER_RE.exec(html)[0]
-  // Any link to the install page already on the page counts, not just one in
-  // the footer: a second one adds nothing for the reader.
-  if (/href="[^"]*install\//.test(html)) {
+  const depthForLang = path.relative(ROOT, path.dirname(file)).split(path.sep).filter(Boolean).length
+  const langForCheck = /<html[^>]+lang=["']en["']/i.test(html) ? 'en' : 'ar'
+  const trim = (p) => p.replace(/[\\/]+$/, '')
+  const ownInstall = trim(path.join(ROOT, langForCheck === 'en' ? 'en/install' : 'install'))
+  // A link counts only when it lands on this page's own-language install page:
+  // an English page pointing at the Arabic one leaves the reader stranded.
+  const linksHere = [...html.matchAll(/href="([^"]*install\/)"/g)].map((m) =>
+    trim(path.normalize(path.join(path.dirname(file), m[1]))),
+  )
+  if (linksHere.some((target) => target === ownInstall)) {
     already += 1
     continue
   }
@@ -61,9 +68,12 @@ for (const file of pages(ROOT)) {
     skipped += 1
     continue
   }
-  const depth = path.relative(ROOT, path.dirname(file)).split(path.sep).filter(Boolean).length
-  const up = '../'.repeat(depth)
-  const lang = /<html[^>]+lang=["']en["']/i.test(html) ? 'en' : 'ar'
+  const depth = depthForLang
+  const lang = langForCheck
+  // The English pages have their own install page under /welcome/en/, so the
+  // label and the target have to agree: "Install Jessica" must not land on the
+  // Arabic page, which has no way back to the English one.
+  const up = '../'.repeat(lang === 'en' ? depth - 1 : depth)
   const link = ` · <a href="${up}install/">${LABEL[lang]}</a>`
   const next = html.replace(footer, `${footer.slice(0, cut)}${link}${footer.slice(cut)}`)
   if (next === html) {
