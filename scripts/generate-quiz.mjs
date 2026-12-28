@@ -141,6 +141,33 @@ function shareRow(title, url) {
 }
 
 function gradePage(grade) {
+// A pupil who finishes the quiz has nowhere to go for the lesson itself. These two
+// links take them to that grade's written explanations and its videos, and each is
+// emitted only when its target page exists: nothing is linked that is not there.
+const GRADE_NUMBER = {
+  'primary-1': 1, 'primary-2': 2, 'primary-3': 3, 'primary-4': 4, 'primary-5': 5, 'primary-6': 6,
+  'prep-1': 7, 'prep-2': 8, 'prep-3': 9,
+}
+function lessonLinks(slug, up) {
+  const grade = GRADE_NUMBER[slug]
+  if (!grade) return ''
+  const hub = grade === 1 ? 'primary-1' : `grade-${grade}`
+  const links = []
+  if (fs.existsSync(path.join('public/articles', hub, 'index.html'))) {
+    links.push(`<a href="../../../articles/${hub}/">📝 شرح الدروس مكتوب</a>`)
+  }
+  // The anchor matters as much as the page: grades with no videos have no section
+  // on the watch index, and a link to a missing anchor is a dead end.
+  let watchIndex = ''
+  try {
+    watchIndex = fs.readFileSync(path.join('public/watch', 'index.html'), 'utf8')
+  } catch {}
+  if (watchIndex.includes(`id="grade-${grade}"`)) {
+    links.push(`<a href="../../../watch/#grade-${grade}">🎬 فيديوهات الصف</a>`)
+  }
+  return links.join('\n    ')
+}
+
   const up = '../../'
   const canonical = `${BASE}/welcome/quiz/${grade.slug}/`
   const faq = [
@@ -252,6 +279,7 @@ function gradePage(grade) {
     <a href="${up}topics/math/">➗ إزاي تذاكر رياضيات</a>
     <a href="${up}topics/exam-anxiety/">🧠 قلق الامتحان</a>
     <a href="${up}topics/">🧭 كل مواضيع المذاكرة</a>
+    ${lessonLinks(grade.slug, up)}
   </div>
 </section>
 
