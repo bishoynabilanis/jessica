@@ -289,6 +289,40 @@ AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو',
              'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 LATEST_N = 10
 
+def grade_latest_block(lessons):
+    """One row per grade carrying that grade's newest article.
+
+    The «أحدث المقالات» block is ordered by the lesson video's publish date, so a
+    grade whose lessons went up weeks ago never appears there however new its
+    writing is: Grade 4 shipped five articles and the hub's front door had no link
+    to any of them. This block guarantees every grade with articles is one click
+    from the hub.
+    """
+    best = {}
+    for d in lessons:
+        dt = content_date(d)
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
+            continue
+        grade = GRADE_NUM.get(d['grade'])
+        if not grade:
+            continue
+        row = (dt, d['slug'], d['title'], d['grade'])
+        current = best.get(grade)
+        if current is None or (row[0], row[1]) > (current[0], current[1]):
+            best[grade] = row
+    if not best:
+        return ''
+    rows = []
+    for grade in sorted(best):
+        _dt, slug, title, grade_ar = best[grade]
+        rows.append('<li><a href="%s/">%s</a> <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
+                    % (e(slug), e(title), grade, e(grade_ar)))
+    return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
+            'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
+            'أحدث مقال في كل صف</h2><ul style="list-style:none;padding:0;display:grid;gap:8px">%s</ul>'
+            '</section>' % ''.join(rows))
+
+
 def latest_block(lessons, n=LATEST_N):
     """The newest dated articles, so the hub that advertises «أحدث الدروس والمقالات»
     actually shows some. The date is the same one the article's own dateModified uses."""
@@ -328,7 +362,7 @@ def article_index(out, lessons, lessons_p1, links):
             '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
             '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
             '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
-            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons)), encoding='utf-8')
+            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons) + grade_latest_block(lessons)), encoding='utf-8')
 
 # A hub row is (href, text), or (href, text, watch_slug) when that lesson has a
 # video page. The third element adds the same small «فيديو» link the review pages
