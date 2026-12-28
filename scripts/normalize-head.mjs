@@ -24,10 +24,10 @@ const ROOT = 'public'
 // Pages live at three different depths, and every other head tag in this repo
 // is written relative to the page, so these are too: a root-absolute path would
 // be the first of its kind and would not resolve for audit-seo.mjs.
-const tagsFor = (file) => {
+const tagsFor = (file, html) => {
   const dir = path.relative(ROOT, path.dirname(file)).replace(/\\/g, '/')
   const up = dir ? '../'.repeat(dir.split('/').length) : ''
-  return SHARED_HEAD_TAGS.map(([name, re, tag]) => [name, re, tag(up)])
+  return SHARED_HEAD_TAGS.map(([name, re, tag]) => [name, re, tag(up, html)])
 }
 
 function htmlFiles(dir) {
@@ -40,7 +40,8 @@ function htmlFiles(dir) {
   return out
 }
 
-const counts = { manifest: { added: 0, present: 0 }, 'apple-touch-icon': { added: 0, present: 0 }, 'theme-color': { added: 0, present: 0 } }
+// Derived from the one list, so a new shared tag cannot leave the counter undefined.
+const counts = Object.fromEntries(SHARED_HEAD_TAGS.map(([name]) => [name, { added: 0, present: 0 }]))
 let pages = 0
 let skipped = 0
 let changedFiles = 0
@@ -49,7 +50,7 @@ for (const file of htmlFiles(ROOT)) {
   const html = fs.readFileSync(file, 'utf8')
   if (!/<head[^>]*>/i.test(html)) { skipped += 1; continue }
   pages += 1
-  const tags = tagsFor(file)
+  const tags = tagsFor(file, html)
   const missing = []
   for (const [name, re, tag] of tags) {
     if (re.test(html)) counts[name].present += 1
