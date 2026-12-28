@@ -315,7 +315,7 @@ def grade_latest_block(lessons):
     rows = []
     for grade in sorted(best):
         _dt, slug, title, grade_ar = best[grade]
-        rows.append('<li><a href="%s/">%s</a> <a href="grade-%d/" style="font-size:15px">كل دروس %s</a></li>'
+        rows.append('<li><a href="%s/">%s</a> <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
                     % (e(slug), e(title), grade, e(grade_ar)))
     return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
