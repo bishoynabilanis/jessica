@@ -41,6 +41,8 @@
 // same lesson already embedded it. The thirteen old ids (03JjWp4Dxug, uo6463PAOTs,
 // QsVbjPqVQfI, 2h-n-d4L-LE, l4X4qQELjNY, V93Q-kpmGEM, SS6hKqXbHmg, InP94P-rWjQ,
 // oZ_8o8tnFzg, ZP2zZLQkInc, eiqx4O8_uL8, fxQgdbMGM6I, BRmW2Xsz-ig) still answer 403 and
-// are no longer referenced anywhere.
+// Replaced 2026-12-28: pr2-t1-u6-l4 was re-voiced and now points at C6NWL0Xr2Lk
+// (oEmbed 200, maxresdefault and hqdefault 200); the previous OlC5C0VR2h0 is no
+// longer referenced anywhere and can go Private.
 export const HELD_LESSONS = new Set([
 ])

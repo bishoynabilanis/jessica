@@ -2136,7 +2136,7 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u6-l4",
-    youtubeId: "OlC5C0VR2h0",
+    youtubeId: "C6NWL0Xr2Lk",
     subject: "english",
     label: "شرح درس إنجليزي",
     local: true,
@@ -2145,8 +2145,8 @@ export const VIDEOS = [
     lesson: 4,
     titleAr: "العمل بروح الفريق",
     summaryAr: "كلمات العمل الجماعي: leadership يعني القيادة، creativity يعني الإبداع واستخدام الخيال لعمل حاجات جديدة، sensors يعني أجهزة استشعار، مع تدريبات اختيار الكلمة الصح.",
-    uploadDate: "2026-12-06T04:04:19+04:00",
-    durationSec: 535
+    uploadDate: "2026-12-28T17:37:40+04:00",
+    durationSec: 755
   },
   {
     id: "pr2-t1-u6-l5",
