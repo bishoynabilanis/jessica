@@ -92,3 +92,31 @@ test('article navigation never replaces the app shell cache', async ({ page, con
   await expect(page).toHaveTitle(rootTitle)
   await expect(page.locator('body')).not.toContainText('شرح إنجليزي الصف الأول')
 })
+
+// The «أحدث المقالات» block is ordered by the lesson video's publish date, so a
+// grade whose lessons went up weeks ago never reached the hub however new its
+// writing was: Grade 4 shipped five articles and the hub had no link to any of
+// them. The hub now carries one row per grade, and this pins that.
+test('the articles hub links the newest article of every grade', () => {
+  const GRADES: Record<string, number> = {
+    'رابعة ابتدائي': 4, 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9,
+  }
+  const newest = new Map<number, { slug: string; date: string }>()
+  for (const file of readdirSync('scripts/articles/data').filter((name) => name.endsWith('.json'))) {
+    const lesson = JSON.parse(readFileSync(`scripts/articles/data/${file}`, 'utf8')) as
+      { slug: string; grade: string; dateModified?: string; upload_date?: string }
+    const grade = GRADES[lesson.grade]
+    if (!grade) continue
+    const date = lesson.dateModified ?? (lesson.upload_date ?? '').slice(0, 10)
+    const current = newest.get(grade)
+    if (!current || `${date}:${lesson.slug}` > `${current.date}:${current.slug}`) {
+      newest.set(grade, { slug: lesson.slug, date })
+    }
+  }
+  expect(newest.size).toBeGreaterThan(0)
+  const hub = readFileSync('public/articles/index.html', 'utf8')
+  for (const [grade, lesson] of newest) {
+    expect(hub, `grade ${grade}`).toContain(`<a href="${lesson.slug}/">`)
+    expect(hub, `grade ${grade} hub link`).toContain(`href="grade-${grade}/"`)
+  }
+})
