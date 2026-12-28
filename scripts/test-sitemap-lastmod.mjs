@@ -17,7 +17,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { contentFingerprint, shellFingerprint, SHARED_HEAD_TAGS } from './head-links.mjs'
+import { contentFingerprint, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
 
 const BAD = process.env.SITEMAP_LASTMOD_BAD === '1'
 const failures = []
@@ -58,7 +58,14 @@ const shell = shellFingerprint()
 if (!/^[0-9a-f]{40}$/.test(shell)) failures.push(`shell fingerprint is not a sha1: ${shell}`)
 if (shellFingerprint() !== shell) failures.push('shell fingerprint is not stable between calls')
 
-// 4. the pinner is idempotent: a second run must rewrite nothing
+// 4. the pinner's "today" is the Dubai date, not UTC: a build at 01:00 Dubai
+//    must not stamp yesterday
+const dubai = todayDubai()
+if (!/^\d{4}-\d{2}-\d{2}$/.test(dubai)) failures.push(`Dubai date is not YYYY-MM-DD: ${dubai}`)
+const expected = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+if (dubai !== expected) failures.push(`Dubai date ${dubai} != ${expected}`)
+
+// 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']
 const hashOf = (file) => (fs.existsSync(file) ? crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex') : null)
 const before = FILES.map(hashOf)

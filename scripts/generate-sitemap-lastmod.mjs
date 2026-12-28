@@ -25,10 +25,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { BASE, SITEMAP_CHILDREN, writeSitemapIndex } from './sitemap-files.mjs'
-import { contentFingerprint, shellFingerprint } from './head-links.mjs'
+import { contentFingerprint, shellFingerprint, todayDubai } from './head-links.mjs'
 
 const MANIFEST = 'scripts/sitemap-lastmod.json'
-const today = new Date().toISOString().slice(0, 10)
+const today = todayDubai()
 
 function pageFile(loc) {
   if (!loc.startsWith(BASE)) return null
