@@ -1,0 +1,64 @@
+// The three tags that every generated page shares, in one place: the head
+// normalizer writes them, and the sitemap pinner ignores them when it decides
+// whether a page's content changed. Keeping the definition here is what stops
+// the two from drifting apart — a shared-head edit must never look like a
+// content change to a crawler.
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import path from 'node:path'
+
+export const SHARED_HEAD_TAGS = [
+  ['manifest', /<link[^>]+rel=["']manifest["'][^>]*>/i, (up) => `<link rel="manifest" href="${up}manifest.webmanifest">`],
+  ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["'][^>]*>/i, (up) => `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
+  ['theme-color', /<meta[^>]+name=["']theme-color["'][^>]*>/i, () => '<meta name="theme-color" content="#05070f">'],
+]
+
+/**
+ * A page's content fingerprint: its bytes with the shared head tags removed.
+ *
+ * Every other byte still counts, so a real edit — a title, a description, a
+ * paragraph, a date in the body — moves the fingerprint, and so does any tag a
+ * generator writes for one page only. Adding, removing or moving the shared
+ * tags does not, which is the whole point: PR #409 added them to 612 pages and
+ * stamped every sitemap entry with the build day.
+ */
+export function stripShared(html) {
+  let stripped = html
+  for (const [, re] of SHARED_HEAD_TAGS) {
+    // Drop the tag together with the whitespace it sat on, so a tag on its own
+    // line leaves no blank line behind and an inline tag leaves no double space.
+    stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+  }
+  return stripped
+}
+
+export function contentFingerprint(html) {
+  return crypto.createHash('sha1').update(stripShared(html)).digest('hex')
+}
+
+/**
+ * The site root has no committed page — the app shell is built by Vite — so its
+ * content is the shell's own sources: index.html plus every file under src/.
+ * Hashing them means a real app change moves the root's lastmod and a shared
+ * head tag does not.
+ */
+export function shellFingerprint() {
+  const files = ['index.html']
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) walk(full)
+      else files.push(full)
+    }
+  }
+  try {
+    walk('src')
+  } catch {}
+  const hash = crypto.createHash('sha1')
+  for (const file of files.sort()) {
+    hash.update(file)
+    hash.update('\0')
+    hash.update(stripShared(fs.readFileSync(file, 'utf8')))
+  }
+  return hash.digest('hex')
+}

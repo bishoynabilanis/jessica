@@ -1,0 +1,76 @@
+/**
+ * Guard for the sitemap lastmod rule.
+ *
+ * Three things have to stay true, and each one has already been broken once in
+ * this repo's history:
+ *   1. a shared head change is not a content change — adding or removing the
+ *      manifest / apple-touch-icon / theme-color tags must leave a page's
+ *      fingerprint alone (PR #409 stamped the whole sitemap with the build day
+ *      by adding them);
+ *   2. a real change still moves the fingerprint — the body, the title, the
+ *      description;
+ *   3. running the pinner twice rewrites nothing, so a rebuild commits nothing.
+ *
+ * SITEMAP_LASTMOD_BAD=1 asserts the pre-fix behaviour on purpose, so the run
+ * fails: that is how we know the guard bites.
+ */
+import fs from 'node:fs'
+import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { contentFingerprint, shellFingerprint, SHARED_HEAD_TAGS } from './head-links.mjs'
+
+const BAD = process.env.SITEMAP_LASTMOD_BAD === '1'
+const failures = []
+
+const page = (title, body) => `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<meta name="description" content="وصف">
+</head>
+<body>${body}</body>
+</html>
+`
+
+const base = page('عنوان', 'المحتوى')
+const up = '../../'
+const shared = SHARED_HEAD_TAGS.map(([, , tag]) => tag(up)).join('\n')
+const withTags = base.replace('</title>', `</title>\n${shared}`)
+
+// 1. shared head tags do not move the fingerprint
+const sameAfterTags = contentFingerprint(base) === contentFingerprint(withTags)
+if (BAD ? sameAfterTags : !sameAfterTags) {
+  failures.push(`shared head tags ${BAD ? 'did not change' : 'changed'} the content fingerprint`)
+}
+
+// 2. real changes do
+for (const [what, changed] of [
+  ['body', base.replace('المحتوى', 'محتوى تاني')],
+  ['title', base.replace('عنوان', 'عنوان تاني')],
+  ['description', base.replace('وصف', 'وصف تاني')],
+]) {
+  if (contentFingerprint(base) === contentFingerprint(changed)) failures.push(`a ${what} change did not move the fingerprint`)
+}
+
+// 3. the app shell fingerprint is stable and looks like a sha1
+const shell = shellFingerprint()
+if (!/^[0-9a-f]{40}$/.test(shell)) failures.push(`shell fingerprint is not a sha1: ${shell}`)
+if (shellFingerprint() !== shell) failures.push('shell fingerprint is not stable between calls')
+
+// 4. the pinner is idempotent: a second run must rewrite nothing
+const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']
+const hashOf = (file) => (fs.existsSync(file) ? crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex') : null)
+const before = FILES.map(hashOf)
+const out = execFileSync('node', ['scripts/generate-sitemap-lastmod.mjs'], { encoding: 'utf8' })
+const after = FILES.map(hashOf)
+if (before.some((h, i) => h !== after[i])) failures.push(`a second run rewrote a file: ${out.trim()}`)
+if (!/ 0 changed/.test(out)) failures.push(`a second run changed a date: ${out.trim()}`)
+
+if (failures.length) {
+  console.error(failures.join('\n'))
+  process.exit(1)
+}
+console.log(
+  `sitemap lastmod rule: ok (shared head tags ignored, body/title/description counted, second run rewrites nothing${BAD ? '; BAD control bit' : ''})`,
+)
