@@ -17,6 +17,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { SHARED_HEAD_TAGS } from './head-links.mjs'
 
 const ROOT = 'public'
 
@@ -26,11 +27,7 @@ const ROOT = 'public'
 const tagsFor = (file) => {
   const dir = path.relative(ROOT, path.dirname(file)).replace(/\\/g, '/')
   const up = dir ? '../'.repeat(dir.split('/').length) : ''
-  return [
-    ['manifest', /<link[^>]+rel=["']manifest["']/i, `<link rel="manifest" href="${up}manifest.webmanifest">`],
-    ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["']/i, `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
-    ['theme-color', /<meta[^>]+name=["']theme-color["']/i, '<meta name="theme-color" content="#05070f">'],
-  ]
+  return SHARED_HEAD_TAGS.map(([name, re, tag]) => [name, re, tag(up)])
 }
 
 function htmlFiles(dir) {
