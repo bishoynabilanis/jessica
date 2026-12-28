@@ -24,7 +24,7 @@
 
 ## Known risks, recorded and accepted
 
-1. **Recovery offset.** `seo-fresh.sh recovery` anchors its window at `now - 3h40m`, so the watchdog cannot act before 09:10 UTC. That is deliberate: it waits for the 06:11 backup slot plus GitHub's usual delay. Left unchanged; the tick's window starts at the same minute so the two cannot fight.
+1. **Recovery offset.** `seo-fresh.sh recovery` anchors its window at `now - 3h40m`, so the watchdog cannot act before 09:10 UTC. That is deliberate: it waits for the 06:11 backup slot plus GitHub's usual delay. Left unchanged; the first tick that can act is 09:30, twenty minutes after recovery's window opens — the 09:00 tick always answers FRESH.
 2. **Late scheduled runs.** A GitHub cron that lands hours late (as the 12:33 run did on Dec 25) is a normal duplicate: the guard sees the tick's marker and skips the scan. No double scan, no double notification.
 3. **One more dependency.** If Cloudflare is down for a whole day, behaviour is exactly what it is today: GitHub's crons only.
 
