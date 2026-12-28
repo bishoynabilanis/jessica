@@ -207,7 +207,7 @@ const EN_LOCALE = {
   headerBtn: 'Open the app',
   footerBrand: '© Jessica — made in Egypt 🇪🇬',
   footerLinks: (up) =>
-    `<a href="${up}">Home</a> · <a href="${up}sitemap/">Site map</a> · <a href="${up}grades/">Ministry books</a> · <a href="${up}install/">Install</a> · <a href="${up}../">App</a>`,
+    `<a href="${up}">Home</a> · <a href="${up}sitemap/">Site map</a> · <a href="${up}grades/">Ministry books</a> · <a href="${up}en/install/">Install</a> · <a href="${up}../">App</a>`,
   otherLocale: { href: '../../faq/', label: 'العربية' },
   groups: EN_GROUPS,
   en: true,
