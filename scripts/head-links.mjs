@@ -4,6 +4,7 @@
 // the two from drifting apart — a shared-head edit must never look like a
 // content change to a crawler.
 import crypto from 'node:crypto'
+import { SAME_AS as ORG_SAME_AS } from './add-org-sameas.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -88,8 +89,39 @@ export function stripShared(html) {
   return stripped
 }
 
+/**
+ * scripts/add-org-sameas.mjs adds the channel and the Facebook page to every
+ * Organization node. Those two values alone must not move a page's lastmod, while
+ * any other change to the structured data still should: every JSON-LD block is
+ * re-read, our two URLs are taken out of sameAs, and the block is written back in
+ * one canonical form so a page hashes the same before and after the step runs.
+ */
+export function canonicalLd(html) {
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (block, body) => {
+    let parsed
+    try {
+      parsed = JSON.parse(body)
+    } catch {
+      return block
+    }
+    const visit = (node) => {
+      if (Array.isArray(node)) return node.forEach(visit)
+      if (!node || typeof node !== 'object') return
+      if (node.sameAs !== undefined) {
+        const list = Array.isArray(node.sameAs) ? node.sameAs : [node.sameAs]
+        const rest = list.filter((url) => !ORG_SAME_AS.includes(url))
+        if (rest.length) node.sameAs = rest
+        else delete node.sameAs
+      }
+      Object.values(node).forEach(visit)
+    }
+    visit(parsed)
+    return `<script type="application/ld+json">${JSON.stringify(parsed)}</script>`
+  })
+}
+
 export function contentFingerprint(html) {
-  return crypto.createHash('sha1').update(stripShared(html)).digest('hex')
+  return crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
 }
 
 /**
