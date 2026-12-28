@@ -19,7 +19,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { SHARED_HEAD_TAGS } from './head-links.mjs'
 
-const ROOT = 'public'
+// Overridable so tests/shared-head-order.test.mjs can run the normalizer
+// against a throwaway copy instead of the working tree.
+const ROOT = process.env.PUBLIC_DIR || 'public'
 
 // Pages live at three different depths, and every other head tag in this repo
 // is written relative to the page, so these are too: a root-absolute path would
