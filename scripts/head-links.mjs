@@ -43,6 +43,11 @@ export const SHARED_HEAD_TAGS = [
   ['manifest', /<link[^>]+rel=["']manifest["'][^>]*>/i, (up) => `<link rel="manifest" href="${up}manifest.webmanifest">`],
   ['apple-touch-icon', /<link[^>]+rel=["']apple-touch-icon["'][^>]*>/i, (up) => `<link rel="apple-touch-icon" href="${up}icons/icon-192.png">`],
   ['theme-color', /<meta[^>]+name=["']theme-color["'][^>]*>/i, () => '<meta name="theme-color" content="#05070f">'],
+  // Per-language, not one value for the whole site: the English pages declare
+  // lang="en" and must not claim an Arabic locale. The generators that already
+  // wrote a locale used en_GB, so that is what a missing English one gets.
+  ['og-locale', /<meta[^>]+property=["']og:locale["'][^>]*>/i, (up, html = '') => `<meta property="og:locale" content="${/<html[^>]*\blang=["']en/i.test(html) ? 'en_GB' : 'ar_EG'}">`],
+  ['og-site-name', /<meta[^>]+property=["']og:site_name["'][^>]*>/i, () => '<meta property="og:site_name" content="Jessica">'],
 ]
 
 /**
