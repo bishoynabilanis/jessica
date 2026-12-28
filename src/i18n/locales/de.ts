@@ -1,5 +1,12 @@
 /** German UI dictionary. Machine-translated, with reviewed core terms. */
 export const german: Record<string, string> = {
+  /* ---------------------- Home study-page links ---------------------- */
+  "Study pages outside the app": "Lernseiten außerhalb der App",
+  "Written explanations, video lessons and the official books, all on the site.": "Schriftliche Erklärungen, Videolektionen und die offiziellen Bücher, alles auf der Website.",
+  "Written explanation for every lesson": "Schriftliche Erklärung zu jeder Lektion",
+  "All video lessons, explained": "Alle Videolektionen, erklärt",
+  "Grammar explained on video": "Grammatik im Video erklärt",
+  "Ministry books for every grade (official PDF)": "Ministeriumsbücher für alle Klassen (offizielles PDF)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Grammatikheft",
   "A short video and a notebook page for every English lesson.": "Ein kurzes Video und eine Heftseite für jede Englischlektion.",

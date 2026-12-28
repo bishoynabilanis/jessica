@@ -820,6 +820,28 @@ export function Dashboard() {
         </Card>
       )}
 
+      <Card className="p-4 sm:p-5">
+        <SectionTitle title="Study pages outside the app" subtitle="Written explanations, video lessons and the official books, all on the site." />
+        <div className="grid gap-2 sm:grid-cols-2">
+          {[
+            { label: 'Written explanation for every lesson', href: './articles/', icon: BookOpen },
+            { label: 'All video lessons, explained', href: './watch/', icon: Play },
+            { label: 'Grammar explained on video', href: './watch/grammar/', icon: GraduationCap },
+            { label: 'Ministry books for every grade (official PDF)', href: './welcome/grades/', icon: Download },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group flex items-center gap-3 rounded-xl border border-line bg-white/[0.03] p-3 transition hover:border-aurora-400/40"
+            >
+              <item.icon className="h-4 w-4 shrink-0 text-aurora-300" />
+              <span className="text-xs font-bold text-main">{tr(item.label)}</span>
+              <ChevronRight className="ml-auto h-3.5 w-3.5 shrink-0 text-muted" />
+            </a>
+          ))}
+        </div>
+      </Card>
+
       <ParentReportModal open={parentOpen} onClose={() => setParentOpen(false)} />
     </div>
   )
