@@ -96,6 +96,33 @@ PRINT_JS = ('<script>(function(){var b=document.querySelector(".printbtn");'
  'window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});'
  'window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>')
 def e(s): return H.escape(str(s), quote=True)
+
+
+def bdi(s):
+    """Escape a title and isolate its English runs, so a trailing «!» or «?» stays on
+    the English side. A title like «… | Unit 5 Lesson 6 | Come, Explore with Us!» is
+    Arabic with an English tail: without isolation the neutral «!» takes the paragraph
+    direction and lands at the wrong end of the line.
+    """
+    parts = re.split(r'(\s*\|\s*)', str(s))
+    latin = [i for i, part in enumerate(parts) if i % 2 == 0 and re.search(r'[A-Za-z]', part)]
+    if not latin:
+        return e(s)
+    # One island for the whole English stretch, separators included: isolating each
+    # segment on its own made the paragraph reorder them («Story | Unit 6 Lesson 4»).
+    start, end = latin[0], latin[-1]
+    body = ''.join(parts[start:end + 1])
+    # A page range that belongs to the Arabic sentence («ص 36–37») must not be pulled
+    # into the English island: inside dir="ltr" the range flips to «ص 37–36». Keep any
+    # Arabic-led tail outside the island.
+    m = re.search(r'\s+[\u0600-\u06FF][\s\S]*$', body)
+    tail = ''
+    if m:
+        tail, body = body[m.start():], body[:m.start()]
+    return (''.join(e(p) for p in parts[:start])
+            + ('<bdi dir="ltr">' + e(body) + '</bdi>' if body else '')
+            + e(tail)
+            + ''.join(e(p) for p in parts[end + 1:]))
 def safe_html(s, where):
     """Data HTML is trusted repo content but still limited to a small tag set, no attributes except dir/colspan."""
     for m in re.finditer(r'<(/?)([A-Za-z0-9]+)([^>]*)>', s):
@@ -403,7 +430,7 @@ def grade_latest_block(lessons, dates=None):
         _dt, slug, title, grade_ar = best[grade]
         shown = (dates or {}).get(slug)
         rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
-                    % (e(slug), e(title), stamp(shown) if shown else '', grade, e(grade_ar)))
+                    % (e(slug), bdi(title), stamp(shown) if shown else '', grade, e(grade_ar)))
     return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
             'أحدث مقال في كل صف</h2><ul style="list-style:none;padding:0;display:grid;gap:8px">%s</ul>'
@@ -427,7 +454,7 @@ def latest_block(lessons, n=LATEST_N, dates=None):
     for dt, slug, title, grade in dated[:n]:
         shown = (dates or {}).get(slug)
         rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px;white-space:nowrap">%s</span></li>'
-                    % (e(slug), e(title), stamp(shown) if shown else '', e(grade)))
+                    % (e(slug), bdi(title), stamp(shown) if shown else '', e(grade)))
     if not rows: return ''
     return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">أحدث المقالات</h2>'
@@ -510,11 +537,11 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
         if vid:
             has_vid = True
             rows.append('<li class="hub-row"><a href="%s">%s</a>%s'
-                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), date, e(vid)))
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, bdi(t), date, e(vid)))
         else:
             # Same row class either way: a plain <li> fell back to the list's own
             # layout and the date sat glued to the title (grade-9, #448).
-            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, e(t), date))
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, bdi(t), date))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     pl = english_playlist(watch_grade) if watch_grade else None
