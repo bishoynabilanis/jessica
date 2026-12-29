@@ -44,6 +44,18 @@ chk(prep1.length >= 20 && prep1.every((i) => i.grade === 7), `«الصف الأ�
 const first = find('الصف الأول');
 chk(first.every((i) => i.grade === 1 || i.grade === 7), '«الصف الأول» stays inside the two first grades');
 
+/* The stage word is matched against normalized text, so its key has to be spelled
+   the way normalize writes it: «الابتدائي» normalized ends in ي, and a key still
+   written with ئ never matches, which silently dropped «الابتدائي» back to both
+   stages (Main on #455). Both spellings a pupil might type must land on one stage. */
+for (const [word, grade] of [['الابتدائي', 1], ['الابتدائى', 1], ['الابتدائي', 1], ['الإعدادي', 7], ['الاعدادي', 7], ['الاعدادى', 7]]) {
+  const q = parseQuery(`الصف الأول ${word}`);
+  chk(JSON.stringify(q.grades) === `[${grade}]`, `«الصف الأول ${word}» parses to grade ${grade} alone (${JSON.stringify(q.grades)})`);
+  chk(q.words.length === 0, `«الصف الأول ${word}» leaves no stage word behind (${JSON.stringify(q.words)})`);
+  const hit = find(`الصف الأول ${word}`);
+  chk(hit.length >= 5 && hit.every((i) => i.grade === grade), `«الصف الأول ${word}» returns grade ${grade} only (${hit.length})`);
+}
+
 chk(find('التوازن').some((i) => i.slug === 'pr2-extra-digital-balance'), '«التوازن» finds the supplementary lesson');
 chk(find('grammar can').some((i) => i.href === './grammar/can/'), '«grammar can» finds the grammar page');
 
