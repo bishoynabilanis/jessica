@@ -195,7 +195,7 @@ function renderQuizLink(video) {
   const slug = QUIZ_SLUG[Number(video.grade)]
   if (!slug) return ''
   if (!fs.existsSync(path.join('public/welcome/quiz', slug, 'index.html'))) return ''
-  return `<p class="quiz-link"><a href="../../welcome/quiz/${slug}/">جرّب اختبار ${escText(GRADE_AR[Number(video.grade)] ?? '')} في ٦٠ ثانية</a></p>`
+  return `<p class="quiz-link"><a href="../../welcome/quiz/${slug}/">جرّب اختبار رياضيات ${escText(GRADE_AR[Number(video.grade)] ?? '')} في ٦٠ ثانية</a></p>`
 }
 
 function renderArticleLink(video, title) {

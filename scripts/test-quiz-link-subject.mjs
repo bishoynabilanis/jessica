@@ -3,13 +3,13 @@
  *
  * The grade quizzes are maths quizzes, but the link text only said "quick
  * quiz". On an English lesson page a child reads that as an English quiz and
- * lands on arithmetic. Every quiz link on a lesson article and on a /learn/
- * hub must say رياضيات.
+ * lands on arithmetic. Every quiz link on a lesson article, a /learn/ hub or a
+ * lesson video page must say رياضيات.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ROOTS = ['public/articles', 'public/learn']
+const ROOTS = ['public/articles', 'public/learn', 'public/watch']
 const LINK = /<a href="[^"]*welcome\/quiz\/[^"]*">([^<]*)<\/a>/g
 const problems = []
 let links = 0
