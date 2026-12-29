@@ -212,7 +212,7 @@ def quiz_link(grade, grade_ar):
     slug = QUIZ_SLUG.get(grade)
     if not slug or not os.path.exists('public/welcome/quiz/%s/index.html' % slug):
         return ''
-    return ('<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار %s في ٦٠ ثانية</a></p>\n'
+    return ('<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار رياضيات %s في ٦٠ ثانية</a></p>\n'
             % (slug, e(grade_ar)))
 
 

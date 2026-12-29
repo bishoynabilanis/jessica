@@ -69,7 +69,7 @@ def quizline(p):
     """One line to the grade's quick quiz, on the grades that have one."""
     q = QUIZ.get(p['gnum'])
     if not q: return ''
-    return '<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار %s السريع في ٦٠ ثانية</a></p>\n' % (q, e(p['grade']))
+    return '<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار رياضيات %s السريع في ٦٠ ثانية</a></p>\n' % (q, e(p['grade']))
 def build_page(p, lessons):
     n = len(lessons); na = sum(1 for d in lessons if d.get('slug')); units = len({d['unit'] for d in lessons}); canon = '%s/learn/%s/' % (BASE, p['slug'])
     t = title(p); m = meta(p, n, na); fq = faq(p, n, units, na)
