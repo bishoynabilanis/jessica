@@ -51,6 +51,11 @@ export const SHARED_BODY_STRIP = [
 
 export const SHARED_HEAD_STRIP = [
   ['feed', /<link[^>]+rel=["']alternate["'][^>]+type=["']application\/rss\+xml["'][^>]*>/i],
+  // The two article date tags (idea 253) ride on every article page's Open Graph
+  // block. They carry the date the page already declares in its JSON-LD, so adding
+  // them must not read as a content change on 134 pages.
+  ['article-published', /<meta[^>]+property=["']article:published_time["'][^>]*>/i],
+  ['article-modified', /<meta[^>]+property=["']article:modified_time["'][^>]*>/i],
 ]
 
 // Order matters twice over: it is the order the normalizer inserts a missing
