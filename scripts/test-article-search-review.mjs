@@ -93,6 +93,10 @@ for (const other of ['review-t1-primary-1', 'review-t1-prep-2', 'review-t1-prep-
 const term2 = reviewSlugs('مراجعة الترم الثاني')
 chk(term2.length === 0, `«مراجعة الترم الثاني» returns no term-1 review (${term2.join(', ') || 'none'})`)
 
+/* Number(null) is 0, so «الوحدة 0» used to reach every review row. */
+const unit0 = search('الوحدة 0')
+chk(unit0.length === 0, `«الوحدة 0» returns nothing (${unit0.map((e) => e.slug).join(', ') || 'none'})`)
+
 /* A lesson query still works, and a unit filter still excludes the unitless reviews. */
 const unit6 = search('الوحدة 6')
 chk(unit6.length > 0 && unit6.every((e) => e.unit === 6), `«الوحدة 6» stays on unit 6 (${unit6.length})`)

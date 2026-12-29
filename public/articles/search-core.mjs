@@ -48,7 +48,8 @@ export function parseArticleQuery(text) {
 
 export function matchesArticle(item, query, searchable = articleSearchText(item)) {
   if (query.term !== null && Number(item.term) !== query.term) return false
-  if (query.unit !== null && Number(item.unit) !== query.unit) return false
+  // A review has no unit: Number(null) is 0, so «الوحدة 0» would reach all four.
+  if (query.unit !== null && (item.unit === null || Number(item.unit) !== query.unit)) return false
   if (query.lesson !== null && lessonOf(item.slug) !== query.lesson) return false
   if (query.grades && !query.grades.includes(Number(item.grade))) return false
   if (query.slug && !String(item.slug).includes(query.slug)) return false

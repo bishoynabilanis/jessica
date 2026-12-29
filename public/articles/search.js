@@ -37,7 +37,6 @@ if (section && input && results && status) {
   }
 
   const draw = () => {
-    if (!entries.length) return
     if (!input.value.trim()) {
       status.replaceChildren()
       results.replaceChildren()
@@ -77,9 +76,13 @@ if (section && input && results && status) {
     results.append(fragment)
     results.hidden = false
   }
-  input.disabled = false
-  input.addEventListener('input', draw)
-  draw()
+  // Only a loaded index may enable the box: a 503 has to leave it disabled with
+  // the «unavailable» line, the same as before the rules moved into a module.
+  if (entries.length) {
+    input.disabled = false
+    input.addEventListener('input', draw)
+    draw()
+  }
 
   // A standalone first visit has no controller. Register the existing app
   // worker; it precaches the article index and the search assets (plus the rest of
