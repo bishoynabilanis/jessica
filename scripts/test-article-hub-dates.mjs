@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+/* Does every lesson link on an article hub carry the lesson's date?
+   The grade hubs, the Primary 1 hub and the «أحدث المقالات» block on /articles/ all
+   link straight into lessons. The date beside each link is read back from that
+   lesson's own page — the same datePublished the article declares — so a hub can
+   never advertise a date its article does not.
+
+   The hrefs on a hub are relative ('../p3-t1-u1-l1/'), so the slug is the last path
+   segment; a link that does not resolve to an article page (a review page, the watch
+   hub, a welcome page) is not a lesson link and is not checked.
+
+   HUB_DATES_BAD=1..2 must FAIL (1 a hub lesson link with no date, 2 a hub date that
+   differs from that lesson's datePublished). */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const BAD = process.env.HUB_DATES_BAD;
+const ART = 'public/articles';
+const MIN_STAMPS = 124; // 134 lesson links carry a date today; this is the floor
+let fails = 0, n = 0;
+function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
+
+const pages = fs.readdirSync(ART, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const dated = new Map();
+for (const slug of pages) {
+  const f = path.join(ART, slug, 'index.html');
+  if (!fs.existsSync(f)) continue;
+  const m = (fs.readFileSync(f, 'utf8').match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1];
+  if (m) dated.set(slug, m.slice(0, 10));
+}
+chk(dated.size >= 130, `article pages with a datePublished (${dated.size})`);
+
+const hubs = ['index.html', 'primary-1/index.html']
+  .map((p) => path.join(ART, p))
+  .concat(fs.readdirSync(ART).filter((d) => /^grade-\d+$/.test(d)).map((d) => path.join(ART, d, 'index.html')))
+  .filter((f) => fs.existsSync(f));
+chk(hubs.length >= 7, `hub pages found (${hubs.length})`);
+
+let stamped = 0;
+const missing = [], wrong = [];
+for (const hub of hubs) {
+  const html = fs.readFileSync(hub, 'utf8');
+  for (const row of html.split('<li').slice(1)) {
+    const href = (row.match(/href="([^"]+)"/) || [])[1];
+    if (!href) continue;
+    const slug = href.replace(/\/$/, '').split('/').pop();
+    if (!dated.has(slug)) continue; // not a lesson link
+    const time = (row.match(/<time datetime="([^"]+)">([^<]+)<\/time>/) || []);
+    if (!time.length) { missing.push(`${path.basename(path.dirname(hub))}/${slug}`); continue; }
+    stamped += 1;
+    if (time[1] !== dated.get(slug)) wrong.push(`${path.basename(path.dirname(hub))}/${slug}: hub says ${time[1]}, article says ${dated.get(slug)}`);
+    if (!/[\u0660-\u0669]/.test(time[2])) wrong.push(`${path.basename(path.dirname(hub))}/${slug}: the visible date is not in Arabic digits (${time[2]})`);
+  }
+}
+
+if (BAD === '1') missing.push('control: a link nobody dated');
+if (BAD === '2' && dated.size) {
+  const [slug, iso] = [...dated.entries()][0];
+  wrong.push(`control: ${slug} hub says 2020-01-01, article says ${iso}`);
+}
+
+chk(missing.length === 0, `hub lesson links with no date: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''}`);
+chk(wrong.length === 0, wrong.slice(0, 5).join('; '));
+chk(stamped >= MIN_STAMPS, `hub lesson links carrying a date (${stamped}, floor ${MIN_STAMPS})`);
+
+if (fails) { console.log(`hub dates FAIL ${fails} of ${n}`); process.exit(1); }
+console.log(`hub dates: ok (${stamped} lesson links across ${hubs.length} hubs carry their article's date)`);
