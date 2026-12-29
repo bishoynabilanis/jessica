@@ -19,9 +19,9 @@ let fails = 0, n = 0;
 function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
 
 let html = fs.readFileSync(MAP, 'utf8');
-if (BAD === '1') html = html.replace(/<section><h2>الأدلة المرتّبة<\/h2>[\s\S]*?<\/section>/, '');
+if (BAD === '1') html = html.replace(/<section><h2>الشروحات مرتّبة بالصف والترم<\/h2>[\s\S]*?<\/section>/, '');
 
-chk(html.includes('<h2>الأدلة المرتّبة</h2>'), 'the map has a section for the ordered guides');
+chk(html.includes('<h2>الشروحات مرتّبة بالصف والترم</h2>'), 'the map has a section for the ordered guides');
 for (const want of WANT) {
   const href = `../../${want}`;
   chk(html.includes(`href="${href}"`), `the map links ${want}`);

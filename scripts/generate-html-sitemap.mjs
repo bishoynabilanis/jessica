@@ -59,15 +59,12 @@ const guides = urls.filter((url) => /\/welcome\/guides\/[^/]+\/$/.test(url))
 const monthly = urls.filter((url) => /\/welcome\/monthly\/[^/]+\/$/.test(url))
 const watch = urls.filter((url) => /\/watch\//.test(url))
 const articles = urls.filter((url) => /\/articles\//.test(url))
-/* The ordered learning guides are real pages with their own sitemap-worthy value,
-   but they were never in the XML sitemap, so the map built from it never listed
-   them (idea 259). They are listed here, from the pages themselves, so a missing
-   page drops out instead of becoming a dead link. */
-const learn = [
-  `${BASE}/learn/`,
-  `${BASE}/learn/prim5-english-t1/`,
-  `${BASE}/learn/prep3-english-t1/`,
-].filter((url) => fs.existsSync(path.join('public', url.replace(`${BASE}/`, ''), 'index.html')))
+/* The ordered learning guides are in the XML sitemap (sitemap-pages.xml carries
+   all three), but this generator had no bucket for them, so neither map listed
+   them (idea 259). Take them from the child sitemaps like every other section:
+   a page that leaves the sitemap leaves the map with it, and no list is kept by
+   hand. */
+const learn = urls.filter((url) => /\/learn\//.test(url))
 
 const enAll = urls.filter((url) => url.includes('/welcome/en/') && url !== `${BASE}/welcome/en/`)
 const arCore = [
@@ -156,7 +153,7 @@ ${sharedStyle}
     <section><h2>مواضيع المذاكرة</h2><ul>${links(topics, arHref)}</ul></section>
     <section><h2>اختبارات سريعة</h2><ul>${links(quizzes, arHref)}</ul></section>
     <section><h2>الأدلة</h2><ul>${links(guides, arHref)}</ul></section>
-    ${learn.length ? `<section><h2>الأدلة المرتّبة</h2><ul>${links(learn, arHref)}</ul></section>` : ''}
+    ${learn.length ? `<section><h2>الشروحات مرتّبة بالصف والترم</h2><ul>${links(learn, arHref)}</ul></section>` : ''}
     <section><h2>المنهج شهر بشهر</h2><ul>${links(monthly, arHref)}</ul></section>
     ${watch.length ? `<section><h2>دروس الفيديو</h2><ul>${links(watch, arHref)}</ul></section>` : ''}
     ${articles.length ? `<section><h2>المقالات</h2><ul>${links(articles, arHref)}</ul></section>` : ''}
@@ -213,6 +210,7 @@ ${sharedStyle}
     <section><h2>English pages</h2><ul>${links(enCore, enHref)}</ul></section>
     <section><h2>English topics</h2><ul>${links(enOther.filter((url) => url.includes('/topics/')), enHref)}</ul></section>
     <section><h2>Arabic pages</h2><ul dir="rtl">${links([...grades, ...topics, ...quizzes, ...guides, ...monthly, ...featuresAr, ...arCore], enHref)}</ul></section>
+    ${learn.length ? `<section><h2>Learning guides (Arabic)</h2><ul dir="rtl">${links(learn, enHref)}</ul></section>` : ''}
   </div>
   <h2 style="font-size:21px">How to use this map</h2>
   <p class="map-lead">If an exam is close: open the grade page, pick the subject, download the ministry book, then open the question bank and run a ten-question drill on the same lesson. If one skill is the problem, the topics page has a guide for each skill. To understand a feature before using it, the features pages explain the problem, the solution and the steps. Every grade page links to its subjects and official books, so you rarely need to come back here.</p>
