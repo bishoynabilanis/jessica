@@ -58,7 +58,14 @@ for (const hub of hubs) {
     isolated += 1;
     for (const island of islands) {
       if (ARABIC.test(island)) arabicIslands.push(`${dir}: an island holds Arabic «${island.slice(0, 40)}»`);
-      if (!/^[A-Za-z]/.test(island) || !/[A-Za-z!?.]$/.test(island)) problems.push(`${dir}: an island does not start and end on its Latin run «${island.slice(0, 40)}»`);
+      if (!/[A-Za-z]/.test(island)) problems.push(`${dir}: an island holds no Latin letters «${island.slice(0, 40)}»`);
+      if (!/^[0-9A-Za-z]/.test(island) || !/[0-9A-Za-z!?.]$/.test(island)) problems.push(`${dir}: an island does not start and end on its Latin run «${island.slice(0, 40)}»`);
+    }
+    /* A lesson number glued to the English stretch belongs inside the island: an island
+       that stopped at the last Latin letter left the «1» behind and the row read
+       «1 Unit 3 Lesson» (Ibrahim on 7543d4c). */
+    for (const m2 of title.matchAll(/([0-9])( ?)<bdi dir="ltr">|<\/bdi>( ?)([0-9])/g)) {
+      problems.push(`${dir}: a digit sits outside the island in «${title.slice(0, 40)}»`);
     }
     const outside = title.replace(/<bdi dir="ltr">[\s\S]*?<\/bdi>/g, '');
     if (/[!?]/.test(outside)) problems.push(`${dir}: a ! or ? sits outside the island in «${title.slice(0, 40)}»`);

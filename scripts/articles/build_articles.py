@@ -105,11 +105,15 @@ def bdi(s):
     Arabic with an English tail: without isolation the neutral «!» takes the paragraph
     direction and lands at the wrong end of the line.
 
-    Only Latin letters (and the punctuation stuck to them) go inside the island. A
-    separator between two Latin segments («Unit 1 | The School Garden Project») stays
-    inside, because splitting there made the paragraph reorder the segments. Anything
-    Arabic-led stays outside: inside dir="ltr" a page range flips («ص 37–36»), and the
-    brackets of «(تالتة إعدادي)» turn around (Yasser on #450).
+    Only Latin letters, the digits and spaces stuck to them, and their own punctuation
+    go inside the island. A separator between two Latin segments («Unit 1 | The School
+    Garden Project») stays inside, because splitting there made the paragraph reorder
+    the segments. Anything Arabic-led stays outside: inside dir="ltr" a page range flips
+    («ص 37–36») and the brackets of «(تالتة إعدادي)» turn around (Yasser on #450).
+
+    The lesson number is part of the English stretch even when it trails the last Latin
+    letter («Unit 3 Lesson 1»): an island that stopped at the «n» left the «1» behind
+    and the row read «1 Unit 3 Lesson» (Ibrahim on #7543d4c).
     """
     text = str(s)
     out, pos = [], 0
@@ -122,11 +126,24 @@ def bdi(s):
             out.append(e(chunk))
             continue
         a, b = latin[0].start(), latin[-1].end()
-        # A «!», «?» or «.» written straight after the last Latin letter is part of the
-        # English sentence; anything else at the edge belongs to the Arabic around it.
-        tail = re.match(r'[!?.]+', chunk[b:])
-        if tail:
-            b += tail.end()
+        # Take the digits and spaces glued to the stretch on both sides, so the lesson
+        # number travels with the English it belongs to.
+        lead = re.search(r'[\s0-9]*$', chunk[:a])
+        a -= len(lead.group(0))
+        while a < b and chunk[a] == ' ':
+            a += 1
+        trail = re.match(r'[\s0-9]*', chunk[b:])
+        b += len(trail.group(0))
+        # A «!», «?» or «.» written straight after the stretch is part of the English
+        # sentence; anything else at the edge belongs to the Arabic around it.
+        punct = re.match(r'[!?.]+', chunk[b:])
+        if punct:
+            b += punct.end()
+        while b > a and chunk[b - 1] == ' ':
+            b -= 1
+        if b <= a:
+            out.append(e(chunk))
+            continue
         out.append(e(chunk[:a]) + '<bdi dir="ltr">' + e(chunk[a:b]) + '</bdi>' + e(chunk[b:]))
     out.append(e(text[pos:]))
     return ''.join(out)
