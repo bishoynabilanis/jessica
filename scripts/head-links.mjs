@@ -56,6 +56,10 @@ export const SHARED_HEAD_STRIP = [
   // them must not read as a content change on 134 pages.
   ['article-published', /<meta[^>]+property=["']article:published_time["'][^>]*>/i],
   ['article-modified', /<meta[^>]+property=["']article:modified_time["'][^>]*>/i],
+  // The hub structured data (idea 254) is additive: it repeats the trail and the
+  // lesson links the page already prints, so it must not read as a content change.
+  ['hub-jsonld-breadcrumb', /<script[^>]+data-hub=["']breadcrumb["'][^>]*>[\s\S]*?<\/script>/i],
+  ['hub-jsonld-items', /<script[^>]+data-hub=["']items["'][^>]*>[\s\S]*?<\/script>/i],
 ]
 
 // Order matters twice over: it is the order the normalizer inserts a missing
