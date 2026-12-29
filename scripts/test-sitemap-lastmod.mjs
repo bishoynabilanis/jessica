@@ -17,7 +17,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { contentFingerprint, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
+import { contentFingerprint, legacyContentFingerprint, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
 
 const BAD = process.env.SITEMAP_LASTMOD_BAD === '1'
 const failures = []
@@ -52,6 +52,27 @@ if (contentFingerprint(base) !== contentFingerprint(withFeed)) {
   failures.push('the feed link changed the content fingerprint')
 }
 
+// 1c. shared body lines are template too: the /learn/ line, the quiz link and the
+//     term-review line are written into every lesson by its generator. Adding the
+//     /learn/ line to 113 lesson pages moved 113 lastmod entries on the day their
+//     content did not change (PR #444).
+const bodyLines = [
+  '<p class="learn-hub"><a href="../../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>',
+  '<p class="quiz-link"><a href="../../welcome/quiz/prep-3/">جرّب الاختبار</a></p>',
+  '<p class="term-review"><a href="../review-t1-prep-3/">مراجعة الترم</a></p>',
+]
+for (const line of bodyLines) {
+  const withLine = base.replace('المحتوى', `المحتوى\n${line}`)
+  if (contentFingerprint(base) !== contentFingerprint(withLine)) {
+    failures.push(`a shared body line moved the fingerprint: ${line.slice(0, 40)}`)
+  }
+}
+// and a paragraph that merely starts like one of them is content, not template
+const lookalike = base.replace('المحتوى', '<p class="learn-hub-copy">شرح مختلف تمامًا</p>')
+if (contentFingerprint(base) === contentFingerprint(lookalike)) {
+  failures.push('a lookalike paragraph was stripped as if it were the shared line')
+}
+
 // 2. real changes do
 for (const [what, changed] of [
   ['body', base.replace('المحتوى', 'محتوى تاني')],
@@ -80,6 +101,11 @@ for (const [instant, want] of [
   const got = todayDubai(new Date(instant))
   if (got !== want) failures.push(`todayDubai(${instant}) = ${got}, expected ${want}`)
 }
+
+// 4b. the rule change alone must not re-date a page: a manifest entry hashed under
+//     the old rule keeps its date when only the rule changed.
+const migrated = legacyContentFingerprint(base) === legacyContentFingerprint(withTags)
+if (!migrated) failures.push('the legacy fingerprint is not stable across a shared head tag')
 
 // 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']
