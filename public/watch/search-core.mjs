@@ -41,7 +41,10 @@ export function searchText(item) {
    stops «الصف الأول» from pulling every title that happens to contain «الأول»
    (Yasser on #455). A bare number is a lesson number, so the query is never dead. */
 const ORDINALS = { الاول: 1, الثاني: 2, الثالث: 3, الرابع: 4, الخامس: 5, السادس: 6 }
-const STAGES = { الابتدائي: 0, الاعدادي: 6 }
+/* Stage words are matched against already-normalized text, so their keys must be
+   spelled the way normalize writes them (ئ folds to ي). test-watch-search-query.mjs
+   checks that every key survives normalize unchanged. */
+const STAGES = { الابتدايي: 0, الاعدادي: 6 }
 
 export function parseQuery(text) {
   let rest = normalize(text)
@@ -53,7 +56,7 @@ export function parseQuery(text) {
   }
   let grades = null
   // A spelled grade first: «الصف الأول الإعدادي» must not be read as grade 1.
-  const spelled = take(/(?:^| )(?:الصف|صف) ?(الاول|الثاني|الثالث|الرابع|الخامس|السادس)(?: (الابتدائي|الاعدادي))?(?= |$)/)
+  const spelled = take(/(?:^| )(?:الصف|صف) ?(الاول|الثاني|الثالث|الرابع|الخامس|السادس)(?: (الابتدايي|الاعدادي))?(?= |$)/)
   if (spelled) {
     const n = ORDINALS[spelled[1]]
     const stage = spelled[2] ? STAGES[spelled[2]] : null
