@@ -236,7 +236,9 @@ def page(d, titles):
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],
       "inLanguage":"ar","datePublished":d['upload_date'],"dateModified":content_date(d),"wordCount":word_count(d),"timeRequired":"PT%dM" % reading_minutes(d),"mainEntityOfPage":url(s),"educationalLevel":d['grade'],
-      "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
+      "isAccessibleForFree":True,"publisher":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"},
+      "image":["https://i.ytimg.com/vi/%s/hqdefault.jpg" % d['video_id']],
+      "author":{"@type":"Organization","name":"Jessica جيسيكا","url":BASE+"/"}}
     video = {"@context":"https://schema.org","@type":"VideoObject","name":d['title'],"description":d['meta_description'],
       "thumbnailUrl":["https://i.ytimg.com/vi/%s/maxresdefault.jpg" % d['video_id']],"uploadDate":watch_upload_date(d) or d.get('video_upload_date') or d['upload_date']}
     vdur = watch_duration(d)
