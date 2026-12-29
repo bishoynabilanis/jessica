@@ -4,10 +4,11 @@
    <time>, no date in the body, on 138 of 138 pages. The page now prints «نُشر في
    <time datetime>…</time>» from the same datePublished value, so the two cannot drift.
 
-   The twelve Primary 1 pages are still built by scripts/articles/build_p1.py, which
-   writes its own HTML with no date line and no Article node; they are named here
-   rather than quietly skipped, so the day one of them gains a date this list fails
-   and has to shrink.
+   The twelve Primary 1 pages are built by scripts/articles/build_p1.py. Nine of them
+   carried no Article node at all; three (p1-t1-u1-l1, p1-t1-u1-l3, p1-t1-u2-l1) are
+   hand-maintained and already carried datePublished. All twelve now print the date
+   and carry the node, so the allowance list below is empty and the check is exact:
+   a page without a visible date fails, whatever page it is.
 
    ARTICLE_DATE_BAD=1..2 must FAIL (1 a page whose visible date differs from its
    datePublished, 2 a page that shows a date but carries none in JSON-LD). */
@@ -16,10 +17,7 @@ import path from 'node:path';
 
 const BAD = process.env.ARTICLE_DATE_BAD;
 const ARTICLES = 'public/articles';
-const KNOWN_WITHOUT = [
-  'p1-t1-u1-l1', 'p1-t1-u1-l3', 'p1-t1-u2-l1', 'p1-t1-u2-l3', 'p1-t1-u3-l1', 'p1-t1-u3-l3',
-  'p1-t1-u4-l1', 'p1-t1-u4-l3', 'p1-t1-u5-l1', 'p1-t1-u5-l3', 'p1-t1-u6-l1', 'p1-t1-u6-l3',
-];
+const KNOWN_WITHOUT = [];
 let fails = 0, n = 0;
 function chk(c, m) { n++; if (!c) { fails++; console.log('FAIL: ' + m); } }
 
@@ -55,7 +53,7 @@ if (BAD === '2') problems.push('control: a page shows a date but carries none in
 
 const unexpected = stillWithout.filter((s) => !KNOWN_WITHOUT.includes(s));
 chk(unexpected.length === 0, `pages with no visible date outside the known Primary 1 list: ${unexpected.join(', ')}`);
-chk(stillWithout.length <= KNOWN_WITHOUT.length, `pages still without a date (${stillWithout.length})`);
+chk(stillWithout.length === KNOWN_WITHOUT.length, `pages still without a date (${stillWithout.length})`);
 chk(problems.length === 0, problems.slice(0, 5).join('; '));
 
 if (fails) { console.log(`article date FAIL ${fails} of ${n}`); process.exit(1); }
