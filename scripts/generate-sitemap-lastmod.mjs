@@ -25,7 +25,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { BASE, SITEMAP_CHILDREN, writeSitemapIndex } from './sitemap-files.mjs'
-import { contentFingerprint, shellFingerprint, todayDubai } from './head-links.mjs'
+import { contentFingerprint, legacyContentFingerprint, shellFingerprint, todayDubai } from './head-links.mjs'
 
 const MANIFEST = 'scripts/sitemap-lastmod.json'
 const today = todayDubai()
@@ -46,6 +46,7 @@ const next = {}
 let total = 0
 let pinned = 0
 let changed = 0
+let migrated = 0
 let skipped = 0
 
 const URL_RE = /(<url>\s*<loc>([^<]+)<\/loc>)((\s*)<lastmod>([^<]+)<\/lastmod>)?/g
@@ -71,6 +72,11 @@ for (const file of SITEMAP_CHILDREN) {
     if (prev && prev.hash === hash && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
       date = prev.date
       pinned += 1
+    } else if (prev && html !== null && prev.hash === legacyContentFingerprint(html) && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
+      // The rule changed, the page did not: keep the date it earned and store the
+      // hash under the new rule, so the next run pins it normally.
+      date = prev.date
+      migrated += 1
     } else {
       date = today
       changed += 1
@@ -86,5 +92,5 @@ for (const file of SITEMAP_CHILDREN) {
 writeSitemapIndex()
 fs.writeFileSync(MANIFEST, `${JSON.stringify(next, null, 1)}\n`)
 console.log(
-  `sitemap lastmod: ${total} url(s) — ${pinned} unchanged, ${changed} changed, ${skipped} without a file`,
+  `sitemap lastmod: ${total} url(s) — ${pinned} unchanged, ${changed} changed, ${skipped} without a file${migrated ? `, ${migrated} re-hashed under the new rule` : ''}`,
 )

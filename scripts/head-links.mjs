@@ -36,6 +36,19 @@ export function todayDubai(instant = new Date()) {
  * on any of them, and treating it as one re-stamps the whole sitemap with the
  * build day — the #409 regression class this file exists to prevent.
  */
+/* Body blocks that are template, not content: one line of navigation the page
+   generator writes into every lesson (the /learn/ line, the quiz link, the term
+   review), each a single <p> with one link and no nested markup. They are stripped
+   from the fingerprint for the same reason the head tags are: adding the /learn/
+   line to 113 lesson pages moved 113 lastmod entries on a day their teaching
+   content did not change. A precise element match, never a loose regex, so a real
+   paragraph that happens to start the same way still counts. */
+export const SHARED_BODY_STRIP = [
+  ['learn-hub', /<p class="learn-hub">[^\n]*?<\/p>/i],
+  ['quiz-link', /<p class="quiz-link">[^\n]*?<\/p>/i],
+  ['term-review', /<p class="term-review">[^\n]*?<\/p>/i],
+]
+
 export const SHARED_HEAD_STRIP = [
   ['feed', /<link[^>]+rel=["']alternate["'][^>]+type=["']application\/rss\+xml["'][^>]*>/i],
 ]
@@ -81,6 +94,12 @@ export const SHARED_HEAD_TAGS = [
  */
 export function stripShared(html) {
   let stripped = html
+  // Body lines go first, and take the newline they sat on with them: a line added
+  // to a page leaves no stray blank line behind, which would otherwise be the
+  // fingerprint difference the strip exists to avoid.
+  for (const [, re] of SHARED_BODY_STRIP) {
+    stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+  }
   for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
@@ -122,6 +141,20 @@ export function canonicalLd(html) {
 
 export function contentFingerprint(html) {
   return crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
+}
+
+/**
+ * The rule as it stood before SHARED_BODY_STRIP existed: head tags stripped, body
+ * blocks left in. The manifest was written with it, so the pinner compares against
+ * it once per page and keeps the pinned date when only the rule changed, instead of
+ * re-dating every page that carries a shared line.
+ */
+export function legacyContentFingerprint(html) {
+  let stripped = html
+  for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
+    stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+  }
+  return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
 }
 
 /**
