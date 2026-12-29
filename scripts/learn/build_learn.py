@@ -12,6 +12,15 @@ PAGES = [
  dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
 ]
 APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
+# Grade hubs on /articles/ that have written explanations but no ordered collection
+# on /learn/ yet. Without these the page promises «شروحات لكل صف وترم» and then
+# shows two grades out of six.
+MORE_GRADES = [
+ ('primary-1', 'الصف الأول الابتدائي'),
+ ('grade-4', 'رابعة ابتدائي'),
+ ('grade-7', 'أولى إعدادي'),
+ ('grade-8', 'تانية إعدادي'),
+]
 # Grade quizzes that already exist on the site; a grade missing here names none.
 QUIZ = {5: 'primary-5', 9: 'prep-3'}
 def _watch_ids():
@@ -98,9 +107,10 @@ def build_index(built):
     j_list = {"@context":"https://schema.org","@type":"ItemList","name":t,"numberOfItems":len(built),"itemListElement":[
         {"@type":"ListItem","position":i+1,"url":'%s/learn/%s/' % (BASE, p['slug']),"name":title(p).split(' - ')[0]} for i,(p,n) in enumerate(built)]}
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
+    more = 'باقي الصفوف عندها شروحات مكتوبة كمان: ' + ' · '.join('<a href="../articles/%s/">%s</a>' % (slug, e(name)) for slug, name in MORE_GRADES)
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
-      '<p>%s</p>\n<ul>%s</ul>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
-      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, e(CTA_AI), APP, CHANNEL)
+      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def main():
     a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']
