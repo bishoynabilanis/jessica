@@ -59,6 +59,16 @@ const guides = urls.filter((url) => /\/welcome\/guides\/[^/]+\/$/.test(url))
 const monthly = urls.filter((url) => /\/welcome\/monthly\/[^/]+\/$/.test(url))
 const watch = urls.filter((url) => /\/watch\//.test(url))
 const articles = urls.filter((url) => /\/articles\//.test(url))
+/* The ordered learning guides are real pages with their own sitemap-worthy value,
+   but they were never in the XML sitemap, so the map built from it never listed
+   them (idea 259). They are listed here, from the pages themselves, so a missing
+   page drops out instead of becoming a dead link. */
+const learn = [
+  `${BASE}/learn/`,
+  `${BASE}/learn/prim5-english-t1/`,
+  `${BASE}/learn/prep3-english-t1/`,
+].filter((url) => fs.existsSync(path.join('public', url.replace(`${BASE}/`, ''), 'index.html')))
+
 const enAll = urls.filter((url) => url.includes('/welcome/en/') && url !== `${BASE}/welcome/en/`)
 const arCore = [
   `${BASE}/welcome/`,
@@ -146,6 +156,7 @@ ${sharedStyle}
     <section><h2>مواضيع المذاكرة</h2><ul>${links(topics, arHref)}</ul></section>
     <section><h2>اختبارات سريعة</h2><ul>${links(quizzes, arHref)}</ul></section>
     <section><h2>الأدلة</h2><ul>${links(guides, arHref)}</ul></section>
+    ${learn.length ? `<section><h2>الأدلة المرتّبة</h2><ul>${links(learn, arHref)}</ul></section>` : ''}
     <section><h2>المنهج شهر بشهر</h2><ul>${links(monthly, arHref)}</ul></section>
     ${watch.length ? `<section><h2>دروس الفيديو</h2><ul>${links(watch, arHref)}</ul></section>` : ''}
     ${articles.length ? `<section><h2>المقالات</h2><ul>${links(articles, arHref)}</ul></section>` : ''}
