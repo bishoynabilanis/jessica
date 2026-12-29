@@ -45,6 +45,23 @@ def iso_duration(sec):
     h, m, s = sec // 3600, (sec % 3600) // 60, sec % 60
     return 'PT' + (('%dH' % h) if h else '') + '%dM%dS' % (m, s)
 
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+def arabic_date(iso):
+    y, m, d = iso[:10].split('-')
+    return '%s %s %s' % (str(int(d)).translate(AR_DIGITS), AR_MONTHS[int(m) - 1], str(int(y)).translate(AR_DIGITS))
+
+def article_jsonld(slug, ttl, meta, url, pub):
+    """The Article node the twelve Primary 1 pages were missing, so their date is in
+    the structured data and on the page at the same time."""
+    obj = {"@context": "https://schema.org", "@type": "Article", "headline": ttl, "description": meta,
+           "inLanguage": "ar", "mainEntityOfPage": url, "datePublished": pub,
+           "author": {"@type": "Organization", "name": "Jessica جيسيكا"},
+           "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": "https://bishoynabilanis.github.io/jessica/"}}
+    return '<script type="application/ld+json">' + _json.dumps(obj, ensure_ascii=False) + '</script>'
+
 def video_jsonld(slug, ttl, meta):
     """The VideoObject the live p1 pages carry, from the lesson's own watch entry."""
     up, dur = WATCH.get(slug, (None, None))
@@ -240,6 +257,15 @@ def make(d):
     head_extra += video_jsonld(slug, ttl, meta)
     if ov.get('crumbs'):
         head_extra += '<script type="application/ld+json">' + ov['crumbs'] + '</script>'
+    # The page now says its date to the reader, not only to a crawler. Three of these
+    # pages already carried datePublished; the other nine carried no Article node at
+    # all, so the node and the visible line are added together from the same value.
+    pub = _json.loads(ov['article']).get('datePublished') if ov.get('article') else WATCH.get(slug, (None, None))[0]
+    if pub:
+        pub_iso = pub[:10]
+        if not ov.get('article'):
+            head_extra += article_jsonld(slug, ttl, meta, url, pub)
+        html = html.replace('</h1>', '</h1>\n<p class="pub">نُشر في <time datetime="%s">%s</time></p>' % (pub_iso, arabic_date(pub_iso)), 1)
     html = html.replace('</style>', '</style>' + head_extra, 1)
     html = html.replace('<p><button type="button" class="printbtn">اطبع المقال</button></p>',
                         share_row(h1, url), 1)
