@@ -648,6 +648,40 @@ function rowTitle(v) {
   return title ? ` ${lead}\u00a0${escText(title)}` : ` ${lead}`
 }
 
+/* The static index the /watch/ search reads (idea 258). It is built here, from the
+   same data the pages are built from, so a lesson can never be searchable without a
+   page or have a page without being searchable. The browser downloads this file and
+   filters it locally: no query is ever sent anywhere. */
+function searchIndex() {
+  const entries = []
+  for (const v of VIDEOS) {
+    const grade = Number(v.grade)
+    entries.push({
+      slug: v.id,
+      title: String(v.titleAr),
+      grade,
+      grade_ar: GRADE_AR[grade] ?? String(grade),
+      grade_en: `grade ${grade}`,
+      unit: Number(v.unit),
+      kind: v.extra ? 'extra' : 'lesson',
+      href: `./${v.id}/`,
+    })
+  }
+  for (const g of PREP1_LEAVING) {
+    entries.push({
+      slug: g.slug,
+      title: String(g.titleAr),
+      grade: 7,
+      grade_ar: GRADE_AR[7],
+      grade_en: 'grade 7',
+      unit: Number(g.unit),
+      kind: g.kind === 'grammar' ? 'grammar' : 'extra',
+      href: `./grammar/${g.slug}/`,
+    })
+  }
+  return entries
+}
+
 function renderIndex() {
   const groups = new Map()
   // An extra page is a supplementary skills video, not a book lesson. It keeps its
@@ -750,9 +784,12 @@ ${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" dat
 ${gradeTargetCss}
 .grade-jump ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;list-style:none;margin:.25rem 0 1rem;padding:0;max-inline-size:34rem}
 .grade-jump a{display:grid;place-items:center;text-align:center;box-sizing:border-box;min-block-size:2rem;padding:.25rem;border:1px solid #bbb;border-radius:.35rem}
-.lesson-search{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;max-inline-size:34rem}
-.lesson-search input{flex:1 1 16rem;padding:.5rem .6rem;border:1px solid #bbb;border-radius:.4rem;font:inherit}
-.lesson-search-status{margin:0;font-size:.9rem;color:#555}
+#watch-search{margin:.75rem 0 1rem;padding:.75rem 1rem;border:1px solid #bbb;border-radius:.5rem;background:#fff;max-inline-size:34rem}
+#watch-search label{font-weight:700}
+#watch-search input{width:100%;box-sizing:border-box;margin:.4rem 0;padding:.5rem .6rem;border:1px solid #bbb;border-radius:.4rem;font:inherit}
+#watch-search-hint{margin:.2rem 0;font-size:.9rem;color:#555}
+#watch-search-status{margin:.2rem 0}
+#watch-search-results{padding-inline-start:1.1rem;overflow-wrap:anywhere}
 .subj{display:inline-block;padding:0 .35rem;border:1px solid #bbb;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#444;white-space:nowrap}
 .subj-lead{white-space:nowrap}
 .dur{display:inline-block;padding:0 .35rem;border:1px solid #ddd;border-radius:.35rem;font-size:.75em;line-height:1.5;color:#666;white-space:nowrap;vertical-align:.05em}
@@ -772,36 +809,27 @@ ${gradeTargetCss}
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <main id="main" tabindex="-1">
   <h1>كل دروس الفيديو</h1>
-  <div id="lesson-search"></div>${gradeNav}
+  <section id="watch-search" role="search" aria-label="ابحث في الفيديوهات" hidden>
+    <label for="watch-query">ابحث في كل الفيديوهات (دروس وقواعد)</label>
+    <input id="watch-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="120" placeholder="مثال: الوحدة 3، درس 2، أو كلمة من العنوان" aria-describedby="watch-search-hint">
+    <p id="watch-search-hint">ابحث بالعنوان أو الصف أو الوحدة.</p>
+    <p id="watch-search-status" role="status" aria-live="polite"></p>
+    <ul id="watch-search-results" hidden></ul>
+  </section>
+  <script src="search.js" defer></script>
+${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
   <p class="hub-links"><a href="../articles/">الشرح المكتوب لكل درس</a> | <a href="../learn/">الأدلة المرتبة لكل صف</a> | <a href="../welcome/quiz/">اختبارات سريعة</a></p>
 </main>
 <script>
 (function () {
-  var box = document.getElementById('lesson-search')
-  if (!box) return
+  // One search box for the whole page: this script narrows the list in place (and
+  // the book shortcuts with it), search.js lists every other matching video,
+  // grammar pages included, from the static index (idea 258).
+  var input = document.getElementById('watch-query')
   var items = Array.prototype.slice.call(document.querySelectorAll('li[data-search]'))
-  if (!items.length) return
-  var wrap = document.createElement('form')
-  wrap.setAttribute('role', 'search')
-  wrap.className = 'lesson-search'
-  wrap.addEventListener('submit', function (e) { e.preventDefault() })
-  var label = document.createElement('label')
-  label.setAttribute('for', 'lesson-q')
-  label.textContent = 'ابحث عن درس'
-  var input = document.createElement('input')
-  input.type = 'search'
-  input.id = 'lesson-q'
-  input.setAttribute('autocomplete', 'off')
-  input.placeholder = 'مثال: الصف الثالث، الوحدة 3، درس 2، أو كلمة من العنوان'
-  var status = document.createElement('p')
-  status.className = 'lesson-search-status'
-  status.setAttribute('role', 'status')
-  wrap.appendChild(label)
-  wrap.appendChild(input)
-  wrap.appendChild(status)
-  box.appendChild(wrap)
+  if (!input || !items.length) return
 
   var AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' }
   function norm(t) {
@@ -853,7 +881,7 @@ ${body}
       if (ok) shown++
     })
     var searching = unit !== null || lesson !== null || slug !== null || tokens.length > 0
-    Array.prototype.forEach.call(document.querySelectorAll('main section'), function (sec) {
+    Array.prototype.forEach.call(document.querySelectorAll('main section:not(#watch-search)'), function (sec) {
       var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
       sec.hidden = !any
       // A book shortcut follows its own subject's rows, never the whole section.
@@ -1016,6 +1044,7 @@ for (const video of VIDEOS) {
   fs.writeFileSync(path.join(dir, 'index.html'), renderPage(video))
 }
 fs.writeFileSync('public/watch/index.html', renderIndex())
+fs.writeFileSync('public/watch/search-index.json', JSON.stringify(searchIndex(), null, 1) + '\n')
 updateSitemap()
 
 // A moved lesson keeps answering at its old slug. There is no server-side

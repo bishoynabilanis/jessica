@@ -1,0 +1,2202 @@
+[
+ {
+  "slug": "p1-t1-u1-l1",
+  "title": "التحية والتعارف",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p1-t1-u1-l1/"
+ },
+ {
+  "slug": "p1-t1-u1-l3",
+  "title": "حواليّا في الفصل",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p1-t1-u1-l3/"
+ },
+ {
+  "slug": "p1-t1-u2-l1",
+  "title": "في الجنينة",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p1-t1-u2-l1/"
+ },
+ {
+  "slug": "p1-t1-u2-l3",
+  "title": "الأشكال والألوان",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p1-t1-u2-l3/"
+ },
+ {
+  "slug": "p1-t1-u3-l1",
+  "title": "مين في عيلتي؟",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p1-t1-u3-l1/"
+ },
+ {
+  "slug": "p1-t1-u3-l3",
+  "title": "الأرقام من 1 لـ 5",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p1-t1-u3-l3/"
+ },
+ {
+  "slug": "p1-t1-u4-l1",
+  "title": "من الراس للرجلين",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p1-t1-u4-l1/"
+ },
+ {
+  "slug": "p1-t1-u4-l3",
+  "title": "حواسّي الخمسة",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p1-t1-u4-l3/"
+ },
+ {
+  "slug": "p1-t1-u5-l1",
+  "title": "أهلاً في المزرعة",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p1-t1-u5-l1/"
+ },
+ {
+  "slug": "p1-t1-u5-l3",
+  "title": "الأرقام من 6 لـ 10",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p1-t1-u5-l3/"
+ },
+ {
+  "slug": "p1-t1-u6-l1",
+  "title": "أهلاً في الغابة",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p1-t1-u6-l1/"
+ },
+ {
+  "slug": "p1-t1-u6-l3",
+  "title": "حيواناتي الأليفة",
+  "grade": 1,
+  "grade_ar": "الأول الابتدائي",
+  "grade_en": "grade 1",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p1-t1-u6-l3/"
+ },
+ {
+  "slug": "p2-t1-u1-l1",
+  "title": "أهلاً، اسمي...",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p2-t1-u1-l1/"
+ },
+ {
+  "slug": "p2-t1-u1-l2",
+  "title": "ده كرسي",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p2-t1-u1-l2/"
+ },
+ {
+  "slug": "p2-t1-u2-l1",
+  "title": "الألوان والأشكال",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p2-t1-u2-l1/"
+ },
+ {
+  "slug": "p2-t1-u3-l1",
+  "title": "بتعمل إيه؟",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p2-t1-u3-l1/"
+ },
+ {
+  "slug": "p2-t1-u3-l2",
+  "title": "أوامر الفصل",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p2-t1-u3-l2/"
+ },
+ {
+  "slug": "p2-t1-u5-l1",
+  "title": "هي فين؟",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p2-t1-u5-l1/"
+ },
+ {
+  "slug": "p2-t1-u6-l1",
+  "title": "أوض بيتي",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p2-t1-u6-l1/"
+ },
+ {
+  "slug": "p2-t1-u6-l2",
+  "title": "فيه سرير في أوضتي",
+  "grade": 2,
+  "grade_ar": "الثاني الابتدائي",
+  "grade_en": "grade 2",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p2-t1-u6-l2/"
+ },
+ {
+  "slug": "p5-t1-u5-l1",
+  "title": "The Gifts of Nature",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l1/"
+ },
+ {
+  "slug": "p5-t1-u5-l2",
+  "title": "Metals and Minerals in Our World",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l2/"
+ },
+ {
+  "slug": "pr1-t1-r1-l1",
+  "title": "Review 1 Lesson 1",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 8,
+  "kind": "lesson",
+  "href": "./pr1-t1-r1-l1/"
+ },
+ {
+  "slug": "pr1-t1-r1-l2",
+  "title": "Review 1 Lesson 2",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 8,
+  "kind": "lesson",
+  "href": "./pr1-t1-r1-l2/"
+ },
+ {
+  "slug": "pr1-t1-r2-l1",
+  "title": "Review 2 Lesson 1",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 9,
+  "kind": "lesson",
+  "href": "./pr1-t1-r2-l1/"
+ },
+ {
+  "slug": "pr1-t1-r2-l2",
+  "title": "Review 2 Lesson 2",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 9,
+  "kind": "lesson",
+  "href": "./pr1-t1-r2-l2/"
+ },
+ {
+  "slug": "p3-t1-u1-l1",
+  "title": "أبعد من المظهر",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l1/"
+ },
+ {
+  "slug": "p3-t1-u1-l2",
+  "title": "اكتشاف الذات",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l2/"
+ },
+ {
+  "slug": "p3-t1-u1-l3",
+  "title": "لحظة المراية",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l3/"
+ },
+ {
+  "slug": "p3-t1-u1-l4",
+  "title": "مشروع حديقة المدرسة - الجزء الأول",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l4/"
+ },
+ {
+  "slug": "p3-t1-u1-l5",
+  "title": "هنتكلم - Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l5/"
+ },
+ {
+  "slug": "p3-t1-u1-l6",
+  "title": "ده أنا - This Is Me",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p3-t1-u1-l6/"
+ },
+ {
+  "slug": "p3-t1-u2-l1",
+  "title": "خليك على تواصل",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l1/"
+ },
+ {
+  "slug": "p3-t1-u2-l2",
+  "title": "التواصل: تحديات وحلول",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l2/"
+ },
+ {
+  "slug": "p3-t1-u2-l3",
+  "title": "العشاء الصامت",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l3/"
+ },
+ {
+  "slug": "p3-t1-u2-l4",
+  "title": "مشروع حديقة المدرسة - الجزء التاني",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l4/"
+ },
+ {
+  "slug": "p3-t1-u2-l5",
+  "title": "هنتكلم - Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l5/"
+ },
+ {
+  "slug": "p3-t1-u2-l6",
+  "title": "Staying Close",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l6/"
+ },
+ {
+  "slug": "p3-t1-u2-l7",
+  "title": "ركن التقييم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p3-t1-u2-l7/"
+ },
+ {
+  "slug": "p3-t1-u3-l1",
+  "title": "الذكاء الاصطناعي",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l1/"
+ },
+ {
+  "slug": "p3-t1-u3-l2",
+  "title": "تكنولوجيا الذكاء الاصطناعي",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l2/"
+ },
+ {
+  "slug": "p3-t1-u3-l3",
+  "title": "مدرس روبوت",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l3/"
+ },
+ {
+  "slug": "p3-t1-u3-l4",
+  "title": "وقت الحكاية: مشروع حديقة المدرسة",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l4/"
+ },
+ {
+  "slug": "p3-t1-u3-l5",
+  "title": "هنتكلم - Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l5/"
+ },
+ {
+  "slug": "p3-t1-u3-l6",
+  "title": "روبوتات ذكية",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l6/"
+ },
+ {
+  "slug": "p3-t1-u3-l7",
+  "title": "ركن التقييم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p3-t1-u3-l7/"
+ },
+ {
+  "slug": "p3-t1-u4-l1",
+  "title": "وقت الشاشة",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l1/"
+ },
+ {
+  "slug": "p3-t1-u4-l2",
+  "title": "مستقبل مصر الذكي",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l2/"
+ },
+ {
+  "slug": "p3-t1-u4-l3",
+  "title": "موازنة وقت الشاشة",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l3/"
+ },
+ {
+  "slug": "p3-t1-u4-l4",
+  "title": "وقت الحكاية",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l4/"
+ },
+ {
+  "slug": "p3-t1-u4-l5",
+  "title": "Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l5/"
+ },
+ {
+  "slug": "p3-t1-u4-l7",
+  "title": "ركن التقييم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p3-t1-u4-l7/"
+ },
+ {
+  "slug": "p3-t1-u5-l1",
+  "title": "فكّر زي المصمم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l1/"
+ },
+ {
+  "slug": "p3-t1-u5-l2",
+  "title": "احلم بيها وابنيها",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l2/"
+ },
+ {
+  "slug": "p3-t1-u5-l3",
+  "title": "شوف بعينيهم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l3/"
+ },
+ {
+  "slug": "p3-t1-u5-l4",
+  "title": "مشروع حديقة المدرسة - الجزء الخامس",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l4/"
+ },
+ {
+  "slug": "p3-t1-u5-l5",
+  "title": "Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l5/"
+ },
+ {
+  "slug": "p3-t1-u5-l6",
+  "title": "Try, Learn, and Improve",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l6/"
+ },
+ {
+  "slug": "p3-t1-u5-l7",
+  "title": "ركن التقييم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p3-t1-u5-l7/"
+ },
+ {
+  "slug": "p3-t1-u6-l1",
+  "title": "قوة الحكايات",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l1/"
+ },
+ {
+  "slug": "p3-t1-u6-l2",
+  "title": "الحكاية اللي ساعدتني",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l2/"
+ },
+ {
+  "slug": "p3-t1-u6-l3",
+  "title": "عناصر القصة",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l3/"
+ },
+ {
+  "slug": "p3-t1-u6-l4",
+  "title": "مشروع حديقة المدرسة - الجزء السادس",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l4/"
+ },
+ {
+  "slug": "p3-t1-u6-l5",
+  "title": "Let's Talk",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l5/"
+ },
+ {
+  "slug": "p3-t1-u6-l6",
+  "title": "My Own Story",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l6/"
+ },
+ {
+  "slug": "p3-t1-u6-l7",
+  "title": "ركن التقييم",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./p3-t1-u6-l7/"
+ },
+ {
+  "slug": "pr1-t1-u1-l1",
+  "title": "يومي في العالم الرقمي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l1/"
+ },
+ {
+  "slug": "pr1-t1-u1-l2",
+  "title": "إزاي بنستخدم التكنولوجيا",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l2/"
+ },
+ {
+  "slug": "pr1-t1-u1-l3",
+  "title": "الأجهزة الرقمية",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l3/"
+ },
+ {
+  "slug": "pr1-t1-u1-l4",
+  "title": "وقت القصة: الفصل السحري",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l4/"
+ },
+ {
+  "slug": "pr1-t1-u1-l5",
+  "title": "إيميل لصاحبك",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l5/"
+ },
+ {
+  "slug": "pr1-t1-u1-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-u1-l6/"
+ },
+ {
+  "slug": "pr1-t1-u2-l1",
+  "title": "رحلة التعلّم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l1/"
+ },
+ {
+  "slug": "pr1-t1-u2-l2",
+  "title": "تحديات التعلّم وحلولها",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l2/"
+ },
+ {
+  "slug": "pr1-t1-u2-l3",
+  "title": "فوايد التعلّم الجماعي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l3/"
+ },
+ {
+  "slug": "pr1-t1-u2-l4",
+  "title": "وقت القصة: الفصل التاني",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l4/"
+ },
+ {
+  "slug": "pr1-t1-u2-l5",
+  "title": "خطة التعلّم بتاعتي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l5/"
+ },
+ {
+  "slug": "pr1-t1-u2-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr1-t1-u2-l6/"
+ },
+ {
+  "slug": "pr1-t1-u3-l1",
+  "title": "بطل مصري: د. سميرة موسى",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l1/"
+ },
+ {
+  "slug": "pr1-t1-u3-l2",
+  "title": "الأبطال والقدوة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l2/"
+ },
+ {
+  "slug": "pr1-t1-u3-l3",
+  "title": "مفكّر مصري عظيم: د. جمال حمدان",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l3/"
+ },
+ {
+  "slug": "pr1-t1-u3-l4",
+  "title": "وقت القصة: الفصل التالت",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l4/"
+ },
+ {
+  "slug": "pr1-t1-u3-l5",
+  "title": "بطل عمل فرق: د. محمد غنيم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l5/"
+ },
+ {
+  "slug": "pr1-t1-u3-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr1-t1-u3-l6/"
+ },
+ {
+  "slug": "pr1-t1-u4-l1",
+  "title": "فكّر قبل ما تختار",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l1/"
+ },
+ {
+  "slug": "pr1-t1-u4-l2",
+  "title": "القرارات ونتايجها",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l2/"
+ },
+ {
+  "slug": "pr1-t1-u4-l3",
+  "title": "مقابلة مع لاعب رياضي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l3/"
+ },
+ {
+  "slug": "pr1-t1-u4-l4",
+  "title": "وقت القصة: الفريق الحالم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l4/"
+ },
+ {
+  "slug": "pr1-t1-u4-l5",
+  "title": "إزاي تطلب نصيحة وتديها",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l5/"
+ },
+ {
+  "slug": "pr1-t1-u4-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr1-t1-u4-l6/"
+ },
+ {
+  "slug": "pr1-t1-u5-l1",
+  "title": "اكتشف مستقبلك",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l1/"
+ },
+ {
+  "slug": "pr1-t1-u5-l2",
+  "title": "مقابلة مع عالِم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l2/"
+ },
+ {
+  "slug": "pr1-t1-u5-l3",
+  "title": "خطتي لمهنة المستقبل",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l3/"
+ },
+ {
+  "slug": "pr1-t1-u5-l4",
+  "title": "وقت القصة: الفريق والمشكلة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l4/"
+ },
+ {
+  "slug": "pr1-t1-u5-l5",
+  "title": "وظيفة أحلامي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l5/"
+ },
+ {
+  "slug": "pr1-t1-u5-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr1-t1-u5-l6/"
+ },
+ {
+  "slug": "pr1-t1-u6-l1",
+  "title": "مواطن العالم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l1/"
+ },
+ {
+  "slug": "pr1-t1-u6-l2",
+  "title": "حديث المواطن العالمي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l2/"
+ },
+ {
+  "slug": "pr1-t1-u6-l3",
+  "title": "دائرة المحيط",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l3/"
+ },
+ {
+  "slug": "pr1-t1-u6-l4",
+  "title": "وقت القصة: العرض الأخير",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l4/"
+ },
+ {
+  "slug": "pr1-t1-u6-l5",
+  "title": "خلّينا نعمل فرق",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l5/"
+ },
+ {
+  "slug": "pr1-t1-u6-l6",
+  "title": "المائدة المستديرة للمشروع",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr1-t1-u6-l6/"
+ },
+ {
+  "slug": "pr2-t1-u1-l1",
+  "title": "جيل ألفا",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l1/"
+ },
+ {
+  "slug": "pr2-t1-u1-l2",
+  "title": "الحياة الرقمية لجن ألفا",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l2/"
+ },
+ {
+  "slug": "pr2-t1-u1-l3",
+  "title": "الجسر الرقمي",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l3/"
+ },
+ {
+  "slug": "pr2-t1-u1-l4",
+  "title": "المعرض الإبداعي",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l4/"
+ },
+ {
+  "slug": "pr2-extra-digital-balance",
+  "title": "التوازن الرقمي",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "extra",
+  "href": "./pr2-extra-digital-balance/"
+ },
+ {
+  "slug": "pr2-t1-u1-l5",
+  "title": "خلينا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l5/"
+ },
+ {
+  "slug": "pr2-t1-u1-l6",
+  "title": "التعبير عن هويتك أونلاين",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-l6/"
+ },
+ {
+  "slug": "pr2-t1-u1-assess",
+  "title": "مراجعة الوحدة الأولى (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-u1-assess/"
+ },
+ {
+  "slug": "pr2-t1-u2-assess",
+  "title": "مراجعة الوحدة الثانية (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-assess/"
+ },
+ {
+  "slug": "pr2-t1-u2-self",
+  "title": "تأمل الوحدة الثانية (Self-Reflection)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-self/"
+ },
+ {
+  "slug": "pr2-t1-u2-l1",
+  "title": "حماية خصوصيتك",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l1/"
+ },
+ {
+  "slug": "pr2-t1-u2-l2",
+  "title": "خليك آمن أونلاين",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l2/"
+ },
+ {
+  "slug": "pr2-t1-u2-l3",
+  "title": "بياناتك أونلاين",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l3/"
+ },
+ {
+  "slug": "pr2-t1-u2-l4",
+  "title": "المخترع الصغير",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l4/"
+ },
+ {
+  "slug": "pr2-t1-u2-l5",
+  "title": "خلينا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l5/"
+ },
+ {
+  "slug": "pr2-t1-u2-l6",
+  "title": "محققو الإنترنت",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./pr2-t1-u2-l6/"
+ },
+ {
+  "slug": "pr2-t1-u3-l1",
+  "title": "نتغلّب على التحديات",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-l1/"
+ },
+ {
+  "slug": "prep-2-t1-u3-l2-advice",
+  "title": "نصائح لمواجهة التحديات",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./prep-2-t1-u3-l2-advice/"
+ },
+ {
+  "slug": "pr2-t1-u3-l3",
+  "title": "تحديات المرور",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-l3/"
+ },
+ {
+  "slug": "pr2-t1-u3-l4",
+  "title": "نجاح ملهم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-l4/"
+ },
+ {
+  "slug": "pr2-t1-u3-l5",
+  "title": "يلا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-l5/"
+ },
+ {
+  "slug": "pr2-t1-u3-l6",
+  "title": "قوة مواجهة التحديات",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-l6/"
+ },
+ {
+  "slug": "pr2-t1-u3-assess",
+  "title": "مراجعة الوحدة الثالثة (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-assess/"
+ },
+ {
+  "slug": "pr2-t1-u3-self",
+  "title": "تأمل الوحدة الثالثة (Self-Reflection)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./pr2-t1-u3-self/"
+ },
+ {
+  "slug": "pr2-t1-u4-l1",
+  "title": "رحلة في عالم الفن",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l1/"
+ },
+ {
+  "slug": "pr2-t1-u4-l2",
+  "title": "نستكشف الفن",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l2/"
+ },
+ {
+  "slug": "pr2-t1-u4-l3",
+  "title": "مقال عن فنان",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l3/"
+ },
+ {
+  "slug": "pr2-t1-u4-l4",
+  "title": "مختلفين لكن مترابطين",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l4/"
+ },
+ {
+  "slug": "pr2-t1-u4-l5",
+  "title": "يلا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l5/"
+ },
+ {
+  "slug": "pr2-t1-u4-l6",
+  "title": "تقييم أدائي",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-l6/"
+ },
+ {
+  "slug": "pr2-t1-u4-assess",
+  "title": "ركن التقييم في الوحدة الرابعة (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-assess/"
+ },
+ {
+  "slug": "pr2-t1-u4-self",
+  "title": "تأمل الوحدة الرابعة (Self-Reflection)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./pr2-t1-u4-self/"
+ },
+ {
+  "slug": "pr2-t1-u5-l1",
+  "title": "هل استكشفت العالم؟",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l1/"
+ },
+ {
+  "slug": "pr2-t1-u5-l2",
+  "title": "جولة في القاهرة",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l2/"
+ },
+ {
+  "slug": "pr2-t1-u5-l3",
+  "title": "حول العالم في أربع أماكن مذهلة",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l3/"
+ },
+ {
+  "slug": "pr2-t1-u5-l4",
+  "title": "الحرية والصداقة",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l4/"
+ },
+ {
+  "slug": "pr2-t1-u5-l5",
+  "title": "يلا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l5/"
+ },
+ {
+  "slug": "pr2-t1-u5-l6",
+  "title": "تعالوا نستكشف مع بعض",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-l6/"
+ },
+ {
+  "slug": "pr2-t1-u5-assess",
+  "title": "ركن التقييم في الوحدة الخامسة (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./pr2-t1-u5-assess/"
+ },
+ {
+  "slug": "pr2-t1-u6-opener",
+  "title": "المبتكرين الشباب: خريطة الوحدة وإيه اللي هتتعلمه",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-opener/"
+ },
+ {
+  "slug": "pr2-t1-u6-l1",
+  "title": "حوّل أفكارك لحقيقة",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l1/"
+ },
+ {
+  "slug": "pr2-t1-u6-l2",
+  "title": "مبتكرون ملهمون",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l2/"
+ },
+ {
+  "slug": "pr2-t1-u6-l3",
+  "title": "رجل صنع تأثيرًا",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l3/"
+ },
+ {
+  "slug": "pr2-t1-u6-l4",
+  "title": "العمل بروح الفريق",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l4/"
+ },
+ {
+  "slug": "pr2-t1-u6-l5",
+  "title": "يلا نتكلم",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l5/"
+ },
+ {
+  "slug": "pr2-t1-u6-l6",
+  "title": "سيرة عن أحمد إدريس",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-l6/"
+ },
+ {
+  "slug": "pr2-t1-u6-assess",
+  "title": "ركن التقييم في الوحدة السادسة (Assessment Corner)",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 6,
+  "kind": "lesson",
+  "href": "./pr2-t1-u6-assess/"
+ },
+ {
+  "slug": "p4-t1-u2-l1",
+  "title": "مساعدة المجتمع",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-l1/"
+ },
+ {
+  "slug": "p4-t1-u2-l2",
+  "title": "مشاكل المجتمع وحلولها",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-l2/"
+ },
+ {
+  "slug": "p4-t1-u2-l3",
+  "title": "مصر، ثقافتنا",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-l3/"
+ },
+ {
+  "slug": "p4-t1-u2-l4",
+  "title": "كتابة مذكرة يوميات",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-l4/"
+ },
+ {
+  "slug": "p4-t1-u2-l5",
+  "title": "اعمل بوستر",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-l5/"
+ },
+ {
+  "slug": "p4-t1-u2-self",
+  "title": "تقييم ذاتي للوحدة التانية",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-u2-self/"
+ },
+ {
+  "slug": "p5-t1-u1-l1",
+  "title": "الحياة على النيل",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p5-t1-u1-l1/"
+ },
+ {
+  "slug": "p5-t1-u1-l2",
+  "title": "أكل في الصحراء الحارة",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p5-t1-u1-l2/"
+ },
+ {
+  "slug": "p5-t1-u1-l3",
+  "title": "قصة الشجرة المعطاءة",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p5-t1-u1-l3/"
+ },
+ {
+  "slug": "p5-t1-u1-l4",
+  "title": "كتابة وصفة",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p5-t1-u1-l4/"
+ },
+ {
+  "slug": "p5-t1-u1-l5",
+  "title": "اعمل فلاير",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p5-t1-u1-l5/"
+ },
+ {
+  "slug": "p4-t1-sci-u1-l1",
+  "title": "الكائنات الحية",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u1-l1/"
+ },
+ {
+  "slug": "p4-t1-sci-u1-l2",
+  "title": "إزاي نلاحظ؟",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u1-l2/"
+ },
+ {
+  "slug": "p4-t1-sci-u1-l3",
+  "title": "الألوان والأشكال",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u1-l3/"
+ },
+ {
+  "slug": "p4-t1-sci-u1-l4",
+  "title": "أماكن مختلفة، كائنات مختلفة",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u1-l4/"
+ },
+ {
+  "slug": "p4-t1-sci-u1-l5",
+  "title": "كائنات الصحرا",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u1-l5/"
+ },
+ {
+  "slug": "p4-t1-sci-u2-l1",
+  "title": "البيض واليرقات",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u2-l1/"
+ },
+ {
+  "slug": "p4-t1-sci-u2-l2",
+  "title": "العذارى والحشرات البالغة",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u2-l2/"
+ },
+ {
+  "slug": "p4-t1-sci-u2-l3",
+  "title": "جسم الحشرة",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u2-l3/"
+ },
+ {
+  "slug": "p4-t1-sci-u2-summary",
+  "title": "ملخص الشابتر التاني",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 2,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u2-summary/"
+ },
+ {
+  "slug": "p4-t1-sci-u3-l1",
+  "title": "زراعة البذور",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u3-l1/"
+ },
+ {
+  "slug": "p4-t1-sci-u3-l2",
+  "title": "بعد الإنبات",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u3-l2/"
+ },
+ {
+  "slug": "p4-t1-sci-u3-l3",
+  "title": "الأزهار والثمار",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u3-l3/"
+ },
+ {
+  "slug": "p4-t1-sci-u3-l4",
+  "title": "جسم النبات",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 3,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u3-l4/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l1",
+  "title": "إزاي بيوصل ضوء الشمس؟",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l1/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l1-en",
+  "title": "إزاي بيوصل ضوء الشمس؟ (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l1-en/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l2-ar",
+  "title": "تجميع ضوء الشمس (بالعربي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l2-ar/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l2-en",
+  "title": "تجميع ضوء الشمس (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l2-en/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l3-ar",
+  "title": "الظلال والشمس — الجزء الأول (بالعربي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l3-ar/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l3-en",
+  "title": "الظلال والشمس — الجزء الأول (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l3-en/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l4-ar",
+  "title": "الظلال والشمس — الجزء الثاني (بالعربي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l4-ar/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l4-en",
+  "title": "الظلال والشمس — الجزء الثاني (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l4-en/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l5-ar",
+  "title": "الشمس والظل (بالعربي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l5-ar/"
+ },
+ {
+  "slug": "p4-t1-sci-u4-l5-en",
+  "title": "الشمس والظل (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 4,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u4-l5-en/"
+ },
+ {
+  "slug": "p4-t1-sci-u5-l1-ar",
+  "title": "إزاي بيتكوّن الصوت؟ (بالعربي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u5-l1-ar/"
+ },
+ {
+  "slug": "p4-t1-sci-u5-l1-en",
+  "title": "إزاي بيتكوّن الصوت؟ (بالإنجليزي)",
+  "grade": 4,
+  "grade_ar": "الرابع الابتدائي",
+  "grade_en": "grade 4",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p4-t1-sci-u5-l1-en/"
+ },
+ {
+  "slug": "p5-t1-u5-l3",
+  "title": "قصة الحفار الصغير والسفينة الكبيرة",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l3/"
+ },
+ {
+  "slug": "p5-t1-u5-l4",
+  "title": "أنا الماء",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l4/"
+ },
+ {
+  "slug": "p5-t1-u5-l5",
+  "title": "فكر واصنع: بوستر",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l5/"
+ },
+ {
+  "slug": "p5-t1-u5-l6",
+  "title": "مراجعة وتقييم ذاتي",
+  "grade": 5,
+  "grade_ar": "الخامس الابتدائي",
+  "grade_en": "grade 5",
+  "unit": 5,
+  "kind": "lesson",
+  "href": "./p5-t1-u5-l6/"
+ },
+ {
+  "slug": "pr1-t1-sci-u1-l1",
+  "title": "تركيب الذرة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "lesson",
+  "href": "./pr1-t1-sci-u1-l1/"
+ },
+ {
+  "slug": "p3-t1-r1-l1",
+  "title": "Review 1 Lesson 1",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 8,
+  "kind": "lesson",
+  "href": "./p3-t1-r1-l1/"
+ },
+ {
+  "slug": "p3-t1-r1-l2",
+  "title": "Review 1 Lesson 2",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 8,
+  "kind": "lesson",
+  "href": "./p3-t1-r1-l2/"
+ },
+ {
+  "slug": "p3-t1-r1-l3",
+  "title": "Review 1 The Story",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 8,
+  "kind": "lesson",
+  "href": "./p3-t1-r1-l3/"
+ },
+ {
+  "slug": "p3-t1-r2-l1",
+  "title": "Review 2 Lesson 1",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 9,
+  "kind": "lesson",
+  "href": "./p3-t1-r2-l1/"
+ },
+ {
+  "slug": "p3-t1-r2-l2",
+  "title": "Review 2 Lesson 2",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 9,
+  "kind": "lesson",
+  "href": "./p3-t1-r2-l2/"
+ },
+ {
+  "slug": "p3-t1-r2-l3",
+  "title": "Review 2 The Story",
+  "grade": 9,
+  "grade_ar": "الثالث الإعدادي",
+  "grade_en": "grade 9",
+  "unit": 9,
+  "kind": "lesson",
+  "href": "./p3-t1-r2-l3/"
+ },
+ {
+  "slug": "digital-devices",
+  "title": "الأجهزة الرقمية",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "extra",
+  "href": "./grammar/digital-devices/"
+ },
+ {
+  "slug": "present-simple",
+  "title": "المضارع البسيط",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "grammar",
+  "href": "./grammar/present-simple/"
+ },
+ {
+  "slug": "adverbs-of-frequency",
+  "title": "ظروف التكرار",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "grammar",
+  "href": "./grammar/adverbs-of-frequency/"
+ },
+ {
+  "slug": "parts-of-speech",
+  "title": "الاسم والفعل والصفة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 1,
+  "kind": "grammar",
+  "href": "./grammar/parts-of-speech/"
+ },
+ {
+  "slug": "learning-styles",
+  "title": "إزاي بتتعلم؟",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "extra",
+  "href": "./grammar/learning-styles/"
+ },
+ {
+  "slug": "can",
+  "title": "أقدر ومقدرش",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "grammar",
+  "href": "./grammar/can/"
+ },
+ {
+  "slug": "present-continuous",
+  "title": "بنتعلم دلوقتي",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "grammar",
+  "href": "./grammar/present-continuous/"
+ },
+ {
+  "slug": "study-tips",
+  "title": "نصايح المذاكرة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 2,
+  "kind": "extra",
+  "href": "./grammar/study-tips/"
+ },
+ {
+  "slug": "samira-moussa",
+  "title": "سميرة موسى",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "extra",
+  "href": "./grammar/samira-moussa/"
+ },
+ {
+  "slug": "past-simple-regular",
+  "title": "الماضي البسيط: الأفعال المنتظمة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "grammar",
+  "href": "./grammar/past-simple-regular/"
+ },
+ {
+  "slug": "irregular-verbs",
+  "title": "الأفعال الشاذة و was/were",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "grammar",
+  "href": "./grammar/irregular-verbs/"
+ },
+ {
+  "slug": "role-models",
+  "title": "الأبطال اللي حوالينا",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 3,
+  "kind": "extra",
+  "href": "./grammar/role-models/"
+ },
+ {
+  "slug": "smart-choices",
+  "title": "اختيارات ذكية",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "extra",
+  "href": "./grammar/smart-choices/"
+ },
+ {
+  "slug": "first-conditional",
+  "title": "لو حصل كده ... هيحصل إيه",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "grammar",
+  "href": "./grammar/first-conditional/"
+ },
+ {
+  "slug": "should",
+  "title": "should و shouldn't",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "grammar",
+  "href": "./grammar/should/"
+ },
+ {
+  "slug": "consequences",
+  "title": "كل اختيار ليه نتيجة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 4,
+  "kind": "extra",
+  "href": "./grammar/consequences/"
+ },
+ {
+  "slug": "future-jobs",
+  "title": "وظايف المستقبل",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "extra",
+  "href": "./grammar/future-jobs/"
+ },
+ {
+  "slug": "going-to",
+  "title": "going to",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "grammar",
+  "href": "./grammar/going-to/"
+ },
+ {
+  "slug": "going-to-predictions",
+  "title": "هتمطر!",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "grammar",
+  "href": "./grammar/going-to-predictions/"
+ },
+ {
+  "slug": "talent-and-effort",
+  "title": "الموهبة والمجهود",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 5,
+  "kind": "extra",
+  "href": "./grammar/talent-and-effort/"
+ },
+ {
+  "slug": "global-citizen",
+  "title": "مواطنين العالم",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "extra",
+  "href": "./grammar/global-citizen/"
+ },
+ {
+  "slug": "must",
+  "title": "must و mustn't",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "grammar",
+  "href": "./grammar/must/"
+ },
+ {
+  "slug": "tenses-review",
+  "title": "مراجعة الأزمنة",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "extra",
+  "href": "./grammar/tenses-review/"
+ },
+ {
+  "slug": "helping-community",
+  "title": "نساعد مجتمعنا",
+  "grade": 7,
+  "grade_ar": "الأول الإعدادي",
+  "grade_en": "grade 7",
+  "unit": 6,
+  "kind": "extra",
+  "href": "./grammar/helping-community/"
+ }
+]
