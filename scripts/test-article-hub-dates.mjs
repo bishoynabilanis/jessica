@@ -72,6 +72,15 @@ chk(shown.length > 1, `latest-articles block found with dated rows (${shown.leng
 const outOfOrder = shown.filter((iso, i) => i > 0 && iso > shown[i - 1]);
 chk(outOfOrder.length === 0, `latest articles are newest first (out of order at ${outOfOrder[0] || '—'}: ${shown.slice(0, 4).join(', ')})`);
 
+/* A page that uses the row class must also carry its rule: /articles/ had 21
+   hub-row rows and no li.hub-row{} in its own style, because the CSS was added only
+   when the page's own item list had a video (Ibrahim on 3a42b836). */
+const noCss = hubs.filter((f) => {
+  const html = fs.readFileSync(f, 'utf8');
+  return html.includes('class="hub-row"') && !html.includes('li.hub-row{');
+}).map((f) => path.basename(path.dirname(f)));
+chk(noCss.length === 0, `pages with hub-row rows but no li.hub-row rule: ${noCss.join(', ')}`);
+
 chk(plainRows.length === 0, `hub lesson rows without class="hub-row": ${plainRows.slice(0, 5).join(', ')}`);
 chk(missing.length === 0, `hub lesson links with no date: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''}`);
 chk(wrong.length === 0, wrong.slice(0, 5).join('; '));

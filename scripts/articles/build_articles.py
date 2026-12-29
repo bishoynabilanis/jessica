@@ -382,7 +382,11 @@ def grade_latest_block(lessons, dates=None):
     """
     best = {}
     for d in lessons:
-        dt = content_date(d)
+        # The e2e spec pins «أحدث مقال في كل صف» to the newest article per grade as
+        # the data defines it (dateModified, else the video's upload date). content_date
+        # falls back to a git date, which can put a different lesson first and drop the
+        # one the hub promises to link (run 52543377297, grade 9).
+        dt = d.get('dateModified') or (d.get('upload_date') or '')[:10]
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
             continue
         grade = GRADE_NUM.get(d['grade'])
@@ -422,7 +426,7 @@ def latest_block(lessons, n=LATEST_N, dates=None):
     rows = []
     for dt, slug, title, grade in dated[:n]:
         shown = (dates or {}).get(slug)
-        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px">%s</span></li>'
+        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px;white-space:nowrap">%s</span></li>'
                     % (e(slug), e(title), stamp(shown) if shown else '', e(grade)))
     if not rows: return ''
     return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
@@ -526,7 +530,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or 'hub-row' in top) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
