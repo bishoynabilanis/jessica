@@ -399,8 +399,10 @@ function renderUnavailablePage(video) {
 }
 
 // The grade's /learn/ hub is the full ordered lesson list for one grade and
-// term. Only two grades have a hub today, so a lesson in any other grade gets
-// no link at all rather than a link to a page that does not exist.
+// term. Two grades have a collection of their own; every other English grade
+// still has /learn/ itself, which lists the guides by grade and term, so the
+// lesson links that instead of nothing: 141 of the 198 lesson pages used to
+// carry no route to /learn/ at all.
 const LEARN_HUB = { 5: 'prim5-english-t1', 9: 'prep3-english-t1' }
 
 function learnHubLink(video) {
@@ -408,8 +410,8 @@ function learnHubLink(video) {
   // and the hub map is keyed by grade only, so no term check is needed here.
   if (video.subject !== 'english') return ''
   const hub = LEARN_HUB[Number(video.grade)]
-  if (!hub) return ''
-  return `<p class="learn-hub"><a href="../../learn/${hub}/">شوف كل دروس الصف بالترتيب</a></p>`
+  if (hub) return `<p class="learn-hub"><a href="../../learn/${hub}/">شوف كل دروس الصف بالترتيب</a></p>`
+  return '<p class="learn-hub"><a href="../../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>'
 }
 
 // Breadcrumb markup for the path a reader actually takes to a lesson: the
