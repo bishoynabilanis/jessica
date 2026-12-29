@@ -398,7 +398,7 @@ def grade_latest_block(lessons, dates=None):
     for grade in sorted(best):
         _dt, slug, title, grade_ar = best[grade]
         shown = (dates or {}).get(slug)
-        rows.append('<li><a href="%s/">%s</a> %s <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
+        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
                     % (e(slug), e(title), stamp(shown) if shown else '', grade, e(grade_ar)))
     return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
@@ -411,14 +411,18 @@ def latest_block(lessons, n=LATEST_N, dates=None):
     actually shows some. The date is the same one the article's own dateModified uses."""
     dated = []
     for d in lessons:
-        dt = content_date(d)
-        if re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
-            dated.append((dt, d['slug'], d['title'], d['grade']))
+        # Order by the date the row prints, not by dateModified: sorting on one date
+        # and showing another left «أحدث المقالات» out of order (7 December above
+        # 28 December, Ibrahim on #448). content_date stays the fallback for a page
+        # whose date could not be read back.
+        shown = (dates or {}).get(d['slug']) or content_date(d)
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', shown or ''):
+            dated.append((shown, d['slug'], d['title'], d['grade']))
     dated.sort(key=lambda r: (r[0], r[1]), reverse=True)
     rows = []
     for dt, slug, title, grade in dated[:n]:
         shown = (dates or {}).get(slug)
-        rows.append('<li><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px">%s</span></li>'
+        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px">%s</span></li>'
                     % (e(slug), e(title), stamp(shown) if shown else '', e(grade)))
     if not rows: return ''
     return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
@@ -491,18 +495,22 @@ def english_playlist(grade):
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None):
     rows = []
     has_vid = False
+    has_date = False
     for item in items:
         h, t = item[0], item[1]
         vid = item[2] if len(item) > 2 and item[2] else None
         slug = h.rstrip('/').rsplit('/', 1)[-1]
         when = (dates or {}).get(slug)
         date = stamp(when) if when else ''
+        has_date = has_date or bool(date)
         if vid:
             has_vid = True
             rows.append('<li class="hub-row"><a href="%s">%s</a>%s'
                         '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), date, e(vid)))
         else:
-            rows.append('<li><a href="%s">%s</a>%s</li>' % (h, e(t), date))
+            # Same row class either way: a plain <li> fell back to the list's own
+            # layout and the date sat glued to the title (grade-9, #448).
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, e(t), date))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     pl = english_playlist(watch_grade) if watch_grade else None
@@ -518,7 +526,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'

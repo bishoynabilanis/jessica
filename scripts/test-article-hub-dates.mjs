@@ -37,7 +37,7 @@ const hubs = ['index.html', 'primary-1/index.html']
 chk(hubs.length >= 7, `hub pages found (${hubs.length})`);
 
 let stamped = 0;
-const missing = [], wrong = [];
+const missing = [], wrong = [], plainRows = [];
 for (const hub of hubs) {
   const html = fs.readFileSync(hub, 'utf8');
   for (const row of html.split('<li').slice(1)) {
@@ -45,6 +45,10 @@ for (const hub of hubs) {
     if (!href) continue;
     const slug = href.replace(/\/$/, '').split('/').pop();
     if (!dated.has(slug)) continue; // not a lesson link
+    /* Every hub row takes the shared row layout: a link row without class="hub-row"
+       fell back to a plain <li> and the date sat glued to the title (grade-9, Yasser
+       on #448). */
+    if (!/^ class="hub-row"/.test(row)) plainRows.push(`${path.basename(path.dirname(hub))}/${slug}`);
     const time = (row.match(/<time datetime="([^"]+)">([^<]+)<\/time>/) || []);
     if (!time.length) { missing.push(`${path.basename(path.dirname(hub))}/${slug}`); continue; }
     stamped += 1;
@@ -59,6 +63,16 @@ if (BAD === '2' && dated.size) {
   wrong.push(`control: ${slug} hub says 2020-01-01, article says ${iso}`);
 }
 
+/* «أحدث المقالات» says newest first. It used to be ordered by dateModified while it
+   printed datePublished, so the list read 7 December, then 28 December (Ibrahim,
+   #448). The order must follow the date the reader sees. */
+const latest = (fs.readFileSync(path.join(ART, 'index.html'), 'utf8').match(/<section id="latest"[\s\S]*?<\/section>/) || [''])[0];
+const shown = [...latest.matchAll(/<time datetime="([^"]+)">/g)].map((m) => m[1]);
+chk(shown.length > 1, `latest-articles block found with dated rows (${shown.length})`);
+const outOfOrder = shown.filter((iso, i) => i > 0 && iso > shown[i - 1]);
+chk(outOfOrder.length === 0, `latest articles are newest first (out of order at ${outOfOrder[0] || '—'}: ${shown.slice(0, 4).join(', ')})`);
+
+chk(plainRows.length === 0, `hub lesson rows without class="hub-row": ${plainRows.slice(0, 5).join(', ')}`);
 chk(missing.length === 0, `hub lesson links with no date: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''}`);
 chk(wrong.length === 0, wrong.slice(0, 5).join('; '));
 chk(stamped >= MIN_STAMPS, `hub lesson links carrying a date (${stamped}, floor ${MIN_STAMPS})`);
