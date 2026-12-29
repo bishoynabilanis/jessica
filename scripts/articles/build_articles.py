@@ -99,30 +99,39 @@ def e(s): return H.escape(str(s), quote=True)
 
 
 def bdi(s):
-    """Escape a title and isolate its English runs, so a trailing «!» or «?» stays on
-    the English side. A title like «… | Unit 5 Lesson 6 | Come, Explore with Us!» is
+    """Escape a title and isolate its Latin runs, character by character, so a trailing
+    «!» or «?» stays on the English side while every Arabic character stays in the
+    paragraph direction. A title like «… | Unit 5 Lesson 6 | Come, Explore with Us!» is
     Arabic with an English tail: without isolation the neutral «!» takes the paragraph
     direction and lands at the wrong end of the line.
+
+    Only Latin letters (and the punctuation stuck to them) go inside the island. A
+    separator between two Latin segments («Unit 1 | The School Garden Project») stays
+    inside, because splitting there made the paragraph reorder the segments. Anything
+    Arabic-led stays outside: inside dir="ltr" a page range flips («ص 37–36»), and the
+    brackets of «(تالتة إعدادي)» turn around (Yasser on #450).
     """
-    parts = re.split(r'(\s*\|\s*)', str(s))
-    latin = [i for i, part in enumerate(parts) if i % 2 == 0 and re.search(r'[A-Za-z]', part)]
-    if not latin:
-        return e(s)
-    # One island for the whole English stretch, separators included: isolating each
-    # segment on its own made the paragraph reorder them («Story | Unit 6 Lesson 4»).
-    start, end = latin[0], latin[-1]
-    body = ''.join(parts[start:end + 1])
-    # A page range that belongs to the Arabic sentence («ص 36–37») must not be pulled
-    # into the English island: inside dir="ltr" the range flips to «ص 37–36». Keep any
-    # Arabic-led tail outside the island.
-    m = re.search(r'\s+[\u0600-\u06FF][\s\S]*$', body)
-    tail = ''
-    if m:
-        tail, body = body[m.start():], body[:m.start()]
-    return (''.join(e(p) for p in parts[:start])
-            + ('<bdi dir="ltr">' + e(body) + '</bdi>' if body else '')
-            + e(tail)
-            + ''.join(e(p) for p in parts[end + 1:]))
+    text = str(s)
+    out, pos = [], 0
+    for m in re.finditer(r'[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+', text):
+        chunk = m.group(0)
+        out.append(e(text[pos:m.start()]))
+        pos = m.end()
+        latin = list(re.finditer(r'[A-Za-z]', chunk))
+        if not latin:
+            out.append(e(chunk))
+            continue
+        a, b = latin[0].start(), latin[-1].end()
+        # A «!», «?» or «.» written straight after the last Latin letter is part of the
+        # English sentence; anything else at the edge belongs to the Arabic around it.
+        tail = re.match(r'[!?.]+', chunk[b:])
+        if tail:
+            b += tail.end()
+        out.append(e(chunk[:a]) + '<bdi dir="ltr">' + e(chunk[a:b]) + '</bdi>' + e(chunk[b:]))
+    out.append(e(text[pos:]))
+    return ''.join(out)
+
+
 def safe_html(s, where):
     """Data HTML is trusted repo content but still limited to a small tag set, no attributes except dir/colspan."""
     for m in re.finditer(r'<(/?)([A-Za-z0-9]+)([^>]*)>', s):
