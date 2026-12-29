@@ -382,11 +382,11 @@ def grade_latest_block(lessons, dates=None):
     """
     best = {}
     for d in lessons:
-        # The e2e spec pins «أحدث مقال في كل صف» to the newest article per grade as
-        # the data defines it (dateModified, else the video's upload date). content_date
-        # falls back to a git date, which can put a different lesson first and drop the
-        # one the hub promises to link (run 52543377297, grade 9).
-        dt = d.get('dateModified') or (d.get('upload_date') or '')[:10]
+        # Pick by the date the row prints, not by dateModified: choosing on one date and
+        # showing another left a grade row dated 7 December above rows dated 19 December
+        # in the same block (Yasser on 3ed0f0a6). The data rule stays as the fallback for
+        # a page whose date could not be read back.
+        dt = (dates or {}).get(d['slug']) or d.get('dateModified') or (d.get('upload_date') or '')[:10]
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
             continue
         grade = GRADE_NUM.get(d['grade'])
@@ -454,7 +454,7 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
             '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
             '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
             '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
-            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons, dates=dates) + grade_latest_block(lessons, dates=dates)), encoding='utf-8')
+            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons, dates=dates) + grade_latest_block(lessons, dates=dates), row_css=True), encoding='utf-8')
 
 # A hub row is (href, text), or (href, text, watch_slug) when that lesson has a
 # video page. The third element adds the same small «فيديو» link the review pages
@@ -496,7 +496,7 @@ def english_playlist(grade):
         return None
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False):
     rows = []
     has_vid = False
     has_date = False
@@ -530,7 +530,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or 'hub-row' in top) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'

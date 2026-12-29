@@ -81,6 +81,24 @@ const noCss = hubs.filter((f) => {
 }).map((f) => path.basename(path.dirname(f)));
 chk(noCss.length === 0, `pages with hub-row rows but no li.hub-row rule: ${noCss.join(', ')}`);
 
+/* «أحدث مقال في كل صف» is one row per grade, so it cannot be checked for order; it is
+   checked for the date it must show: the newest datePublished inside that grade's own
+   hub. It once picked on dateModified and printed datePublished, so the grade-9 row
+   said 7 December while the hub below it listed 19 December articles (Yasser). */
+const perGrade = (fs.readFileSync(path.join(ART, 'index.html'), 'utf8').match(/<section id="per-grade"[\s\S]*?<\/section>/) || [''])[0];
+const gradeRows = [...perGrade.matchAll(/<li class="hub-row"><a href="([a-z0-9-]+)\/">[\s\S]*?<time datetime="([^"]+)"[\s\S]*?href="(grade-\d+)\//g)]
+  .map((m) => ({ slug: m[1], date: m[2], hub: m[3] }));
+chk(gradeRows.length >= 5, `per-grade rows found (${gradeRows.length})`);
+const staleGradeRows = [];
+for (const row of gradeRows) {
+  const hubFile = path.join(ART, row.hub, 'index.html');
+  if (!fs.existsSync(hubFile)) continue;
+  const dates = [...fs.readFileSync(hubFile, 'utf8').matchAll(/<time datetime="([^"]+)">/g)].map((m) => m[1]).sort();
+  const newest = dates[dates.length - 1];
+  if (newest && row.date !== newest) staleGradeRows.push(`${row.slug} in ${row.hub}: row ${row.date}, newest ${newest}`);
+}
+chk(staleGradeRows.length === 0, `per-grade rows show their grade's newest article: ${staleGradeRows.join('; ')}`);
+
 chk(plainRows.length === 0, `hub lesson rows without class="hub-row": ${plainRows.slice(0, 5).join(', ')}`);
 chk(missing.length === 0, `hub lesson links with no date: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? ' …' : ''}`);
 chk(wrong.length === 0, wrong.slice(0, 5).join('; '));
