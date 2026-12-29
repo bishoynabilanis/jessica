@@ -55,8 +55,10 @@ chk(hub.includes('id="watch-query"'), 'the hub carries the search field');
 
 const js = fs.readFileSync(path.join(WATCH, 'search.js'), 'utf8');
 chk(!/https?:\/\//.test(js.replace(/^\s*\/\*[\s\S]*?\*\//, '')), 'the search script names no remote host');
-chk(/fetch\(new URL\('search-index\.json', script\.src\)/.test(js), 'the script fetches only its own index');
+chk(/fetch\(indexUrl/.test(js) && /new URL\('search-index\.json', import\.meta\.url\)/.test(js), 'the script fetches only its own index');
 chk(!/XMLHttpRequest|sendBeacon|WebSocket/.test(js), 'the script sends nothing anywhere');
+chk(/from '\.\/search-core\.mjs'/.test(js), 'the script takes its rules from the shared core');
+chk(fs.existsSync(path.join(WATCH, 'search-core.mjs')), 'the shared rules file ships with the page');
 
 if (fails) { console.log(`watch search FAIL ${fails} of ${n}`); process.exit(1); }
 console.log(`watch search: ok (${index.length} entries, ${dated.length} dated pages all searchable, nothing leaves the browser)`);

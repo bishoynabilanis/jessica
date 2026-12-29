@@ -6,6 +6,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u1-l1/"
  },
@@ -16,6 +17,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u1-l3/"
  },
@@ -26,6 +28,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u2-l1/"
  },
@@ -36,6 +39,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u2-l3/"
  },
@@ -46,6 +50,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u3-l1/"
  },
@@ -56,6 +61,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 3,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u3-l3/"
  },
@@ -66,6 +72,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u4-l1/"
  },
@@ -76,6 +83,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u4-l3/"
  },
@@ -86,6 +94,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u5-l1/"
  },
@@ -96,6 +105,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 5,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u5-l3/"
  },
@@ -106,6 +116,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 6,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p1-t1-u6-l1/"
  },
@@ -116,6 +127,7 @@
   "grade_ar": "الأول الابتدائي",
   "grade_en": "grade 1",
   "unit": 6,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p1-t1-u6-l3/"
  },
@@ -126,6 +138,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p2-t1-u1-l1/"
  },
@@ -136,6 +149,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p2-t1-u1-l2/"
  },
@@ -146,6 +160,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p2-t1-u2-l1/"
  },
@@ -156,6 +171,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p2-t1-u3-l1/"
  },
@@ -166,6 +182,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 3,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p2-t1-u3-l2/"
  },
@@ -176,6 +193,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p2-t1-u5-l1/"
  },
@@ -186,6 +204,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 6,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p2-t1-u6-l1/"
  },
@@ -196,6 +215,7 @@
   "grade_ar": "الثاني الابتدائي",
   "grade_en": "grade 2",
   "unit": 6,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p2-t1-u6-l2/"
  },
@@ -206,6 +226,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p5-t1-u5-l1/"
  },
@@ -216,6 +237,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p5-t1-u5-l2/"
  },
@@ -226,6 +248,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 8,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-r1-l1/"
  },
@@ -236,6 +259,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 8,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-r1-l2/"
  },
@@ -246,6 +270,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 9,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-r2-l1/"
  },
@@ -256,6 +281,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 9,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-r2-l2/"
  },
@@ -266,6 +292,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u1-l1/"
  },
@@ -276,6 +303,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u1-l2/"
  },
@@ -286,6 +314,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u1-l3/"
  },
@@ -296,6 +325,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u1-l4/"
  },
@@ -306,6 +336,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u1-l5/"
  },
@@ -316,6 +347,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 1,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p3-t1-u1-l6/"
  },
@@ -326,6 +358,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u2-l1/"
  },
@@ -336,6 +369,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u2-l2/"
  },
@@ -346,6 +380,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u2-l3/"
  },
@@ -356,6 +391,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u2-l4/"
  },
@@ -366,6 +402,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u2-l5/"
  },
@@ -376,6 +413,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p3-t1-u2-l6/"
  },
@@ -386,6 +424,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 2,
+  "lesson": 7,
   "kind": "lesson",
   "href": "./p3-t1-u2-l7/"
  },
@@ -396,6 +435,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u3-l1/"
  },
@@ -406,6 +446,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u3-l2/"
  },
@@ -416,6 +457,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u3-l3/"
  },
@@ -426,6 +468,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u3-l4/"
  },
@@ -436,6 +479,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u3-l5/"
  },
@@ -446,6 +490,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p3-t1-u3-l6/"
  },
@@ -456,6 +501,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 3,
+  "lesson": 7,
   "kind": "lesson",
   "href": "./p3-t1-u3-l7/"
  },
@@ -466,6 +512,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u4-l1/"
  },
@@ -476,6 +523,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u4-l2/"
  },
@@ -486,6 +534,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u4-l3/"
  },
@@ -496,6 +545,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u4-l4/"
  },
@@ -506,6 +556,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u4-l5/"
  },
@@ -516,6 +567,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 4,
+  "lesson": 7,
   "kind": "lesson",
   "href": "./p3-t1-u4-l7/"
  },
@@ -526,6 +578,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u5-l1/"
  },
@@ -536,6 +589,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u5-l2/"
  },
@@ -546,6 +600,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u5-l3/"
  },
@@ -556,6 +611,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u5-l4/"
  },
@@ -566,6 +622,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u5-l5/"
  },
@@ -576,6 +633,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p3-t1-u5-l6/"
  },
@@ -586,6 +644,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 5,
+  "lesson": 7,
   "kind": "lesson",
   "href": "./p3-t1-u5-l7/"
  },
@@ -596,6 +655,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-u6-l1/"
  },
@@ -606,6 +666,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-u6-l2/"
  },
@@ -616,6 +677,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-u6-l3/"
  },
@@ -626,6 +688,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p3-t1-u6-l4/"
  },
@@ -636,6 +699,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p3-t1-u6-l5/"
  },
@@ -646,6 +710,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p3-t1-u6-l6/"
  },
@@ -656,6 +721,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 6,
+  "lesson": 7,
   "kind": "lesson",
   "href": "./p3-t1-u6-l7/"
  },
@@ -666,6 +732,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l1/"
  },
@@ -676,6 +743,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l2/"
  },
@@ -686,6 +754,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l3/"
  },
@@ -696,6 +765,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l4/"
  },
@@ -706,6 +776,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l5/"
  },
@@ -716,6 +787,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u1-l6/"
  },
@@ -726,6 +798,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l1/"
  },
@@ -736,6 +809,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l2/"
  },
@@ -746,6 +820,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l3/"
  },
@@ -756,6 +831,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l4/"
  },
@@ -766,6 +842,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l5/"
  },
@@ -776,6 +853,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u2-l6/"
  },
@@ -786,6 +864,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l1/"
  },
@@ -796,6 +875,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l2/"
  },
@@ -806,6 +886,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l3/"
  },
@@ -816,6 +897,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l4/"
  },
@@ -826,6 +908,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l5/"
  },
@@ -836,6 +919,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u3-l6/"
  },
@@ -846,6 +930,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l1/"
  },
@@ -856,6 +941,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l2/"
  },
@@ -866,6 +952,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l3/"
  },
@@ -876,6 +963,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l4/"
  },
@@ -886,6 +974,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l5/"
  },
@@ -896,6 +985,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u4-l6/"
  },
@@ -906,6 +996,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l1/"
  },
@@ -916,6 +1007,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l2/"
  },
@@ -926,6 +1018,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l3/"
  },
@@ -936,6 +1029,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l4/"
  },
@@ -946,6 +1040,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l5/"
  },
@@ -956,6 +1051,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u5-l6/"
  },
@@ -966,6 +1062,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l1/"
  },
@@ -976,6 +1073,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l2/"
  },
@@ -986,6 +1084,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l3/"
  },
@@ -996,6 +1095,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l4/"
  },
@@ -1006,6 +1106,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l5/"
  },
@@ -1016,6 +1117,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr1-t1-u6-l6/"
  },
@@ -1026,6 +1128,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l1/"
  },
@@ -1036,6 +1139,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l2/"
  },
@@ -1046,6 +1150,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l3/"
  },
@@ -1056,6 +1161,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l4/"
  },
@@ -1066,6 +1172,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 0,
   "kind": "extra",
   "href": "./pr2-extra-digital-balance/"
  },
@@ -1076,6 +1183,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l5/"
  },
@@ -1086,6 +1194,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u1-l6/"
  },
@@ -1096,6 +1205,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 1,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u1-assess/"
  },
@@ -1106,6 +1216,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u2-assess/"
  },
@@ -1116,6 +1227,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u2-self/"
  },
@@ -1126,6 +1238,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l1/"
  },
@@ -1136,6 +1249,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l2/"
  },
@@ -1146,6 +1260,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l3/"
  },
@@ -1156,6 +1271,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l4/"
  },
@@ -1166,6 +1282,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l5/"
  },
@@ -1176,6 +1293,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 2,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u2-l6/"
  },
@@ -1186,6 +1304,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u3-l1/"
  },
@@ -1196,6 +1315,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./prep-2-t1-u3-l2-advice/"
  },
@@ -1206,6 +1326,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u3-l3/"
  },
@@ -1216,6 +1337,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u3-l4/"
  },
@@ -1226,6 +1348,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u3-l5/"
  },
@@ -1236,6 +1359,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u3-l6/"
  },
@@ -1246,6 +1370,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u3-assess/"
  },
@@ -1256,6 +1381,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 3,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u3-self/"
  },
@@ -1266,6 +1392,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l1/"
  },
@@ -1276,6 +1403,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l2/"
  },
@@ -1286,6 +1414,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l3/"
  },
@@ -1296,6 +1425,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l4/"
  },
@@ -1306,6 +1436,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l5/"
  },
@@ -1316,6 +1447,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u4-l6/"
  },
@@ -1326,6 +1458,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u4-assess/"
  },
@@ -1336,6 +1469,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 4,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u4-self/"
  },
@@ -1346,6 +1480,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l1/"
  },
@@ -1356,6 +1491,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l2/"
  },
@@ -1366,6 +1502,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l3/"
  },
@@ -1376,6 +1513,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l4/"
  },
@@ -1386,6 +1524,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l5/"
  },
@@ -1396,6 +1535,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u5-l6/"
  },
@@ -1406,6 +1546,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 5,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u5-assess/"
  },
@@ -1416,6 +1557,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u6-opener/"
  },
@@ -1426,6 +1568,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l1/"
  },
@@ -1436,6 +1579,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l2/"
  },
@@ -1446,6 +1590,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l3/"
  },
@@ -1456,6 +1601,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l4/"
  },
@@ -1466,6 +1612,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l5/"
  },
@@ -1476,6 +1623,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./pr2-t1-u6-l6/"
  },
@@ -1486,6 +1634,7 @@
   "grade_ar": "الثاني الإعدادي",
   "grade_en": "grade 8",
   "unit": 6,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./pr2-t1-u6-assess/"
  },
@@ -1496,6 +1645,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-u2-l1/"
  },
@@ -1506,6 +1656,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-u2-l2/"
  },
@@ -1516,6 +1667,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-u2-l3/"
  },
@@ -1526,6 +1678,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p4-t1-u2-l4/"
  },
@@ -1536,6 +1689,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p4-t1-u2-l5/"
  },
@@ -1546,6 +1700,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./p4-t1-u2-self/"
  },
@@ -1556,6 +1711,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p5-t1-u1-l1/"
  },
@@ -1566,6 +1722,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p5-t1-u1-l2/"
  },
@@ -1576,6 +1733,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p5-t1-u1-l3/"
  },
@@ -1586,6 +1744,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 1,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p5-t1-u1-l4/"
  },
@@ -1596,6 +1755,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 1,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p5-t1-u1-l5/"
  },
@@ -1606,6 +1766,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u1-l1/"
  },
@@ -1616,6 +1777,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 1,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-sci-u1-l2/"
  },
@@ -1626,6 +1788,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 1,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-sci-u1-l3/"
  },
@@ -1636,6 +1799,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 1,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p4-t1-sci-u1-l4/"
  },
@@ -1646,6 +1810,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 1,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p4-t1-sci-u1-l5/"
  },
@@ -1656,6 +1821,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u2-l1/"
  },
@@ -1666,6 +1832,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-sci-u2-l2/"
  },
@@ -1676,6 +1843,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-sci-u2-l3/"
  },
@@ -1686,6 +1854,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 2,
+  "lesson": 0,
   "kind": "lesson",
   "href": "./p4-t1-sci-u2-summary/"
  },
@@ -1696,6 +1865,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 3,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u3-l1/"
  },
@@ -1706,6 +1876,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 3,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-sci-u3-l2/"
  },
@@ -1716,6 +1887,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 3,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-sci-u3-l3/"
  },
@@ -1726,6 +1898,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 3,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p4-t1-sci-u3-l4/"
  },
@@ -1736,6 +1909,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l1/"
  },
@@ -1746,6 +1920,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l1-en/"
  },
@@ -1756,6 +1931,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l2-ar/"
  },
@@ -1766,6 +1942,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l2-en/"
  },
@@ -1776,6 +1953,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l3-ar/"
  },
@@ -1786,6 +1964,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l3-en/"
  },
@@ -1796,6 +1975,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l4-ar/"
  },
@@ -1806,6 +1986,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l4-en/"
  },
@@ -1816,6 +1997,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l5-ar/"
  },
@@ -1826,6 +2008,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 4,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p4-t1-sci-u4-l5-en/"
  },
@@ -1836,6 +2019,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u5-l1-ar/"
  },
@@ -1846,6 +2030,7 @@
   "grade_ar": "الرابع الابتدائي",
   "grade_en": "grade 4",
   "unit": 5,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p4-t1-sci-u5-l1-en/"
  },
@@ -1856,6 +2041,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p5-t1-u5-l3/"
  },
@@ -1866,6 +2052,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 4,
   "kind": "lesson",
   "href": "./p5-t1-u5-l4/"
  },
@@ -1876,6 +2063,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 5,
   "kind": "lesson",
   "href": "./p5-t1-u5-l5/"
  },
@@ -1886,6 +2074,7 @@
   "grade_ar": "الخامس الابتدائي",
   "grade_en": "grade 5",
   "unit": 5,
+  "lesson": 6,
   "kind": "lesson",
   "href": "./p5-t1-u5-l6/"
  },
@@ -1896,6 +2085,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./pr1-t1-sci-u1-l1/"
  },
@@ -1906,6 +2096,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 8,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-r1-l1/"
  },
@@ -1916,6 +2107,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 8,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-r1-l2/"
  },
@@ -1926,6 +2118,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 8,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-r1-l3/"
  },
@@ -1936,6 +2129,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 9,
+  "lesson": 1,
   "kind": "lesson",
   "href": "./p3-t1-r2-l1/"
  },
@@ -1946,6 +2140,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 9,
+  "lesson": 2,
   "kind": "lesson",
   "href": "./p3-t1-r2-l2/"
  },
@@ -1956,6 +2151,7 @@
   "grade_ar": "الثالث الإعدادي",
   "grade_en": "grade 9",
   "unit": 9,
+  "lesson": 3,
   "kind": "lesson",
   "href": "./p3-t1-r2-l3/"
  },
@@ -1966,6 +2162,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/digital-devices/"
  },
@@ -1976,6 +2173,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/present-simple/"
  },
@@ -1986,6 +2184,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 3,
   "kind": "grammar",
   "href": "./grammar/adverbs-of-frequency/"
  },
@@ -1996,6 +2195,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 1,
+  "lesson": 4,
   "kind": "grammar",
   "href": "./grammar/parts-of-speech/"
  },
@@ -2006,6 +2206,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/learning-styles/"
  },
@@ -2016,6 +2217,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/can/"
  },
@@ -2026,6 +2228,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 3,
   "kind": "grammar",
   "href": "./grammar/present-continuous/"
  },
@@ -2036,6 +2239,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 2,
+  "lesson": 4,
   "kind": "extra",
   "href": "./grammar/study-tips/"
  },
@@ -2046,6 +2250,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/samira-moussa/"
  },
@@ -2056,6 +2261,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/past-simple-regular/"
  },
@@ -2066,6 +2272,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 3,
   "kind": "grammar",
   "href": "./grammar/irregular-verbs/"
  },
@@ -2076,6 +2283,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 3,
+  "lesson": 4,
   "kind": "extra",
   "href": "./grammar/role-models/"
  },
@@ -2086,6 +2294,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/smart-choices/"
  },
@@ -2096,6 +2305,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/first-conditional/"
  },
@@ -2106,6 +2316,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 3,
   "kind": "grammar",
   "href": "./grammar/should/"
  },
@@ -2116,6 +2327,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 4,
+  "lesson": 4,
   "kind": "extra",
   "href": "./grammar/consequences/"
  },
@@ -2126,6 +2338,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/future-jobs/"
  },
@@ -2136,6 +2349,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/going-to/"
  },
@@ -2146,6 +2360,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 3,
   "kind": "grammar",
   "href": "./grammar/going-to-predictions/"
  },
@@ -2156,6 +2371,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 5,
+  "lesson": 4,
   "kind": "extra",
   "href": "./grammar/talent-and-effort/"
  },
@@ -2166,6 +2382,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 1,
   "kind": "extra",
   "href": "./grammar/global-citizen/"
  },
@@ -2176,6 +2393,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 2,
   "kind": "grammar",
   "href": "./grammar/must/"
  },
@@ -2186,6 +2404,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 3,
   "kind": "extra",
   "href": "./grammar/tenses-review/"
  },
@@ -2196,6 +2415,7 @@
   "grade_ar": "الأول الإعدادي",
   "grade_en": "grade 7",
   "unit": 6,
+  "lesson": 4,
   "kind": "extra",
   "href": "./grammar/helping-community/"
  }

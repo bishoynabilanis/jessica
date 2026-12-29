@@ -9,6 +9,21 @@ import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 import { durationBadge } from './watch-duration-label.mjs'
 
 /**
+ * Step order matters. This script writes the pages straight from the templates, so
+ * on its own it drops the shared head block every committed page carries (analytics,
+ * manifest, theme-color, og:locale, apple-touch-icon) and the sameAs graph. Running
+ * it alone rewrites ~199 files that did not really change. Always run the three
+ * steps after it, in this order, exactly as `npm run content` does:
+ *
+ *   node scripts/generate-watch.mjs
+ *   node scripts/normalize-head.mjs          // puts the shared head block back
+ *   node scripts/add-org-sameas.mjs          // re-adds the organization sameAs
+ *   node scripts/generate-sitemap-lastmod.mjs // re-pins <lastmod> from content
+ *
+ * A patch built that way changes only the pages it means to change (Ibrahim, after
+ * PR #454).
+ *
+/**
  * Builds the static /watch/<id>/ pages (one per published YouTube lesson
  * video), the /watch/ index, and the video:video entries in
  * public/sitemap.xml. Runs in `npm run content` before
@@ -663,6 +678,7 @@ function searchIndex() {
       grade_ar: GRADE_AR[grade] ?? String(grade),
       grade_en: `grade ${grade}`,
       unit: Number(v.unit),
+      lesson: Number(v.lesson) || 0,
       kind: v.extra ? 'extra' : 'lesson',
       href: `./${v.id}/`,
     })
@@ -675,6 +691,7 @@ function searchIndex() {
       grade_ar: GRADE_AR[7],
       grade_en: 'grade 7',
       unit: Number(g.unit),
+      lesson: Number(g.lesson) || 0,
       kind: g.kind === 'grammar' ? 'grammar' : 'extra',
       href: `./grammar/${g.slug}/`,
     })
@@ -816,7 +833,7 @@ ${gradeTargetCss}
     <p id="watch-search-status" role="status" aria-live="polite"></p>
     <ul id="watch-search-results" hidden></ul>
   </section>
-  <script src="search.js" defer></script>
+  <script src="search.js" type="module"></script>
 ${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
@@ -824,82 +841,18 @@ ${body}
 </main>
 <script>
 (function () {
-  // One search box for the whole page: this script narrows the list in place (and
-  // the book shortcuts with it), search.js lists every other matching video,
-  // grammar pages included, from the static index (idea 258).
+  // One search box for the page: it searches every lesson and grammar page from
+  // the static index (search.js). While a query is typed the browse list steps
+  // aside, so a match never appears twice and a grade query cannot empty the list
+  // under the reader (Ibrahim and Yasser on #455).
   var input = document.getElementById('watch-query')
-  var items = Array.prototype.slice.call(document.querySelectorAll('li[data-search]'))
-  if (!input || !items.length) return
-
-  var AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' }
-  function norm(t) {
-    return String(t).toLowerCase()
-      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS[d] })
-      .replace(/[\u064B-\u0652\u0670]/g, '')
-      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[ؤ]/g, 'و').replace(/[ئ]/g, 'ي')
-      .replace(/[\u200f\u200e]/g, '')
-      .replace(/[^\\p{L}\\p{N}-]+/gu, ' ')
-      .trim()
-  }
-  items.forEach(function (li) {
-    li.dataset.norm = norm(li.getAttribute('data-search'))
-    li.dataset.gradeNorm = norm(li.getAttribute('data-grade'))
-  })
+  if (!input) return
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section:not(#watch-search)'))
   var nav = document.querySelector('.grade-jump')
-
   function apply() {
-    var q = norm(input.value)
-    var unit = null, lesson = null, slug = null
-    var rest = q
-    var mUnit = rest.match(/الوحده?\\s*(\\d+)/)
-    if (mUnit) { unit = Number(mUnit[1]); rest = rest.replace(mUnit[0], ' ') }
-    var mLesson = rest.match(/(?:الجزء|الدرس|درس)\\s*(\\d+)/)
-    if (mLesson) { lesson = Number(mLesson[1]); rest = rest.replace(mLesson[0], ' ') }
-    if (/-/.test(rest)) {
-      var mSlug = rest.match(/[a-z0-9]+(?:-[a-z0-9]+)+/)
-      if (mSlug) { slug = mSlug[0]; rest = rest.replace(mSlug[0], ' ') }
-    }
-    var tokens = rest.split(' ').filter(Boolean)
-    // A bare number is read as "this lesson number" so the query is never dead.
-    if (unit === null && lesson === null && !slug && tokens.length === 1 && /^\\d+$/.test(tokens[0])) {
-      lesson = Number(tokens[0]); tokens = []
-    }
-    var shown = 0
-    items.forEach(function (li) {
-      var ok = true
-      if (unit !== null && Number(li.getAttribute('data-unit')) !== unit) ok = false
-      if (lesson !== null && Number(li.getAttribute('data-part')) !== lesson) ok = false
-      if (slug && li.getAttribute('data-slug').indexOf(slug) === -1) ok = false
-      if (ok) {
-        for (var i = 0; i < tokens.length; i++) {
-          var t = tokens[i]
-          if (li.dataset.norm.indexOf(t) === -1 && li.dataset.gradeNorm.indexOf(t) === -1) { ok = false; break }
-        }
-      }
-      li.hidden = !ok
-      if (ok) shown++
-    })
-    var searching = unit !== null || lesson !== null || slug !== null || tokens.length > 0
-    Array.prototype.forEach.call(document.querySelectorAll('main section:not(#watch-search)'), function (sec) {
-      var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
-      sec.hidden = !any
-      // A book shortcut follows its own subject's rows, never the whole section.
-      Array.prototype.forEach.call(sec.querySelectorAll('.book-shortcut'), function (a) {
-        var subject = a.getAttribute('data-book-subject')
-        a.hidden = !Array.prototype.some.call(sec.querySelectorAll('li[data-search][data-subject]'), function (li) {
-          return !li.hidden && li.getAttribute('data-subject') === subject
-        })
-      })
-      var group = sec.querySelector('.book-shortcuts')
-      if (group) group.hidden = !Array.prototype.some.call(group.querySelectorAll('.book-shortcut'), function (a) { return !a.hidden })
-    })
+    var searching = input.value.trim() !== ''
+    sections.forEach(function (sec) { sec.hidden = searching })
     if (nav) nav.hidden = searching
-    status.textContent = !searching ? '' : (shown === 0 ? 'مفيش درس بالكلمة دي'
-      : shown === 1 ? 'درس واحد مطابق'
-      : shown === 2 ? 'درسان مطابقان'
-      : shown <= 10 ? shown + ' دروس مطابقة'
-      : shown + ' درس مطابق')
   }
   input.addEventListener('input', apply)
   apply()

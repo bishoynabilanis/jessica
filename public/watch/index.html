@@ -56,7 +56,7 @@
     <p id="watch-search-status" role="status" aria-live="polite"></p>
     <ul id="watch-search-results" hidden></ul>
   </section>
-  <script src="search.js" defer></script>
+  <script src="search.js" type="module"></script>
 
   <nav class="grade-jump" aria-label="اختار الصف">
     <strong>اختار الصف</strong>
@@ -327,82 +327,18 @@
 </main>
 <script>
 (function () {
-  // One search box for the whole page: this script narrows the list in place (and
-  // the book shortcuts with it), search.js lists every other matching video,
-  // grammar pages included, from the static index (idea 258).
+  // One search box for the page: it searches every lesson and grammar page from
+  // the static index (search.js). While a query is typed the browse list steps
+  // aside, so a match never appears twice and a grade query cannot empty the list
+  // under the reader (Ibrahim and Yasser on #455).
   var input = document.getElementById('watch-query')
-  var items = Array.prototype.slice.call(document.querySelectorAll('li[data-search]'))
-  if (!input || !items.length) return
-
-  var AR_DIGITS = { '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9' }
-  function norm(t) {
-    return String(t).toLowerCase()
-      .replace(/[٠-٩]/g, function (d) { return AR_DIGITS[d] })
-      .replace(/[ً-ْٰ]/g, '')
-      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[ؤ]/g, 'و').replace(/[ئ]/g, 'ي')
-      .replace(/[‏‎]/g, '')
-      .replace(/[^\p{L}\p{N}-]+/gu, ' ')
-      .trim()
-  }
-  items.forEach(function (li) {
-    li.dataset.norm = norm(li.getAttribute('data-search'))
-    li.dataset.gradeNorm = norm(li.getAttribute('data-grade'))
-  })
+  if (!input) return
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section:not(#watch-search)'))
   var nav = document.querySelector('.grade-jump')
-
   function apply() {
-    var q = norm(input.value)
-    var unit = null, lesson = null, slug = null
-    var rest = q
-    var mUnit = rest.match(/الوحده?\s*(\d+)/)
-    if (mUnit) { unit = Number(mUnit[1]); rest = rest.replace(mUnit[0], ' ') }
-    var mLesson = rest.match(/(?:الجزء|الدرس|درس)\s*(\d+)/)
-    if (mLesson) { lesson = Number(mLesson[1]); rest = rest.replace(mLesson[0], ' ') }
-    if (/-/.test(rest)) {
-      var mSlug = rest.match(/[a-z0-9]+(?:-[a-z0-9]+)+/)
-      if (mSlug) { slug = mSlug[0]; rest = rest.replace(mSlug[0], ' ') }
-    }
-    var tokens = rest.split(' ').filter(Boolean)
-    // A bare number is read as "this lesson number" so the query is never dead.
-    if (unit === null && lesson === null && !slug && tokens.length === 1 && /^\d+$/.test(tokens[0])) {
-      lesson = Number(tokens[0]); tokens = []
-    }
-    var shown = 0
-    items.forEach(function (li) {
-      var ok = true
-      if (unit !== null && Number(li.getAttribute('data-unit')) !== unit) ok = false
-      if (lesson !== null && Number(li.getAttribute('data-part')) !== lesson) ok = false
-      if (slug && li.getAttribute('data-slug').indexOf(slug) === -1) ok = false
-      if (ok) {
-        for (var i = 0; i < tokens.length; i++) {
-          var t = tokens[i]
-          if (li.dataset.norm.indexOf(t) === -1 && li.dataset.gradeNorm.indexOf(t) === -1) { ok = false; break }
-        }
-      }
-      li.hidden = !ok
-      if (ok) shown++
-    })
-    var searching = unit !== null || lesson !== null || slug !== null || tokens.length > 0
-    Array.prototype.forEach.call(document.querySelectorAll('main section:not(#watch-search)'), function (sec) {
-      var any = Array.prototype.some.call(sec.querySelectorAll('li[data-search]'), function (li) { return !li.hidden })
-      sec.hidden = !any
-      // A book shortcut follows its own subject's rows, never the whole section.
-      Array.prototype.forEach.call(sec.querySelectorAll('.book-shortcut'), function (a) {
-        var subject = a.getAttribute('data-book-subject')
-        a.hidden = !Array.prototype.some.call(sec.querySelectorAll('li[data-search][data-subject]'), function (li) {
-          return !li.hidden && li.getAttribute('data-subject') === subject
-        })
-      })
-      var group = sec.querySelector('.book-shortcuts')
-      if (group) group.hidden = !Array.prototype.some.call(group.querySelectorAll('.book-shortcut'), function (a) { return !a.hidden })
-    })
+    var searching = input.value.trim() !== ''
+    sections.forEach(function (sec) { sec.hidden = searching })
     if (nav) nav.hidden = searching
-    status.textContent = !searching ? '' : (shown === 0 ? 'مفيش درس بالكلمة دي'
-      : shown === 1 ? 'درس واحد مطابق'
-      : shown === 2 ? 'درسان مطابقان'
-      : shown <= 10 ? shown + ' دروس مطابقة'
-      : shown + ' درس مطابق')
   }
   input.addEventListener('input', apply)
   apply()
