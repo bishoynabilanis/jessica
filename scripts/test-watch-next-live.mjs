@@ -9,8 +9,9 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { VIDEOS } from './watch-videos-data.mjs'
+import { runGenerator } from './lib/run-generator.mjs'
 
-execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+runGenerator('scripts/generate-watch.mjs')
 
 const unavailable = new Set(VIDEOS.filter((v) => v.unavailable).map((v) => v.id))
 // The data may legitimately hold no unavailable lesson: every page then has a

@@ -10,11 +10,12 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { HELD_LESSONS } from './held-lessons.mjs'
 import { VIDEOS } from './watch-videos-data.mjs'
+import { runGenerator } from './lib/run-generator.mjs'
 
 const known = new Set(VIDEOS.map((v) => v.id))
 for (const id of HELD_LESSONS) assert.ok(known.has(id), `held lesson ${id} is not a known video`)
 
-execFileSync('node', ['scripts/generate-subjects.mjs'], { stdio: 'pipe' })
+runGenerator('scripts/generate-subjects.mjs')
 
 const pages = execFileSync('sh', ['-c', 'ls public/welcome/grades/*/*/index.html'], { encoding: 'utf8' })
   .trim().split('\n').filter(Boolean)

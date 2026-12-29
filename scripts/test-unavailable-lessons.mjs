@@ -11,8 +11,9 @@ import { VIDEOS } from './watch-videos-data.mjs'
 import { HELD_LESSONS } from './held-lessons.mjs'
 import { subjectDestination } from './subject-links.mjs'
 import { readSitemapXml } from './sitemap-files.mjs'
+import { runGenerator } from './lib/run-generator.mjs'
 
-execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+runGenerator('scripts/generate-watch.mjs')
 
 const index = readFileSync('public/watch/index.html', 'utf8')
 const sitemap = readSitemapXml()
