@@ -302,6 +302,13 @@ def page(d, titles):
     html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a>'
                                 ' <a class="share share-fb" href="%s" target="_blank" rel="noopener">%s</a></p>'
                                 % (share, SHARE_TXT, share_fb, SHARE_FB_TXT), 1)
+    # The page told Google its date in JSON-LD and told the reader nothing: 138 of 138
+    # article pages carried no visible date at all. The line repeats the same
+    # datePublished value, so the two cannot drift.
+    rt_line = '<p class="rt">⏱ قراءة حوالي %d دقايق</p>\n' % reading_minutes(d)
+    if rt_line in html_page and '<p class="pub">' not in html_page:
+        pub_iso = d['upload_date'][:10]
+        html_page = html_page.replace(rt_line, rt_line + '<p class="pub">نُشر في <time datetime="%s">%s</time></p>\n' % (pub_iso, arabic_date(pub_iso)), 1)
     return html_page
 GRADE_EN = {1: 'Primary 1', 4: 'Primary 4', 5: 'Primary 5', 7: 'Prep 1', 8: 'Prep 2', 9: 'Prep 3'}
 SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البحث في المقالات / Search articles" hidden>'
@@ -318,6 +325,15 @@ SEARCH_CSS = ('#article-search{margin:20px 0;padding:12px 16px;border:1px solid 
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
              'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 LATEST_N = 10
+
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+def arabic_date(iso):
+    """2026-12-07 -> «٧ ديسمبر ٢٠٢٦»: the date the reader sees, in the same
+    digits and month names the rest of the site uses."""
+    y, m, d = iso[:10].split('-')
+    return '%s %s %s' % (str(int(d)).translate(AR_DIGITS), AR_MONTHS[int(m) - 1], str(int(y)).translate(AR_DIGITS))
+
 
 def grade_latest_block(lessons):
     """One row per grade carrying that grade's newest article.
