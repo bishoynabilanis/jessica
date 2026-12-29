@@ -749,6 +749,7 @@ ${gradeTargetCss}
   <div id="lesson-search"></div>${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
+  <p class="hub-links"><a href="../articles/">الشرح المكتوب لكل درس</a> | <a href="../learn/">الأدلة المرتبة لكل صف</a> | <a href="../welcome/quiz/">اختبارات سريعة</a></p>
 </main>
 <script>
 (function () {
