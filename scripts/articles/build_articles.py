@@ -491,6 +491,6 @@ def main():
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar=grade), encoding='utf-8')
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي'), encoding='utf-8')
     article_index(out, lessons, lessons_p1, links)
 if __name__ == '__main__': main()
