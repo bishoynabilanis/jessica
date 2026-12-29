@@ -494,6 +494,30 @@ def latest_block(lessons, n=LATEST_N, dates=None):
             '<p style="margin:8px 0 0;font-size:15px"><a href="../welcome/">صفحة الترحيب</a> · '
             '<a href="../welcome/feed.xml">تابع الجديد من الفيد</a></p></section>' % ''.join(rows))
 
+def review_entries(out):
+    """The four term-review pages, read back from their own pages.
+
+    The hub links them in its «مراجعة الترم الأول» line, so the search on the same
+    page has to know them too (idea 260). A review page that was not built cannot
+    enter the index, and the title is the page's own <h1>, not a second copy.
+    """
+    import build_review
+    rows = []
+    for slug, grade in sorted(build_review.REVIEW_GRADE.items()):
+        page = out / slug / 'index.html'
+        if not page.exists():
+            continue
+        html = page.read_text(encoding='utf-8')
+        m = re.search(r'<h1[^>]*>([^<]+)</h1>', html)
+        title = H.unescape(m.group(1)).strip() if m else ''
+        if not title:
+            continue
+        grade_ar = build_p1.G if grade == 1 else next(
+            (ar for ar, num in GRADE_NUM.items() if num == grade), '')
+        rows.append(dict(slug=slug, title=title, grade=grade, grade_ar=grade_ar,
+                         grade_en=GRADE_EN[grade], unit=0, kind='review'))
+    return rows
+
 def article_index(out, lessons, lessons_p1, links, dates=None):
     entries = [dict(slug=d['slug'], title=f"{d['ta']} | {d['te']}", grade=1, grade_ar=build_p1.G,
                     grade_en=GRADE_EN[1], unit=d['u']) for d in lessons_p1]
@@ -501,6 +525,7 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
                      grade_en=GRADE_EN[GRADE_NUM[d['grade']]], unit=d['unit']) for d in
                 sorted(lessons, key=lambda d: (GRADE_NUM[d['grade']], d['term'], d['unit'], d['lesson'], d['slug']))]
     out.mkdir(parents=True, exist_ok=True)
+    entries += review_entries(out)
     (out / 'search-index.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',

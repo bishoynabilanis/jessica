@@ -1070,5 +1070,41 @@
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
     "unit": 9
+  },
+  {
+    "slug": "review-t1-prep-1",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الإعدادي",
+    "grade": 7,
+    "grade_ar": "أولى إعدادي",
+    "grade_en": "Prep 1",
+    "unit": 0,
+    "kind": "review"
+  },
+  {
+    "slug": "review-t1-prep-2",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثاني الإعدادي",
+    "grade": 8,
+    "grade_ar": "تانية إعدادي",
+    "grade_en": "Prep 2",
+    "unit": 0,
+    "kind": "review"
+  },
+  {
+    "slug": "review-t1-prep-3",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثالث الإعدادي",
+    "grade": 9,
+    "grade_ar": "تالتة إعدادي",
+    "grade_en": "Prep 3",
+    "unit": 0,
+    "kind": "review"
+  },
+  {
+    "slug": "review-t1-primary-1",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الابتدائي",
+    "grade": 1,
+    "grade_ar": "الصف الأول الابتدائي",
+    "grade_en": "Primary 1",
+    "unit": 0,
+    "kind": "review"
   }
 ]
