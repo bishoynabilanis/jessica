@@ -650,9 +650,11 @@ function rowTitle(v) {
 
 function renderIndex() {
   const groups = new Map()
-  // An extra page is a supplementary skills video, not a book lesson: it keeps
-  // its own page and sitemap entry but never enters the book index.
-  for (const v of VIDEOS.filter((video) => !video.extra)) {
+  // An extra page is a supplementary skills video, not a book lesson. It keeps its
+  // own page and sitemap entry, and it is listed here too, in its own data position:
+  // leaving it out made the index disagree with the site, so a lesson with a page
+  // could not be found from /watch/ (idea 257).
+  for (const v of VIDEOS) {
     const label = GRADE_AR[v.grade] ?? String(v.grade)
     if (!groups.has(label)) groups.set(label, [])
     groups.get(label).push(v)
