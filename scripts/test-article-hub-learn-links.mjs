@@ -52,4 +52,36 @@ for (const page of PAGES) {
 }
 
 assert.deepEqual(problems, [], problems.join('; '))
-console.log(`article hub learn links: ${PAGES.length} hubs reach /learn/`)
+/*
+ * The destination, not only the presence: a grade that has its own ordered
+ * collection must link that collection, and every other hub must link the
+ * /learn/ index. A hub that links the wrong collection still resolves, so the
+ * check above would pass it — this is the check that catches it.
+ */
+const COLLECTION = { 'grade-5': 'prim5-english-t1', 'grade-9': 'prep3-english-t1' }
+const wrongDestination = []
+for (const page of PAGES) {
+  const html = readFileSync(page, 'utf8')
+  const targets = [...html.matchAll(/href="([^"]*learn[^"]*)"/g)]
+    .map((m) => linkTarget(page, m[1]))
+    .filter((t) => t && t.endsWith('/index.html'))
+  const name = page.match(/articles\/(grade-\d+|primary-\d+)\/index\.html$/)?.[1]
+  const want = COLLECTION[name]
+  if (want) {
+    if (!targets.some((t) => t.endsWith(`/learn/${want}/index.html`))) {
+      wrongDestination.push(`${page} should link /learn/${want}/ but links ${targets.join(', ') || 'nothing'}`)
+    }
+    continue
+  }
+  const toCollection = targets.filter((t) => /\/learn\/[^/]+\/index\.html$/.test(t))
+  if (toCollection.length) {
+    wrongDestination.push(`${page} has no ordered collection of its own but links one: ${toCollection.join(', ')}`)
+  }
+  if (!targets.some((t) => t.endsWith('/learn/index.html'))) {
+    wrongDestination.push(`${page} should link the /learn/ index but links ${targets.join(', ') || 'nothing'}`)
+  }
+}
+
+assert.deepEqual(wrongDestination, [], wrongDestination.join('; '))
+
+console.log(`article hub learn links: ${PAGES.length} hubs reach /learn/, each at its own destination`)
