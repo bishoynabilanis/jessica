@@ -8,7 +8,9 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg'
 // The build injects the hashed entry bundles here (index.html references), so
 // a first visit can boot with no network even before any route is revisited.
 const ASSETS = Array.isArray(self.JESSICA_ASSETS) ? self.JESSICA_ASSETS : []
-const ARTICLE_SEARCH = ['./articles/', './articles/index.html', './articles/search.js', './articles/search-index.json']
+// search.js imports two modules (its own rules and the /watch/ grade parsing), so an
+// offline article search needs them cached too — a missing import fails the whole module.
+const ARTICLE_SEARCH = ['./articles/', './articles/index.html', './articles/search.js', './articles/search-core.mjs', './watch/search-core.mjs', './articles/search-index.json']
 const ARTICLE_SEARCH_PATHS = new Set(ARTICLE_SEARCH.map((path) => new URL(path, self.registration.scope).pathname))
 // Only real app-shell responses may be written under the shell key; a hub or
 // lesson HTML must never become the offline fallback for the app root.

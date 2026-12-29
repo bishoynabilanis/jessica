@@ -5,7 +5,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p1-t1-u1-l3",
@@ -13,7 +14,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p1-t1-u2-l1",
@@ -21,7 +23,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p1-t1-u2-l3",
@@ -29,7 +32,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p1-t1-u3-l1",
@@ -37,7 +41,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p1-t1-u3-l3",
@@ -45,7 +50,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p1-t1-u4-l1",
@@ -53,7 +59,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p1-t1-u4-l3",
@@ -61,7 +68,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p1-t1-u5-l1",
@@ -69,7 +77,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p1-t1-u5-l3",
@@ -77,7 +86,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p1-t1-u6-l1",
@@ -85,7 +95,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p1-t1-u6-l3",
@@ -93,7 +104,8 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p4-t1-u2-l1",
@@ -101,7 +113,8 @@
     "grade": 4,
     "grade_ar": "رابعة ابتدائي",
     "grade_en": "Primary 4",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p4-t1-u2-l2",
@@ -109,7 +122,8 @@
     "grade": 4,
     "grade_ar": "رابعة ابتدائي",
     "grade_en": "Primary 4",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p4-t1-u2-l3",
@@ -117,7 +131,8 @@
     "grade": 4,
     "grade_ar": "رابعة ابتدائي",
     "grade_en": "Primary 4",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p4-t1-u2-l4",
@@ -125,7 +140,8 @@
     "grade": 4,
     "grade_ar": "رابعة ابتدائي",
     "grade_en": "Primary 4",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p4-t1-u2-l5",
@@ -133,7 +149,8 @@
     "grade": 4,
     "grade_ar": "رابعة ابتدائي",
     "grade_en": "Primary 4",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p5-t1-u5-l1",
@@ -141,7 +158,8 @@
     "grade": 5,
     "grade_ar": "خامسة ابتدائي",
     "grade_en": "Primary 5",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p5-t1-u5-l2",
@@ -149,7 +167,8 @@
     "grade": 5,
     "grade_ar": "خامسة ابتدائي",
     "grade_en": "Primary 5",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l1",
@@ -157,7 +176,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l2",
@@ -165,7 +185,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l3",
@@ -173,7 +194,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l4",
@@ -181,7 +203,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l5",
@@ -189,7 +212,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u1-l6",
@@ -197,7 +221,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l1",
@@ -205,7 +230,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l2",
@@ -213,7 +239,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l3",
@@ -221,7 +248,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l4",
@@ -229,7 +257,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l5",
@@ -237,7 +266,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u2-l6",
@@ -245,7 +275,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l1",
@@ -253,7 +284,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l2",
@@ -261,7 +293,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l3",
@@ -269,7 +302,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l4",
@@ -277,7 +311,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l5",
@@ -285,7 +320,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u3-l6",
@@ -293,7 +329,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l1",
@@ -301,7 +338,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l2",
@@ -309,7 +347,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l3",
@@ -317,7 +356,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l4",
@@ -325,7 +365,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l5",
@@ -333,7 +374,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u4-l6",
@@ -341,7 +383,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l1",
@@ -349,7 +392,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l2",
@@ -357,7 +401,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l3",
@@ -365,7 +410,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l4",
@@ -373,7 +419,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l5",
@@ -381,7 +428,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u5-l6",
@@ -389,7 +437,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l1",
@@ -397,7 +446,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l2",
@@ -405,7 +455,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l3",
@@ -413,7 +464,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l4",
@@ -421,7 +473,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l5",
@@ -429,7 +482,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-u6-l6",
@@ -437,7 +491,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "pr1-t1-r1-l1",
@@ -445,7 +500,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 8
+    "unit": 8,
+    "term": 1
   },
   {
     "slug": "pr1-t1-r1-l2",
@@ -453,7 +509,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 8
+    "unit": 8,
+    "term": 1
   },
   {
     "slug": "pr1-t1-r2-l1",
@@ -461,7 +518,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 9
+    "unit": 9,
+    "term": 1
   },
   {
     "slug": "pr1-t1-r2-l2",
@@ -469,7 +527,8 @@
     "grade": 7,
     "grade_ar": "أولى إعدادي",
     "grade_en": "Prep 1",
-    "unit": 9
+    "unit": 9,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l1",
@@ -477,7 +536,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l2",
@@ -485,7 +545,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l3",
@@ -493,7 +554,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l4",
@@ -501,7 +563,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l5",
@@ -509,7 +572,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u1-l6",
@@ -517,7 +581,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l1",
@@ -525,7 +590,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l2",
@@ -533,7 +599,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l3",
@@ -541,7 +608,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l4",
@@ -549,7 +617,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l5",
@@ -557,7 +626,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u2-l6",
@@ -565,7 +635,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l1",
@@ -573,7 +644,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l2",
@@ -581,7 +653,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l3",
@@ -589,7 +662,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l4",
@@ -597,7 +671,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l5",
@@ -605,7 +680,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u3-l6",
@@ -613,7 +689,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l1",
@@ -621,7 +698,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l2",
@@ -629,7 +707,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l3",
@@ -637,7 +716,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l4",
@@ -645,7 +725,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l5",
@@ -653,7 +734,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u4-l6",
@@ -661,7 +743,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l1",
@@ -669,7 +752,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l2",
@@ -677,7 +761,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l3",
@@ -685,7 +770,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l4",
@@ -693,7 +779,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l5",
@@ -701,7 +788,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u5-l6",
@@ -709,7 +797,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l1",
@@ -717,7 +806,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l2",
@@ -725,7 +815,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l3",
@@ -733,7 +824,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l4",
@@ -741,7 +833,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l5",
@@ -749,7 +842,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p2-t1-u6-l6",
@@ -757,7 +851,8 @@
     "grade": 8,
     "grade_ar": "تانية إعدادي",
     "grade_en": "Prep 2",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l1",
@@ -765,7 +860,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l2",
@@ -773,7 +869,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l3",
@@ -781,7 +878,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l4",
@@ -789,7 +887,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l5",
@@ -797,7 +896,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u1-l6",
@@ -805,7 +905,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 1
+    "unit": 1,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l1",
@@ -813,7 +914,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l2",
@@ -821,7 +923,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l3",
@@ -829,7 +932,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l4",
@@ -837,7 +941,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l5",
@@ -845,7 +950,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l6",
@@ -853,7 +959,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u2-l7",
@@ -861,7 +968,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 2
+    "unit": 2,
+    "term": 1
   },
   {
     "slug": "p3-t1-u3-l4",
@@ -869,7 +977,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p3-t1-u3-l5",
@@ -877,7 +986,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p3-t1-u3-l6",
@@ -885,7 +995,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 3
+    "unit": 3,
+    "term": 1
   },
   {
     "slug": "p3-t1-u4-l1",
@@ -893,7 +1004,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p3-t1-u4-l2",
@@ -901,7 +1013,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p3-t1-u4-l5",
@@ -909,7 +1022,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 4
+    "unit": 4,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l1",
@@ -917,7 +1031,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l2",
@@ -925,7 +1040,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l3",
@@ -933,7 +1049,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l4",
@@ -941,7 +1058,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l5",
@@ -949,7 +1067,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l6",
@@ -957,7 +1076,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u5-l7",
@@ -965,7 +1085,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 5
+    "unit": 5,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l1",
@@ -973,7 +1094,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l2",
@@ -981,7 +1103,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l3",
@@ -989,7 +1112,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l4",
@@ -997,7 +1121,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l5",
@@ -1005,7 +1130,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l6",
@@ -1013,7 +1139,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-u6-l7",
@@ -1021,7 +1148,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 6
+    "unit": 6,
+    "term": 1
   },
   {
     "slug": "p3-t1-r1-l1",
@@ -1029,7 +1157,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 8
+    "unit": 8,
+    "term": 1
   },
   {
     "slug": "p3-t1-r1-l2",
@@ -1037,7 +1166,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 8
+    "unit": 8,
+    "term": 1
   },
   {
     "slug": "p3-t1-r1-l3",
@@ -1045,7 +1175,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 8
+    "unit": 8,
+    "term": 1
   },
   {
     "slug": "p3-t1-r2-l1",
@@ -1053,7 +1184,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 9
+    "unit": 9,
+    "term": 1
   },
   {
     "slug": "p3-t1-r2-l2",
@@ -1061,7 +1193,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 9
+    "unit": 9,
+    "term": 1
   },
   {
     "slug": "p3-t1-r2-l3",
@@ -1069,34 +1202,8 @@
     "grade": 9,
     "grade_ar": "تالتة إعدادي",
     "grade_en": "Prep 3",
-    "unit": 9
-  },
-  {
-    "slug": "review-t1-prep-1",
-    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الإعدادي",
-    "grade": 7,
-    "grade_ar": "أولى إعدادي",
-    "grade_en": "Prep 1",
-    "unit": 0,
-    "kind": "review"
-  },
-  {
-    "slug": "review-t1-prep-2",
-    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثاني الإعدادي",
-    "grade": 8,
-    "grade_ar": "تانية إعدادي",
-    "grade_en": "Prep 2",
-    "unit": 0,
-    "kind": "review"
-  },
-  {
-    "slug": "review-t1-prep-3",
-    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثالث الإعدادي",
-    "grade": 9,
-    "grade_ar": "تالتة إعدادي",
-    "grade_en": "Prep 3",
-    "unit": 0,
-    "kind": "review"
+    "unit": 9,
+    "term": 1
   },
   {
     "slug": "review-t1-primary-1",
@@ -1104,7 +1211,38 @@
     "grade": 1,
     "grade_ar": "الصف الأول الابتدائي",
     "grade_en": "Primary 1",
-    "unit": 0,
-    "kind": "review"
+    "unit": null,
+    "kind": "review",
+    "term": 1
+  },
+  {
+    "slug": "review-t1-prep-1",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الأول الإعدادي",
+    "grade": 7,
+    "grade_ar": "أولى إعدادي",
+    "grade_en": "Prep 1",
+    "unit": null,
+    "kind": "review",
+    "term": 1
+  },
+  {
+    "slug": "review-t1-prep-2",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثاني الإعدادي",
+    "grade": 8,
+    "grade_ar": "تانية إعدادي",
+    "grade_en": "Prep 2",
+    "unit": null,
+    "kind": "review",
+    "term": 1
+  },
+  {
+    "slug": "review-t1-prep-3",
+    "title": "مراجعة الترم الأول — شرح إنجليزي الصف الثالث الإعدادي",
+    "grade": 9,
+    "grade_ar": "تالتة إعدادي",
+    "grade_en": "Prep 3",
+    "unit": null,
+    "kind": "review",
+    "term": 1
   }
 ]
