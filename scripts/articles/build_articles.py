@@ -334,10 +334,16 @@ def page(d, titles):
     note = ex(d.get('note_html') or '')
     c = d['cta']
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a> · <a href="%s">فيسبوك</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']), FB)
+    # Open Graph wants the same dates the page already declares in its JSON-LD:
+    # article:published_time mirrors datePublished, and article:modified_time is added
+    # only for a page that carries a dateModified (idea 253).
+    art_time_meta = '<meta property="article:published_time" content="%s">' % e(article['datePublished'])
+    if article.get('dateModified'):
+        art_time_meta += '<meta property="article:modified_time" content="%s">' % e(article['dateModified'])
     html_page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
-      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
+      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n%s<meta property="og:image" content="https://i.ytimg.com/vi/%s/hqdefault.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
       '%s'
@@ -350,7 +356,7 @@ def page(d, titles):
       '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
-      e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
+      e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), art_time_meta, d['video_id'], CSS, jld(article), jld(video), jld(crumbs),
       e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link + quiz,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
