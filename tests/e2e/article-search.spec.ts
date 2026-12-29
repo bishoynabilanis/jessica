@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const entries = JSON.parse(readFileSync('public/articles/search-index.json', 'utf8')) as
   { slug: string; title: string; grade: number; unit: number }[]
@@ -101,13 +101,25 @@ test('the articles hub links the newest article of every grade', () => {
   const GRADES: Record<string, number> = {
     'رابعة ابتدائي': 4, 'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9,
   }
+  // The block prints each article's datePublished and picks on that same date, so this
+  // reads the pages too. Picking on dateModified instead once chose a different lesson
+  // than the row showed (a grade-9 row dated 7 December under rows dated 19 December).
+  const published = new Map<string, string>()
+  for (const entry of readdirSync('public/articles', { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const file = `public/articles/${entry.name}/index.html`
+    if (!existsSync(file)) continue
+    const date = (readFileSync(file, 'utf8').match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1]
+    if (date) published.set(entry.name, date.slice(0, 10))
+  }
   const newest = new Map<number, { slug: string; date: string }>()
   for (const file of readdirSync('scripts/articles/data').filter((name) => name.endsWith('.json'))) {
     const lesson = JSON.parse(readFileSync(`scripts/articles/data/${file}`, 'utf8')) as
-      { slug: string; grade: string; dateModified?: string; upload_date?: string }
+      { slug: string; grade: string }
     const grade = GRADES[lesson.grade]
     if (!grade) continue
-    const date = lesson.dateModified ?? (lesson.upload_date ?? '').slice(0, 10)
+    const date = published.get(lesson.slug)
+    if (!date) continue
     const current = newest.get(grade)
     if (!current || `${date}:${lesson.slug}` > `${current.date}:${current.slug}`) {
       newest.set(grade, { slug: lesson.slug, date })

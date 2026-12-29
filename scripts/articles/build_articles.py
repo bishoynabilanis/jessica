@@ -82,7 +82,12 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  "iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}details{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:8px 0}"
  "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
  ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}"
- ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}")
+ ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}"
+ ".pubdate{color:#6b7280;font-size:15px;white-space:nowrap}.pubdate time{font-variant-numeric:normal}"
+ # One lesson per row, with air between them: on a phone the date and the video button
+ # sit under the title, and without a gap the date reads as belonging to the next lesson.
+ "ul.hub-links{list-style:none;padding:0}ul.hub-links>li{padding:12px 0;border-top:1px solid #e7e2d8}"
+ "ul.hub-links>li:first-child{border-top:0;padding-top:4px}")
 PRINT_BTN='<p><button type="button" class="printbtn">اطبع المقال بالإجابات</button></p>'
 SHARE_TXT='شارك على واتساب'
 SHARE_FB_TXT='شارك على فيسبوك'
@@ -335,7 +340,38 @@ def arabic_date(iso):
     return '%s %s %s' % (str(int(d)).translate(AR_DIGITS), AR_MONTHS[int(m) - 1], str(int(y)).translate(AR_DIGITS))
 
 
-def grade_latest_block(lessons):
+def published_dates(out):
+    """slug -> the date its own article page declares in JSON-LD.
+
+    Read back from the built pages instead of recomputed from the data: the p1
+    pages are written by build_p1.py from its own source, and a hub that shows a
+    date the article does not declare is worse than no date at all.
+    """
+    dates = {}
+    try:
+        names = os.listdir(out)
+    except OSError:
+        return dates
+    for name in names:
+        f = os.path.join(out, name, 'index.html')
+        if not os.path.isfile(f):
+            continue
+        try:
+            html = open(f, encoding='utf-8').read()
+        except OSError:
+            continue
+        m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', html)
+        if m:
+            dates[name] = m.group(1)[:10]
+    return dates
+
+
+def stamp(iso):
+    """The one visible-date markup the whole site uses, so every surface agrees."""
+    return '<span class="pubdate"><time datetime="%s">%s</time></span>' % (iso, arabic_date(iso))
+
+
+def grade_latest_block(lessons, dates=None):
     """One row per grade carrying that grade's newest article.
 
     The «أحدث المقالات» block is ordered by the lesson video's publish date, so a
@@ -346,7 +382,11 @@ def grade_latest_block(lessons):
     """
     best = {}
     for d in lessons:
-        dt = content_date(d)
+        # Pick by the date the row prints, not by dateModified: choosing on one date and
+        # showing another left a grade row dated 7 December above rows dated 19 December
+        # in the same block (Yasser on 3ed0f0a6). The data rule stays as the fallback for
+        # a page whose date could not be read back.
+        dt = (dates or {}).get(d['slug']) or d.get('dateModified') or (d.get('upload_date') or '')[:10]
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
             continue
         grade = GRADE_NUM.get(d['grade'])
@@ -361,28 +401,33 @@ def grade_latest_block(lessons):
     rows = []
     for grade in sorted(best):
         _dt, slug, title, grade_ar = best[grade]
-        rows.append('<li><a href="%s/">%s</a> <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
-                    % (e(slug), e(title), grade, e(grade_ar)))
+        shown = (dates or {}).get(slug)
+        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
+                    % (e(slug), e(title), stamp(shown) if shown else '', grade, e(grade_ar)))
     return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
             'أحدث مقال في كل صف</h2><ul style="list-style:none;padding:0;display:grid;gap:8px">%s</ul>'
             '</section>' % ''.join(rows))
 
 
-def latest_block(lessons, n=LATEST_N):
+def latest_block(lessons, n=LATEST_N, dates=None):
     """The newest dated articles, so the hub that advertises «أحدث الدروس والمقالات»
     actually shows some. The date is the same one the article's own dateModified uses."""
     dated = []
     for d in lessons:
-        dt = content_date(d)
-        if re.match(r'^\d{4}-\d{2}-\d{2}$', dt or ''):
-            dated.append((dt, d['slug'], d['title'], d['grade']))
+        # Order by the date the row prints, not by dateModified: sorting on one date
+        # and showing another left «أحدث المقالات» out of order (7 December above
+        # 28 December, Ibrahim on #448). content_date stays the fallback for a page
+        # whose date could not be read back.
+        shown = (dates or {}).get(d['slug']) or content_date(d)
+        if re.match(r'^\d{4}-\d{2}-\d{2}$', shown or ''):
+            dated.append((shown, d['slug'], d['title'], d['grade']))
     dated.sort(key=lambda r: (r[0], r[1]), reverse=True)
     rows = []
     for dt, slug, title, grade in dated[:n]:
-        _y, m, day = dt.split('-')
-        rows.append('<li><a href="%s/">%s</a> <span style="color:#6b7280;font-size:15px">%s · %d %s</span></li>'
-                    % (e(slug), e(title), e(grade), int(day), AR_MONTHS[int(m) - 1]))
+        shown = (dates or {}).get(slug)
+        rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px;white-space:nowrap">%s</span></li>'
+                    % (e(slug), e(title), stamp(shown) if shown else '', e(grade)))
     if not rows: return ''
     return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">أحدث المقالات</h2>'
@@ -390,7 +435,7 @@ def latest_block(lessons, n=LATEST_N):
             '<p style="margin:8px 0 0;font-size:15px"><a href="../welcome/">صفحة الترحيب</a> · '
             '<a href="../welcome/feed.xml">تابع الجديد من الفيد</a></p></section>' % ''.join(rows))
 
-def article_index(out, lessons, lessons_p1, links):
+def article_index(out, lessons, lessons_p1, links, dates=None):
     entries = [dict(slug=d['slug'], title=f"{d['ta']} | {d['te']}", grade=1, grade_ar=build_p1.G,
                     grade_en=GRADE_EN[1], unit=d['u']) for d in lessons_p1]
     entries += [dict(slug=d['slug'], title=d['title'], grade=GRADE_NUM[d['grade']], grade_ar=d['grade'],
@@ -409,7 +454,7 @@ def article_index(out, lessons, lessons_p1, links):
             '<a href="review-t1-primary-1/">أولى ابتدائي</a> · '
             '<a href="review-t1-prep-1/">أولى إعدادي</a> · '
             '<a href="review-t1-prep-2/">تانية إعدادي</a> · '
-            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons) + grade_latest_block(lessons)), encoding='utf-8')
+            '<a href="review-t1-prep-3/">تالتة إعدادي</a></p>', top=latest_block(lessons, dates=dates) + grade_latest_block(lessons, dates=dates), row_css=True), encoding='utf-8')
 
 # A hub row is (href, text), or (href, text, watch_slug) when that lesson has a
 # video page. The third element adds the same small «فيديو» link the review pages
@@ -427,7 +472,11 @@ HUB_VID_EXCLUDE = {
 HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
   'li.hub-row>a:first-child{flex:1 1 auto;min-width:0}'
   'li.hub-row>a.vid{flex:0 0 auto;min-height:44px;line-height:44px;padding:0 10px;border-radius:8px;'
-  'background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}')
+  'background:#e6f7f3;color:#0a5b50;font-size:15px;text-decoration:none}'
+  # A phone has no room for a long lesson title beside a date and a video button: the
+  # title takes its own line and the date sits with the button under it.
+  '@media(max-width:430px){li.hub-row{flex-wrap:wrap}li.hub-row>a:first-child{flex:1 1 100%}li.hub-row>.pubdate{order:2}'
+  'li.hub-row>a.vid{order:3}}')
 
 
 def english_playlist(grade):
@@ -447,18 +496,25 @@ def english_playlist(grade):
         return None
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False):
     rows = []
     has_vid = False
+    has_date = False
     for item in items:
         h, t = item[0], item[1]
         vid = item[2] if len(item) > 2 and item[2] else None
+        slug = h.rstrip('/').rsplit('/', 1)[-1]
+        when = (dates or {}).get(slug)
+        date = stamp(when) if when else ''
+        has_date = has_date or bool(date)
         if vid:
             has_vid = True
-            rows.append('<li class="hub-row"><a href="%s">%s</a>'
-                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), e(vid)))
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s'
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), date, e(vid)))
         else:
-            rows.append('<li><a href="%s">%s</a></li>' % (h, e(t)))
+            # Same row class either way: a plain <li> fell back to the list's own
+            # layout and the date sat glued to the title (grade-9, #448).
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, e(t), date))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     pl = english_playlist(watch_grade) if watch_grade else None
@@ -474,7 +530,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
@@ -501,6 +557,8 @@ def main():
             os.makedirs(os.path.join(out, d['slug']), exist_ok=True)
             open(os.path.join(out, d['slug'], 'index.html'), 'w', encoding='utf-8').write(lang_en(page(d, titles)))
     if not lessons: return
+    # The hubs stamp each lesson link with the date that lesson's own page declares.
+    dates = published_dates(out)
     grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
     links = [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades]
     lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n'])) if complete else []
@@ -515,7 +573,8 @@ def main():
                    for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
-              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g), encoding='utf-8')
+              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g,
+              dates=dates), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
             items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}",
@@ -523,6 +582,7 @@ def main():
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي', learn_grade=1), encoding='utf-8')
-    article_index(out, lessons, lessons_p1, links)
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي', learn_grade=1,
+              dates=dates), encoding='utf-8')
+    article_index(out, lessons, lessons_p1, links, dates=dates)
 if __name__ == '__main__': main()
