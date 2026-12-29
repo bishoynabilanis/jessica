@@ -47,6 +47,9 @@ export const SHARED_BODY_STRIP = [
   ['learn-hub', /<p class="learn-hub">[^\n]*?<\/p>/i],
   ['quiz-link', /<p class="quiz-link">[^\n]*?<\/p>/i],
   ['term-review', /<p class="term-review">[^\n]*?<\/p>/i],
+  // The watch page's own upload date (idea 256) repeats the date the page already
+  // declares in its VideoObject, so it must not read as a content change.
+  ['watch-pubdate', /<p class="pubdate"[^>]*><time[^>]*>[^<]*<\/time><\/p>/i],
 ]
 
 export const SHARED_HEAD_STRIP = [

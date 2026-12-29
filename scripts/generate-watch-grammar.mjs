@@ -303,6 +303,8 @@ a:hover { color: #064e45; text-decoration: underline; }
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <main id="main" tabindex="-1">
   <h1>${escText(video.titleAr)}</h1>
+  ${publishedTime(video)}
+
   <p class="meta">${meta}</p>
   <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}" title="${escAttr(video.titleAr)}" loading="lazy" allowfullscreen></iframe>
   <p>${escText(video.summaryAr)}</p>
@@ -314,6 +316,22 @@ ${shareLine(video.titleAr, `${BASE}/watch/grammar/${video.slug}/`)}
 </body>
 </html>
 `
+}
+
+/* The date a grammar video went up, in the same words and digits the article pages
+   use. The value is the video's own uploadDate, read in its own timezone (idea 256). */
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+function arabicDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''))
+  if (!m) return ''
+  const digit = (x) => String(x).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)])
+  return `${digit(Number(m[3]))} ${AR_MONTHS[Number(m[2]) - 1]} ${digit(m[1])}`
+}
+function publishedTime(video) {
+  const iso = video && video.uploadDate
+  const label = arabicDate(iso)
+  if (!iso || !label) return ''
+  return `<p class="pubdate" style="color:#6b7280;font-size:15px;margin:6px 0 14px"><time datetime="${escAttr(iso)}">${label}</time></p>`
 }
 
 const seenSlugs = new Set()

@@ -359,6 +359,26 @@ function neighbors(video) {
   return [step(-1), step(1)]
 }
 
+/* The date a lesson went up, in the same words and digits the article pages use
+   («١٨ ديسمبر ٢٠٢٦»). The value is the video's own uploadDate, read in its own
+   timezone: no page invents a date it does not have (idea 256). */
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+function arabicDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''))
+  if (!m) return ''
+  const digit = (s) => String(s).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)])
+  return `${digit(Number(m[3]))} ${AR_MONTHS[Number(m[2]) - 1]} ${digit(m[1])}`
+}
+function publishedTime(video) {
+  const iso = video && video.uploadDate
+  const label = arabicDate(iso)
+  if (!iso || !label) return ''
+  // Styled inline rather than by a page rule: a new line in the stylesheet would
+  // change every page's content fingerprint and move the sitemap lastmod (idea 256).
+  return `<p class="pubdate" style="color:#6b7280;font-size:15px;margin:6px 0 14px"><time datetime="${escAttr(iso)}">${label}</time></p>`
+}
+
 function renderUnavailablePage(video) {
   const [prev, next] = neighbors(video)
   const gradeAr = GRADE_AR[video.grade] ?? String(video.grade)
@@ -394,6 +414,7 @@ function renderUnavailablePage(video) {
       return link ? `<p class="subject-book"><a href="${escAttr(link.url)}">${escText(link.label)}</a></p>` : ''
     })(),
     SIBLING_P: '',
+    PUBLISHED_TIME: publishedTime(video),
     BREADCRUMB_JSON: breadcrumbJson(video, title),
   }, UNAVAILABLE_TEMPLATE)
 }
@@ -575,6 +596,7 @@ ${items}
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
     UPLOAD_DATE_ISO_WITH_TZ: video.uploadDate,
+    PUBLISHED_TIME: publishedTime(video),
     DURATION_JSON_LINE: sec ? `  "duration": ${escJson(isoDuration(sec))},\n` : '',
     NAV_LINKS: nav.join(' | '),
     ARTICLE_P: chaptersHtml + articleP + unitMoreHtml + quizP,
