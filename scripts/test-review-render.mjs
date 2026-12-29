@@ -9,13 +9,14 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, readFileSync, writeFileSync, rmSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { readSitemapXml } from './sitemap-files.mjs'
+import { runGenerator } from './lib/run-generator.mjs'
 
 const DATA = 'scripts/watch-videos-data.mjs'
 const BACKUP = '/tmp/watch-videos-data.review-render.bak'
 const IDS = ['zz-review-latin', 'zz-review-arabic', 'zz-review-labelonly']
 
 function build() {
-  execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+  runGenerator('scripts/generate-watch.mjs')
 }
 
 const original = readFileSync(DATA, 'utf8')

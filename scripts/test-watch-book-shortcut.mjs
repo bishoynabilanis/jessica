@@ -5,11 +5,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
+import { runGenerator } from './lib/run-generator.mjs'
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const PAGE_URL = `${BASE}/watch/`
 
-execFileSync('node', ['scripts/generate-watch.mjs'], { stdio: 'pipe' })
+runGenerator('scripts/generate-watch.mjs')
 const html = readFileSync('public/watch/index.html', 'utf8')
 
 const shortcuts = [...html.matchAll(/<a class="book-shortcut"[^>]*href="([^"]+)"[^>]*>/g)].map((m) => m[1])
