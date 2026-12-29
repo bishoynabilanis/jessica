@@ -2,16 +2,33 @@ import { expect, test } from '@playwright/test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
 const entries = JSON.parse(readFileSync('public/articles/search-index.json', 'utf8')) as
-  { slug: string; title: string; grade: number; unit: number }[]
+  { slug: string; title: string; grade: number; unit: number | null; kind?: string }[]
+// The four term-review pages are in the index too (idea 260), and they are not
+// lesson articles: no unit, and the hub links them rather than a grade folder.
+const lessons = entries.filter((entry) => entry.kind !== 'review')
+const reviews = entries.filter((entry) => entry.kind === 'review')
 
 test('generated search index includes every published lesson once', () => {
   const published = readdirSync('public/articles', { withFileTypes: true })
     .filter((dir) => dir.isDirectory() && /^(p1|p4|p5|pr1|p2|p3)-/.test(dir.name)).map((dir) => dir.name).sort()
-  expect(entries.map(({ slug }) => slug).sort()).toEqual(published)
-  for (const { slug, title, grade, unit } of entries) {
+  expect(lessons.map(({ slug }) => slug).sort()).toEqual(published)
+  for (const { slug, title, grade, unit } of lessons) {
     expect(title.trim()).not.toBe('')
     expect(grade).toBe(slug.startsWith('p1-') ? 1 : slug.startsWith('p4-') ? 4 : slug.startsWith('p5-') ? 5 : slug.startsWith('pr1-') ? 7 : slug.startsWith('p2-') ? 8 : 9)
-    expect(Number.isInteger(unit) && unit > 0).toBe(true)
+    expect(Number.isInteger(unit) && Number(unit) > 0).toBe(true)
+  }
+})
+
+test('the index carries the term-review pages the hub links', () => {
+  const hub = readFileSync('public/articles/index.html', 'utf8')
+  const linked = [...new Set([...hub.matchAll(/href="(review-t1-[a-z0-9-]+)\//g)].map((m) => m[1]))]
+  expect(linked.length).toBe(4)
+  expect(reviews.map(({ slug }) => slug).sort()).toEqual([...linked].sort())
+  for (const { slug, title, grade, unit } of reviews) {
+    expect(title.trim()).not.toBe('')
+    expect(grade).toBeGreaterThan(0)
+    expect(unit).toBeNull()
+    expect(slug.startsWith('review-t1-')).toBe(true)
   }
 })
 

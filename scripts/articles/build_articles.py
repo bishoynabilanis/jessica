@@ -380,7 +380,7 @@ SEARCH_FORM = ('<section id="article-search" role="search" aria-label="البح�
   '<input id="article-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="article-search-hint">'
   '<p id="article-search-hint">ابحث بالعنوان أو الصف أو الوحدة. <span lang="en" dir="ltr">Search by title, grade or unit.</span></p>'
   '<p id="article-search-status" role="status" aria-live="polite"></p><ul id="article-search-results" hidden></ul></section>'
-  '<script src="search.js" defer></script>')
+  '<script src="search.js" type="module"></script>')
 SEARCH_CSS = ('#article-search{margin:20px 0;padding:12px 16px;border:1px solid #ded9cf;border-radius:10px;background:#fff}'
   '#article-query{box-sizing:border-box;display:block;width:100%;min-height:44px;margin-top:6px;padding:6px 10px;font:inherit;border:1px solid #837f77;border-radius:6px}'
   '#article-search label{font-weight:600}#article-search-hint{font-size:.9em;margin:6px 0}#article-search-status:empty{margin:0}'
@@ -494,6 +494,34 @@ def latest_block(lessons, n=LATEST_N, dates=None):
             '<p style="margin:8px 0 0;font-size:15px"><a href="../welcome/">صفحة الترحيب</a> · '
             '<a href="../welcome/feed.xml">تابع الجديد من الفيد</a></p></section>' % ''.join(rows))
 
+def review_entries():
+    """The four term-review pages, from the same data the pages are built from.
+
+    The hub links them in its «مراجعة الترم الأول» line, so the search on the same
+    page has to know them too (idea 260). They come from review_t1.json — the source
+    build_review.py renders — so the index does not depend on which builder ran
+    first (Yasser on #458), and the title is the page's own <h1>.
+    """
+    data = Path(__file__).resolve().parent / 'review_t1.json'
+    if not data.exists():
+        return []
+    doc = json.loads(data.read_text(encoding='utf-8'))
+    rows = []
+    for page in doc.get('pages', []):
+        slug = page.get('slug') or ''
+        hub = page.get('grade_hub') or ''
+        m = re.search(r'grade-(\d+)', hub) or re.search(r'primary-(\d+)', hub)
+        title = (page.get('h1') or page.get('title') or '').strip()
+        if not slug or not m or not title:
+            continue
+        grade = int(m.group(1))
+        grade_ar = build_p1.G if grade == 1 else next(
+            (ar for ar, num in GRADE_NUM.items() if num == grade), '')
+        rows.append(dict(slug=slug, title=title, grade=grade, grade_ar=grade_ar,
+                         grade_en=GRADE_EN[grade], unit=None, kind='review'))
+    return rows
+
+
 def article_index(out, lessons, lessons_p1, links, dates=None):
     entries = [dict(slug=d['slug'], title=f"{d['ta']} | {d['te']}", grade=1, grade_ar=build_p1.G,
                     grade_en=GRADE_EN[1], unit=d['u']) for d in lessons_p1]
@@ -501,6 +529,12 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
                      grade_en=GRADE_EN[GRADE_NUM[d['grade']]], unit=d['unit']) for d in
                 sorted(lessons, key=lambda d: (GRADE_NUM[d['grade']], d['term'], d['unit'], d['lesson'], d['slug']))]
     out.mkdir(parents=True, exist_ok=True)
+    entries += review_entries()
+    # A term the reader can name («الترم الثاني») has to be filterable, and the slug
+    # already carries it: p2-t1-… is term 1, review-t1-… is term 1.
+    for entry in entries:
+        m = re.search(r'-t(\d)-', entry['slug'])
+        entry['term'] = int(m.group(1)) if m else 0
     (out / 'search-index.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
