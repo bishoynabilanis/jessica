@@ -263,6 +263,9 @@ def make(d):
     pub = _json.loads(ov['article']).get('datePublished') if ov.get('article') else WATCH.get(slug, (None, None))[0]
     if pub:
         pub_iso = pub[:10]
+        # The page's Open Graph block now carries the same date its JSON-LD declares
+        # (idea 253). These twelve pages have no dateModified, so no modified_time.
+        head_extra += '<meta property="article:published_time" content="%s">' % esc(pub)
         if not ov.get('article'):
             head_extra += article_jsonld(slug, ttl, meta, url, pub)
         html = html.replace('</h1>', '</h1>\n<p class="pub">نُشر في <time datetime="%s">%s</time></p>' % (pub_iso, arabic_date(pub_iso)), 1)
