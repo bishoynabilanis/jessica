@@ -4,7 +4,7 @@
 Usage: build_articles.py [--data DIR] [--out DIR] [--hubs-only | --index-only]
 Custom data requires an isolated --out. Full builds include the Primary 1 hub."""
 import argparse, json, glob, os, re, sys, html as H, subprocess
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 from pathlib import Path
 
 import build_p1
@@ -555,6 +555,36 @@ def english_playlist(grade):
         return None
 
 
+def hub_jsonld(canon, title, items):
+    """The structured data a hub page never had (idea 254): where the page sits, and
+    the lessons it lists, in the order it lists them.
+
+    A BreadcrumbList mirrors the trail the page already shows (الرئيسية ← المقالات ←
+    الصف), and an ItemList carries the same lesson links in the same order. Both are
+    additive: nothing on the page changes, and the fingerprints in
+    scripts/head-links.mjs strip them so the sitemap does not move.
+    """
+    home, arts = BASE + '/', BASE + '/articles/'
+    trail = [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": home},
+             {"@type": "ListItem", "position": 2, "name": "المقالات", "item": arts}]
+    if canon.rstrip('/') != arts.rstrip('/'):
+        trail.append({"@type": "ListItem", "position": 3, "name": title, "item": canon})
+    crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": trail}
+    elems, seen = [], set()
+    for it in items:
+        href = it[0] if isinstance(it, (list, tuple)) else it
+        u = urljoin(canon, str(href))
+        if u in seen:
+            continue
+        seen.add(u)
+        elems.append({"@type": "ListItem", "position": len(elems) + 1, "url": u})
+    lst = {"@context": "https://schema.org", "@type": "ItemList",
+           "numberOfItems": len(elems), "itemListElement": elems}
+    return ('<script type="application/ld+json" data-hub="breadcrumb">%s</script>'
+            '<script type="application/ld+json" data-hub="items">%s</script>'
+            % (json.dumps(crumb, ensure_ascii=False), json.dumps(lst, ensure_ascii=False)))
+
+
 def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False):
     rows = []
     has_vid = False
@@ -586,10 +616,12 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
         watch += ('<p><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · '
                   '<a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a> · '
                   '<a href="../../welcome/grades/">كتب الصف</a></p>' % (share, share_fb))
-    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
       '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+    return page.replace('</head>', hub_jsonld(canon, title, items) + '</head>', 1)
+
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
