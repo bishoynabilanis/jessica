@@ -96,6 +96,59 @@ PRINT_JS = ('<script>(function(){var b=document.querySelector(".printbtn");'
  'window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});'
  'window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>')
 def e(s): return H.escape(str(s), quote=True)
+
+
+def bdi(s):
+    """Escape a title and isolate its Latin runs, character by character, so a trailing
+    «!» or «?» stays on the English side while every Arabic character stays in the
+    paragraph direction. A title like «… | Unit 5 Lesson 6 | Come, Explore with Us!» is
+    Arabic with an English tail: without isolation the neutral «!» takes the paragraph
+    direction and lands at the wrong end of the line.
+
+    Only Latin letters, the digits and spaces stuck to them, and their own punctuation
+    go inside the island. A separator between two Latin segments («Unit 1 | The School
+    Garden Project») stays inside, because splitting there made the paragraph reorder
+    the segments. Anything Arabic-led stays outside: inside dir="ltr" a page range flips
+    («ص 37–36») and the brackets of «(تالتة إعدادي)» turn around (Yasser on #450).
+
+    The lesson number is part of the English stretch even when it trails the last Latin
+    letter («Unit 3 Lesson 1»): an island that stopped at the «n» left the «1» behind
+    and the row read «1 Unit 3 Lesson» (Ibrahim on #7543d4c).
+    """
+    text = str(s)
+    out, pos = [], 0
+    for m in re.finditer(r'[^\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+', text):
+        chunk = m.group(0)
+        out.append(e(text[pos:m.start()]))
+        pos = m.end()
+        latin = list(re.finditer(r'[A-Za-z]', chunk))
+        if not latin:
+            out.append(e(chunk))
+            continue
+        a, b = latin[0].start(), latin[-1].end()
+        # Take the digits and spaces glued to the stretch on both sides, so the lesson
+        # number travels with the English it belongs to.
+        lead = re.search(r'[\s0-9]*$', chunk[:a])
+        a -= len(lead.group(0))
+        while a < b and chunk[a] == ' ':
+            a += 1
+        trail = re.match(r'[\s0-9]*', chunk[b:])
+        b += len(trail.group(0))
+        # A «!», «?» or «.» written straight after the stretch is part of the English
+        # sentence; anything else at the edge belongs to the Arabic around it.
+        punct = re.match(r'[!?.]+', chunk[b:])
+        if punct:
+            b += punct.end()
+        while b > a and chunk[b - 1] == ' ':
+            b -= 1
+        if b <= a:
+            out.append(e(chunk))
+            continue
+        out.append(e(chunk[:a]) + '<bdi dir="ltr">' + e(chunk[a:b]) + '</bdi>' + e(chunk[b:]))
+    out.append(e(text[pos:]))
+    return ''.join(out)
+
+
 def safe_html(s, where):
     """Data HTML is trusted repo content but still limited to a small tag set, no attributes except dir/colspan."""
     for m in re.finditer(r'<(/?)([A-Za-z0-9]+)([^>]*)>', s):
@@ -403,7 +456,7 @@ def grade_latest_block(lessons, dates=None):
         _dt, slug, title, grade_ar = best[grade]
         shown = (dates or {}).get(slug)
         rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <a href="grade-%d/" style="font-size:15px">افتح قسم %s</a></li>'
-                    % (e(slug), e(title), stamp(shown) if shown else '', grade, e(grade_ar)))
+                    % (e(slug), bdi(title), stamp(shown) if shown else '', grade, e(grade_ar)))
     return ('<section id="per-grade" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">'
             'أحدث مقال في كل صف</h2><ul style="list-style:none;padding:0;display:grid;gap:8px">%s</ul>'
@@ -427,7 +480,7 @@ def latest_block(lessons, n=LATEST_N, dates=None):
     for dt, slug, title, grade in dated[:n]:
         shown = (dates or {}).get(slug)
         rows.append('<li class="hub-row"><a href="%s/">%s</a> %s <span style="color:#6b7280;font-size:15px;white-space:nowrap">%s</span></li>'
-                    % (e(slug), e(title), stamp(shown) if shown else '', e(grade)))
+                    % (e(slug), bdi(title), stamp(shown) if shown else '', e(grade)))
     if not rows: return ''
     return ('<section id="latest" style="margin:24px 0;padding:14px 16px;border:1px solid #ded9cf;'
             'border-radius:10px;background:#fff"><h2 style="margin:0 0 8px;font-size:1.15em">أحدث المقالات</h2>'
@@ -510,11 +563,11 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
         if vid:
             has_vid = True
             rows.append('<li class="hub-row"><a href="%s">%s</a>%s'
-                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, e(t), date, e(vid)))
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, bdi(t), date, e(vid)))
         else:
             # Same row class either way: a plain <li> fell back to the list's own
             # layout and the date sat glued to the title (grade-9, #448).
-            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, e(t), date))
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, bdi(t), date))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     pl = english_playlist(watch_grade) if watch_grade else None

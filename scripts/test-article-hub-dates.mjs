@@ -75,10 +75,20 @@ chk(outOfOrder.length === 0, `latest articles are newest first (out of order at 
 /* A page that uses the row class must also carry its rule: /articles/ had 21
    hub-row rows and no li.hub-row{} in its own style, because the CSS was added only
    when the page's own item list had a video (Ibrahim on 3a42b836). */
-const noCss = hubs.filter((f) => {
+/* Widened to every page under public/, not only the seven article hubs (Yasser on
+   #448): any page that adopts the row class must bring its rule with it. */
+const publicPages = [];
+(function walk(dir) {
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, d.name);
+    if (d.isDirectory()) walk(f);
+    else if (d.name.endsWith('.html')) publicPages.push(f);
+  }
+})('public');
+const noCss = publicPages.filter((f) => {
   const html = fs.readFileSync(f, 'utf8');
   return html.includes('class="hub-row"') && !html.includes('li.hub-row{');
-}).map((f) => path.basename(path.dirname(f)));
+}).map((f) => f.replace(/\\/g, '/'));
 chk(noCss.length === 0, `pages with hub-row rows but no li.hub-row rule: ${noCss.join(', ')}`);
 
 /* «أحدث مقال في كل صف» is one row per grade, so it cannot be checked for order; it is
