@@ -12,6 +12,8 @@ PAGES = [
  dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
 ]
 APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
+# Grade quizzes that already exist on the site; a grade missing here names none.
+QUIZ = {5: 'primary-5', 9: 'prep-3'}
 def _watch_ids():
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'watch-videos-data.mjs')
     try: return set(re.findall(r'id: "([^"]+)"', open(f, encoding='utf-8').read()))
@@ -63,6 +65,11 @@ def rowname(d):
     t = d['title'].split(' | ')[0]
     if t.startswith(('Unit', 'Review')): return t
     return 'Unit %d Lesson %d %s' % (d['unit'], d['lesson'], d['topic_en'])
+def quizline(p):
+    """One line to the grade's quick quiz, on the grades that have one."""
+    q = QUIZ.get(p['gnum'])
+    if not q: return ''
+    return '<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار %s السريع في ٦٠ ثانية</a></p>\n' % (q, e(p['grade']))
 def build_page(p, lessons):
     n = len(lessons); na = sum(1 for d in lessons if d.get('slug')); units = len({d['unit'] for d in lessons}); canon = '%s/learn/%s/' % (BASE, p['slug'])
     t = title(p); m = meta(p, n, na); fq = faq(p, n, units, na)
@@ -80,9 +87,9 @@ def build_page(p, lessons):
     h1 = 'شرح %s %s %s' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل الشروحات</a></nav>\n'
       '<h1>%s</h1>\n<p>%s</p>\n<h2>الدروس</h2>\n%s\n<h2>أسئلة شائعة</h2>\n%s\n'
-      '<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../watch/#grade-%d">فيديوهات الصف</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
+      '%s<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../watch/#grade-%d">فيديوهات الصف</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
-      e(h1), e(intro(p, n, na)), table, fqh, p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
+      e(h1), e(intro(p, n, na)), table, fqh, quizline(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def build_index(built):
     canon = BASE + '/learn/'; t = 'شروحات مجانية لكل صف وترم | جيسيكا'
