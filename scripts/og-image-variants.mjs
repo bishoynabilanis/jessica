@@ -27,13 +27,18 @@ const VARIANTS = [
 ]
 // The placeholder YouTube serves for a size that does not exist is about 1 KB.
 const REAL_PICTURE_BYTES = 3000
-const CONCURRENCY = 8
+const CONCURRENCY = 3
 
-const ids = [...new Set(
-  fs.readdirSync(DATA).filter((name) => name.endsWith('.json'))
-    .map((name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8')).video_id)
-    .filter(Boolean),
-)].sort()
+// Two builders make article pages: build_articles.py reads scripts/articles/data,
+// and build_p1.py execs build.py, which keeps its own VID map for the twelve
+// Primary 1 pages. Both sets of ids belong in the map.
+const fromData = fs.readdirSync(DATA).filter((name) => name.endsWith('.json'))
+  .map((name) => JSON.parse(fs.readFileSync(path.join(DATA, name), 'utf8')).video_id)
+// build.py's map also carries ids for pages build_articles.py now builds; only the
+// twelve Primary 1 slugs are still published from build_p1.py.
+const fromBuild = [...fs.readFileSync('scripts/articles/build.py', 'utf8')
+  .matchAll(/'(p1-[a-z0-9-]+)': '([A-Za-z0-9_-]{11})'/g)].map((m) => m[2])
+const ids = [...new Set([...fromData, ...fromBuild].filter(Boolean))].sort()
 
 async function size(url) {
   try {
@@ -54,7 +59,7 @@ async function bestFor(id) {
 }
 
 const variants = {}
-const missing = []
+let missing = []
 let next = 0
 async function worker() {
   while (next < ids.length) {
@@ -65,6 +70,20 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: CONCURRENCY }, worker))
+
+// A burst of requests makes YouTube answer some of them with nothing. Asking again
+// for just the ones that came back empty tells a throttled check apart from a video
+// that really has no large thumbnail.
+if (missing.length) {
+  await new Promise((resolve) => setTimeout(resolve, 3000))
+  const again = []
+  for (const id of missing) {
+    const found = await bestFor(id)
+    if (found) variants[id] = found
+    else again.push(id)
+  }
+  missing = again
+}
 
 const sorted = Object.fromEntries(Object.keys(variants).sort().map((id) => [id, variants[id]]))
 fs.writeFileSync(OUT, JSON.stringify(sorted, null, 2) + '\n')

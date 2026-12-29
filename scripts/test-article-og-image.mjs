@@ -40,10 +40,9 @@ for (const file of pages) {
     chk(/\/og\.jpg$/.test(ogImage), `${file}: a page with no video uses the site card (${ogImage})`)
     continue
   }
-  // The twelve Primary 1 pages are not built by build_articles.py and `npm run
-  // content` does not regenerate them, so they still carry the old head. They are
-  // counted here and reported, not silently passed (follow-up, not this PR).
-  if (/\/p1-/.test(file)) { p1++; continue }
+  // The twelve Primary 1 pages have no working generator; scripts/normalize-og-image.mjs
+  // upgrades their head in place, so they are checked here like every other article.
+  if (/\/p1-/.test(file)) p1++
   articles++
   if (BAD === '1' && articles === 1) html = html.replace(/<meta property="og:image:width"[^>]*>/, '')
 
@@ -74,9 +73,9 @@ for (const file of pages) {
 }
 
 chk(articles > 100, `most pages are articles (${articles})`)
-chk(p1 === 12, `the twelve Primary 1 pages are outside this build (${p1})`)
+chk(p1 === 12, `the twelve Primary 1 pages are covered too (${p1})`)
 chk(seen.has('maxresdefault'), 'the articles use the large thumbnail')
 chk(Object.keys(recorded).length > 100, `the variant map covers the videos (${Object.keys(recorded).length})`)
 
 if (fails) { console.log(`article og image FAIL ${fails} of ${n}`); process.exit(1) }
-console.log(`article og image: ok (${articles} article pages, ${hubs} without a video, ${p1} Primary 1 pages still on the old head)`)
+console.log(`article og image: ok (${articles} article pages, ${hubs} without a video, ${p1} Primary 1 pages included)`)
