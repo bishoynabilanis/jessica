@@ -12,6 +12,12 @@ PAGES = [
  dict(slug='prep3-english-t1', prefix='p3-t1-', grade='تالتة إعدادي', gnum=9, subject='إنجليزي', term='ترم 1', termlong='الترم الأول', gradelong='الصف الثالث الإعدادي', newcur=True),
 ]
 APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
+# Videos with no article are part of the guide: the prep3 assessment corners are
+# video-only, so a rebuild without them silently drops a row and changes the
+# lesson count (39 -> 38). Default to the committed file so the count is the same
+# on every rebuild.
+_DEFAULT_VIDEOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'p3_videos.json')
+DEFAULT_VIDEOS = _DEFAULT_VIDEOS if os.path.exists(_DEFAULT_VIDEOS) else None
 # Grade hubs on /articles/ that have written explanations but no ordered collection
 # on /learn/ yet. Without these the page promises «شروحات لكل صف وترم» and then
 # shows two grades out of six.
@@ -115,7 +121,7 @@ def build_index(built):
 def main():
     a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']
     out = a[a.index('--out')+1]; lm = a[a.index('--lastmod')+1]; sm = a[a.index('--sitemap-out')+1] if '--sitemap-out' in a else None
-    vf = a[a.index('--videos')+1] if '--videos' in a else None; held = '--include-held' in a
+    vf = a[a.index('--videos')+1] if '--videos' in a else DEFAULT_VIDEOS; held = '--include-held' in a
     ls = []
     for dd in dds:
         for fn in sorted(glob.glob(os.path.join(dd, '*.json'))): ls.append(json.load(open(fn, encoding='utf-8')))
