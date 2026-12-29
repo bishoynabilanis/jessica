@@ -105,6 +105,22 @@ const articles = fs
 
 items.push(...lessons, ...articles)
 
+// Newest first. A reader with no pubDate orders an RSS feed by position, so the
+// static pages used to fill the top of the feed and the newest lesson sat at
+// item 135 of 194. Dated content leads, newest first; the undated static pages
+// follow in the order the priority sort above already gave them.
+{
+  const dated = items.filter((item) => iso(item.date))
+  const undated = items.filter((item) => !iso(item.date))
+  const stamp = (item) => {
+    const t = Date.parse(item.date)
+    return Number.isNaN(t) ? 0 : t
+  }
+  dated.sort((a, b) => stamp(b) - stamp(a))
+  items.length = 0
+  items.push(...dated, ...undated)
+}
+
 // Build time is not the publication time of these pages or a content-change date.
 // RSS allows both date fields to be omitted when there is no verified source.
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
