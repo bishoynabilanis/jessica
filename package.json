@@ -18,6 +18,7 @@
     "check:share": "node scripts/check-share.mjs",
     "check:term-review": "node scripts/test-term-review-links.mjs",
     "check:hub-links": "node scripts/test-hub-links.mjs",
+    "check:article-hub-learn": "node scripts/test-article-hub-learn-links.mjs",
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "check:head-links": "node scripts/test-head-links.mjs",
     "check:lastmod": "node scripts/test-sitemap-lastmod.mjs",

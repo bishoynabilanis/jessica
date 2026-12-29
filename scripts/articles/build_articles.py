@@ -10,6 +10,9 @@ from pathlib import Path
 import build_p1
 BASE = 'https://bishoynabilanis.github.io/jessica'
 FB = 'https://www.facebook.com/people/%D8%AC%D9%8A%D8%B3%D9%8A%D9%83%D8%A7-%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D9%83%D8%AA%D8%A8-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85/61597390977074/'
+# Paths resolve from this file, not the caller's working directory: a build run from another
+# directory must produce the same pages as one run from the repo root.
+REPO_ROOT = Path(__file__).resolve().parents[2]
 ISO_TZ = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$')
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
 REQ = ['slug','video_id','title','grade','term','unit','lesson','upload_date','meta_description','goals','think_first','steps',
@@ -207,10 +210,22 @@ def reading_minutes(d):
 QUIZ_SLUG = {1: 'primary-1', 2: 'primary-2', 3: 'primary-3', 4: 'primary-4', 5: 'primary-5',
              6: 'primary-6', 7: 'prep-1', 8: 'prep-2', 9: 'prep-3'}
 
+# Grades whose ordered guide exists on /learn/ as its own collection page.
+LEARN_COLLECTION = {5: 'prim5-english-t1', 9: 'prep3-english-t1'}
+
+def learn_link(grade):
+    """One line to the ordered guide on /learn/. A grade with a collection links it
+    directly; every other grade links the /learn/ hub, which lists them all."""
+    slug = LEARN_COLLECTION.get(grade)
+    if slug and (REPO_ROOT / ('public/learn/%s/index.html' % slug)).exists():
+        return ('<p class="learn-link"><a href="../../learn/%s/">شوف دروس الصف مرتّبة درس ورا درس</a></p>\n' % slug)
+    return '<p class="learn-link"><a href="../../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>\n'
+
+
 def quiz_link(grade, grade_ar):
     """The grade's 60-second quiz, linked only when that page was actually built."""
     slug = QUIZ_SLUG.get(grade)
-    if not slug or not os.path.exists('public/welcome/quiz/%s/index.html' % slug):
+    if not slug or not (REPO_ROOT / ('public/welcome/quiz/%s/index.html' % slug)).exists():
         return ''
     return ('<p class="quiz-link"><a href="../../welcome/quiz/%s/">جرّب اختبار رياضيات %s في ٦٠ ثانية</a></p>\n'
             % (slug, e(grade_ar)))
@@ -371,6 +386,7 @@ def article_index(out, lessons, lessons_p1, links):
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
       extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'
+            '<p class="learn-link"><a href="../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>'
             '<p class="yt-links"><a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a>'
             ' · <a href="https://www.youtube.com/@JessicaEduEG/playlists" target="_blank" rel="noopener">كل قوائم التشغيل بالترتيب</a></p>'
             '<p class="review-links">مراجعة الترم الأول: '
@@ -415,7 +431,7 @@ def english_playlist(grade):
         return None
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar=''):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None):
     rows = []
     has_vid = False
     for item in items:
@@ -442,7 +458,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if has_vid else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
     public = default_data.parents[2] / 'public' / 'articles'
@@ -483,7 +499,7 @@ def main():
                    for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
-              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar), encoding='utf-8')
+              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
             items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}",
@@ -491,6 +507,6 @@ def main():
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي'), encoding='utf-8')
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي', learn_grade=1), encoding='utf-8')
     article_index(out, lessons, lessons_p1, links)
 if __name__ == '__main__': main()
