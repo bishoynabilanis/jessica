@@ -58,6 +58,8 @@ assert.deepEqual(problems, [], problems.join('; '))
  * /learn/ index. A hub that links the wrong collection still resolves, so the
  * check above would pass it — this is the check that catches it.
  */
+/* Mirrors LEARN_COLLECTION in scripts/articles/build_articles.py: a new /learn/ collection
+   has to be added here too, or this test keeps passing while the hub links the wrong page. */
 const COLLECTION = { 'grade-5': 'prim5-english-t1', 'grade-9': 'prep3-english-t1' }
 const wrongDestination = []
 for (const page of PAGES) {
