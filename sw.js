@@ -1,15 +1,17 @@
-self.JESSICA_ASSETS = ["./assets/index-Ckk1-reU.js","./assets/react-VD0_QAxa.js","./assets/preload-C3yDTJ0R.js","./assets/motion-CVV09YAj.js","./assets/index-CO4SWxmH.css","./assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2","./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2","./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","./assets/cairo-arabic-400-normal-DN15VWMM.woff2","./assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2","./assets/cairo-latin-400-normal-Dh7otpdh.woff2","./assets/cairo-arabic-600-normal-rkrvveqO.woff2","./assets/cairo-latin-ext-600-normal-DuRnqffh.woff2","./assets/cairo-latin-600-normal-mGS0uvCM.woff2","./assets/cairo-arabic-700-normal-D3nDedWX.woff2","./assets/cairo-latin-ext-700-normal-Cscux539.woff2","./assets/cairo-latin-700-normal-C3GYtKbV.woff2","./assets/cairo-arabic-800-normal-G1qvPr6G.woff2","./assets/cairo-latin-ext-800-normal-ChnkP8hn.woff2","./assets/cairo-latin-800-normal-BBdTpBXf.woff2"];
+self.JESSICA_ASSETS = ["./assets/index-DteT4wyG.js","./assets/react-VD0_QAxa.js","./assets/preload-C3yDTJ0R.js","./assets/motion-CVV09YAj.js","./assets/index-CO4SWxmH.css","./assets/plus-jakarta-sans-vietnamese-wght-normal-qRpaaN48.woff2","./assets/plus-jakarta-sans-latin-ext-wght-normal-DmpS2jIq.woff2","./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2","./assets/cairo-arabic-400-normal-DN15VWMM.woff2","./assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2","./assets/cairo-latin-400-normal-Dh7otpdh.woff2","./assets/cairo-arabic-600-normal-rkrvveqO.woff2","./assets/cairo-latin-ext-600-normal-DuRnqffh.woff2","./assets/cairo-latin-600-normal-mGS0uvCM.woff2","./assets/cairo-arabic-700-normal-D3nDedWX.woff2","./assets/cairo-latin-ext-700-normal-Cscux539.woff2","./assets/cairo-latin-700-normal-C3GYtKbV.woff2","./assets/cairo-arabic-800-normal-G1qvPr6G.woff2","./assets/cairo-latin-ext-800-normal-ChnkP8hn.woff2","./assets/cairo-latin-800-normal-BBdTpBXf.woff2"];
 /* Jessica service worker — offline shell + runtime media cache + local notifications */
 // The build stamps the deploy id into the line below, so every deploy ships a
 // byte-different worker and the browser actually notices the update.
-const VERSION = 'jessica-9a370ed-my9abxea'
+const VERSION = 'jessica-f2e797d-my9budkh'
 const SHELL = `${VERSION}-shell`
 const RUNTIME = `${VERSION}-runtime`
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './mascot/jessica-avatar.webp', './mascot/jessica-face.webp', './mascot/jessica-full.webp']
 // The build injects the hashed entry bundles here (index.html references), so
 // a first visit can boot with no network even before any route is revisited.
 const ASSETS = Array.isArray(self.JESSICA_ASSETS) ? self.JESSICA_ASSETS : []
-const ARTICLE_SEARCH = ['./articles/', './articles/index.html', './articles/search.js', './articles/search-index.json']
+// search.js imports two modules (its own rules and the /watch/ grade parsing), so an
+// offline article search needs them cached too — a missing import fails the whole module.
+const ARTICLE_SEARCH = ['./articles/', './articles/index.html', './articles/search.js', './articles/search-core.mjs', './watch/search-core.mjs', './articles/search-index.json']
 const ARTICLE_SEARCH_PATHS = new Set(ARTICLE_SEARCH.map((path) => new URL(path, self.registration.scope).pathname))
 // Only real app-shell responses may be written under the shell key; a hub or
 // lesson HTML must never become the offline fallback for the app root.
