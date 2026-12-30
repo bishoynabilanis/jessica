@@ -829,7 +829,7 @@ export function Dashboard() {
             { label: 'All video lessons, explained', href: './watch/', icon: Play },
             { label: 'Grammar explained on video', href: './watch/grammar/', icon: GraduationCap },
             { label: 'Ministry books for every grade (official PDF)', href: './welcome/grades/', icon: Download },
-            { label: 'Blog on Blogger: every lesson written out', href: 'https://jessica-edu-eg.blogspot.com/', icon: Newspaper },
+            { label: 'Blog: the same explanation, written', href: 'https://jessica-edu-eg.blogspot.com/', icon: Newspaper },
           ].map((item) => (
             <a
               key={item.href}
