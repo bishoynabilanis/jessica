@@ -177,7 +177,7 @@ function headAr({ title, description, canonical, enUrl }) {
 <meta property="og:image" content="${BASE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jessica — كتب الوزارة وشرح المنهج">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -210,7 +210,7 @@ function headEn({ title, description, canonical, arUrl }) {
 <meta property="og:image" content="${BASE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jessica — كتب الوزارة وشرح المنهج">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -462,7 +462,7 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
 <meta property="og:image" content="${BASE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jessica — كتب الوزارة وشرح المنهج">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -547,7 +547,7 @@ console.log('total pages written:', written)
 <meta property="og:image" content="${BASE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jessica — كتب الوزارة وشرح المنهج">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
@@ -621,7 +621,7 @@ ${shareRow('How to Download Egyptian Ministry Textbooks | Jessica', canonical, f
 <meta property="og:image" content="${BASE}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jessica — كتب الوزارة وشرح المنهج">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
