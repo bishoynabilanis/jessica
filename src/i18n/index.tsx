@@ -23,7 +23,7 @@ export const arabic: Record<string, string> = {
   "All video lessons, explained": "كل دروس الفيديو بالشرح",
   "Grammar explained on video": "شرح القواعد بالإنجليزي بالفيديو",
   "Ministry books for every grade (official PDF)": "كتب الوزارة لكل صف (PDF رسمي)",
-  "Blog: every lesson written out": "المدونة: كل الدروس مكتوبة",
+  "Blog: the same explanation, written": "المدونة: نفس الشرح مكتوب",
   /* --------------------------- Question bank --------------------------- */
   "Thirty-nine simulations across the Egyptian curriculum, from grade 1 to grade 9. Change a variable, watch the result, then explain it back to Jessica.": "٣٩ تجربة تفاعلية على منهج مصر من الصف الأول للصف التاسع. غيّر متغير، شوف النتيجة، وبعدين اشرحها لجيسيكا.",
   "Iron filings": "برادة الحديد",
