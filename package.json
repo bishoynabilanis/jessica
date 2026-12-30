@@ -48,7 +48,8 @@
     "test:shared-head": "node tests/shared-head-order.test.mjs",
     "test:title-sync": "node tests/sync-article-titles.test.mjs",
     "test:org-sameas": "node scripts/test-org-sameas.mjs",
-    "check:blog-grade": "node scripts/test-blog-grade-links.mjs"
+    "check:blog-grade": "node scripts/test-blog-grade-links.mjs",
+    "check:watch-blog-deep": "node scripts/test-watch-blog-deep-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
