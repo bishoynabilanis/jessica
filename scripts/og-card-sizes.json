@@ -1,0 +1,210 @@
+{
+  "/growth/post-45-minutes.jpg": {
+    "height": 1350,
+    "width": 1080
+  },
+  "/growth/post-45-minutes.png": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/icons/icon-192.png": {
+    "width": 192,
+    "height": 192
+  },
+  "/icons/icon-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/icons/icon-maskable-512.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/mascot/jessica-avatar.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/mascot/jessica-face.png": {
+    "width": 512,
+    "height": 512
+  },
+  "/mascot/jessica-full.png": {
+    "width": 222,
+    "height": 826
+  },
+  "/og-quiz.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/og.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/welcome/media/reels/49-jessica-16.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/51-jessica-17.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/53-jessica-18.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/55-jessica-19.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/57-jessica-20.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/59-jessica-first-book.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-01.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-02.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-03.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-04.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-05.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-06.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-07.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-08.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-09.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-10.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-11.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-12.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-13.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-14.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-15.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-16.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-17.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-18.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-19.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-20.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/media/reels/jessica-first-book.jpg": {
+    "height": 1280,
+    "width": 720
+  },
+  "/welcome/og/bank-ar.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/welcome/og/bank-en.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/welcome/og/focus-ar.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/welcome/og/focus-en.jpg": {
+    "height": 630,
+    "width": 1200
+  },
+  "/welcome/preview.jpg": {
+    "height": 417,
+    "width": 970
+  },
+  "/welcome/qr.png": {
+    "width": 600,
+    "height": 600
+  },
+  "/welcome/shots/dashboard.jpg": {
+    "height": 833,
+    "width": 1200
+  },
+  "/welcome/shots/library.jpg": {
+    "height": 833,
+    "width": 1200
+  },
+  "/welcome/videos/ask.jpg": {
+    "height": 360,
+    "width": 640
+  },
+  "/welcome/videos/jessica-features.jpg": {
+    "height": 960,
+    "width": 540
+  },
+  "/welcome/videos/jessica-launch.jpg": {
+    "height": 960,
+    "width": 540
+  },
+  "/welcome/videos/kids.jpg": {
+    "height": 360,
+    "width": 640
+  },
+  "/welcome/videos/night.jpg": {
+    "height": 360,
+    "width": 640
+  },
+  "/welcome/videos/practice.jpg": {
+    "height": 360,
+    "width": 640
+  },
+  "/welcome/videos/scan.jpg": {
+    "height": 360,
+    "width": 640
+  }
+}

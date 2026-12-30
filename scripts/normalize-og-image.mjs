@@ -1,56 +1,90 @@
 #!/usr/bin/env node
-/* Give the article pages no builder owns the same large preview picture.
+/* Give every page's link preview the right picture, its real size and alt text.
 
-   build_articles.py writes og:image, og:image:width, og:image:height and
-   og:image:alt itself. The twelve Primary 1 pages are different: they were
-   produced once by hand and `npm run content` does not regenerate them, and
-   running scripts/articles/build_p1.py today drops the manifest link, the
-   analytics block, the print styles and the Article JSON-LD those pages carry —
-   it does not reproduce the live shape, so regenerating them is not an option.
+   Three things this repairs, all of them metadata only:
 
-   So this normalizer does what the other normalize-* steps do: it upgrades the
-   head in place, touching only the og:image line, using the sizes recorded in
-   scripts/og-image-variants.json. It is idempotent: a page already on its
-   recorded size with the three tags is left byte-identical. */
+   1. A page whose og:image is a YouTube thumbnail takes the biggest size the video
+      really has (scripts/og-image-variants.json) instead of a hard-coded
+      maxresdefault, and says how big it is.
+   2. A page whose og:image is one of the site's own cards says how big that file
+      really is (scripts/og-card-sizes.json, measured from the file header).
+   3. A page whose og:image points at a file that is not in public/ is a broken
+      preview: it falls back to the site card, which is what a crawler would show
+      anyway, and the fallback is reported.
+
+   ogp.me makes og:image:width, og:image:height and og:image:alt official, and says
+   a page that sets og:image should set og:image:alt. alt is the page's own og:title.
+
+   The twelve Primary 1 article pages are the reason this is a normalizer and not
+   builder code: they were produced once by hand, `npm run content` never
+   regenerates them, and scripts/articles/build_p1.py today drops the manifest link,
+   the analytics block, the print styles and the Article JSON-LD they carry. It is
+   idempotent: a page that already carries the right tags is left byte-identical. */
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ART = 'public/articles'
-const MAP = 'scripts/og-image-variants.json'
+const SITE = 'https://bishoynabilanis.github.io/jessica'
+const variants = JSON.parse(fs.readFileSync('scripts/og-image-variants.json', 'utf8'))
+const cardSizes = JSON.parse(fs.readFileSync('scripts/og-card-sizes.json', 'utf8'))
 
-const variants = JSON.parse(fs.readFileSync(MAP, 'utf8'))
 const escapeRe = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const meta = (property, content) => `<meta property="og:image:${property}" content="${content}">`
 
 let changed = 0
 let already = 0
 let skipped = 0
+const broken = []
+const unknown = []
 
-for (const entry of fs.readdirSync(ART, { withFileTypes: true })) {
-  if (!entry.isDirectory()) continue
-  const file = path.join(ART, entry.name, 'index.html')
-  if (!fs.existsSync(file)) continue
-  const html = fs.readFileSync(file, 'utf8')
-
-  const image = html.match(/<meta property="og:image" content="(https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]+)\/([a-z]+)\.jpg)">/)
-  if (!image) continue // a hub or a review page: the site card stays as it is
-  const [tag, url, id, file_name] = image
-  const want = variants[id]
-  if (!want) { skipped++; continue }
-
-  const title = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || ''
-  const next = `<meta property="og:image" content="https://i.ytimg.com/vi/${id}/${want.file}.jpg">`
-    + `<meta property="og:image:width" content="${want.width}">`
-    + `<meta property="og:image:height" content="${want.height}">`
-    + `<meta property="og:image:alt" content="${title}">`
-  if (html.includes(next)) { already++; continue }
-
-  // Replace the picture and its three properties, whether or not the three were there.
-  const pattern = new RegExp(escapeRe(tag) + '(?:<meta property="og:image:(?:width|height|alt)"[^>]*>)*')
-  const withTags = html.replace(pattern, next)
-  if (withTags === html) { skipped++; continue }
-  fs.writeFileSync(file, withTags)
-  changed++
-  if (file_name === want.file) console.log(`  ${entry.name}: added the size and alt for ${want.file}`)
+function decide(url) {
+  const youtube = url.match(/^https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]+)\/[a-z]+\.jpg$/)
+  if (youtube) {
+    const size = variants[youtube[1]]
+    if (!size) return null
+    return { url: `https://i.ytimg.com/vi/${youtube[1]}/${size.file}.jpg`, width: size.width, height: size.height }
+  }
+  if (url.startsWith(SITE + '/')) {
+    const local = url.slice(SITE.length)
+    const size = cardSizes[local]
+    if (size) return { url, width: size.width, height: size.height }
+    // A card file that is not in public/ cannot be fetched by any crawler.
+    return { url: `${SITE}/og.jpg`, width: cardSizes['/og.jpg'].width, height: cardSizes['/og.jpg'].height, missing: local }
+  }
+  return null
 }
 
-console.log(`og image: ${changed} page(s) updated, ${already} already current, ${skipped} left alone`)
+function processPage(file) {
+  let html = fs.readFileSync(file, 'utf8')
+  const image = html.match(/<meta property="og:image" content="([^"]+)"/)
+  if (!image) return
+  const [tag, url] = image
+  const want = decide(url)
+  if (!want) { unknown.push(file); return }
+  const title = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || ''
+  if (want.missing) broken.push(`${file} → ${want.missing}`)
+
+  const next = `<meta property="og:image" content="${want.url}">`
+    + meta('width', want.width)
+    + meta('height', want.height)
+    + meta('alt', title)
+  if (html.includes(next)) { already++; return }
+
+  const pattern = new RegExp(escapeRe(tag) + '(?:<meta property="og:image:(?:width|height|alt)"[^>]*>)*')
+  const updated = html.replace(pattern, next)
+  if (updated === html) { skipped++; return }
+  fs.writeFileSync(file, updated)
+  changed++
+}
+
+function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) walk(full)
+    else if (entry.name === 'index.html') processPage(full)
+  }
+}
+
+walk('public')
+
+console.log(`og image: ${changed} page(s) updated, ${already} already current, ${skipped} left alone, ${unknown.length} with an image this does not own`)
+for (const item of broken) console.log(`  broken card replaced with the site card: ${item}`)
