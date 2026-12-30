@@ -30,6 +30,19 @@ for (const file of ['public/articles/grade-4/index.html', 'public/articles/grade
     problems.push(`${file}: names a blog page for a grade that has none`)
   }
 }
+// the /learn/ hub of a grade with a blog page links it too; a held grade names none
+const LEARN = { 'public/learn/prep3-english-t1/index.html': 'blog-page.html' }
+for (const [file, slug] of Object.entries(LEARN)) {
+  if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
+  const hits = [...readFileSync(file, 'utf8').matchAll(/<p class="blog-grade"><a href="([^"]+)"/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} blog-grade link(s), expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+}
+for (const file of ['public/learn/prim5-english-t1/index.html']) {
+  if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
+    problems.push(`${file}: names a blog page for a grade that has none`)
+  }
+}
 // lesson pages never carry it
 import { readdirSync } from 'node:fs'
 for (const entry of readdirSync('public/articles', { withFileTypes: true })) {
