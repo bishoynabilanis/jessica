@@ -38,6 +38,26 @@ for (const [file, slug] of Object.entries(LEARN)) {
   if (hits.length !== 1) problems.push(`${file}: ${hits.length} blog-grade link(s), expected 1`)
   else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
 }
+// the "pick your grade" pages the app links to carry the same line, from the
+// grade-page generator; a grade with no blog page names none
+const GRADE_PAGES = {
+  'public/welcome/grades/prep-1/index.html': 'blog-page_30.html',
+  'public/welcome/grades/prep-2/index.html': 'blog-page_142.html',
+  'public/welcome/grades/prep-3/index.html': 'blog-page.html',
+  'public/welcome/grades/primary-1/index.html': 'blog-page_793.html',
+}
+for (const [file, slug] of Object.entries(GRADE_PAGES)) {
+  if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
+  const hits = [...readFileSync(file, 'utf8').matchAll(/<a href="(https:\/\/jessica-edu-eg\.blogspot\.com\/p\/[^"]+)">📚 كل دروس الصف/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} grade-page blog link(s), expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+}
+for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6']) {
+  const file = `public/welcome/grades/${g}/index.html`
+  if (existsSync(file) && readFileSync(file, 'utf8').includes('كل دروس الصف')) {
+    problems.push(`${file}: names a blog page for a grade that has none`)
+  }
+}
 for (const file of ['public/learn/prim5-english-t1/index.html']) {
   if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
     problems.push(`${file}: names a blog page for a grade that has none`)
