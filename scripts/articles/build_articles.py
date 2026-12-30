@@ -289,7 +289,12 @@ def learn_link(grade):
 
 
 def quiz_link(grade, grade_ar):
-    """The grade's 60-second quiz, linked only when that page was actually built."""
+    """The grade's 60-second quiz, linked only when that page was actually built.
+
+    Used by the grade hubs only. A lesson page carries no quiz CTA: the grade quizzes are
+    maths and a lesson page teaches English, so the line read as a quiz about the lesson
+    and landed a child on arithmetic (main, 2026-12-30). The quiz index lists every grade.
+    """
     slug = QUIZ_SLUG.get(grade)
     if not slug or not (REPO_ROOT / ('public/welcome/quiz/%s/index.html' % slug)).exists():
         return ''
@@ -312,7 +317,7 @@ def page(d, titles):
     LEARN_HUB = {5: 'prim5-english-t1', 9: 'prep3-english-t1'}
     if d['term'] == 1 and g in LEARN_HUB:
         nav.append('<a href="../../learn/%s/">شوف كل دروس الصف بالترتيب</a>' % LEARN_HUB[g])
-    quiz = quiz_link(g, d['grade'])
+    quiz = ''  # no maths quiz CTA on a lesson page (main, 2026-12-30)
     nav.append('<a href="../grade-%d/">%s</a>' % (g, e(L['hub'])))
     nav.append('<a href="../">%s</a>' % e(L['all']))
     article = {"@context":"https://schema.org","@type":"Article","headline":d['title'],"description":d['meta_description'],

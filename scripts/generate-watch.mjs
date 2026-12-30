@@ -214,11 +214,11 @@ const QUIZ_SLUG = {
   1: 'primary-1', 2: 'primary-2', 3: 'primary-3', 4: 'primary-4', 5: 'primary-5', 6: 'primary-6',
   7: 'prep-1', 8: 'prep-2', 9: 'prep-3',
 }
-function renderQuizLink(video) {
-  const slug = QUIZ_SLUG[Number(video.grade)]
-  if (!slug) return ''
-  if (!fs.existsSync(path.join('public/welcome/quiz', slug, 'index.html'))) return ''
-  return `<p class="quiz-link"><a href="../../welcome/quiz/${slug}/">جرّب اختبار رياضيات ${escText(GRADE_AR[Number(video.grade)] ?? '')} في ٦٠ ثانية</a></p>`
+// No quiz CTA on a lesson page: the grade quizzes are maths and these pages teach
+// English, so the link read as a quiz about the lesson and landed a child on
+// arithmetic. The quiz index lists every grade instead (main, 2026-12-30).
+function renderQuizLink() {
+  return ''
 }
 
 function renderArticleLink(video, title) {
