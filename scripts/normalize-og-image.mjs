@@ -94,7 +94,8 @@ function processPage(file) {
   // Set the picture, then set or add each property, never touching the layout.
   const imageTag = `<meta property="og:image" content="${want.url}"${close}`
   out = out.replace(tag, imageTag)
-  for (const [property, value] of Object.entries(values)) {
+  // Insert in reverse so the page ends up reading width, height, alt.
+  for (const [property, value] of Object.entries(values).reverse()) {
     const re = new RegExp(`(<meta property="og:image:${property}" content=")[^"]*(")`)
     if (re.test(out)) {
       out = out.replace(re, `$1${value}$2`)
