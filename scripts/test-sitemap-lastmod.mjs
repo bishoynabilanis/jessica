@@ -17,7 +17,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { contentFingerprint, legacyContentFingerprint, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
+import { contentFingerprint, legacyFingerprints, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
 
 const BAD = process.env.SITEMAP_LASTMOD_BAD === '1'
 const failures = []
@@ -104,8 +104,19 @@ for (const [instant, want] of [
 
 // 4b. the rule change alone must not re-date a page: a manifest entry hashed under
 //     the old rule keeps its date when only the rule changed.
-const migrated = legacyContentFingerprint(base) === legacyContentFingerprint(withTags)
-if (!migrated) failures.push('the legacy fingerprint is not stable across a shared head tag')
+const legacyOf = (html) => legacyFingerprints(html)
+const migrated = legacyOf(base).some((hash) => legacyOf(withTags).includes(hash))
+if (!migrated) failures.push('the legacy fingerprints are not stable across a shared head tag')
+
+// 4c. the social block is not content: a page that only changed its picture, its
+//     size or its alt keeps its date (three metadata releases in one day re-dated
+//     423, 320, then all 617 URLs).
+const pictureBlock = ['og:image" content="https://x/og.jpg', 'og:image:width" content="1200', 'og:image:height" content="630', 'og:image:alt" content="نص بديل']
+  .map((tag) => `<meta property="${tag}">`).join('\n')
+const withPicture = base.replace('</title>', `</title>\n${pictureBlock}`)
+if (contentFingerprint(base) !== contentFingerprint(withPicture)) failures.push('a change to the picture block moved the fingerprint')
+const withTitle = base.replace('</title>', '</title>X')
+if (contentFingerprint(base) === contentFingerprint(withTitle)) failures.push('a change to the title did not move the fingerprint')
 
 // 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']

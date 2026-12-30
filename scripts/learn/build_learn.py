@@ -115,8 +115,8 @@ def build_index(built):
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
     more = 'باقي الصفوف عندها شروحات مكتوبة كمان: ' + ' · '.join('<a href="../articles/%s/">%s</a>' % (slug, e(name)) for slug, name in MORE_GRADES)
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
-      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
-      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, e(CTA_AI), APP, CHANNEL)
+      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<p class="share"><a href="https://wa.me/?text=%s" target="_blank" rel="noopener">شارك على واتساب</a></p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, H.quote(t + ' ' + canon, safe=''), e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def main():
     a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']

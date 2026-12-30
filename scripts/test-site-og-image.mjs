@@ -35,6 +35,9 @@ const walk = (dir) => {
   }
 }
 walk('public')
+// The app shell is not under public/ — Vite builds it from the repo root — so it is
+// checked here too, and it is the one page a visitor lands on first.
+if (fs.existsSync('index.html')) files.push('index.html')
 
 let first = true
 for (const file of files.sort()) {
