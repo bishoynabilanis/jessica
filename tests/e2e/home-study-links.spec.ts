@@ -66,9 +66,26 @@ test('home screen links to the static study pages', async ({ page }) => {
 
 test('the study-page block sits below the home screen actions', async ({ page }) => {
   await page.goto('/#/')
-  const articles = await page.getByRole('link', { name: 'Written explanation for every lesson' }).boundingBox()
-  const askTutor = await page.getByRole('link', { name: 'Ask the AI tutor' }).boundingBox()
-  expect(articles).not.toBeNull()
-  expect(askTutor).not.toBeNull()
-  expect(articles!.y).toBeGreaterThan(askTutor!.y)
+  const articles = page.getByRole('link', { name: 'Written explanation for every lesson' })
+  const askTutor = page.getByRole('link', { name: 'Ask the AI tutor' })
+  await expect(articles).toBeVisible()
+  await expect(askTutor).toBeVisible()
+  // The blocks above these links can still settle after first paint (web font,
+  // late layout), which moved the measurement by ~100px in CI on 2026-12-31 and
+  // failed a page that was in fact in the right order. Measure the document
+  // position once it stops moving instead of trusting the first bounding box.
+  await page.evaluate(() => document.fonts.ready)
+  const settledTop = async (locator: typeof articles) => {
+    let last = await locator.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+    for (let i = 0; i < 20; i += 1) {
+      await page.waitForTimeout(100)
+      const next = await locator.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+      if (Math.abs(next - last) < 0.5) return next
+      last = next
+    }
+    return last
+  }
+  const articlesTop = await settledTop(articles)
+  const askTutorTop = await settledTop(askTutor)
+  expect(articlesTop).toBeGreaterThan(askTutorTop)
 })
