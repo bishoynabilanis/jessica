@@ -135,7 +135,7 @@ export function stripShared(html, extraHead = []) {
   for (const [, re] of SHARED_BODY_STRIP) {
     stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
   }
-  stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+  stripped = stripped.replace(new RegExp(STYLE_BLOCK.source, 'gi'), '<style></style>')
   for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP, ...extraHead]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
@@ -188,28 +188,54 @@ export function contentFingerprint(html) {
 export function legacyFingerprints(html) {
   // Every rule this manifest was ever written with, newest first. The pinner keeps
   // the date a page already earned when only the rule changed.
-  const hashOf = ({ body = [], head = [], style = false }) => {
+  const hashOf = ({ body = [], head = [], style = 'keep' }) => {
     let stripped = html
     for (const [, re] of body) {
       stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
     }
-    if (style) stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    // 'strip' is the rule the manifest was last written with (the block deleted
+    // outright); 'mark' is today's (the block replaced by an empty marker, so a page
+    // that loses its stylesheet entirely still moves).
+    if (style === 'strip') stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    if (style === 'mark') stripped = stripped.replace(new RegExp(STYLE_BLOCK.source, 'gi'), '<style></style>')
     for (const [, re] of head) {
       stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
     }
     return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
   }
   const allHead = [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]
-  // The rule this file used until the stylesheet stopped counting: body lines, head
-  // tags and the social block stripped, the <style> block still counted. Every page
-  // still carries that same block, so this reproduces the pinned hash exactly.
-  const withStyle = hashOf({ body: SHARED_BODY_STRIP, head: [...allHead, ...SOCIAL_HEAD_STRIP] })
+  // No manifest was ever written with the preview-size robots line stripped: 468
+  // pages carried that line before the strip existed, so a legacy hash that removes
+  // it can never match one of their pinned dates (Ibrahim, #464). Every rule below
+  // therefore leaves the line in place, exactly as it was when the hash was written.
+  const legacyHead = [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP.filter(([name]) => name !== 'robots-preview')]
+  const social = [...legacyHead, ...SOCIAL_HEAD_STRIP]
+  // The rule the manifest was written with until the stylesheet marker went in: body
+  // lines, head tags and the social block stripped, the <style> block deleted whole.
+  const styleStripped = hashOf({ body: SHARED_BODY_STRIP, head: social, style: 'strip' })
+  // The rule this file used until the stylesheet stopped counting: the same strips,
+  // the <style> block still counted.
+  const withStyle = hashOf({ body: SHARED_BODY_STRIP, head: social })
   // The rule before that: head tags and the shared body lines stripped, the social
   // block still counted.
-  const beforeSocial = hashOf({ body: SHARED_BODY_STRIP, head: allHead })
+  const beforeSocial = hashOf({ body: SHARED_BODY_STRIP, head: legacyHead })
   // The first rule: head tags only.
-  const headOnly = hashOf({ head: allHead })
-  return [withStyle, beforeSocial, headOnly]
+  const headOnly = hashOf({ head: legacyHead })
+  return [styleStripped, withStyle, beforeSocial, headOnly]
+}
+
+/**
+ * The date a page keeps: the one it was pinned with, when its content still matches
+ * or when it only met a change to the hashing rule. Returns null when the content
+ * really changed. The pinner and its test both go through this, so a rule change
+ * cannot quietly re-date a page (Ibrahim, #464: the legacy list stripped a tag the
+ * pinned hashes had counted, so nothing migrated and only today's date hid it).
+ */
+export function keptPinnedDate(prev, html) {
+  if (!prev || typeof prev.hash !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(prev.date || '')) return null
+  if (contentFingerprint(html) === prev.hash) return prev.date
+  if (legacyFingerprints(html).includes(prev.hash)) return prev.date
+  return null
 }
 
 /**

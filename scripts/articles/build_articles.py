@@ -91,7 +91,7 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}"
  ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}"
  ".pubdate{color:#6b7280;font-size:15px;white-space:nowrap}.pubdate time{font-variant-numeric:normal}"
- "a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}"
+ ".share a,a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}"
  # One lesson per row, with air between them: on a phone the date and the video button
  # sit under the title, and without a gap the date reads as belonging to the next lesson.
  "ul.hub-links{list-style:none;padding:0}ul.hub-links>li{padding:12px 0;border-top:1px solid #e7e2d8}"
@@ -557,7 +557,7 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
       extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a> · '
-            '<a href="https://wa.me/?text=' + quote('كل مقالات شرح الإنجليزي من جيسيكا ' + BASE + '/articles/', safe='') + '" target="_blank" rel="noopener">شارك على واتساب</a></p>'
+            '<a class="share" href="https://wa.me/?text=' + quote('كل مقالات شرح الإنجليزي من جيسيكا ' + BASE + '/articles/', safe='') + '" target="_blank" rel="noopener">شارك على واتساب</a></p>'
             '<p class="learn-link"><a href="../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>'
             '<p class="yt-links"><a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a>'
             ' · <a href="https://www.youtube.com/@JessicaEduEG/playlists" target="_blank" rel="noopener">كل قوائم التشغيل بالترتيب</a></p>'

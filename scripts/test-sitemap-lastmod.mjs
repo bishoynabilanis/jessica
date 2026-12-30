@@ -17,7 +17,7 @@
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { contentFingerprint, legacyFingerprints, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
+import { contentFingerprint, keptPinnedDate, legacyFingerprints, shellFingerprint, todayDubai, SHARED_HEAD_TAGS } from './head-links.mjs'
 
 const BAD = process.env.SITEMAP_LASTMOD_BAD === '1'
 const failures = []
@@ -126,8 +126,21 @@ const restyled = base.replace('</head>', '<style>a{color:#0a58ca}a.share{min-hei
 if (contentFingerprint(styled) !== contentFingerprint(restyled)) failures.push('a change to the stylesheet moved the fingerprint')
 const withRobots = base.replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large">\n</head>')
 if (contentFingerprint(base) !== contentFingerprint(withRobots)) failures.push('the preview-size robots line moved the fingerprint')
+// A page that loses its whole stylesheet is a real change: the block is replaced by
+// a marker, not deleted, so dropping it still moves the fingerprint.
+const unstyled = base.replace('<style>a{color:#0a58ca}</style>\n', '')
+if (contentFingerprint(styled) === contentFingerprint(unstyled)) failures.push('losing the stylesheet did not move the fingerprint')
 const withNoindex = base.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>')
 if (contentFingerprint(base) === contentFingerprint(withNoindex)) failures.push('switching a page to noindex did not move the fingerprint')
+
+// 4e. a page that only met a rule change keeps the date it earned, even when that
+//     date is not today. Checked on the decision the pinner itself uses, so the test
+//     does not depend on every date in the manifest already being today's.
+const realPage = fs.readFileSync('public/articles/index.html', 'utf8')
+const oldEntry = { hash: legacyFingerprints(realPage)[0], date: '2026-11-05' }
+if (keptPinnedDate(oldEntry, realPage) !== '2026-11-05') failures.push('a page that only met a rule change lost its date')
+const editedPage = realPage.replace('</title>', '</title>X')
+if (keptPinnedDate(oldEntry, editedPage) !== null) failures.push('a page whose content changed kept its old date')
 
 // 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']

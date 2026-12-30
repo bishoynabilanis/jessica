@@ -19,7 +19,7 @@ nav a{color:#3b4fd8}
 .printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0b7d6e;background:#fff;color:#0b7d6e;font:inherit;cursor:pointer}
 @media print{nav,.crumbs,.cta,.vid,.printbtn{display:none}body{font-size:21px;background:#fff}main{max-width:none}td,th{border:1px solid #000}}
 .share{margin:.75rem 0}
-a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}
+.share a,a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}
 '''
 PRINT_JS='<script>(function(){var b=document.querySelector(".printbtn");if(b){b.addEventListener("click",function(){window.print();});}window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>'
 def esc(s): return html.escape(s,quote=False)
