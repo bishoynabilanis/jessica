@@ -63,7 +63,17 @@ export const SHARED_HEAD_STRIP = [
   // lesson links the page already prints, so it must not read as a content change.
   ['hub-jsonld-breadcrumb', /<script[^>]+data-hub=["']breadcrumb["'][^>]*>[\s\S]*?<\/script>/i],
   ['hub-jsonld-items', /<script[^>]+data-hub=["']items["'][^>]*>[\s\S]*?<\/script>/i],
+  // IDEA 265: the preview-size robots line, exactly as the generators write it.
+  // Precise on the value, never a loose <meta name="robots"> match: a page that
+  // switches to noindex or nofollow is a real content change and must still count.
+  ['robots-preview', /<meta[^>]+name=["']robots["'][^>]+content=["']index,follow,max-image-preview:large["'][^>]*>/i],
 ]
+
+/* A page's stylesheet is template, not content: the same <style> block is written
+   into every page a generator builds, so a shared CSS fix (IDEA 265's 44px share
+   link) must not read as a content change on 148 pages. Only the presentation
+   block is ignored; what the page says still counts. */
+const STYLE_BLOCK = /<style>[\s\S]*?<\/style>/i
 
 /* The picture block a link preview reads (og:image and its size and alt, plus the
    twitter equivalents). og:title and og:description mirror the page's own title and
@@ -125,6 +135,7 @@ export function stripShared(html, extraHead = []) {
   for (const [, re] of SHARED_BODY_STRIP) {
     stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
   }
+  stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
   for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP, ...extraHead]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
@@ -177,17 +188,28 @@ export function contentFingerprint(html) {
 export function legacyFingerprints(html) {
   // Every rule this manifest was ever written with, newest first. The pinner keeps
   // the date a page already earned when only the rule changed.
-  const headOnly = (() => {
+  const hashOf = ({ body = [], head = [], style = false }) => {
     let stripped = html
-    for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
+    for (const [, re] of body) {
+      stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    }
+    if (style) stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    for (const [, re] of head) {
       stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
     }
     return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
-  })()
-  // The rule before this one: head tags and the shared body lines stripped, the
-  // social block still counted.
-  const beforeSocial = crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
-  return [beforeSocial, headOnly]
+  }
+  const allHead = [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]
+  // The rule this file used until the stylesheet stopped counting: body lines, head
+  // tags and the social block stripped, the <style> block still counted. Every page
+  // still carries that same block, so this reproduces the pinned hash exactly.
+  const withStyle = hashOf({ body: SHARED_BODY_STRIP, head: [...allHead, ...SOCIAL_HEAD_STRIP] })
+  // The rule before that: head tags and the shared body lines stripped, the social
+  // block still counted.
+  const beforeSocial = hashOf({ body: SHARED_BODY_STRIP, head: allHead })
+  // The first rule: head tags only.
+  const headOnly = hashOf({ head: allHead })
+  return [withStyle, beforeSocial, headOnly]
 }
 
 /**
