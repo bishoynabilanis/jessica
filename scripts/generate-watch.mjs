@@ -49,6 +49,14 @@ function subjectLink(video) {
 }
 
 const BASE = 'https://bishoynabilanis.github.io/jessica'
+// The biggest thumbnail each video really has, recorded by scripts/og-image-variants.mjs
+// so the build never calls the network. A video missing from the map keeps hqdefault.
+const OG_VARIANTS = JSON.parse(fs.readFileSync('scripts/og-image-variants.json', 'utf8'))
+const OG_FALLBACK = { file: 'hqdefault', width: 480, height: 360 }
+function ogImageFor(video) {
+  const size = OG_VARIANTS[video.youtubeId] || OG_FALLBACK
+  return { url: `https://i.ytimg.com/vi/${video.youtubeId}/${size.file}.jpg`, width: size.width, height: size.height }
+}
 const TEMPLATE = fs.readFileSync('scripts/watch-template.html', 'utf8')
 const UNAVAILABLE_TEMPLATE = fs.readFileSync('scripts/watch-unavailable-template.html', 'utf8')
 const SITEMAP = 'public/sitemap-watch.xml'
@@ -415,6 +423,10 @@ function renderUnavailablePage(video) {
     H1_TEXT: escText(pageTitle(video, gradeAr)),
     H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
+    OG_IMAGE: escAttr(ogImageFor(video).url),
+    OG_IMAGE_WIDTH: String(ogImageFor(video).width),
+    OG_IMAGE_HEIGHT: String(ogImageFor(video).height),
+    OG_IMAGE_ALT: escAttr(ogTitle(video, gradeAr)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
     SUMMARY_FULL_TEXT: escText(summary),
     SUMMARY_SHORT_ATTR: escAttr(shortSummary(summary)),
@@ -604,6 +616,10 @@ ${items}
     H1_TEXT: escText(pageTitle(video, gradeAr)),
     H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
+    OG_IMAGE: escAttr(ogImageFor(video).url),
+    OG_IMAGE_WIDTH: String(ogImageFor(video).width),
+    OG_IMAGE_HEIGHT: String(ogImageFor(video).height),
+    OG_IMAGE_ALT: escAttr(ogTitle(video, gradeAr)),
     IFRAME_TITLE: escAttr(displayTitle(video)),
     LESSON_LABEL_TEXT: escText(video.label ?? 'شرح قواعد إنجليزي'),
     NAME_JSON: escJson(pageTitle(video, gradeAr)),
@@ -796,6 +812,9 @@ ${items.map((v) => `      <li data-search="${escAttr(searchText(v, label))}" dat
 <meta property="og:description" content="كل دروس شرح قواعد الإنجليزي بالفيديو حسب منهج وزارة التربية والتعليم المصرية - Jessica" />
 <meta property="og:url" content="${BASE}/watch/" />
 <meta property="og:image" content="${BASE}/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="كل دروس الفيديو - Jessica" />
 <meta name="twitter:card" content="summary_large_image" />
 <style>
 ${gradeTargetCss}
