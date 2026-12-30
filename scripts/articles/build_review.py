@@ -25,6 +25,38 @@ REVIEW_GRADE = {'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep
 VIDEO_GRADES = {1, 8, 9}
 ARTICLE_GRADE = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 
+REVIEW_PUBLISHED = '2026-12-11'  # the day these four pages first went live (git)
+
+
+def lesson_date(slug):
+    """The day the lesson page itself states, as YYYY-MM-DD, or None.
+
+    Read back from the built page, the same way trendradar's page_date does: the lesson
+    data carries a source label, not a date, and the page is the thing a crawler reads.
+    build_articles.py runs before this script, so the pages exist by now."""
+    f = Path(__file__).resolve().parents[2] / 'public' / 'articles' / slug / 'index.html'
+    try:
+        body = f.read_text(encoding='utf-8')
+    except OSError:
+        return None
+    m = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', body)
+    return m.group(1) if m else None
+
+
+def newest_lesson_date(p):
+    """The day this review last changed: the newest lesson it collects, never before it
+    was published.
+
+    A review page is only as fresh as the newest lesson it points at, so that is what
+    its visible 'last updated' line and its dateModified say (idea 270). The lessons can
+    be older than the page itself - their dates are the days their own pages went up -
+    and a page cannot claim it was modified before it existed, so the page's first day
+    is the floor."""
+    dates = [lesson_date(l['slug']) for u in p['units'] for l in u['lessons']]
+    dates = [d for d in dates if d] + [REVIEW_PUBLISHED]
+    return max(dates)
+
+
 def watch_pages():
     """(grade, unit, lesson) -> (watch slug, playable) from the watch data.
 
@@ -135,9 +167,11 @@ def page(p):
     # User-initiated shares only: the page's own canonical address, nothing else.
     share_wa = 'https://wa.me/?text=' + quote(p['title'] + ' ' + canon, safe='')
     share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(canon, safe='')
+    upd = newest_lesson_date(p)
     collection = {"@context": "https://schema.org", "@type": "CollectionPage", "name": p['title'],
       "description": p['meta_description'], "url": canon, "inLanguage": "ar", "isAccessibleForFree": True,
-      "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": BASE + "/"}}
+      "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": BASE + "/"},
+      "datePublished": REVIEW_PUBLISHED, **({"dateModified": newest_lesson_date(p)} if newest_lesson_date(p) else {})}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Jessica جيسيكا", "item": BASE + "/"},
       {"@type": "ListItem", "position": 2, "name": "كل المقالات", "item": BASE + "/articles/"},
@@ -159,14 +193,14 @@ def page(p):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
-      '<h1>%s</h1>\n<p class="exam">%s</p>\n'
+      '<h1>%s</h1>\n<p class="exam">%s</p>\n<p class="pubdate">آخر تحديث: %s</p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n%s\n'
       '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n'
       '<p class="share"><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · <a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>\n'
       '<script>(function(){document.querySelectorAll(".printbtn").forEach(function(b){b.addEventListener("click",function(){window.print();});});})();</script>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
-      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), ('<time datetime="%s">%s</time>' % (upd, upd)) if upd else '', units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
       share_wa, share_fb)
 
 def main():
