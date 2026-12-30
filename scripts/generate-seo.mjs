@@ -1,3 +1,11 @@
+/**
+ * Writes the grades index and the nine grade index pages under public/welcome/grades/.
+ *
+ * Do not run this script on its own. It rewrites only the files it owns; the 45
+ * subject pages around them, their shared head tags, the install footer link and
+ * the feed link all come from the rest of the chain. Use `npm run content:grades`,
+ * which runs this script and everything that must follow it, in order.
+ */
 import fs from 'node:fs'
 import { SITEMAP_ARTICLES, SITEMAP_PAGES, urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
 import { FEATURES } from './features-data.mjs'
@@ -143,7 +151,21 @@ function prep3DownloadLabel(book) {
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 
 const outRoot = 'public/welcome/grades'
-fs.rmSync(outRoot, { recursive: true, force: true })
+// This script owns two things: the grades index and the nine grade index pages.
+// The 45 subject pages under them belong to scripts/generate-subjects.mjs, which
+// `npm run content` and `npm run content:grades` run right after this script.
+// Wiping the directory here deleted all 45 of them, and running this script on
+// its own put back only the 9 index pages — so the wipe is gone (every file this
+// script owns is rewritten in place, nothing needs deleting) and the inventory
+// is checked at the end instead: scripts/welcome-subject-pages.json lists every
+// subject page that must exist, and a run that leaves one missing fails loudly
+// rather than finishing quietly.
+const SUBJECT_PAGES = JSON.parse(fs.readFileSync('scripts/welcome-subject-pages.json', 'utf8'))
+
+function missingSubjectPages() {
+  return SUBJECT_PAGES.filter((file) => !fs.existsSync(file))
+}
+if (!fs.existsSync(outRoot)) fs.mkdirSync(outRoot, { recursive: true })
 
 function page(grade, { title, description, body, slug }) {
   return `<!doctype html>
@@ -491,6 +513,18 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   )
   console.log(slug, list.length)
 }
+
+// A run must not cost a single subject page (see the note at outRoot).
+const missing = missingSubjectPages()
+if (missing.length) {
+  console.error(
+    `generate-seo: ${missing.length} subject page(s) are missing after this run — refusing. ` +
+      'The grade index pages are this script\'s job; the subject pages are not its to delete.\n  ' +
+      missing.slice(0, 10).join('\n  '),
+  )
+  process.exit(1)
+}
+console.log(`subject pages: all ${SUBJECT_PAGES.length} present`)
 
 // Index page
 const cards = Object.entries(LABELS)
