@@ -50,7 +50,8 @@
     "test:org-sameas": "node scripts/test-org-sameas.mjs",
     "check:blog-grade": "node scripts/test-blog-grade-links.mjs",
     "check:watch-blog-deep": "node scripts/test-watch-blog-deep-links.mjs",
-    "content:grades": "node scripts/generate-seo.mjs && node scripts/generate-subjects.mjs && node scripts/normalize-head.mjs && node scripts/normalize-welcome-install.mjs && node scripts/normalize-welcome-feed.mjs && node scripts/add-org-sameas.mjs && node scripts/normalize-og-image.mjs && node scripts/generate-sitemap-lastmod.mjs"
+    "content:grades": "node scripts/generate-seo.mjs && node scripts/generate-subjects.mjs && node scripts/normalize-head.mjs && node scripts/normalize-welcome-install.mjs && node scripts/normalize-welcome-feed.mjs && node scripts/add-org-sameas.mjs && node scripts/normalize-og-image.mjs && node scripts/generate-sitemap-lastmod.mjs",
+    "update:subject-pages": "node scripts/update-subject-pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.1.1",

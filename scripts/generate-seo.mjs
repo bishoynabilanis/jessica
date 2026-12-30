@@ -165,6 +165,22 @@ const SUBJECT_PAGES = JSON.parse(fs.readFileSync('scripts/welcome-subject-pages.
 function missingSubjectPages() {
   return SUBJECT_PAGES.filter((file) => !fs.existsSync(file))
 }
+// The guard can only protect what it knows about: a subject page added without
+// updating the list would be invisible to it, so an unlisted page is an error too.
+function unlistedSubjectPages() {
+  const known = new Set(SUBJECT_PAGES)
+  const found = []
+  for (const grade of fs.readdirSync(outRoot, { withFileTypes: true })) {
+    if (!grade.isDirectory()) continue
+    const gradeDir = path.join(outRoot, grade.name)
+    for (const subject of fs.readdirSync(gradeDir, { withFileTypes: true })) {
+      if (!subject.isDirectory()) continue
+      const file = path.join(gradeDir, subject.name, 'index.html')
+      if (fs.existsSync(file) && !known.has(file)) found.push(file)
+    }
+  }
+  return found.sort()
+}
 if (!fs.existsSync(outRoot)) fs.mkdirSync(outRoot, { recursive: true })
 
 function page(grade, { title, description, body, slug }) {
@@ -518,13 +534,23 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
 const missing = missingSubjectPages()
 if (missing.length) {
   console.error(
-    `generate-seo: ${missing.length} subject page(s) are missing after this run — refusing. ` +
-      'The grade index pages are this script\'s job; the subject pages are not its to delete.\n  ' +
-      missing.slice(0, 10).join('\n  '),
+    `generate-seo: ${missing.length} subject page(s) are missing after this run — refusing.\n  ` +
+      missing.slice(0, 10).join('\n  ') +
+      '\nThis script only rewrites the grades index and the nine grade index pages; nothing here deletes a subject page.\n' +
+      'Put them back (git checkout -- public/welcome/grades) or rebuild the set with node scripts/generate-subjects.mjs, then run npm run content:grades.',
   )
   process.exit(1)
 }
-console.log(`subject pages: all ${SUBJECT_PAGES.length} present`)
+const unlisted = unlistedSubjectPages()
+if (unlisted.length) {
+  console.error(
+    `generate-seo: ${unlisted.length} subject page(s) are on disk but not in scripts/welcome-subject-pages.json — refusing.\n  ` +
+      unlisted.slice(0, 10).join('\n  ') +
+      '\nThe guard can only protect the pages it lists: run node scripts/update-subject-pages.mjs and commit the updated list.',
+  )
+  process.exit(1)
+}
+console.log(`subject pages: all ${SUBJECT_PAGES.length} present and listed`)
 
 // Index page
 const cards = Object.entries(LABELS)
