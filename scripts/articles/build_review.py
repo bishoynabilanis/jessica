@@ -153,7 +153,7 @@ def page(p):
         return '<li class="rev-row"><a href="../%s/">%s</a>%s</li>' % (l['slug'], e(l['text']), extra)
     units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
         lesson_li(l) for l in u['lessons'])) for u in p['units'])
-    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'

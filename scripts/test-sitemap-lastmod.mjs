@@ -118,6 +118,17 @@ if (contentFingerprint(base) !== contentFingerprint(withPicture)) failures.push(
 const withTitle = base.replace('</title>', '</title>X')
 if (contentFingerprint(base) === contentFingerprint(withTitle)) failures.push('a change to the title did not move the fingerprint')
 
+// 4d. the stylesheet is template, not content: a shared CSS fix (idea 265's 44px
+//     share link) must not re-date the pages that carry it, and the preview-size
+//     robots line is a shared head tag like any other.
+const styled = base.replace('</head>', '<style>a{color:#0a58ca}</style>\n</head>')
+const restyled = base.replace('</head>', '<style>a{color:#0a58ca}a.share{min-height:44px}</style>\n</head>')
+if (contentFingerprint(styled) !== contentFingerprint(restyled)) failures.push('a change to the stylesheet moved the fingerprint')
+const withRobots = base.replace('</head>', '<meta name="robots" content="index,follow,max-image-preview:large">\n</head>')
+if (contentFingerprint(base) !== contentFingerprint(withRobots)) failures.push('the preview-size robots line moved the fingerprint')
+const withNoindex = base.replace('</head>', '<meta name="robots" content="noindex,follow">\n</head>')
+if (contentFingerprint(base) === contentFingerprint(withNoindex)) failures.push('switching a page to noindex did not move the fingerprint')
+
 // 5. the pinner is idempotent: a second run must rewrite nothing
 const FILES = ['public/sitemap-pages.xml', 'public/sitemap-articles.xml', 'public/sitemap-watch.xml', 'public/sitemap.xml', 'scripts/sitemap-lastmod.json']
 const hashOf = (file) => (fs.existsSync(file) ? crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex') : null)
