@@ -5,8 +5,12 @@ import { playlistLink } from './watch-playlists.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
 import { VIDEOS, REDIRECTS } from './watch-videos-data.mjs'
+import { BLOG_POST_BY_VIDEO } from './watch-blog-posts.mjs'
 import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 import { durationBadge } from './watch-duration-label.mjs'
+
+// The blog line falls back to the blog home for a lesson with no written article yet.
+const BLOG_HOME = 'https://jessica-edu-eg.blogspot.com/'
 
 /**
  * Step order matters. This script writes the pages straight from the templates, so
@@ -652,7 +656,7 @@ ${items}
     // and every other page keeps the line exactly as it was.
     BLOG_LINK: video.hideBlogLink
       ? ''
-      : ' · <a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a>',
+      : ` · <a href="${escAttr(BLOG_POST_BY_VIDEO[video.id] ?? BLOG_HOME)}">المدونة: نفس الشرح مكتوب</a>`,
   })
 }
 
