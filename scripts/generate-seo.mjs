@@ -165,6 +165,9 @@ function page(grade, { title, description, body, slug }) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:image" content="${BASE}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${title}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${description}">
@@ -520,6 +523,9 @@ fs.writeFileSync(
 <meta property="og:title" content="كتب الوزارة لكل الصفوف — Jessica">
 <meta property="og:description" content="روابط رسمية لكتب وزارة التربية والتعليم المصرية من الأول الابتدائي للتالت الإعدادي.">
 <meta property="og:image" content="${BASE}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="كتب الوزارة لكل الصفوف — تحميل PDF رسمي | Jessica">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="كتب الوزارة لكل الصفوف — Jessica">
 <meta name="twitter:description" content="روابط رسمية لكتب وزارة التربية والتعليم المصرية من الأول الابتدائي للتالت الإعدادي.">
