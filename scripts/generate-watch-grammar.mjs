@@ -14,6 +14,14 @@ import fs from 'node:fs'
 
 import { PREP1_LEAVING } from './watch-grammar-data.mjs'
 
+// The biggest thumbnail each video really has, recorded by scripts/og-image-variants.mjs
+// (the build never calls the network); a video missing from the map keeps hqdefault.
+const OG_VARIANTS = JSON.parse(fs.readFileSync('scripts/og-image-variants.json', 'utf8'))
+const OG_FALLBACK = { file: 'hqdefault', width: 480, height: 360 }
+function ogImageFor(youtubeId) {
+  const size = OG_VARIANTS[youtubeId] || OG_FALLBACK
+  return { url: `https://i.ytimg.com/vi/${youtubeId}/${size.file}.jpg`, width: size.width, height: size.height }
+}
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 // The public playlist that holds all twelve grammar videos plus the tense
 // round-up, in teaching order. Recreated under the Jessica channel on
@@ -203,6 +211,9 @@ const html = `<!DOCTYPE html>
 <meta property="og:description" content="${escAttr(description)}" />
 <meta property="og:url" content="${BASE}/watch/grammar/" />
 <meta property="og:image" content="${BASE}/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="قواعد الإنجليزي بالفيديو - Jessica" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":${JSON.stringify(h1)},"description":${JSON.stringify(description)},"url":"${BASE}/watch/grammar/","inLanguage":"ar"}
@@ -277,7 +288,10 @@ function videoPage(video, prev, next) {
 <meta property="og:type" content="video.other" />
 <meta property="og:title" content="${escAttr(video.titleAr)}" />
 <meta property="og:description" content="${escAttr(video.summaryAr)}" />
-<meta property="og:image" content="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/maxresdefault.jpg" />
+<meta property="og:image" content="${escAttr(ogImageFor(video.youtubeId).url)}" />
+<meta property="og:image:width" content="${ogImageFor(video.youtubeId).width}" />
+<meta property="og:image:height" content="${ogImageFor(video.youtubeId).height}" />
+<meta property="og:image:alt" content="${escAttr(video.titleAr)}" />
 <meta property="og:url" content="${BASE}/watch/grammar/${video.slug}/" />
 <meta property="og:video" content="https://www.youtube.com/embed/${escAttr(video.youtubeId)}" />
 <meta property="og:video:secure_url" content="https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}" />

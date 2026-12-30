@@ -38,7 +38,14 @@ const fromData = fs.readdirSync(DATA).filter((name) => name.endsWith('.json'))
 // twelve Primary 1 slugs are still published from build_p1.py.
 const fromBuild = [...fs.readFileSync('scripts/articles/build.py', 'utf8')
   .matchAll(/'(p1-[a-z0-9-]+)': '([A-Za-z0-9_-]{11})'/g)].map((m) => m[2])
-const ids = [...new Set([...fromData, ...fromBuild].filter(Boolean))].sort()
+// The /watch/ pages carry the same picture in their own templates, and they are the
+// biggest section of the site (196 lesson pages + 24 grammar pages).
+const watch = await import('../scripts/watch-videos-data.mjs')
+const fromWatch = (watch.VIDEOS || []).map((video) => video.youtubeId)
+const grammar = await import('../scripts/watch-grammar-data.mjs')
+const grammarRows = Object.values(grammar).flatMap((value) => Array.isArray(value) ? value : [])
+const fromGrammar = grammarRows.map((row) => row && row.youtubeId)
+const ids = [...new Set([...fromData, ...fromBuild, ...fromWatch, ...fromGrammar].filter(Boolean))].sort()
 
 async function size(url) {
   try {
