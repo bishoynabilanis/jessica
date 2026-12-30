@@ -12,11 +12,17 @@
  * Runs at the end of `npm run content`, after the welcome generators, and never
  * touches a page that already announces the feed. Idempotent: a second run
  * rewrites nothing.
+ *
+ * `--check` reports the work instead of doing it and exits non-zero if any page
+ * still needs the link, so a test can measure the tree without repairing it
+ * first. WELCOME_FEED_ROOT points the script at another tree, which is how the
+ * test exercises the write path without touching public/.
  */
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = 'public/welcome'
+const ROOT = process.env.WELCOME_FEED_ROOT || 'public/welcome'
+const CHECK = process.argv.includes('--check')
 const FEED = 'https://bishoynabilanis.github.io/jessica/welcome/feed.xml'
 const TITLE = 'Jessica — كتب الوزارة، مدرس ذكي، واختبار ٦٠ ثانية'
 const TAG = `<link rel="alternate" type="application/rss+xml" title="${TITLE}" href="${FEED}">`
@@ -38,6 +44,7 @@ let added = 0
 let renamed = 0
 let already = 0
 let skipped = 0
+const wouldFix = []
 
 for (const file of pages(ROOT)) {
   const html = fs.readFileSync(file, 'utf8')
@@ -48,7 +55,8 @@ for (const file of pages(ROOT)) {
     // stripped from the content fingerprint, so this moves no lastmod.
     const fixed = html.replace(FEED_TAG_RE, (m) => (/title=["'][^"']*["']/.test(m) ? m.replace(/title=["'][^"']*["']/, `title="${TITLE}"`) : m))
     if (fixed !== html) {
-      fs.writeFileSync(file, fixed)
+      if (CHECK) wouldFix.push(file)
+      else fs.writeFileSync(file, fixed)
       renamed += 1
     } else {
       already += 1
@@ -59,10 +67,22 @@ for (const file of pages(ROOT)) {
     skipped += 1
     continue
   }
-  fs.writeFileSync(file, html.replace(/<\/title>/i, (m) => `${m}\n${TAG}`))
+  if (CHECK) wouldFix.push(file)
+  else fs.writeFileSync(file, html.replace(/<\/title>/i, (m) => `${m}\n${TAG}`))
   added += 1
 }
 
-console.log(
-  `welcome feed link: ${checked} page(s) checked — ${added} added, ${renamed} renamed, ${already} already right, ${skipped} skipped`,
-)
+if (CHECK) {
+  if (wouldFix.length) {
+    console.error(
+      `welcome feed link: ${wouldFix.length} page(s) still need the feed link — run node scripts/normalize-welcome-feed.mjs\n  ` +
+        wouldFix.slice(0, 10).join('\n  '),
+    )
+    process.exit(1)
+  }
+  console.log(`welcome feed link: --check ok (${checked} page(s) checked, ${already} already right, ${skipped} skipped)`)
+} else {
+  console.log(
+    `welcome feed link: ${checked} page(s) checked — ${added} added, ${renamed} renamed, ${already} already right, ${skipped} skipped`,
+  )
+}
