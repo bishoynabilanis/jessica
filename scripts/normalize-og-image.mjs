@@ -55,24 +55,57 @@ function decide(url) {
 
 function processPage(file) {
   let html = fs.readFileSync(file, 'utf8')
-  const image = html.match(/<meta property="og:image" content="([^"]+)"/)
-  if (!image) return
-  const [tag, url] = image
+  // A half-replaced tag from an earlier build can leave "/>" as visible text right
+  // after the last og:image meta. A real tag starts with "<", so this only ever
+  // removes the stray.
+  const cleaned = html.replace(/(<meta property="og:image:(?:width|height|alt)"[^>]*>)\s*\/?>\s*/g, '$1')
+  let dirty = cleaned !== html
+  html = cleaned
+  // The whole tag, including a self-closing slash: half a tag left behind shows up
+  // as text at the top of the page (Ibrahim on #462).
+  const match = html.match(/<meta property="og:image" content="([^"]+)"\s*(\/?)>/)
+  if (!match) return
+  const [tag, url, slash] = match
   const want = decide(url)
   if (!want) { unknown.push(file); return }
   const title = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || ''
   if (want.missing) broken.push(`${file} → ${want.missing}`)
 
-  const next = `<meta property="og:image" content="${want.url}">`
-    + meta('width', want.width)
-    + meta('height', want.height)
-    + meta('alt', title)
-  if (html.includes(next)) { already++; return }
+  // Keep the page's own tag style so the head stays consistent.
+  const close = slash ? ' />' : '>'
+  const block = `<meta property="og:image" content="${want.url}"${close}`
+    + `<meta property="og:image:width" content="${want.width}"${close}`
+    + `<meta property="og:image:height" content="${want.height}"${close}`
+    + `<meta property="og:image:alt" content="${title}"${close}`
 
-  const pattern = new RegExp(escapeRe(tag) + '(?:<meta property="og:image:(?:width|height|alt)"[^>]*>)*')
-  const updated = html.replace(pattern, next)
-  if (updated === html) { skipped++; return }
-  fs.writeFileSync(file, updated)
+  // A twitter:image pointing at a card that is not in public/ is the same broken
+  // preview on X, so it takes the site card too.
+  html = html.replace(/<meta name="twitter:image" content="([^"]+)">/g, (tag, twitterUrl) => {
+    if (!twitterUrl.startsWith(SITE + '/')) return tag
+    const local = twitterUrl.slice(SITE.length)
+    if (cardSizes[local]) return tag
+    broken.push(`${file} → ${local} (twitter:image)`)
+    dirty = true
+    return `<meta name="twitter:image" content="${SITE}/og.jpg">`
+  })
+
+  // The same missing card can sit in the JSON-LD image, where it is equally unfetchable.
+  html = html.replace(/"image": "(https:\/\/bishoynabilanis\.github\.io\/jessica\/[^"]+)"/g, (whole, imageUrl) => {
+    const local = imageUrl.slice(SITE.length)
+    if (cardSizes[local]) return whole
+    broken.push(`${file} → ${local} (schema image)`)
+    dirty = true
+    return `"image": "${SITE}/og.jpg"`
+  })
+
+  const existing = (html.match(/<meta property="og:image:(?:width|height|alt)"/g) || []).length
+  if (html.includes(block) && existing === 3 && !dirty) { already++; return }
+
+  // One set only: drop every og:image:* meta the page carries, then write the block.
+  let next = html.replace(/<meta property="og:image:(?:width|height|alt)"[^>]*>\s*/g, '')
+  next = next.replace(tag, block)
+  if (next === html && !dirty) { skipped++; return }
+  fs.writeFileSync(file, next)
   changed++
 }
 

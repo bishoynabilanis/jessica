@@ -43,12 +43,24 @@ for (const file of files.sort()) {
   if (!image) continue
   pages++
   if (BAD === '1' && first) { html = html.replace(/<meta property="og:image:width"[^>]*>/, ''); first = false }
+  // BAD=2 puts back the defect Ibrahim caught on #462: half a tag left behind as text.
+  if (BAD === '2' && first) { html = html.replace(/<meta property="og:image:alt"[^>]*>/, (tag) => tag + ' />'); first = false }
 
   const width = (html.match(/<meta property="og:image:width" content="(\d+)"/) || [])[1]
   const height = (html.match(/<meta property="og:image:height" content="(\d+)"/) || [])[1]
   const alt = (html.match(/<meta property="og:image:alt" content="([^"]*)"/) || [])[1]
   chk(!!width && !!height, `${file}: declares the picture's size`)
   chk(!!alt && alt.trim().length > 2, `${file}: declares alt text`)
+
+  // One set of tags, and no markup left showing as text at the top of the page.
+  const head = html.slice(0, html.indexOf('</head>'))
+  const occurrences = (re) => (head.match(re) || []).length
+  chk(occurrences(/property="og:image"/g) === 1, `${file}: one og:image (${occurrences(/property="og:image"/g)})`)
+  chk(occurrences(/property="og:image:width"/g) === 1, `${file}: one og:image:width (${occurrences(/property="og:image:width"/g)})`)
+  chk(occurrences(/property="og:image:height"/g) === 1, `${file}: one og:image:height (${occurrences(/property="og:image:height"/g)})`)
+  chk(occurrences(/property="og:image:alt"/g) === 1, `${file}: one og:image:alt (${occurrences(/property="og:image:alt"/g)})`)
+  const headText = head.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]*>/g, '')
+  chk(!/\/>/.test(headText) && !/&gt;/.test(headText), `${file}: no tag fragment left as text in the head`)
 
   const youtube = image.match(/^https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]+)\/([a-z]+)\.jpg$/)
   if (youtube) {
