@@ -257,7 +257,7 @@ ${grade === 9 ? `  @media (max-width: 440px) {
     <tbody>${body.rows}</tbody>
   </table>
   <p class="note">${body.note}</p>
-  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}${body.review || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
+  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}${body.review || ''}${body.blog || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
 </section>
 <section class="about">
   <div>
@@ -471,6 +471,13 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   const learn = LEARN_GUIDE[slug]
     ? `<a href="../../../learn/${LEARN_GUIDE[slug]}/">🎧 شرح تفصيلي بالدليل</a>`
     : ''
+  // The blog keeps one written index per grade, and these pages are the "pick your
+  // grade" surface the app links to. A grade with no blog page yet gets no link,
+  // never a link to a page that is not there.
+  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
+  const blog = BLOG_GRADE_PAGE[slug]
+    ? `<a href="https://jessica-edu-eg.blogspot.com/p/${BLOG_GRADE_PAGE[slug]}.html">📚 كل دروس الصف مكتوبة على المدونة ←</a>`
+    : ''
   const dir = path.join(outRoot, slug)
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(
@@ -479,7 +486,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
       title: `كتب الوزارة ${arLabel} — تحميل PDF رسمي | Jessica`,
       description,
       slug,
-      body: { heading, intro, rows, note, nav, watch, articles, learn, review, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
+      body: { heading, intro, rows, note, nav, watch, articles, learn, review, blog, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
     }),
   )
   console.log(slug, list.length)
