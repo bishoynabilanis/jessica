@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_articles import CSS, BASE, e, jld
+from build_articles import CSS, BASE, arabic_date, e, jld
 import build_p1
 
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
@@ -171,7 +171,7 @@ def page(p):
     collection = {"@context": "https://schema.org", "@type": "CollectionPage", "name": p['title'],
       "description": p['meta_description'], "url": canon, "inLanguage": "ar", "isAccessibleForFree": True,
       "publisher": {"@type": "Organization", "name": "Jessica جيسيكا", "url": BASE + "/"},
-      "datePublished": REVIEW_PUBLISHED, **({"dateModified": newest_lesson_date(p)} if newest_lesson_date(p) else {})}
+      "datePublished": REVIEW_PUBLISHED, "dateModified": upd}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Jessica جيسيكا", "item": BASE + "/"},
       {"@type": "ListItem", "position": 2, "name": "كل المقالات", "item": BASE + "/articles/"},
@@ -193,14 +193,14 @@ def page(p):
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'
       '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
-      '<h1>%s</h1>\n<p class="exam">%s</p>\n<p class="pubdate">آخر تحديث: %s</p>\n'
+      '<h1>%s</h1>\n<p class="exam">%s</p>\n<p class="pubdate">آخر تحديث: <time datetime="%s">%s</time></p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n%s\n'
       '<p class="cta"><a href="%s">%s</a> · <a href="%s">%s</a> · <a href="%s">%s</a> · <a href="../">كل المقالات</a></p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n'
       '<p class="share"><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · <a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>\n'
       '<script>(function(){document.querySelectorAll(".printbtn").forEach(function(b){b.addEventListener("click",function(){window.print();});});})();</script>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
-      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), ('<time datetime="%s">%s</time>' % (upd, upd)) if upd else '', units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), upd, arabic_date(upd), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
       share_wa, share_fb)
 
 def main():

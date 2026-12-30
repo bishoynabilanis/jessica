@@ -32,14 +32,18 @@ for (const slug of PAGES) {
     continue
   }
   if (BAD && slug === PAGES[0]) {
-    html = html.replace(/<time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time>/, (_m, d) => {
+    html = html.replace(/<time datetime="(\d{4}-\d{2}-\d{2})">/, (_m, d) => {
       const prev = new Date(Date.parse(d) - 86400000).toISOString().slice(0, 10)
-      return `<time datetime="${prev}">${prev}</time>`
+      return `<time datetime="${prev}">`
     })
   }
 
-  const shown = (html.match(/<p class="pubdate">آخر تحديث: <time datetime="(\d{4}-\d{2}-\d{2})">\1<\/time>/) || [])[1]
+  // The attribute is ISO; the reader sees an Arabic date, so a right-to-left line cannot
+  // flip the number order (Yasser rendered it as 28-12-2026 before this).
+  const stamp = html.match(/<p class="pubdate">آخر تحديث: <time datetime="(\d{4}-\d{2}-\d{2})">([^<]*)<\/time>/)
+  const shown = stamp ? stamp[1] : undefined
   chk(!!shown, `${slug}: shows a visible last-updated date`)
+  chk(stamp && /[٠-٩]/.test(stamp[2]) && !/\d/.test(stamp[2]), `${slug}: the visible date is written in Arabic digits (${stamp ? stamp[2] : 'none'})`)
 
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1])
   const ld = blocks.find((b) => b.includes('"CollectionPage"')) || ''
