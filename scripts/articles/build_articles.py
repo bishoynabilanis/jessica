@@ -555,7 +555,8 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
     (out / 'index.html').write_text(hub('مقالات شرح الإنجليزي من جيسيكا', links,
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
-      extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a></p>'
+      extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a> · '
+            '<a href="https://wa.me/?text=' + quote('كل مقالات شرح الإنجليزي من جيسيكا ' + BASE + '/articles/', safe='') + '" target="_blank" rel="noopener">شارك على واتساب</a></p>'
             '<p class="learn-link"><a href="../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>'
             '<p class="yt-links"><a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a>'
             ' · <a href="https://www.youtube.com/@JessicaEduEG/playlists" target="_blank" rel="noopener">كل قوائم التشغيل بالترتيب</a></p>'

@@ -65,6 +65,19 @@ export const SHARED_HEAD_STRIP = [
   ['hub-jsonld-items', /<script[^>]+data-hub=["']items["'][^>]*>[\s\S]*?<\/script>/i],
 ]
 
+/* The picture block a link preview reads (og:image and its size and alt, plus the
+   twitter equivalents). og:title and og:description mirror the page's own title and
+   description, which stay counted: changing what a page says about itself is a
+   content change; telling a preview how big the picture is, or which picture, is
+   not. Without this, three metadata-only releases in one day re-dated 423, then
+   320, then all 617 URLs (main, 2026-12-30). */
+export const SOCIAL_HEAD_STRIP = [
+  ['og-image', /<meta[^>]+property=["']og:image["'][^>]*>/i],
+  ['og-image-size-alt', /<meta[^>]+property=["']og:image:(?:width|height|alt)["'][^>]*>/i],
+  ['twitter-card', /<meta[^>]+name=["']twitter:card["'][^>]*>/i],
+  ['twitter-image', /<meta[^>]+name=["']twitter:image(?::alt)?["'][^>]*>/i],
+]
+
 // Order matters twice over: it is the order the normalizer inserts a missing
 // block in, and it must match the order the committed pages already carry,
 // otherwise every rebuild rewrites all 377 pages with the same five tags in a
@@ -104,7 +117,7 @@ export const SHARED_HEAD_TAGS = [
  * three of them to 612 pages and stamped every sitemap entry with the build
  * day, and the feed link on 245 pages would have done the same.
  */
-export function stripShared(html) {
+export function stripShared(html, extraHead = []) {
   let stripped = html
   // Body lines go first, and take the newline they sat on with them: a line added
   // to a page leaves no stray blank line behind, which would otherwise be the
@@ -112,7 +125,7 @@ export function stripShared(html) {
   for (const [, re] of SHARED_BODY_STRIP) {
     stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
   }
-  for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
+  for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP, ...extraHead]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
     stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
@@ -152,7 +165,7 @@ export function canonicalLd(html) {
 }
 
 export function contentFingerprint(html) {
-  return crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
+  return crypto.createHash('sha1').update(canonicalLd(stripShared(html, SOCIAL_HEAD_STRIP))).digest('hex')
 }
 
 /**
@@ -161,12 +174,20 @@ export function contentFingerprint(html) {
  * it once per page and keeps the pinned date when only the rule changed, instead of
  * re-dating every page that carries a shared line.
  */
-export function legacyContentFingerprint(html) {
-  let stripped = html
-  for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
-    stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
-  }
-  return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
+export function legacyFingerprints(html) {
+  // Every rule this manifest was ever written with, newest first. The pinner keeps
+  // the date a page already earned when only the rule changed.
+  const headOnly = (() => {
+    let stripped = html
+    for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
+      stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    }
+    return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
+  })()
+  // The rule before this one: head tags and the shared body lines stripped, the
+  // social block still counted.
+  const beforeSocial = crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
+  return [beforeSocial, headOnly]
 }
 
 /**

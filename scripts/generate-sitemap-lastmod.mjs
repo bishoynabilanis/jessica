@@ -25,7 +25,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { BASE, SITEMAP_CHILDREN, writeSitemapIndex } from './sitemap-files.mjs'
-import { contentFingerprint, legacyContentFingerprint, shellFingerprint, todayDubai } from './head-links.mjs'
+import { contentFingerprint, legacyFingerprints, shellFingerprint, todayDubai } from './head-links.mjs'
 
 const MANIFEST = 'scripts/sitemap-lastmod.json'
 const today = todayDubai()
@@ -72,7 +72,7 @@ for (const file of SITEMAP_CHILDREN) {
     if (prev && prev.hash === hash && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
       date = prev.date
       pinned += 1
-    } else if (prev && html !== null && prev.hash === legacyContentFingerprint(html) && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
+    } else if (prev && html !== null && legacyFingerprints(html).includes(prev.hash) && /^\d{4}-\d{2}-\d{2}$/.test(prev.date)) {
       // The rule changed, the page did not: keep the date it earned and store the
       // hash under the new rule, so the next run pins it normally.
       date = prev.date

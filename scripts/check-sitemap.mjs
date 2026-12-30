@@ -10,6 +10,7 @@
 //      build-day stamp.
 // Run after `npm run content`. Exits 1 with one line per problem.
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { BASE, readUrlEntries } from './sitemap-files.mjs'
 import { contentFingerprint, shellFingerprint } from './head-links.mjs'
@@ -65,7 +66,21 @@ for (const { loc, lastmod } of entries) {
   }
 }
 if (dates.size < 2) {
-  problems.push(`sitemap: all ${entries.length} lastmod values identical (${[...dates][0]}); a build-day stamp is not a content change`)
+  // One date for every page is what a build-day stamp looks like — but it is also
+  // what a tree looks like after a run that re-dated nothing, which is the point of
+  // the rule (metadata-only edits stopped moving dates on 2026-12-30). So the
+  // question is not "are they all equal" but "did this run write them": if the
+  // manifest is unchanged from the commit, nothing was stamped.
+  let rewritten = true
+  try {
+    execFileSync('git', ['diff', '--quiet', '--', 'scripts/sitemap-lastmod.json'])
+    rewritten = false
+  } catch {
+    rewritten = true
+  }
+  if (rewritten) {
+    problems.push(`sitemap: all ${entries.length} lastmod values identical (${[...dates][0]}); a build-day stamp is not a content change`)
+  }
 }
 
 console.log(

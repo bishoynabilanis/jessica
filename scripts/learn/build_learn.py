@@ -2,6 +2,7 @@
 """Landing pages /learn/<slug>/ + /learn/ index. Reads article data JSON (same files build_articles.py uses).
 Usage: build_learn.py --data DIR [--data DIR2 ...] --out public/learn --lastmod YYYY-MM-DD [--sitemap-out FILE]"""
 import sys, os, re, json, glob, html as H
+from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_articles import BASE, CSS, jld, e, lang_en
 # one page per (grade, subject, term) that has real articles. prefix = article slug prefix.
@@ -66,7 +67,7 @@ def meta(p, n, na=None):
     elif na == 0: tail = 'بفيديو لكل درس، على كتاب الوزارة الرسمي، ومجانًا من جيسيكا'
     else: tail = 'بفيديو شرح لكل درس ومقال مكتوب لـ%d منها، على كتاب الوزارة، ومجانًا' % na
     return 'شرح %s %s %s: %s%d درس %s، مرتبة وحدة بوحدة.' % (p['subject'], p['gradelong'], p['termlong'], cur, n, tail)
-LEARN_CSS = ('table.learn-table{display:table;overflow:visible}' 'table.learn-table th,table.learn-table td{overflow-wrap:anywhere}' '@media (max-width:640px){' 'table.learn-table thead{display:none}' 'table.learn-table,table.learn-table tbody,table.learn-table tr,table.learn-table td{display:block;width:auto}' 'table.learn-table tr{border:1px solid #ddd;border-radius:12px;margin:0 0 10px;padding:8px 10px;background:#fff}' 'table.learn-table td{border:0;padding:3px 0}' 'table.learn-table td::before{content:attr(data-label);display:block;font-size:13px;color:#666}' '}')
+LEARN_CSS = '.share a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none}\n' + ('table.learn-table{display:table;overflow:visible}' 'table.learn-table th,table.learn-table td{overflow-wrap:anywhere}' '@media (max-width:640px){' 'table.learn-table thead{display:none}' 'table.learn-table,table.learn-table tbody,table.learn-table tr,table.learn-table td{display:block;width:auto}' 'table.learn-table tr{border:1px solid #ddd;border-radius:12px;margin:0 0 10px;padding:8px 10px;background:#fff}' 'table.learn-table td{border:0;padding:3px 0}' 'table.learn-table td::before{content:attr(data-label);display:block;font-size:13px;color:#666}' '}')
 def title(p): return 'شرح %s %s %s - فيديوهات مجانية | جيسيكا' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
 def head(t, d, canon, og='website'):
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -115,8 +116,8 @@ def build_index(built):
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
     more = 'باقي الصفوف عندها شروحات مكتوبة كمان: ' + ' · '.join('<a href="../articles/%s/">%s</a>' % (slug, e(name)) for slug, name in MORE_GRADES)
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
-      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
-      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, e(CTA_AI), APP, CHANNEL)
+      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<p class="share"><a href="https://wa.me/?text=%s" target="_blank" rel="noopener">شارك على واتساب</a></p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, quote(t + ' ' + canon, safe=''), e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def main():
     a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']
