@@ -63,7 +63,17 @@ export const SHARED_HEAD_STRIP = [
   // lesson links the page already prints, so it must not read as a content change.
   ['hub-jsonld-breadcrumb', /<script[^>]+data-hub=["']breadcrumb["'][^>]*>[\s\S]*?<\/script>/i],
   ['hub-jsonld-items', /<script[^>]+data-hub=["']items["'][^>]*>[\s\S]*?<\/script>/i],
+  // IDEA 265: the preview-size robots line, exactly as the generators write it.
+  // Precise on the value, never a loose <meta name="robots"> match: a page that
+  // switches to noindex or nofollow is a real content change and must still count.
+  ['robots-preview', /<meta[^>]+name=["']robots["'][^>]+content=["']index,follow,max-image-preview:large["'][^>]*>/i],
 ]
+
+/* A page's stylesheet is template, not content: the same <style> block is written
+   into every page a generator builds, so a shared CSS fix (IDEA 265's 44px share
+   link) must not read as a content change on 148 pages. Only the presentation
+   block is ignored; what the page says still counts. */
+const STYLE_BLOCK = /<style>[\s\S]*?<\/style>/i
 
 /* The picture block a link preview reads (og:image and its size and alt, plus the
    twitter equivalents). og:title and og:description mirror the page's own title and
@@ -125,6 +135,7 @@ export function stripShared(html, extraHead = []) {
   for (const [, re] of SHARED_BODY_STRIP) {
     stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
   }
+  stripped = stripped.replace(new RegExp(STYLE_BLOCK.source, 'gi'), '<style></style>')
   for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP, ...extraHead]) {
     // Drop the tag together with the whitespace it sat on, so a tag on its own
     // line leaves no blank line behind and an inline tag leaves no double space.
@@ -177,17 +188,54 @@ export function contentFingerprint(html) {
 export function legacyFingerprints(html) {
   // Every rule this manifest was ever written with, newest first. The pinner keeps
   // the date a page already earned when only the rule changed.
-  const headOnly = (() => {
+  const hashOf = ({ body = [], head = [], style = 'keep' }) => {
     let stripped = html
-    for (const [, re] of [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]) {
+    for (const [, re] of body) {
+      stripped = stripped.replace(new RegExp(`\\r?\\n?[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    }
+    // 'strip' is the rule the manifest was last written with (the block deleted
+    // outright); 'mark' is today's (the block replaced by an empty marker, so a page
+    // that loses its stylesheet entirely still moves).
+    if (style === 'strip') stripped = stripped.replace(new RegExp(`[ \\t]*${STYLE_BLOCK.source}[ \\t]*\\r?\\n?`, 'gi'), '')
+    if (style === 'mark') stripped = stripped.replace(new RegExp(STYLE_BLOCK.source, 'gi'), '<style></style>')
+    for (const [, re] of head) {
       stripped = stripped.replace(new RegExp(`[ \\t]*${re.source}[ \\t]*\\r?\\n?`, 'gi'), '')
     }
     return crypto.createHash('sha1').update(canonicalLd(stripped)).digest('hex')
-  })()
-  // The rule before this one: head tags and the shared body lines stripped, the
-  // social block still counted.
-  const beforeSocial = crypto.createHash('sha1').update(canonicalLd(stripShared(html))).digest('hex')
-  return [beforeSocial, headOnly]
+  }
+  const allHead = [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP]
+  // No manifest was ever written with the preview-size robots line stripped: 468
+  // pages carried that line before the strip existed, so a legacy hash that removes
+  // it can never match one of their pinned dates (Ibrahim, #464). Every rule below
+  // therefore leaves the line in place, exactly as it was when the hash was written.
+  const legacyHead = [...SHARED_HEAD_TAGS, ...SHARED_HEAD_STRIP.filter(([name]) => name !== 'robots-preview')]
+  const social = [...legacyHead, ...SOCIAL_HEAD_STRIP]
+  // The rule the manifest was written with until the stylesheet marker went in: body
+  // lines, head tags and the social block stripped, the <style> block deleted whole.
+  const styleStripped = hashOf({ body: SHARED_BODY_STRIP, head: social, style: 'strip' })
+  // The rule this file used until the stylesheet stopped counting: the same strips,
+  // the <style> block still counted.
+  const withStyle = hashOf({ body: SHARED_BODY_STRIP, head: social })
+  // The rule before that: head tags and the shared body lines stripped, the social
+  // block still counted.
+  const beforeSocial = hashOf({ body: SHARED_BODY_STRIP, head: legacyHead })
+  // The first rule: head tags only.
+  const headOnly = hashOf({ head: legacyHead })
+  return [styleStripped, withStyle, beforeSocial, headOnly]
+}
+
+/**
+ * The date a page keeps: the one it was pinned with, when its content still matches
+ * or when it only met a change to the hashing rule. Returns null when the content
+ * really changed. The pinner and its test both go through this, so a rule change
+ * cannot quietly re-date a page (Ibrahim, #464: the legacy list stripped a tag the
+ * pinned hashes had counted, so nothing migrated and only today's date hid it).
+ */
+export function keptPinnedDate(prev, html) {
+  if (!prev || typeof prev.hash !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(prev.date || '')) return null
+  if (contentFingerprint(html) === prev.hash) return prev.date
+  if (legacyFingerprints(html).includes(prev.hash)) return prev.date
+  return null
 }
 
 /**

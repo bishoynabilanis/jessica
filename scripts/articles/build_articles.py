@@ -91,6 +91,7 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}"
  ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}"
  ".pubdate{color:#6b7280;font-size:15px;white-space:nowrap}.pubdate time{font-variant-numeric:normal}"
+ ".share a,a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}"
  # One lesson per row, with air between them: on a phone the date and the video button
  # sit under the title, and without a gap the date reads as belonging to the next lesson.
  "ul.hub-links{list-style:none;padding:0}ul.hub-links>li{padding:12px 0;border-top:1px solid #e7e2d8}"
@@ -356,7 +357,7 @@ def page(d, titles):
     og_img_meta = ('<meta property="og:image" content="%s"><meta property="og:image:width" content="%d">'
                    '<meta property="og:image:height" content="%d"><meta property="og:image:alt" content="%s">') % (
         og_image, variant['width'], variant['height'], e(d['title']))
-    html_page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    html_page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n%s%s<meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
@@ -556,7 +557,7 @@ def article_index(out, lessons, lessons_p1, links, dates=None):
       'مقالات بسيطة بتشرح كل درس إنجليزي من كتاب الوزارة، مع فيديو وأسئلة تجرّب بيها نفسك.',
       BASE + '/articles/', '../', search=True,
       extra='<p class="watch-link"><a href="../watch/">🎬 كل دروس الفيديو</a> · '
-            '<a href="https://wa.me/?text=' + quote('كل مقالات شرح الإنجليزي من جيسيكا ' + BASE + '/articles/', safe='') + '" target="_blank" rel="noopener">شارك على واتساب</a></p>'
+            '<a class="share" href="https://wa.me/?text=' + quote('كل مقالات شرح الإنجليزي من جيسيكا ' + BASE + '/articles/', safe='') + '" target="_blank" rel="noopener">شارك على واتساب</a></p>'
             '<p class="learn-link"><a href="../learn/">شوف الشروحات مرتّبة بالصف والترم</a></p>'
             '<p class="yt-links"><a href="https://www.youtube.com/@JessicaEduEG" target="_blank" rel="noopener">قناة جيسيكا على يوتيوب</a>'
             ' · <a href="https://www.youtube.com/@JessicaEduEG/playlists" target="_blank" rel="noopener">كل قوائم التشغيل بالترتيب</a></p>'
@@ -667,7 +668,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
         watch += ('<p><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · '
                   '<a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a> · '
                   '<a href="../../welcome/grades/">كتب الصف</a></p>' % (share, share_fb))
-    page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
       '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)

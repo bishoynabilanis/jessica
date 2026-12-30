@@ -17,7 +17,10 @@ td.e{direction:ltr;text-align:left;font-family:"Noto Sans",Arial,sans-serif}
 .skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}
 nav a{color:#3b4fd8}
 .printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0b7d6e;background:#fff;color:#0b7d6e;font:inherit;cursor:pointer}
-@media print{nav,.crumbs,.cta,.vid,.printbtn{display:none}body{font-size:21px;background:#fff}main{max-width:none}td,th{border:1px solid #000}}'''
+@media print{nav,.crumbs,.cta,.vid,.printbtn{display:none}body{font-size:21px;background:#fff}main{max-width:none}td,th{border:1px solid #000}}
+.share{margin:.75rem 0}
+.share a,a.share{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #0b7d6e;border-radius:10px;color:#0b7d6e;text-decoration:none;margin-inline-start:6px}
+'''
 PRINT_JS='<script>(function(){var b=document.querySelector(".printbtn");if(b){b.addEventListener("click",function(){window.print();});}window.addEventListener("beforeprint",function(){document.querySelectorAll("details:not([open])").forEach(function(d){d.open=true;d.setAttribute("data-pp","1");});});window.addEventListener("afterprint",function(){document.querySelectorAll("details[data-pp]").forEach(function(d){d.open=false;d.removeAttribute("data-pp");});});})();</script>'
 def esc(s): return html.escape(s,quote=False)
 def escq(s): return html.escape(s)
@@ -46,6 +49,7 @@ def page(slug,title,h1,meta,badge,body,url,navigation=''):
     body=bidi(body); h1=h1
     return f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <title>{escq(title)}</title>
 <meta name="description" content="{escq(meta)}">
 <meta property="og:title" content="{escq(title)}"><meta property="og:description" content="{escq(meta)}"><meta property="og:url" content="{url}"><meta property="og:type" content="article">
