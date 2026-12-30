@@ -1,3 +1,11 @@
+/**
+ * Writes the grades index and the nine grade index pages under public/welcome/grades/.
+ *
+ * Do not run this script on its own. It rewrites only the files it owns; the 45
+ * subject pages around them, their shared head tags, the install footer link and
+ * the feed link all come from the rest of the chain. Use `npm run content:grades`,
+ * which runs this script and everything that must follow it, in order.
+ */
 import fs from 'node:fs'
 import { SITEMAP_ARTICLES, SITEMAP_PAGES, urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
 import { FEATURES } from './features-data.mjs'
