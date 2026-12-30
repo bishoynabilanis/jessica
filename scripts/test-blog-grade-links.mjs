@@ -48,9 +48,12 @@ const GRADE_PAGES = {
 }
 for (const [file, slug] of Object.entries(GRADE_PAGES)) {
   if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
-  const hits = [...readFileSync(file, 'utf8').matchAll(/<a href="(https:\/\/jessica-edu-eg\.blogspot\.com\/p\/[^"]+)">📚 كل دروس الصف/g)].map((m) => m[1])
-  if (hits.length !== 1) problems.push(`${file}: ${hits.length} grade-page blog link(s), expected 1`)
-  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+  // read the strip out of .grade-nav: the line belongs there, so a copy pasted
+  // somewhere else on the page must not satisfy the check
+  const nav = (readFileSync(file, 'utf8').match(/<div class="grade-nav">([\s\S]*?)<\/div>/) || [, ''])[1]
+  const hits = [...nav.matchAll(/<a href="(https:\/\/jessica-edu-eg\.blogspot\.com\/p\/[^"]+)">📚 كل دروس الصف/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} grade-page blog link(s) in grade-nav, expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: grade-nav links ${hits[0]}, expected ${BASE + slug}`)
 }
 for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6']) {
   const file = `public/welcome/grades/${g}/index.html`
@@ -77,4 +80,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 10)) console.error('  ' + p)
   process.exit(1)
 }
-console.log(`blog grade links: ${Object.keys(HUBS).length} hub(s) link their blog grade page; 0 on lesson pages`)
+console.log(`blog grade links: ${Object.keys(HUBS).length} hub(s) + ${Object.keys(GRADE_PAGES).length} grade page(s) link their blog grade page; 0 on lesson pages`)
