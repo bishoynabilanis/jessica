@@ -81,6 +81,19 @@ def rowname(d):
     t = d['title'].split(' | ')[0]
     if t.startswith(('Unit', 'Review')): return t
     return 'Unit %d Lesson %d %s' % (d['unit'], d['lesson'], d['topic_en'])
+# The grade's index page on the Jessica blog, when that grade has one there.
+BLOG_GRADE_PAGE = {9: 'blog-page', 1: 'blog-page_793', 7: 'blog-page_30', 8: 'blog-page_142'}
+
+
+def blogline(p):
+    """One line to the grade's index page on the blog, on grades that have one."""
+    slug = BLOG_GRADE_PAGE.get(p['gnum'])
+    if not slug:
+        return ''
+    return ('<p class="blog-grade"><a href="https://jessica-edu-eg.blogspot.com/p/%s.html">'
+            'كل دروس %s على المدونة</a></p>\n' % (slug, e(p['grade'])))
+
+
 def quizline(p):
     """One line to the grade's quick quiz, on the grades that have one."""
     q = QUIZ.get(p['gnum'])
@@ -105,7 +118,7 @@ def build_page(p, lessons):
       '<h1>%s</h1>\n<p>%s</p>\n<h2>الدروس</h2>\n%s\n<h2>أسئلة شائعة</h2>\n%s\n'
       '%s<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../watch/#grade-%d">فيديوهات الصف</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
-      e(h1), e(intro(p, n, na)), table, fqh, quizline(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
+      e(h1), e(intro(p, n, na)), table, fqh, quizline(p) + blogline(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def build_index(built):
     canon = BASE + '/learn/'; t = 'شروحات مجانية لكل صف وترم | جيسيكا'

@@ -302,6 +302,25 @@ def quiz_link(grade, grade_ar):
             % (slug, e(grade_ar)))
 
 
+# Each grade's index page on the Jessica blog, built from the blog's own posts
+# (main, 2026-12-30). A site grade hub links it so the two properties point at
+# each other; a grade without a blog page names none.
+BLOG_GRADE_PAGE = {
+    1: 'blog-page_793',   # أولى ابتدائي
+    7: 'blog-page_30',    # أولى إعدادي
+    8: 'blog-page_142',   # تانية إعدادي
+    9: 'blog-page',       # تالتة إعدادي
+}
+
+
+def blog_grade_link(grade, grade_ar):
+    slug = BLOG_GRADE_PAGE.get(grade)
+    if not slug:
+        return ''
+    return ('<p class="blog-grade"><a href="https://jessica-edu-eg.blogspot.com/p/%s.html">'
+            'كل دروس %s على المدونة</a></p>\n' % (slug, e(grade_ar)))
+
+
 def page(d, titles):
     hit = WATCH_BY_LESSON.get((GRADE_NUM.get(d['grade']), d['unit'], d['lesson']))
     watch_slug = hit[0] if hit else None
@@ -642,7 +661,7 @@ def hub_jsonld(canon, title, items):
             % (json.dumps(crumb, ensure_ascii=False), json.dumps(lst, ensure_ascii=False)))
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False, blog_grade=None):
     rows = []
     has_vid = False
     has_date = False
@@ -676,7 +695,7 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', blog_grade_link(blog_grade, quiz_grade_ar) if blog_grade else '', learn_link(learn_grade) if learn_grade else '', crumb_up)
     return page.replace('</head>', hub_jsonld(canon, title, items) + '</head>', 1)
 
 def main():
@@ -721,7 +740,7 @@ def main():
                    for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
-              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g,
+              url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g, blog_grade=g,
               dates=dates), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
@@ -730,7 +749,7 @@ def main():
             path = out / slug / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(hub(f'شرح إنجليزي {grade}: كل الدروس', items,
-              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي', learn_grade=1,
+              'كل مقالات شرح إنجليزي الصف الأول الابتدائي للترم الأول من جيسيكا، مرتبة حسب الوحدة والدرس.', url(slug), '../', watch_grade=1, quiz_grade=1, quiz_grade_ar='أولى ابتدائي', learn_grade=1, blog_grade=1,
               dates=dates), encoding='utf-8')
     article_index(out, lessons, lessons_p1, links, dates=dates)
 if __name__ == '__main__': main()

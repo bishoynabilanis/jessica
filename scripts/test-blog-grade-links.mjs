@@ -1,0 +1,60 @@
+/**
+ * A grade hub points at its grade's index page on the Jessica blog.
+ *
+ * The blog builds one index page per grade from its own posts. The site's grade
+ * hubs are the strongest internal pages we have, so each one links its grade's
+ * blog page (main, 2026-12-30). A lesson page is not a hub and carries no such
+ * link, and a grade with no blog page names none.
+ */
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+
+const BASE = 'https://jessica-edu-eg.blogspot.com/p/'
+const HUBS = {
+  'public/articles/grade-7/index.html': 'blog-page_30.html',
+  'public/articles/grade-8/index.html': 'blog-page_142.html',
+  'public/articles/grade-9/index.html': 'blog-page.html',
+  'public/articles/primary-1/index.html': 'blog-page_793.html',
+}
+const problems = []
+for (const [file, slug] of Object.entries(HUBS)) {
+  assert.ok(existsSync(file), `${file} is missing`)
+  const html = readFileSync(file, 'utf8')
+  const hits = [...html.matchAll(/<p class="blog-grade"><a href="([^"]+)"/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} blog-grade link(s), expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+}
+// a grade hub with no blog page must not carry the line
+for (const file of ['public/articles/grade-4/index.html', 'public/articles/grade-5/index.html']) {
+  if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
+    problems.push(`${file}: names a blog page for a grade that has none`)
+  }
+}
+// the /learn/ hub of a grade with a blog page links it too; a held grade names none
+const LEARN = { 'public/learn/prep3-english-t1/index.html': 'blog-page.html' }
+for (const [file, slug] of Object.entries(LEARN)) {
+  if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
+  const hits = [...readFileSync(file, 'utf8').matchAll(/<p class="blog-grade"><a href="([^"]+)"/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} blog-grade link(s), expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+}
+for (const file of ['public/learn/prim5-english-t1/index.html']) {
+  if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
+    problems.push(`${file}: names a blog page for a grade that has none`)
+  }
+}
+// lesson pages never carry it
+import { readdirSync } from 'node:fs'
+for (const entry of readdirSync('public/articles', { withFileTypes: true })) {
+  if (!entry.isDirectory() || entry.name.startsWith('grade-') || entry.name === 'primary-1') continue
+  const f = `public/articles/${entry.name}/index.html`
+  if (existsSync(f) && readFileSync(f, 'utf8').includes('class="blog-grade"')) {
+    problems.push(`${f}: a lesson page links a grade blog page`)
+  }
+}
+if (problems.length) {
+  console.error(`blog grade links: ${problems.length} problem(s)`)
+  for (const p of problems.slice(0, 10)) console.error('  ' + p)
+  process.exit(1)
+}
+console.log(`blog grade links: ${Object.keys(HUBS).length} hub(s) link their blog grade page; 0 on lesson pages`)
