@@ -3,7 +3,10 @@
  *
  * The page is the home of the Prep 1 English videos that are not book lessons,
  * so the counts here are the promise: 12 grammar + 12 extra, every one of them
- * with a player, and every one reachable from the watch index.
+ * reachable from the watch index, and each one played on its own page under
+ * ./<slug>/ rather than here. The hub lists its videos; it does not play them
+ * (idea 295: 24 players on one URL is what Search Console reports as "Video
+ * isn't on a watch page"). HUB_PLAYERS_BAD=1 puts a player back and must FAIL.
  */
 import assert from 'node:assert'
 import fs from 'node:fs'
@@ -29,12 +32,23 @@ function grammarEntry(slug) {
   return sitemap.slice(start, end)
 }
 
-const ids = [...page.matchAll(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g)].map((m) => m[1])
 const expected = PREP1_LEAVING.map((v) => v.youtubeId)
+const bad = process.env.HUB_PLAYERS_BAD === '1'
+// A player on the hub is the defect this guards: one URL, one video, and that
+// video's own page is ./<slug>/. The bad run re-adds one to prove the check bites.
+const hub = bad
+  ? page.replace('</ul>', `<iframe src="https://www.youtube-nocookie.com/embed/${expected[0]}" title="x"></iframe></ul>`)
+  : page
 
-assert.strictEqual(ids.length, expected.length, `page must carry one player per video (${ids.length} vs ${expected.length})`)
-assert.strictEqual(new Set(ids).size, ids.length, 'page must not repeat a video')
-assert.deepStrictEqual([...ids].sort(), [...expected].sort(), 'page must carry exactly the videos in the data')
+const players = [...hub.matchAll(/<iframe[^>]+youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g)].map((m) => m[1])
+assert.deepStrictEqual(players, [], `the hub must not play a video itself (found ${players.join(', ')})`)
+
+// Every video is still reachable from the hub: one card link per row, and its
+// thumbnail points at the same video the page it links to plays.
+const cards = [...hub.matchAll(/<a class="thumb" href="\.\/([a-z0-9-]+)\/"><img src="https:\/\/i\.ytimg\.com\/vi\/([A-Za-z0-9_-]{11})\/hqdefault\.jpg"/g)]
+assert.strictEqual(cards.length, expected.length, `the hub must link one card per video (${cards.length} vs ${expected.length})`)
+assert.deepStrictEqual(cards.map((m) => m[2]).sort(), [...expected].sort(), 'the hub must link exactly the videos in the data')
+assert.strictEqual(new Set(cards.map((m) => m[1])).size, cards.length, 'the hub must not repeat a card')
 
 const grammar = PREP1_LEAVING.filter((v) => v.kind === 'grammar').length
 const extra = PREP1_LEAVING.filter((v) => v.kind === 'extra').length
@@ -45,8 +59,8 @@ assert.strictEqual(extra, 12, `expected 12 extra videos, data has ${extra}`)
 // from one group to the other.
 const grammarPart = page.split('<h2>شرح إضافي</h2>')[0]
 const extraPart = page.split('<h2>شرح إضافي</h2>')[1]
-assert.strictEqual((grammarPart.match(/youtube-nocookie\.com\/embed\//g) || []).length, 12, 'grammar group must hold 12 players')
-assert.strictEqual((extraPart.match(/youtube-nocookie\.com\/embed\//g) || []).length, 12, 'extra group must hold 12 players')
+assert.strictEqual((grammarPart.match(/class="thumb" href="\.\//g) || []).length, 12, 'grammar group must hold 12 cards')
+assert.strictEqual((extraPart.match(/class="thumb" href="\.\//g) || []).length, 12, 'extra group must hold 12 cards')
 
 // An extra names the lesson it explains, or deliberately names none when it
 // explains no single lesson (the tenses revision). The unit/lesson line belongs

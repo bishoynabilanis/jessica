@@ -149,7 +149,11 @@ function card(video) {
         ? [`      <p class="explains">شرح إضافي لدرس: ${escText(lessonTopic(video.nearestLesson))}</p>`]
         : [])
       : [`      <p class="where">${where}</p>`]),
-    `      <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${escAttr(video.youtubeId)}" title="${escAttr(video.titleAr)}" loading="lazy" allowfullscreen></iframe>`,
+    // The hub lists the videos, it does not play them: each one already has its own
+    // page under ./<slug>/, and a video only counts as "on a watch page" for Google
+    // when that page is the video's own (24 players on one URL is what Search Console
+    // reported as "Video isn't on a watch page"). The thumbnail keeps the look.
+    `      <a class="thumb" href="./${escAttr(video.slug)}/"><img src="https://i.ytimg.com/vi/${escAttr(video.youtubeId)}/hqdefault.jpg" alt="${escAttr(video.titleAr)}" width="560" height="315" loading="lazy"></a>`,
     `      <p class="summary">${escText(video.summaryAr)}</p>`,
     '    </li>',
   ]
@@ -227,6 +231,7 @@ main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
 .cards .explains { margin: 0 0 0.5rem; font-size: 0.85rem; color: #0a5b50; }
 .cards .summary { margin: 0.5rem 0 0; font-size: 0.9rem; color: #333; }
 iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
+.thumb img { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px; }
 a { color: #0b7d6e; }
 a:hover { color: #064e45; text-decoration: underline; }
 .skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
