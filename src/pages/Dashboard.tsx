@@ -828,6 +828,7 @@ export function Dashboard() {
             { label: 'Written explanation for every lesson', href: './articles/', icon: BookOpen },
             { label: 'All video lessons, explained', href: './watch/', icon: Play },
             { label: 'Grammar explained on video', href: './watch/grammar/', icon: GraduationCap },
+            { label: 'Lessons arranged by grade and term', href: './learn/', icon: Layers },
             { label: 'Ministry books for every grade (official PDF)', href: './welcome/grades/', icon: Download },
             { label: 'Blog: the same explanation, written', href: 'https://jessica-edu-eg.blogspot.com/', icon: Newspaper },
           ].map((item) => (

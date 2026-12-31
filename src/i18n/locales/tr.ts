@@ -8,6 +8,7 @@ export const turkish: Record<string, string> = {
   "Written explanation for every lesson": "Her ders için yazılı anlatım",
   "All video lessons, explained": "Tüm video dersler, anlatımlı",
   "Grammar explained on video": "Dil bilgisi videoda anlatıldı",
+  "Lessons arranged by grade and term": "Dersler sınıfa ve döneme göre sıralanmış",
   "Ministry books for every grade (official PDF)": "Her sınıf için bakanlık kitapları (resmî PDF)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Dilbilgisi defteri",
