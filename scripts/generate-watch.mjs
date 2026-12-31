@@ -862,7 +862,7 @@ ${gradeTargetCss}
 ${gradeNav}
 ${body}
   <p><a href="../">تطبيق جيسيكا</a> | <a href="https://www.youtube.com/@JessicaEduEG">قناة جيسيكا على يوتيوب</a></p>
-  <p class="hub-links"><a href="../articles/">الشرح المكتوب لكل درس</a> | <a href="../learn/">الأدلة المرتبة لكل صف</a> | <a href="../welcome/quiz/">اختبارات سريعة</a></p>
+  <p class="hub-links"><a href="../articles/">الشرح المكتوب لكل درس</a> | <a href="../learn/">الأدلة المرتبة لكل صف</a> | <a href="../welcome/quiz/">اختبارات سريعة</a> | <a href="${BLOG_HOME}">كل درس مكتوب على المدونة ←</a></p>
   <p class="share"><a href="https://wa.me/?text=${encodeURIComponent(`كل دروس الفيديو من جيسيكا ${BASE}/watch/`)}" target="_blank" rel="noopener">شارك على واتساب</a></p>
 </main>
 <script>
