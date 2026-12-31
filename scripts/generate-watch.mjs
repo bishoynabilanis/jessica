@@ -1,3 +1,26 @@
+/**
+ * Builds the static /watch/<id>/ pages (one per published YouTube lesson video),
+ * the /watch/ index, and the video:video entries in public/sitemap.xml. Runs in
+ * `npm run content` before generate-html-sitemap.mjs so the human sitemap picks
+ * the pages up.
+ *
+ * Do not run this script on its own. It writes the pages straight from its
+ * templates, so a run by itself drops the shared head block every committed page
+ * carries (analytics, manifest, theme-color, og:locale, apple-touch-icon) and the
+ * sameAs graph, rewriting ~199 files that did not really change (Ibrahim, after
+ * PR #454). Use `npm run content:watch`, which runs this script and everything
+ * that must follow it, in order.
+ *
+ * Pages come from scripts/watch-template.html with {{PLACEHOLDER}} filling.
+ * Everything the template needs is derived from one entry in
+ * scripts/watch-videos-data.mjs; the duration comes from the entry's
+ * durationSec. Only entries marked local probe their notebook mp4 (mvhd box)
+ * as a fallback — YouTube-backed entries never look up local files, because
+ * public/grammar/<id>.* belongs to the grammar notebook, whose p3-t1-* ids
+ * are Primary 3 while the watch p3-t1-* ids are Prep 3. Entries marked
+ * unavailable render scripts/watch-unavailable-template.html instead (no
+ * iframe, no VideoObject) and are excluded from the video sitemap.
+ */
 import fs from 'node:fs'
 import { urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
 import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
@@ -12,37 +35,7 @@ import { durationBadge } from './watch-duration-label.mjs'
 // The blog line falls back to the blog home for a lesson with no written article yet.
 const BLOG_HOME = 'https://jessica-edu-eg.blogspot.com/'
 
-/**
- * Step order matters. This script writes the pages straight from the templates, so
- * on its own it drops the shared head block every committed page carries (analytics,
- * manifest, theme-color, og:locale, apple-touch-icon) and the sameAs graph. Running
- * it alone rewrites ~199 files that did not really change. Always run the three
- * steps after it, in this order, exactly as `npm run content` does:
- *
- *   node scripts/generate-watch.mjs
- *   node scripts/normalize-head.mjs          // puts the shared head block back
- *   node scripts/add-org-sameas.mjs          // re-adds the organization sameAs
- *   node scripts/generate-sitemap-lastmod.mjs // re-pins <lastmod> from content
- *
- * A patch built that way changes only the pages it means to change (Ibrahim, after
- * PR #454).
- *
-/**
- * Builds the static /watch/<id>/ pages (one per published YouTube lesson
- * video), the /watch/ index, and the video:video entries in
- * public/sitemap.xml. Runs in `npm run content` before
- * generate-html-sitemap.mjs so the human sitemap picks the pages up.
- *
- * Pages come from scripts/watch-template.html with {{PLACEHOLDER}} filling.
- * Everything the template needs is derived from one entry in
- * scripts/watch-videos-data.mjs; the duration comes from the entry's
- * durationSec. Only entries marked local probe their notebook mp4 (mvhd box)
- * as a fallback — YouTube-backed entries never look up local files, because
- * public/grammar/<id>.* belongs to the grammar notebook, whose p3-t1-* ids
- * are Primary 3 while the watch p3-t1-* ids are Prep 3. Entries marked
- * unavailable render scripts/watch-unavailable-template.html instead (no
- * iframe, no VideoObject) and are excluded from the video sitemap.
- */
+
 
 // Subject pages live at /welcome/grades/<grade-slug>/<subject>/ — link back to
 // them so a video page is never a dead end. subjectLink() returns null unless
