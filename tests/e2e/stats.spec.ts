@@ -44,7 +44,10 @@ test('the numbers board shows the device figures and explains the counters', asy
   await expect(page.getByText('The app, by the numbers')).toBeVisible()
   await expect(page.getByText('Opens on this device')).toBeVisible()
   await expect(page.getByText('On this device', { exact: true })).toBeVisible()
-  await expect(page.getByText(/125\d/)).toBeVisible()
+  // Anchored: the public total renders with a '≈' and crossed 125,000 on 2026-12-31,
+  // so an unanchored /125\d/ matched two nodes and failed in strict mode. The device
+  // figure is the one without the '≈'.
+  await expect(page.getByText(/^125\d$/)).toBeVisible()
   await expect(page.getByText('How these numbers work')).toBeVisible()
   await expect(page.getByRole('main').getByRole('link', { name: 'Settings' })).toBeVisible()
 })
