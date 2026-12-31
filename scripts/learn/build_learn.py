@@ -17,7 +17,7 @@ APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
 # video-only, so a rebuild without them silently drops a row and changes the
 # lesson count (39 -> 38). Default to the committed file so the count is the same
 # on every rebuild.
-_DEFAULT_VIDEOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'p3_videos.json')
+_DEFAULT_VIDEOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn_videos.json')
 DEFAULT_VIDEOS = _DEFAULT_VIDEOS if os.path.exists(_DEFAULT_VIDEOS) else None
 # Grade hubs on /articles/ that have written explanations but no ordered collection
 # on /learn/ yet. Without these the page promises «شروحات لكل صف وترم» and then
@@ -74,7 +74,7 @@ def head(t, d, canon, og='website'):
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:type" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n'
-      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS, LEARN_CSS)
+      '<meta property="og:image" content="%s/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">\n<style>%s%s</style>\n') % (e(t), e(d), canon, og, e(t), e(d), canon, BASE, CSS, LEARN_CSS)
 def crumbs(items): return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]}
 def rowname(d):
     if d.get('disp'): return d['disp']
