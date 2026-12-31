@@ -22,6 +22,7 @@ export const arabic: Record<string, string> = {
   "Written explanation for every lesson": "الشرح المكتوب لكل درس",
   "All video lessons, explained": "كل دروس الفيديو بالشرح",
   "Grammar explained on video": "شرح القواعد بالإنجليزي بالفيديو",
+  "Lessons arranged by grade and term": "الشروحات مرتبة بالصف والترم",
   "Ministry books for every grade (official PDF)": "كتب الوزارة لكل صف (PDF رسمي)",
   "Blog: the same explanation, written": "المدونة: نفس الشرح مكتوب",
   /* --------------------------- Question bank --------------------------- */

@@ -836,7 +836,7 @@ export function Dashboard() {
               key={item.href}
               href={item.href}
               {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-              className={`group flex items-center gap-3 rounded-xl border border-line bg-white/[0.03] p-3 transition hover:border-aurora-400/40${item.href.startsWith('http') ? ' sm:col-span-2' : ''}`}
+              className="group flex items-center gap-3 rounded-xl border border-line bg-white/[0.03] p-3 transition hover:border-aurora-400/40"
             >
               <item.icon className="h-4 w-4 shrink-0 text-aurora-300" />
               <span className="text-xs font-bold text-main">{tr(item.label)}</span>
