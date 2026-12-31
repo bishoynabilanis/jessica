@@ -14,8 +14,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 // Every /learn/<slug>/ collection: the article-data prefix it is built from and
 // the video list that adds rows for lessons that have no article yet.
 const COLLECTIONS = {
-  'prim5-english-t1': { prefix: 'p5-t1-', videos: null },
-  'prep3-english-t1': { prefix: 'p3-t1-', videos: 'scripts/learn/p3_videos.json' },
+  'prim5-english-t1': { prefix: 'p5-t1-', videos: 'scripts/learn/learn_videos.json' },
+  'prep3-english-t1': { prefix: 'p3-t1-', videos: 'scripts/learn/learn_videos.json' },
 }
 
 const dirs = readdirSync('public/learn', { withFileTypes: true })

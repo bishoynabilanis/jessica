@@ -58,7 +58,7 @@ def main():
         if not page or not r["youtubeId"] or not r["unit"] or not r["lesson"]:
             skipped.append(r["id"])
             continue
-        disp = "Unit %d Lesson %d — %s" % (r["unit"], r["lesson"], r["titleAr"] or "")
+        disp = ("Unit %d Lesson %d %s" % (r["unit"], r["lesson"], r["titleAr"] or "")).strip()
         rows.append({
             "page": page,
             "unit": r["unit"],
