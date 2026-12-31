@@ -17,7 +17,7 @@ APP = BASE + '/'; CHANNEL = 'https://youtube.com/@JessicaEduEG'
 # video-only, so a rebuild without them silently drops a row and changes the
 # lesson count (39 -> 38). Default to the committed file so the count is the same
 # on every rebuild.
-_DEFAULT_VIDEOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'p3_videos.json')
+_DEFAULT_VIDEOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'learn_videos.json')
 DEFAULT_VIDEOS = _DEFAULT_VIDEOS if os.path.exists(_DEFAULT_VIDEOS) else None
 # Grade hubs on /articles/ that have written explanations but no ordered collection
 # on /learn/ yet. Without these the page promises «شروحات لكل صف وترم» and then
