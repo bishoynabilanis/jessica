@@ -8,6 +8,7 @@ export const french: Record<string, string> = {
   "Written explanation for every lesson": "Explication écrite de chaque leçon",
   "All video lessons, explained": "Toutes les leçons en vidéo, expliquées",
   "Grammar explained on video": "Grammaire expliquée en vidéo",
+  "Lessons arranged by grade and term": "Leçons classées par niveau et trimestre",
   "Ministry books for every grade (official PDF)": "Livres du ministère pour chaque classe (PDF officiel)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Cahier de grammaire",

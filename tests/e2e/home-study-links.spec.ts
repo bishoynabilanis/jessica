@@ -55,6 +55,7 @@ test('home screen links to the static study pages', async ({ page }) => {
   const expected: [string, string][] = [
     ['All video lessons, explained', './watch/'],
     ['Grammar explained on video', './watch/grammar/'],
+    ['Lessons arranged by grade and term', './learn/'],
     ['Ministry books for every grade (official PDF)', './welcome/grades/'],
   ]
   for (const [name, href] of expected) {
@@ -62,6 +63,30 @@ test('home screen links to the static study pages', async ({ page }) => {
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', href)
   }
+})
+
+// The card is translated through tr(), which falls back to the raw English key
+// when a dictionary has no entry, so an English-only run cannot see a row that
+// was added to some dictionaries and not the Arabic one (that is how the /learn/
+// row shipped in English on an Arabic profile). This run reads the same link in
+// Arabic.
+test('the study-page block reads in Arabic for an Arabic profile', async ({ page }) => {
+  await page.addInitScript(() => {
+    const raw = window.localStorage.getItem('jessica-profile-v1')
+    if (!raw) return
+    const saved = JSON.parse(raw)
+    saved.state.settings.language = 'ar'
+    window.localStorage.setItem('jessica-profile-v1', JSON.stringify(saved))
+  })
+  await page.goto('/#/')
+
+  const learn = page.getByRole('link', { name: 'الشروحات مرتبة بالصف والترم' })
+  await expect(learn).toBeVisible()
+  await expect(learn).toHaveAttribute('href', './learn/')
+
+  // A row that fell back to English would still be in the DOM; assert the raw
+  // key is not what a reader sees.
+  await expect(page.getByRole('link', { name: 'Lessons arranged by grade and term' })).toHaveCount(0)
 })
 
 test('the study-page block sits below the home screen actions', async ({ page }) => {

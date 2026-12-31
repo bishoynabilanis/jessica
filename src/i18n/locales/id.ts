@@ -8,6 +8,7 @@ export const indonesian: Record<string, string> = {
   "Written explanation for every lesson": "Penjelasan tertulis untuk setiap pelajaran",
   "All video lessons, explained": "Semua pelajaran video, dijelaskan",
   "Grammar explained on video": "Tata bahasa dijelaskan lewat video",
+  "Lessons arranged by grade and term": "Pelajaran diurutkan menurut kelas dan semester",
   "Ministry books for every grade (official PDF)": "Buku kementerian untuk setiap kelas (PDF resmi)",
   /* --------------------------- Question bank --------------------------- */
   "Grammar notebook": "Buku tata bahasa",
