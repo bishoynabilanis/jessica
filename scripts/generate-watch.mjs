@@ -7,8 +7,8 @@
  * Do not run this script on its own. It writes the pages straight from its
  * templates, so a run by itself drops the shared head block every committed page
  * carries (analytics, manifest, theme-color, og:locale, apple-touch-icon) and the
- * sameAs graph, rewriting ~199 files that did not really change (Ibrahim, after
- * PR #454). Use `npm run content:watch`, which runs this script and everything
+ * sameAs graph, rewriting ~199 files that did not really change (Ibrahim, on
+ * PR #476). Use `npm run content:watch`, which runs this script and everything
  * that must follow it, in order.
  *
  * Pages come from scripts/watch-template.html with {{PLACEHOLDER}} filling.
