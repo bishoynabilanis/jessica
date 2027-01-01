@@ -87,6 +87,32 @@ for (const slug of pages.sort()) {
   }
 }
 console.log(`${checked} page(s) checked against live titles, ${skipped} without a video, ${drift} drift`)
+// The feed prints the same titles as the pages, and it drifted once while every
+// page was right: a page retitled in the data never reached the generated feed.
+// Every feed item must therefore print exactly its own page's <title>.
+const feedPath = 'public/welcome/feed.xml'
+if (fs.existsSync(feedPath)) {
+  const feed = fs.readFileSync(feedPath, 'utf8')
+  let feedChecked = 0
+  let feedDrift = 0
+  for (const item of feed.split('<item>').slice(1)) {
+    const link = (item.match(/<link>([^<]+)<\/link>/) || [])[1]
+    const title = (item.match(/<title>([\s\S]*?)<\/title>/) || [])[1]
+    if (!link || !title) continue
+    const rel = link.replace(/^https?:\/\/[^/]+\/jessica\//, '').replace(/\/$/, '')
+    const page = path.join('public', rel, 'index.html')
+    if (!fs.existsSync(page)) continue
+    const pageTitle = (fs.readFileSync(page, 'utf8').match(/<title>([\s\S]*?)<\/title>/) || [])[1]
+    if (pageTitle === undefined) continue
+    feedChecked++
+    if (normTitle(title) !== normTitle(pageTitle)) {
+      console.log(`FAIL feed ${rel}\n  feed: ${normTitle(title)}\n  page: ${normTitle(pageTitle)}`)
+      feedDrift++
+    }
+  }
+  console.log(`${feedChecked} feed item(s) match their page title, ${feedDrift} drift`)
+  drift += feedDrift
+}
 // The same run also guards the other article-page invariant that has no home in
 // CI: a Term 1 article whose grade has a review page links it, and no other
 // article does. The twelve Primary 1 pages are committed by hand, so this is the
