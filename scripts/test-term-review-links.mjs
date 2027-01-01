@@ -147,14 +147,27 @@ for (const page of Object.keys(REVIEW_PAGE)) {
   if (list.numberOfItems !== rows.length) {
     problems.push(`${page}: the ItemList says ${list.numberOfItems} lessons, the page shows ${rows.length}`)
   }
+  if (list.itemListOrder !== 'https://schema.org/ItemListOrderAscending') {
+    problems.push(`${page}: itemListOrder is ${list.itemListOrder || 'missing'}, expected ItemListOrderAscending`)
+  }
   const items = list.itemListElement || []
   if (items.length !== rows.length) {
     problems.push(`${page}: the ItemList carries ${items.length} items, the page shows ${rows.length}`)
   }
+  // The expected address is the row's own href resolved against the page, so a prefix
+  // pasted onto the review page's own path cannot pass: an ItemList item that points
+  // into the page's directory is a dead link even when the slug matches (Ibrahim on #497).
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]
+  if (!canon) problems.push(`${page}: no canonical link to resolve the rows against`)
   items.forEach((it, i) => {
     if (it.position !== i + 1) problems.push(`${page}: ItemList position ${it.position} sits at index ${i}`)
-    if (rows[i] && !String(it.url).endsWith(`/${rows[i]}/`)) {
-      problems.push(`${page}: ItemList item ${i + 1} is ${it.url} but the page's row is ${rows[i]}`)
+    if (!rows[i]) return
+    const expected = canon ? new URL(`../${rows[i]}/`, canon).href : null
+    if (expected && String(it.url) !== expected) {
+      problems.push(`${page}: ItemList item ${i + 1} is ${it.url}, the row's href resolves to ${expected}`)
+    }
+    if (!fs.existsSync(path.join(dir, rows[i], 'index.html'))) {
+      problems.push(`${page}: the row ${rows[i]} has no article page`)
     }
   })
 }

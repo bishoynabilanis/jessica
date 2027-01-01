@@ -8,7 +8,7 @@ Usage: build_review.py [--data FILE] [--out DIR]
 A custom --data requires an --out outside public/articles."""
 import argparse, glob, json, os, re, subprocess, sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_articles import CSS, BASE, GRADE_NUM, arabic_date, e, jld
@@ -235,7 +235,7 @@ def page(p):
       "name": p['title'], "url": canon, "numberOfItems": len(ordered),
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "itemListElement": [{"@type": "ListItem", "position": i, "name": text,
-        "url": '%s%s/' % (canon, slug_)} for i, (slug_, text) in enumerate(ordered, 1)]}
+        "url": urljoin(canon, '../%s/' % slug_)} for i, (slug_, text) in enumerate(ordered, 1)]}
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
