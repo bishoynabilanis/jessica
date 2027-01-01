@@ -3,7 +3,7 @@
    it read a grade the way the reader writes it?
 
    The hub's «مراجعة الترم الأول» line links the four review pages, but the search
-   on the same page only carried the 134 lesson articles, so typing «مراجعة» there
+   on the same page only carried the lesson articles, so typing «مراجعة» there
    returned lessons and never the review page itself (idea 260).
 
    This reads the hub, takes the review links it actually prints, and checks every
@@ -102,9 +102,16 @@ const unit6 = search('الوحدة 6')
 chk(unit6.length > 0 && unit6.every((e) => e.unit === 6), `«الوحدة 6» stays on unit 6 (${unit6.length})`)
 chk(unit6.every((e) => !e.slug.startsWith('review-t1-')), 'the unit filter excludes the review pages')
 
+/* Counted from the pages on disk, not typed: a hardcoded total goes stale the first
+   time an article is added, and a guard that has to be edited for every new article
+   stops being a guard. What must hold is that the index carries every lesson page
+   that exists, plus the four review pages. */
+const lessonPages = fs.readdirSync(ART).filter((d) => d !== 'index.html'
+  && !d.startsWith('review-') && !/^(grade-|primary-)/.test(d)
+  && fs.existsSync(`${ART}/${d}/index.html`))
 const lessons = index.filter((e) => !e.slug.startsWith('review-t1-'))
-chk(lessons.length === 134, `the 134 lesson articles are still there (${lessons.length})`)
-chk(index.length === 138, `the index is 134 lessons + 4 reviews (${index.length})`)
+chk(lessons.length === lessonPages.length, `every lesson page is in the index (${lessons.length} of ${lessonPages.length})`)
+chk(index.length === lessonPages.length + linked.length, `the index is ${lessonPages.length} lessons + ${linked.length} reviews (${index.length})`)
 
 if (fails) { console.log(`article search review FAIL ${fails} of ${n}`); process.exit(1) }
 console.log(`article search review: ok (${linked.length} review pages in the index, «مراجعة» reaches all of them)`)

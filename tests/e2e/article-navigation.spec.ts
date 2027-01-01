@@ -1,20 +1,23 @@
 import { expect, test } from '@playwright/test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 
+// A grade hub lists every article of its grade, and تانية إعدادي now has two slug
+// families: p2- for the unit lessons and pr2- for the two review lessons (they were
+// numbered on from the primary set). The prefix list is per grade for that reason.
 const grades = [
-  ['primary-1', 'الصف الأول الابتدائي', 'p1-'],
-  ['grade-4', 'رابعة ابتدائي', 'p4-'],
-  ['grade-5', 'خامسة ابتدائي', 'p5-'],
-  ['grade-7', 'أولى إعدادي', 'pr1-'],
-  ['grade-8', 'تانية إعدادي', 'p2-'],
-  ['grade-9', 'تالتة إعدادي', 'p3-'],
+  ['primary-1', 'الصف الأول الابتدائي', ['p1-']],
+  ['grade-4', 'رابعة ابتدائي', ['p4-']],
+  ['grade-5', 'خامسة ابتدائي', ['p5-']],
+  ['grade-7', 'أولى إعدادي', ['pr1-']],
+  ['grade-8', 'تانية إعدادي', ['p2-', 'pr2-']],
+  ['grade-9', 'تالتة إعدادي', ['p3-']],
 ] as const
 const items = readdirSync('public/articles', { withFileTypes: true })
   .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
 const canonicalBase = 'https://bishoynabilanis.github.io/jessica/articles/'
 
 test('article index and grade hubs reach every lesson in the correct grade', async ({ page }) => {
-  for (const [hub, grade, prefix] of grades) {
+  for (const [hub, grade, prefixes] of grades) {
     expect((await page.goto('./articles/'))?.status()).toBe(200)
     const gradeLinks = page.locator('main ul.hub-links > li > a')
     await expect(gradeLinks).toHaveCount(grades.length)
@@ -22,7 +25,7 @@ test('article index and grade hubs reach every lesson in the correct grade', asy
     await expect(page).toHaveURL(new RegExp(`/articles/${hub}/$`))
     await expect(page.getByRole('heading', { level: 1 })).toContainText(grade)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${canonicalBase}${hub}/`)
-    const expected = items.filter((slug) => slug.startsWith(prefix)).sort()
+    const expected = items.filter((slug) => prefixes.some((prefix) => slug.startsWith(prefix))).sort()
     expect(expected.length).toBeGreaterThan(0)
     const rows = await page.locator('main ul li').evaluateAll((items) =>
       items.map((li) => {
