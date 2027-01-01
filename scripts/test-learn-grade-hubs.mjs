@@ -11,7 +11,7 @@
  * present in the markup but points at a missing file fails.
  */
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { assertHrefResolves } from './lib/link-targets.mjs'
 
 const PAGE = 'public/learn/index.html'
@@ -42,4 +42,27 @@ assert.deepEqual(
   [],
   `/learn/ does not reach ${missing.length} grade(s) that have written explanations: ${missing.join(', ')}`,
 )
+// The two ordered collections are where a student watches a whole grade in order, so
+// each one names its grade's Term-1 playlist (idea 333). The ids come from
+// scripts/watch-playlists.mjs, the same map the lesson pages use, so a hub and a
+// lesson page can never point at different playlists for one grade.
+const HUB_GRADE = { 'prim5-english-t1': 5, 'prep3-english-t1': 9 }
+const mapSrc = readFileSync('scripts/watch-playlists.mjs', 'utf8')
+const mapBody = /ENGLISH_PLAYLISTS_T1\s*=\s*\{([\s\S]*?)\}/.exec(mapSrc)
+assert.ok(mapBody, 'scripts/watch-playlists.mjs has no ENGLISH_PLAYLISTS_T1 map')
+const PLAYLIST_T1 = Object.fromEntries(
+  [...mapBody[1].matchAll(/(\d+):\s*'([A-Za-z0-9_-]+)'/g)].map((m) => [Number(m[1]), m[2]]),
+)
+const WORDING = 'شوف فيديوهات إنجليزي الصف بالترتيب على يوتيوب'
+for (const [slug, grade] of Object.entries(HUB_GRADE)) {
+  const file = `public/learn/${slug}/index.html`
+  if (!existsSync(file)) continue
+  const html = readFileSync(file, 'utf8')
+  const want = PLAYLIST_T1[grade]
+  assert.ok(want, `no Term-1 English playlist is mapped for grade ${grade}`)
+  const ids = [...new Set([...html.matchAll(/youtube\.com\/playlist\?list=([A-Za-z0-9_-]+)/g)].map((m) => m[1]))]
+  assert.deepEqual(ids, [want], `${slug}: playlist links are ${JSON.stringify(ids)}, expected only ${want}`)
+  assert.ok(html.includes(WORDING), `${slug}: the playlist link does not carry the site's wording`)
+}
+
 console.log(`learn grade hubs: ${hubs.length} grades reachable from /learn/`)

@@ -50,6 +50,20 @@ for (const [hub, slug] of Object.entries(HUBS)) {
     problems.push(`${hub} hub: missing the review link to ${slug}`)
   }
 }
+// The /learn/ grade hubs are where a student browses a grade unit by unit, and until
+// idea 333 neither of them named a review page or the grade's playlist. Each hub must
+// carry its own grade's review line; a grade with no review page must carry none.
+const LEARN_HUBS = { 'prep3-english-t1': 'review-t1-prep-3', 'prim5-english-t1': null }
+for (const [hub, slug] of Object.entries(LEARN_HUBS)) {
+  const file = path.join('public/learn', hub, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  const has = html.includes('class="term-review"')
+  if (!slug && has) problems.push(`learn/${hub}: has a review line but its grade has no review page`)
+  if (slug && (!has || !html.includes(`href="../../articles/${slug}/"`))) {
+    problems.push(`learn/${hub}: missing the review link to ${slug}`)
+  }
+}
 const learnFile = 'public/learn/index.html'
 if (fs.existsSync(learnFile)) {
   const html = fs.readFileSync(learnFile, 'utf8')
