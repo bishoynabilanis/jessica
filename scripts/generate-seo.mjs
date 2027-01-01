@@ -151,6 +151,23 @@ function prep3DownloadLabel(book) {
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 
 const outRoot = 'public/welcome/grades'
+// Grade number per page slug, and the Term-1 English playlists read from the watch
+// pages' own map (scripts/watch-playlists.mjs) instead of a second copy of the ids.
+const GRADE_NUMBER = { 'primary-1': 1, 'primary-2': 2, 'primary-3': 3, 'primary-4': 4, 'primary-5': 5, 'primary-6': 6, 'prep-1': 7, 'prep-2': 8, 'prep-3': 9 }
+// Only these four grade pages were approved for the playlist line (idea 336). The map
+// holds playlists for three more grades; adding them is a separate decision, not a
+// side effect of this one.
+const PLAYLIST_GRADE_PAGES = new Set(['primary-1', 'prep-1', 'prep-2', 'prep-3'])
+const PLAYLIST_T1 = (() => {
+  try {
+    const src = fs.readFileSync(path.join('scripts', 'watch-playlists.mjs'), 'utf8')
+    const body = /ENGLISH_PLAYLISTS_T1\s*=\s*\{([\s\S]*?)\}/.exec(src)
+    if (!body) return {}
+    return Object.fromEntries([...body[1].matchAll(/(\d+):\s*'([A-Za-z0-9_-]+)'/g)].map((m) => [Number(m[1]), m[2]]))
+  } catch {
+    return {}
+  }
+})()
 // This script owns two things: the grades index and the nine grade index pages.
 // The 45 subject pages under them belong to scripts/generate-subjects.mjs, which
 // `npm run content` and `npm run content:grades` run right after this script.
@@ -295,7 +312,7 @@ ${grade === 9 ? `  @media (max-width: 440px) {
     <tbody>${body.rows}</tbody>
   </table>
   <p class="note">${body.note}</p>
-  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}${body.review || ''}${body.blog || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
+  <div class="grade-nav">${body.nav}${body.watch || ''}${body.articles || ''}${body.learn || ''}${body.review || ''}${body.playlist || ''}${body.blog || ''}<a href="../../quiz/${body.slug}/">⏱️ اختبر نفسك</a><a href="../../guides/">📘 أدلة المذاكرة</a></div>
 </section>
 <section class="about">
   <div>
@@ -513,6 +530,11 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   // grade" surface the app links to. A grade with no blog page yet gets no link,
   // never a link to a page that is not there.
   const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
+  // The grade's Term-1 English playlist, from the map the watch pages already use, so a
+  // grade page and a lesson page can never name different playlists (idea 336).
+  const playlist = PLAYLIST_GRADE_PAGES.has(slug) && PLAYLIST_T1[GRADE_NUMBER[slug]]
+    ? `<a class="grade-playlist" href="https://www.youtube.com/playlist?list=${PLAYLIST_T1[GRADE_NUMBER[slug]]}">▶️ شوف فيديوهات إنجليزي الصف بالترتيب على يوتيوب</a>`
+    : ''
   const blog = BLOG_GRADE_PAGE[slug]
     ? `<a href="https://jessica-edu-eg.blogspot.com/p/${BLOG_GRADE_PAGE[slug]}.html">📚 كل دروس الصف مكتوبة على المدونة ←</a>`
     : ''
@@ -524,7 +546,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
       title: `كتب الوزارة ${arLabel} — تحميل PDF رسمي | Jessica`,
       description,
       slug,
-      body: { heading, intro, rows, note, nav, watch, articles, learn, review, blog, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
+      body: { heading, intro, rows, note, nav, watch, articles, learn, review, playlist, blog, slug, gradeLabel: arLabel, about, chips, whyIntro, faqHtml, faqJson, related, examHtml, unitsHtml, studyHtml, parentHtml },
     }),
   )
   console.log(slug, list.length)
