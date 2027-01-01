@@ -1817,6 +1817,23 @@ export const VIDEOS = [
     hideBlogLink: true
   },
   {
+    id: "pr2-t1-r1-l1",
+    review: 1,
+    reviewAfter: 3,
+    prev: "pr2-t1-u3-self",
+    next: "pr2-t1-u4-l1",
+    youtubeId: "OIitXmlCpGw",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    grade: 8,
+    unit: 8,
+    lesson: 1,
+    titleAr: "Review 1",
+    summaryAr: "مراجعة الوحدة ٣ كلها في فيديو واحد (ص ٥٥-٥٧): الدرس ١ فيه استماع بفقرة واحدة وأربع أسئلة وحوار بأربع فقرات وصندوق كلمات بخمس فراغات وكتابة من ٩٠ لـ١٠٠ كلمة، والدرس ٢ صندوق كلمات بأربع فراغات وتدريبين اختيار، والحكاية تقفل المراجعة باختيارين وسؤالين. الكتاب ما بيحطش مفتاح إجابات هنا، فكل إجابة في الفيديو إجابتنا ومكتوب إنها إجابتنا. الاستماع على تسجيل صفحة الكتاب نفسها والفيديو بيشاور على الرابط وما بيشغّلوش.",
+    uploadDate: "2026-12-21T00:00:00+04:00",
+    durationSec: 1108,
+  },
+  {
     id: "pr2-t1-u4-l1",
     prev: "pr2-t1-r1-l1",
     next: "pr2-t1-u4-l2",
@@ -2226,23 +2243,6 @@ export const VIDEOS = [
     // No written article exists for this page, so the page must not carry the
     // blog line that promises the same explanation in writing.
     hideBlogLink: true
-  },
-  {
-    id: "pr2-t1-r1-l1",
-    review: 1,
-    reviewAfter: 3,
-    prev: "pr2-t1-u3-self",
-    next: "pr2-t1-u4-l1",
-    youtubeId: "OIitXmlCpGw",
-    subject: "english",
-    label: "شرح درس إنجليزي",
-    grade: 8,
-    unit: 8,
-    lesson: 1,
-    titleAr: "Review 1",
-    summaryAr: "مراجعة الوحدة ٣ كلها في فيديو واحد (ص ٥٥-٥٧): الدرس ١ فيه استماع بأربع فقرات وحوار بأربع فقرات وصندوق كلمات بخمس فراغات وكتابة من ٩٠ لـ١٠٠ كلمة، والدرس ٢ صندوق كلمات بأربع فراغات وتدريبين اختيار، والحكاية تقفل المراجعة باختيارين وسؤالين. الكتاب ما بيحطش مفتاح إجابات هنا، فكل إجابة في الفيديو إجابتنا ومكتوب إنها إجابتنا. الاستماع على تسجيل صفحة الكتاب نفسها والفيديو بيشاور على الرابط وما بيشغّلوش.",
-    uploadDate: "2026-12-21T00:00:00+04:00",
-    durationSec: 1108,
   },
   {
     id: "pr2-t1-r2-l1",

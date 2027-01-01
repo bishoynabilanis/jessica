@@ -1647,6 +1647,19 @@
   </video:video>
 </url>
   <url>
+  <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-r1-l1/</loc>
+  <lastmod>2027-01-01</lastmod>
+  <video:video>
+    <video:thumbnail_loc>https://i.ytimg.com/vi/OIitXmlCpGw/maxresdefault.jpg</video:thumbnail_loc>
+    <video:title>شرح درس إنجليزي | الثاني الإعدادي | مراجعة 1 · بعد الوحدة 3 | Review 1</video:title>
+    <video:description>مراجعة الوحدة ٣ كلها في فيديو واحد (ص ٥٥-٥٧): الدرس ١ فيه استماع بفقرة واحدة وأربع أسئلة وحوار بأربع فقرات وصندوق كلمات بخمس فراغات وكتابة من ٩٠ لـ١٠٠ كلمة، والدرس ٢ صندوق كلمات بأربع فراغات وتدريبين اختيار، والحكاية تقفل المراجعة باختيارين وسؤالين. الكتاب ما بيحطش مفتاح إجابات هنا، فكل إجابة في الفيديو إجابتنا ومكتوب إنها إجابتنا. الاستماع على تسجيل صفحة الكتاب نفسها والفيديو بيشاور على الرابط وما بيشغّلوش.</video:description>
+    <video:player_loc>https://www.youtube.com/embed/OIitXmlCpGw</video:player_loc>
+    <video:duration>1108</video:duration>
+    <video:publication_date>2026-12-21T00:00:00+04:00</video:publication_date>
+    <video:family_friendly>yes</video:family_friendly>
+  </video:video>
+</url>
+  <url>
   <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-u4-l1/</loc>
   <lastmod>2027-01-01</lastmod>
   <video:video>
@@ -1945,19 +1958,6 @@
     <video:player_loc>https://www.youtube.com/embed/R8az_KgmCqA</video:player_loc>
     <video:duration>375</video:duration>
     <video:publication_date>2026-12-26T13:15:21+04:00</video:publication_date>
-    <video:family_friendly>yes</video:family_friendly>
-  </video:video>
-</url>
-  <url>
-  <loc>https://bishoynabilanis.github.io/jessica/watch/pr2-t1-r1-l1/</loc>
-  <lastmod>2027-01-01</lastmod>
-  <video:video>
-    <video:thumbnail_loc>https://i.ytimg.com/vi/OIitXmlCpGw/maxresdefault.jpg</video:thumbnail_loc>
-    <video:title>شرح درس إنجليزي | الثاني الإعدادي | مراجعة 1 · بعد الوحدة 3 | Review 1</video:title>
-    <video:description>مراجعة الوحدة ٣ كلها في فيديو واحد (ص ٥٥-٥٧): الدرس ١ فيه استماع بأربع فقرات وحوار بأربع فقرات وصندوق كلمات بخمس فراغات وكتابة من ٩٠ لـ١٠٠ كلمة، والدرس ٢ صندوق كلمات بأربع فراغات وتدريبين اختيار، والحكاية تقفل المراجعة باختيارين وسؤالين. الكتاب ما بيحطش مفتاح إجابات هنا، فكل إجابة في الفيديو إجابتنا ومكتوب إنها إجابتنا. الاستماع على تسجيل صفحة الكتاب نفسها والفيديو بيشاور على الرابط وما بيشغّلوش.</video:description>
-    <video:player_loc>https://www.youtube.com/embed/OIitXmlCpGw</video:player_loc>
-    <video:duration>1108</video:duration>
-    <video:publication_date>2026-12-21T00:00:00+04:00</video:publication_date>
     <video:family_friendly>yes</video:family_friendly>
   </video:video>
 </url>
