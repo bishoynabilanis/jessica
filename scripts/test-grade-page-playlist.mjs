@@ -37,4 +37,35 @@ for (const slug of ['primary-3', 'primary-6']) {
   assert.ok(!readFileSync(file, 'utf8').includes('class="grade-playlist"'),
     `${slug}: carries a playlist line but its grade has no verified Term-1 playlist`)
 }
-console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere`)
+// The English mirror pages (hreflang=en alternates) named no playlist and no review page
+// until idea 338. Same rules there, and the line has to say the lessons are in Arabic.
+const EN_APPROVED = { 'primary-1': 1, 'primary-2': 2, 'primary-4': 4, 'primary-5': 5, 'prep-1': 7, 'prep-2': 8, 'prep-3': 9 }
+const EN_REVIEW = { 'primary-1': 'review-t1-primary-1', 'prep-1': 'review-t1-prep-1', 'prep-2': 'review-t1-prep-2', 'prep-3': 'review-t1-prep-3' }
+const EN_WORDING = 'explained in Arabic'
+let enChecked = 0
+for (const [slug, grade] of Object.entries(EN_APPROVED)) {
+  const file = `public/welcome/en/grades/${slug}/index.html`
+  assert.ok(existsSync(file), `${slug}: English mirror page is missing (${file})`)
+  const html = readFileSync(file, 'utf8')
+  const want = PLAYLIST_T1[grade]
+  assert.ok(want, `no Term-1 English playlist is mapped for grade ${grade}`)
+  assert.equal((html.match(/class="grade-playlist"/g) ?? []).length, 1,
+    `${slug} (en): expected exactly one playlist line`)
+  const ids = [...html.matchAll(/youtube\.com\/playlist\?list=([A-Za-z0-9_-]+)/g)].map((m) => m[1])
+  assert.deepEqual(ids, [want], `${slug} (en): playlist links are ${JSON.stringify(ids)}, expected exactly [${want}]`)
+  assert.ok(html.includes(EN_WORDING), `${slug} (en): the playlist line must say the lessons are ${EN_WORDING}`)
+  const review = EN_REVIEW[slug]
+  if (review) {
+    assert.ok(html.includes(`articles/${review}/`), `${slug} (en): missing the review link to ${review}`)
+  } else {
+    assert.ok(!html.includes('review-t1'), `${slug} (en): links a review page its grade does not have`)
+  }
+  enChecked += 1
+}
+for (const slug of ['primary-3', 'primary-6']) {
+  const file = `public/welcome/en/grades/${slug}/index.html`
+  assert.ok(existsSync(file), `${slug}: English mirror page is missing (${file})`)
+  assert.ok(!readFileSync(file, 'utf8').includes('class="grade-playlist"'),
+    `${slug} (en): carries a playlist line but its grade has no verified playlist`)
+}
+console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked`)
