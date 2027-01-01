@@ -154,10 +154,10 @@ const outRoot = 'public/welcome/grades'
 // Grade number per page slug, and the Term-1 English playlists read from the watch
 // pages' own map (scripts/watch-playlists.mjs) instead of a second copy of the ids.
 const GRADE_NUMBER = { 'primary-1': 1, 'primary-2': 2, 'primary-3': 3, 'primary-4': 4, 'primary-5': 5, 'primary-6': 6, 'prep-1': 7, 'prep-2': 8, 'prep-3': 9 }
-// Only these four grade pages were approved for the playlist line (idea 336). The map
-// holds playlists for three more grades; adding them is a separate decision, not a
-// side effect of this one.
-const PLAYLIST_GRADE_PAGES = new Set(['primary-1', 'prep-1', 'prep-2', 'prep-3'])
+// The grade pages approved for the playlist line (idea 336, extended by idea 337 to the
+// three primary grades whose playlists the map holds). Primary 3 and Primary 6 have no
+// Term-1 English playlist on the channel, so they carry no line.
+const PLAYLIST_GRADE_PAGES = new Set(['primary-1', 'primary-2', 'primary-4', 'primary-5', 'prep-1', 'prep-2', 'prep-3'])
 const PLAYLIST_T1 = (() => {
   try {
     const src = fs.readFileSync(path.join('scripts', 'watch-playlists.mjs'), 'utf8')
