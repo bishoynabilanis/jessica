@@ -59,6 +59,27 @@ if (fs.existsSync(learnFile)) {
   }
 }
 
+// The review lessons are lessons of the same term and they have article pages, but
+// the review page used to list only the six units, so a reader revising from it never
+// reached them (idea 323). Each review page must link every review-lesson article of
+// its own grade; the list comes from the built pages, not from a typed table.
+const REVIEW_PAGE = { 'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep-2': 8, 'review-t1-prep-3': 9 }
+const reviewLessons = fs.readdirSync(dir)
+  .filter((d) => /-r\d+-l\d+$/.test(d) && fs.existsSync(path.join(dir, d, 'index.html')))
+for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
+  const file = path.join(dir, page, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  const mine = reviewLessons.filter((slug) => GRADE_BY_PREFIX[slug.split('-')[0]] === grade)
+  for (const slug of mine) {
+    // Exactly once: a page that lists its review lessons inside its units and then
+    // appends them again links every one of them twice (Ibrahim on #495).
+    const hits = html.split(`href="../${slug}/"`).length - 1
+    if (hits === 0) problems.push(`${page}: does not link the review lesson ${slug}`)
+    if (hits > 1) problems.push(`${page}: links the review lesson ${slug} ${hits} times`)
+  }
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)

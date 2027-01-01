@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_articles import CSS, BASE, arabic_date, e, jld
+from build_articles import CSS, BASE, GRADE_NUM, arabic_date, e, jld
 import build_p1
 
 SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
@@ -161,6 +161,30 @@ def validate(p, titles, where):
     if not (target / 'index.html').is_file():
         raise SystemExit('%s: subject_hub %r is not a generated page' % (where, p['subject_hub']))
 
+# The review lessons (Review 1, Review 2 …) are lessons of the same term and they have
+# article pages, but the review page only listed the six units' lessons, so a reader
+# revising from it never reached them. The list is derived from the lesson data, not
+# typed per page: a grade gets the unit exactly when it has review-lesson articles,
+# and a new one appears here the day its page is built (idea 323).
+REVIEW_LESSON = re.compile(r'-r\d+-l\d+$')
+
+
+def review_lessons(page_grade, data_dir):
+    """The grade's review-lesson articles, in book order, as (slug, title)."""
+    if not page_grade:
+        return []
+    found = []
+    for fn in glob.glob(os.path.join(data_dir, '*.json')):
+        d = json.load(open(fn, encoding='utf-8'))
+        slug = d.get('slug') or ''
+        if not REVIEW_LESSON.search(slug) or GRADE_NUM.get(d.get('grade')) != page_grade:
+            continue
+        if not (Path('public') / 'articles' / slug / 'index.html').is_file():
+            continue
+        found.append((int(d.get('unit') or 0), int(d.get('lesson') or 0), slug, d['title']))
+    return [(slug, title) for _u, _l, slug, title in sorted(found)]
+
+
 def page(p):
     slug = p['slug']
     canon = '%s/articles/%s/' % (BASE, slug)
@@ -187,6 +211,15 @@ def page(p):
         return '<li class="rev-row"><a href="../%s/">%s</a>%s</li>' % (l['slug'], e(l['text']), extra)
     units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
         lesson_li(l) for l in u['lessons'])) for u in p['units'])
+    # A page may already list its review lessons inside its units (prep-1 and prep-3
+    # do, under «المراجعة 1» and «المراجعة 2»). Only the ones missing from the page are
+    # appended, so no lesson is linked twice (Ibrahim on #495).
+    listed = {l['slug'] for u in p['units'] for l in u['lessons']}
+    extra_lessons = [x for x in review_lessons(page_grade, os.path.join('scripts', 'articles', 'data'))
+                     if x[0] not in listed]
+    if extra_lessons:
+        units += '\n<h2>%s</h2>\n<ul>%s</ul>' % (e('المراجعة'), ''.join(
+            lesson_li({'slug': slug, 'text': title}) for slug, title in extra_lessons))
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
