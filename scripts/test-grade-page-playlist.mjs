@@ -68,4 +68,20 @@ for (const slug of ['primary-3', 'primary-6']) {
   assert.ok(!readFileSync(file, 'utf8').includes('class="grade-playlist"'),
     `${slug} (en): carries a playlist line but its grade has no verified playlist`)
 }
-console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked`)
+// The four review pages listed their lessons one by one and named no playlist (idea 339).
+const REVIEW_PAGES = { 'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep-2': 8, 'review-t1-prep-3': 9 }
+let reviewChecked = 0
+for (const [slug, grade] of Object.entries(REVIEW_PAGES)) {
+  const file = `public/articles/${slug}/index.html`
+  assert.ok(existsSync(file), `${slug}: review page is missing (${file})`)
+  const html = readFileSync(file, 'utf8')
+  const want = PLAYLIST_T1[grade]
+  assert.ok(want, `no Term-1 English playlist is mapped for grade ${grade}`)
+  assert.equal((html.match(/class="grade-playlist"/g) ?? []).length, 1,
+    `${slug}: expected exactly one playlist line`)
+  const ids = [...html.matchAll(/youtube\.com\/playlist\?list=([A-Za-z0-9_-]+)/g)].map((m) => m[1])
+  assert.deepEqual(ids, [want], `${slug}: playlist links are ${JSON.stringify(ids)}, expected exactly [${want}]`)
+  assert.ok(html.includes(WORDING), `${slug}: the playlist link does not carry the site's wording`)
+  reviewChecked += 1
+}
+console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked; review pages: ${reviewChecked} page(s) checked`)
