@@ -28,32 +28,32 @@
  "think_first": "قبل ما تسمع: اقرا الأربع أسئلة الأول، وحدّد الكلمة اللي بتدور عليها في كل سؤال.",
  "steps": [
   {
-   "title": "الخطوة ١: الاستماع والحوار (ص ٥٦)",
+   "title": "الخطوة ١: الاستماع والحوار (ص ٥٥)",
    "explain_html": "التمرين الأول استماع: أربع أسئلة اختيار من متعدد عن <span dir=\"ltr\">Gen Alpha</span>. التسجيل بتاع الكتاب نفسه، موجود على الرابط اللي في وصف الفيديو، والفيديو بيشاور عليه وما بيشغّلوش. اسمع مرة من غير ما تبص على الاختيارات، وبعدين اسمع تاني وإنت بتقرا الأسئلة.",
    "worked_html": "<p><b>مثال محلول (من عندنا):</b> سؤال بيسأل <span dir=\"ltr\">How do Alphas prefer to communicate?</span> — الاختيارات فيها <span dir=\"ltr\">long letters</span> و<span dir=\"ltr\">images and emojis</span>. اللي بيتكلم عن جيل مولود مع الموبايل مش هيكتب خطابات طويلة، فالإجابة اللي معناها أقرب للسياق هي <span dir=\"ltr\">images and emojis</span>.</p>",
    "complete_html": "<p><b>كمّل إنت:</b> في سؤال <span dir=\"ltr\">What do they need help with?</span> — إيه اللي جيل كامل محتاج مساعدة فيه: <span dir=\"ltr\">using apps</span> ولا <span dir=\"ltr\">balancing screen time</span>؟</p>",
    "complete_answer": {
-    "summary": "الإجابة",
-    "answer_html": "<span dir=\"ltr\">balancing screen time</span> — لأنه بيستخدم التطبيقات بسهولة، اللي محتاج توازن هو الوقت."
+    "summary": "مفيش إجابة من عندنا هنا",
+    "answer_html": "الأسئلة دي إجابتها في التسجيل نفسه، ومش بنكتب إجابة بدالها. اللي بنعمله إننا نستبعد الاختيار اللي مش داخل في موضوع الدرس، ونسمع تاني على الجزء اللي فيه الاختيار."
    }
   },
   {
-   "title": "الخطوة ٢: صناديق الكلمات (ص ٥٧)",
+   "title": "الخطوة ٢: صناديق الكلمات (ص ٥٦)",
    "explain_html": "في تمرينين صندوق كلمات: الأول عن <span dir=\"ltr\">Gen Alpha</span> بخمس فراغات، والتاني عن <span dir=\"ltr\">active / passive footprint</span> بأربع فراغات. اقرا الجملة كلها، حدّد الفراغ محتاج اسم ولا صفة ولا فعل، وبعدين اختار من الصندوق واشطبه.",
    "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">Every online action leaves a ______ , so always post ______ on.</span> — الأول اسم، والتاني حال. من الصندوق: <span dir=\"ltr\">footprint</span> و<span dir=\"ltr\">safely</span>.</p>",
    "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Your ______ footprint includes posts you ______ to share. (active / passive)</span></p>",
    "complete_answer": {
-    "summary": "الإجابة",
+    "summary": "إجابتنا",
     "answer_html": "<span dir=\"ltr\">active</span> — لأن البوستات اللي إنت اخترت تنشرها هي الجزء النشط من البصمة."
    }
   },
   {
-   "title": "الخطوة ٣: الكتابة ٩٠–١٠٠ كلمة (ص ٥٧) والحكاية (ص ٥٨)",
-   "explain_html": "تمرين الكتابة بيديك موضوع <span dir=\"ltr\">staying safe online</span> في ٩٠ لـ١٠٠ كلمة. اكتب في أربع جمل كبيرة: جملة افتتاحية، فكرتين، وجملة ختامية. والحكاية آخر المراجعة فيها اختيارين وسؤالين، والإجابة بتتاخد من أحداث الحكاية نفسها.",
+   "title": "الخطوة ٣: الكتابة ٩٠–١٠٠ كلمة (ص ٥٦) والحكاية (ص ٥٧)",
+   "explain_html": "تمرين الكتابة بيديك موضوع <span dir=\"ltr\">staying safe online</span> في ٩٠ لـ١٠٠ كلمة. اكتب في أربع جمل كبيرة: جملة افتتاحية، فكرتين، وجملة ختامية. والحكاية آخر المراجعة فيها اختيارين وسؤالين (ص ٥٧)، ونص الحكاية نفسه مش مطبوع في صفحات المراجعة، فمش بنحط إجابات لأسئلتها هنا.",
    "worked_html": "<p><b>مثال محلول (من عندنا):</b> افتتاحية: <span dir=\"ltr\">Staying safe online starts before you post.</span> فكرة: <span dir=\"ltr\">Think about what your post says about you.</span> فكرة: <span dir=\"ltr\">Use a strong password and tell an adult if something feels wrong.</span> خاتمة: <span dir=\"ltr\">A good digital footprint is one you chose.</span></p>",
    "complete_html": "<p><b>كمّل إنت:</b> اكتب فقرتك بنفسك في ٩٠–١٠٠ كلمة، وعدّ الكلمات في الآخر.</p>",
    "complete_answer": {
-    "summary": "الإجابة",
+    "summary": "إجابتنا",
     "answer_html": "مفيش إجابة واحدة — المهم أربع جمل مترابطة وعدد كلمات بين ٩٠ و١٠٠."
    }
   }
@@ -66,7 +66,7 @@
  },
  "practice": [
   {
-   "q_html": "الحوار ص ٥٦ — <span dir=\"ltr\">What can Gen Alpha do well?</span> (a. Read handwritten letters · b. use many apps · c. Use typewriters · d. Avoid social media)",
+   "q_html": "الحوار ص ٥٥ — <span dir=\"ltr\">What can Gen Alpha do well?</span> (a. Read handwritten letters · b. use many apps · c. Use typewriters · d. Avoid social media)",
    "origin": "own",
    "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
    "answer": {
@@ -75,7 +75,7 @@
    }
   },
   {
-   "q_html": "الحوار ص ٥٦ — <span dir=\"ltr\">What did the teacher warn about?</span> (a. Using too many pencils · b. Neglecting offline skills · c. Watching TV · d. Eating while typing)",
+   "q_html": "الحوار ص ٥٥ — <span dir=\"ltr\">What did the teacher warn about?</span> (a. Using too many pencils · b. Neglecting offline skills · c. Watching TV · d. Eating while typing)",
    "origin": "own",
    "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
    "answer": {
@@ -84,7 +84,7 @@
    }
   },
   {
-   "q_html": "الحوار ص ٥٦ — <span dir=\"ltr\">How is Ali's sister different at age 7?</span> (a. She hates technology. · b. She edits videos. · c. She prefers board games. · d. She can't use smartphones.)",
+   "q_html": "الحوار ص ٥٥ — <span dir=\"ltr\">How is Ali's sister different at age 7?</span> (a. She hates technology. · b. She edits videos. · c. She prefers board games. · d. She can't use smartphones.)",
    "origin": "own",
    "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
    "answer": {
@@ -102,7 +102,7 @@
    }
   },
   {
-   "q_html": "صندوق الكلمات ص ٥٧ (<span dir=\"ltr\">trends — safely — digital natives — footprint — communicate</span>): <span dir=\"ltr\">Gen Alpha are true (1) ______ who follow online (2) ______. They (3) ______ differently from older generations. Every online action leaves a (4) ______, so always post (5) ______ on.</span>",
+   "q_html": "صندوق الكلمات ص ٥٦ (<span dir=\"ltr\">trends — safely — digital natives — footprint — communicate</span>): <span dir=\"ltr\">Gen Alpha are true (1) ______ who follow online (2) ______. They (3) ______ differently from older generations. Remember! Every online action leaves a (4) ______, so always post (5) ______ .</span>",
    "origin": "own",
    "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
    "answer": {
@@ -111,26 +111,17 @@
    }
   },
   {
-   "q_html": "صندوق الكلمات ص ٥٧ (<span dir=\"ltr\">passive — active — choose — collected</span>): <span dir=\"ltr\">Your (1) ______ footprint includes posts you (2) ______ to share, while your (3) ______ footprint includes hidden data (4) ______ by websites.</span>",
+   "q_html": "صندوق الكلمات ص ٥٦ (<span dir=\"ltr\">passive — active — choose — collected</span>): <span dir=\"ltr\">Your (1) ______ footprint includes posts you (2) ______ to share, while your (3) ______ footprint includes hidden data (4) ______ by websites.</span>",
    "origin": "own",
    "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
    "answer": {
     "summary": "الإجابة",
     "answer_html": "(1) <span dir=\"ltr\">active</span> · (2) <span dir=\"ltr\">choose</span> · (3) <span dir=\"ltr\">passive</span> · (4) <span dir=\"ltr\">collected</span>"
    }
-  },
-  {
-   "q_html": "الحكاية ص ٥٨ — <span dir=\"ltr\">Yara helped her friend Amal by giving her ______</span> (a. tools · b. books · c. money · d. ideas) و<span dir=\"ltr\">Amal was a ______ girl living in a village</span> (a. brave · b. curious · c. confident · d. a, b &amp; c)",
-   "origin": "own",
-   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
-   "answer": {
-    "summary": "الإجابة",
-    "answer_html": "الأولى <span dir=\"ltr\">d. ideas</span>، والتانية <span dir=\"ltr\">d. a, b &amp; c</span>."
-   }
   }
  ],
  "summary": [
-  "الاستماع: اقرا الأسئلة قبل التسجيل، وسمع مرتين.",
+  "الاستماع: اقرا الأسئلة قبل التسجيل، وسمع مرتين، والإجابة من التسجيل نفسه.",
   "صناديق الكلمات: نوع الكلمة قبل الاختيار، واشطب اللي استخدمته.",
   "الكتابة: أربع جمل كبيرة و٩٠–١٠٠ كلمة."
  ],
