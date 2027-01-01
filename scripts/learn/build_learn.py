@@ -120,6 +120,25 @@ def build_page(p, lessons):
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
       e(h1), e(intro(p, n, na)), table, fqh, quizline(p) + blogline(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
+# The term-review pages, by grade (idea 317). /learn/ is where a student lands in
+# exam season and it never named them; only the pages that exist are listed.
+REVIEW_PAGES = [(1, 'review-t1-primary-1', 'أولى ابتدائي'),
+                (7, 'review-t1-prep-1', 'أولى إعدادي'),
+                (8, 'review-t1-prep-2', 'تانية إعدادي'),
+                (9, 'review-t1-prep-3', 'تالتة إعدادي')]
+
+
+def term_review_line():
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.join(here, '..', '..')
+    live = [(slug, name) for _g, slug, name in REVIEW_PAGES
+            if os.path.exists(os.path.join(root, 'public', 'articles', slug, 'index.html'))]
+    if not live:
+        return ''
+    return '<p class="term-review">مراجعة الترم الأول في الإنجليزي: ' + ' · '.join(
+        '<a href="../articles/%s/">%s</a>' % (slug, e(name)) for slug, name in live) + '</p>'
+
+
 def build_index(built):
     canon = BASE + '/learn/'; t = 'شروحات مجانية لكل صف وترم | جيسيكا'
     m = 'كل شروحات جيسيكا المجانية مرتبة بالصف والمادة والترم: فيديو ومقال لكل درس على كتاب الوزارة الرسمي، مع أسئلة تجرّب بيها نفسك بإجاباتها.'
@@ -129,8 +148,8 @@ def build_index(built):
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', canon)])
     more = 'باقي الصفوف عندها شروحات مكتوبة كمان: ' + ' · '.join('<a href="../articles/%s/">%s</a>' % (slug, e(name)) for slug, name in MORE_GRADES)
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../">Jessica جيسيكا</a></nav>\n<h1>شروحات جيسيكا المجانية</h1>\n'
-      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n<p class="share"><a href="https://wa.me/?text=%s" target="_blank" rel="noopener">شارك على واتساب</a></p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
-      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, quote(t + ' ' + canon, safe=''), e(CTA_AI), APP, CHANNEL)
+      '<p>%s</p>\n<ul>%s</ul>\n<p class="more-grades">%s</p>\n%s<p class="share"><a href="https://wa.me/?text=%s" target="_blank" rel="noopener">شارك على واتساب</a></p>\n<nav class="pn"><a href="../articles/">كل المقالات</a> <a href="../watch/">كل دروس الفيديو</a> <a href="../welcome/">عن جيسيكا</a></nav>\n'
+      '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (e(m), lis, more, term_review_line(), quote(t + ' ' + canon, safe=''), e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 def main():
     a = sys.argv[1:]; dds = [a[i+1] for i,x in enumerate(a) if x == '--data']
