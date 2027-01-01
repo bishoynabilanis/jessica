@@ -38,8 +38,29 @@ for (const slug of Object.values(REVIEW_T1)) {
   if (!watch.includes(`href="../articles/${slug}/"`)) problems.push(`watch index: missing ${slug}`)
 }
 
+// The grade hubs and /learn/ are the pages exam-season search lands on, and until
+// idea 317 none of them named a review page. Each hub must link its own grade's
+// page; the /learn/ index must carry all four.
+const HUBS = { 'grade-7': 'review-t1-prep-1', 'grade-8': 'review-t1-prep-2', 'grade-9': 'review-t1-prep-3', 'primary-1': 'review-t1-primary-1' }
+for (const [hub, slug] of Object.entries(HUBS)) {
+  const file = path.join(dir, hub, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  if (!html.includes('class="term-review"') || !html.includes(`href="../../articles/${slug}/"`)) {
+    problems.push(`${hub} hub: missing the review link to ${slug}`)
+  }
+}
+const learnFile = 'public/learn/index.html'
+if (fs.existsSync(learnFile)) {
+  const html = fs.readFileSync(learnFile, 'utf8')
+  if (!html.includes('class="term-review"')) problems.push('learn index: no term-review line')
+  for (const slug of Object.values(REVIEW_T1)) {
+    if (!html.includes(`href="../articles/${slug}/"`)) problems.push(`learn index: missing ${slug}`)
+  }
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)
 }
-console.log(`term-review links: ${linked}/${checked} article pages linked, both indexes carry all four review pages`)
+console.log(`term-review links: ${linked}/${checked} article pages linked, both indexes and the grade hubs carry the review pages, /learn/ carries all four`)
