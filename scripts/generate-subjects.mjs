@@ -459,6 +459,13 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
   const playlistLink = playlistId
     ? `<a class="grade-playlist" href="https://www.youtube.com/playlist?list=${playlistId}">▶️ Watch this grade's lessons in order on YouTube (explained in Arabic)</a>`
     : ''
+  // The blog keeps one written index per grade. Only a grade with a blog page gets the
+  // line, the same rule the Arabic grade pages follow (#472); the English page names it
+  // in English (idea 290, rebased onto the playlist/review lines from idea 338).
+  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
+  const blogLink = BLOG_GRADE_PAGE[g.slug]
+    ? `<a href="https://jessica-edu-eg.blogspot.com/p/${BLOG_GRADE_PAGE[g.slug]}.html">📚 Every lesson of this grade, written on the blog ←</a>`
+    : ''
   const reviewSlug = REVIEW_PAGE[g.slug]
   const reviewLink = reviewSlug
     ? `<a href="../../../../articles/${reviewSlug}/">📝 Term 1 English revision page (in Arabic)</a>`
@@ -519,7 +526,7 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
 <li>Jessica turns the PDF into an interactive tutor: ask about any page, get explanations and quiz questions, all offline after a one-time import.</li>
 <li>All books here are free and hosted on the Ministry's own servers - no accounts, no fees.</li>
 </ul></section>
-<div class="rel-grid">${playlistLink}${reviewLink}<a href="../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a><a href="../../../">🏠 Jessica in English</a><a href="../../../../welcome/grades/${g.slug}/">🇪🇬 النسخة العربية</a></div>
+<div class="rel-grid">${blogLink}${playlistLink}${reviewLink}<a href="../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a><a href="../../../">🏠 Jessica in English</a><a href="../../../../welcome/grades/${g.slug}/">🇪🇬 النسخة العربية</a></div>
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
