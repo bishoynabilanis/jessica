@@ -102,9 +102,16 @@ const unit6 = search('الوحدة 6')
 chk(unit6.length > 0 && unit6.every((e) => e.unit === 6), `«الوحدة 6» stays on unit 6 (${unit6.length})`)
 chk(unit6.every((e) => !e.slug.startsWith('review-t1-')), 'the unit filter excludes the review pages')
 
+/* Counted from the pages on disk, not typed: a hardcoded total goes stale the first
+   time an article is added, and a guard that has to be edited for every new article
+   stops being a guard. What must hold is that the index carries every lesson page
+   that exists, plus the four review pages. */
+const lessonPages = fs.readdirSync(ART).filter((d) => d !== 'index.html'
+  && !d.startsWith('review-') && !/^(grade-|primary-)/.test(d)
+  && fs.existsSync(`${ART}/${d}/index.html`))
 const lessons = index.filter((e) => !e.slug.startsWith('review-t1-'))
-chk(lessons.length === 135, `the 135 lesson articles are still there (${lessons.length})`)
-chk(index.length === 139, `the index is 135 lessons + 4 reviews (${index.length})`)
+chk(lessons.length === lessonPages.length, `every lesson page is in the index (${lessons.length} of ${lessonPages.length})`)
+chk(index.length === lessonPages.length + linked.length, `the index is ${lessonPages.length} lessons + ${linked.length} reviews (${index.length})`)
 
 if (fails) { console.log(`article search review FAIL ${fails} of ${n}`); process.exit(1) }
 console.log(`article search review: ok (${linked.length} review pages in the index, «مراجعة» reaches all of them)`)
