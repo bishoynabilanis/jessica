@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
       - run: npm run audit:seo
       - run: npm run check:seo-watch
+      - run: npm run check:term-review
       # The browser download and the apt run behind --with-deps are the two
       # flaky parts: run 50622781088 failed on "E: Failed to fetch
       # https://packages.microsoft.com/ubuntu/26.04/prod/... 403 Forbidden" and

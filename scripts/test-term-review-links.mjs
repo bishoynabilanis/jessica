@@ -122,6 +122,56 @@ for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
   }
 }
 
+// The review pages declare an ItemList so a crawler reads the lessons and their order
+// instead of inferring them from HTML; the list must be exactly the rows the page shows,
+// in the same order (idea 326).
+for (const page of Object.keys(REVIEW_PAGE)) {
+  const file = path.join(dir, page, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  const rows = html.split('<li class="rev-row">').slice(1).map((raw) => {
+    const close = raw.indexOf('</li>')
+    const row = close === -1 ? raw : raw.slice(0, close)
+    return (row.match(/^<a href="\.\.\/([a-z0-9-]+)\/">/) || [])[1]
+  }).filter(Boolean)
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  const parsed = []
+  for (const b of blocks) {
+    try { parsed.push(JSON.parse(b)) } catch { problems.push(`${page}: a structured-data block is not valid JSON`) }
+  }
+  const list = parsed.find((d) => d['@type'] === 'ItemList')
+  if (!list) {
+    problems.push(`${page}: the structured data carries no ItemList`)
+    continue
+  }
+  if (list.numberOfItems !== rows.length) {
+    problems.push(`${page}: the ItemList says ${list.numberOfItems} lessons, the page shows ${rows.length}`)
+  }
+  if (list.itemListOrder !== 'https://schema.org/ItemListOrderAscending') {
+    problems.push(`${page}: itemListOrder is ${list.itemListOrder || 'missing'}, expected ItemListOrderAscending`)
+  }
+  const items = list.itemListElement || []
+  if (items.length !== rows.length) {
+    problems.push(`${page}: the ItemList carries ${items.length} items, the page shows ${rows.length}`)
+  }
+  // The expected address is the row's own href resolved against the page, so a prefix
+  // pasted onto the review page's own path cannot pass: an ItemList item that points
+  // into the page's directory is a dead link even when the slug matches (Ibrahim on #497).
+  const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]
+  if (!canon) problems.push(`${page}: no canonical link to resolve the rows against`)
+  items.forEach((it, i) => {
+    if (it.position !== i + 1) problems.push(`${page}: ItemList position ${it.position} sits at index ${i}`)
+    if (!rows[i]) return
+    const expected = canon ? new URL(`../${rows[i]}/`, canon).href : null
+    if (expected && String(it.url) !== expected) {
+      problems.push(`${page}: ItemList item ${i + 1} is ${it.url}, the row's href resolves to ${expected}`)
+    }
+    if (!fs.existsSync(path.join(dir, rows[i], 'index.html'))) {
+      problems.push(`${page}: the row ${rows[i]} has no article page`)
+    }
+  })
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)
