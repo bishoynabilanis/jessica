@@ -5,6 +5,12 @@ on:
       - 'public/articles/**'
       - 'scripts/articles/**'
       - 'scripts/learn/**'
+      - 'public/learn/**'
+      - 'public/watch/**'
+      - 'scripts/generate-watch.mjs'
+      - 'public/welcome/feed.xml'
+      - 'scripts/generate-feed.mjs'
+      - 'scripts/test-hub-links.mjs'
       - 'scripts/check-article-title-drift.mjs'
   push:
     branches: [main]
@@ -12,6 +18,12 @@ on:
       - 'public/articles/**'
       - 'scripts/articles/**'
       - 'scripts/learn/**'
+      - 'public/learn/**'
+      - 'public/watch/**'
+      - 'scripts/generate-watch.mjs'
+      - 'public/welcome/feed.xml'
+      - 'scripts/generate-feed.mjs'
+      - 'scripts/test-hub-links.mjs'
       - 'scripts/check-article-title-drift.mjs'
   schedule:
     - cron: "41 3 * * *"
