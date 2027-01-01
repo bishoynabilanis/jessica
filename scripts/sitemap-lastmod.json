@@ -4,8 +4,8 @@
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/en/": {
-  "hash": "3e961524b02d9edb392065215790e96452bcf00d",
-  "date": "2026-12-31"
+  "hash": "9902fd53a0f8148ff2ecad65362d4a08b580de01",
+  "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/": {
   "hash": "5dbba43e173c7859ce5d6668135c71e44ea0bafc",
@@ -352,7 +352,7 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/sitemap/": {
-  "hash": "5746599a848b081befee24c4f7af83efb96fe2b1",
+  "hash": "1ee6a5022518caa0d35336a0896aa71451db4606",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/en/sitemap/": {
@@ -1000,7 +1000,7 @@
   "date": "2026-12-31"
  },
  "https://bishoynabilanis.github.io/jessica/articles/": {
-  "hash": "76014fd59220e52e396d32f0f870bd16aa3faa8f",
+  "hash": "703f4fb6ed794a82911a289ca0076d02ecee610c",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-4/": {
@@ -1016,7 +1016,7 @@
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-8/": {
-  "hash": "5732483925edce10789d681680b5bba4169f6af6",
+  "hash": "d0859248e3bd4112c88c282585616a0ce50bebe0",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-9/": {
@@ -1560,7 +1560,11 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/articles/pr2-t1-r1-l1/": {
-  "hash": "ecaf6945e02783a8f4abcc65b7918a43941e1e6f",
+  "hash": "a0884882cde23c1e937636d612b61e92fe228f95",
+  "date": "2027-01-01"
+ },
+ "https://bishoynabilanis.github.io/jessica/articles/pr2-t1-r2-l1/": {
+  "hash": "068fc46dc9c550effef674602621a892852ad585",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/articles/primary-1/": {
@@ -1584,7 +1588,7 @@
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/watch/": {
-  "hash": "2edf5cd186421e478086517a32152a6fca79980a",
+  "hash": "a16e0975a06e768c84d8f3d265d6422966059d5f",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/watch/grammar/": {
@@ -2192,7 +2196,7 @@
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/watch/pr2-t1-r2-l1/": {
-  "hash": "cca8877e8375b50df07b8f719ad2f9da0a97130b",
+  "hash": "647a1ff78ae853a8eb648ec593f88a92a16b5931",
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/watch/p4-t1-u2-l1/": {
