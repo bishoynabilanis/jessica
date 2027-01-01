@@ -176,7 +176,7 @@ for (const page of Object.keys(REVIEW_PAGE)) {
 // review page too: the grades index and the home page carried no review link at all
 // (idea 328). The href is checked with the page's own prefix, so a link that only works
 // from one of the two depths fails.
-for (const [file, prefix] of [['public/welcome/index.html', '../'], ['public/welcome/grades/index.html', '../../']]) {
+for (const [file, prefix] of [['public/welcome/index.html', '../'], ['public/welcome/grades/index.html', '../../'], ['public/welcome/topics/index.html', '../../']]) {
   if (!fs.existsSync(file)) {
     problems.push(`${file}: the page is missing`)
     continue
