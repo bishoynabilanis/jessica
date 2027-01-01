@@ -350,6 +350,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r1-l1",
+    prev: "pr1-t1-u3-l6",
+    next: "pr1-t1-r1-l2",
     youtubeId: "pz8TtSasPkc",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -363,6 +365,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r1-l2",
+    prev: "pr1-t1-r1-l1",
+    next: "pr1-t1-u4-l1",
     youtubeId: "FjIS54FA0OM",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -376,6 +380,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r2-l1",
+    prev: "pr1-t1-u6-l6",
+    next: "pr1-t1-r2-l2",
     youtubeId: "6Wx0bTDhFO8",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -649,6 +655,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u3-l7",
+    prev: "p3-t1-u3-l6",
+    next: "p3-t1-r1-l1",
     youtubeId: "hP8IOHsaAGA",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -662,6 +670,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u4-l1",
+    prev: "p3-t1-r1-l3",
+    next: "p3-t1-u4-l2",
     youtubeId: "vLwq4kFgR8Y",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -909,6 +919,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-u6-l7",
+    prev: "p3-t1-u6-l6",
+    next: "p3-t1-r2-l1",
     youtubeId: "Fb7PKRiZmpU",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -1143,6 +1155,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-u3-l6",
+    prev: "pr1-t1-u3-l5",
+    next: "pr1-t1-r1-l1",
     youtubeId: "BN0DRWHRtOE",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -1156,6 +1170,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-u4-l1",
+    prev: "pr1-t1-r1-l2",
+    next: "pr1-t1-u4-l2",
     youtubeId: "soe47KPU0Yk",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -1377,6 +1393,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-u6-l6",
+    prev: "pr1-t1-u6-l5",
+    next: "pr1-t1-r2-l1",
     youtubeId: "Usd_5dmtMK4",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2784,6 +2802,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r1-l1",
+    prev: "p3-t1-u3-l7",
+    next: "p3-t1-r1-l2",
     youtubeId: "K05UfMuhsg4",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2810,6 +2830,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r1-l3",
+    prev: "p3-t1-r1-l2",
+    next: "p3-t1-u4-l1",
     youtubeId: "tUWTADcLZKA",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2823,6 +2845,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r2-l1",
+    prev: "p3-t1-u6-l7",
+    next: "p3-t1-r2-l2",
     youtubeId: "vLVr3b7AiCQ",
     subject: "english",
     label: "شرح درس إنجليزي",
