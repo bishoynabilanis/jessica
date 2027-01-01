@@ -37,6 +37,20 @@ def _watch_ids():
         print('warning: watch-videos-data.mjs not found; /learn/ video links fall back to YouTube', file=sys.stderr)
         return set()
 WATCH_IDS = _watch_ids()
+
+def _playlists():
+    """Grade -> Term-1 English playlist, read from the watch pages' own map so the
+    hub and the lesson pages can never name different playlists for one grade."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'watch-playlists.mjs')
+    try: src = open(f, encoding='utf-8').read()
+    except OSError:
+        print('warning: watch-playlists.mjs not found; grade hubs get no playlist line', file=sys.stderr)
+        return {}
+    m = re.search(r'ENGLISH_PLAYLISTS_T1\s*=\s*\{(.*?)\}', src, re.S)
+    return {int(g): pid for g, pid in re.findall(r"(\d+):\s*'([A-Za-z0-9_-]+)'", m.group(1))} if m else {}
+
+
+PLAYLISTS_T1 = _playlists()
 def video_link(d):
     if d.get('slug') and d['slug'] in WATCH_IDS:
         return '<a href="../../watch/%s/">شرح %s على الموقع</a>' % (d['slug'], e(rowname(d)))
@@ -94,6 +108,27 @@ def blogline(p):
             'كل دروس %s على المدونة</a></p>\n' % (slug, e(p['grade'])))
 
 
+def hub_review_line(p):
+    """One line to the grade's term-review page, when that page exists on disk."""
+    slug = next((s for g, s, _n in REVIEW_PAGES if g == p['gnum']), None)
+    if not slug:
+        return ''
+    here = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.exists(os.path.join(here, '..', '..', 'public', 'articles', slug, 'index.html')):
+        return ''
+    return ('<p class="term-review"><a href="../../articles/%s/">مراجعة إنجليزي الصف %s للترم الأول</a></p>\n'
+            % (slug, e(p['grade'])))
+
+
+def playlist_line(p):
+    """One line to the grade's Term-1 playlist, with the site's own wording."""
+    pid = PLAYLISTS_T1.get(p['gnum'])
+    if not pid:
+        return ''
+    return ('<p class="grade-playlist"><a href="https://www.youtube.com/playlist?list=%s">'
+            'شوف فيديوهات إنجليزي الصف بالترتيب على يوتيوب</a></p>\n' % pid)
+
+
 def quizline(p):
     """One line to the grade's quick quiz, on the grades that have one."""
     q = QUIZ.get(p['gnum'])
@@ -118,7 +153,7 @@ def build_page(p, lessons):
       '<h1>%s</h1>\n<p>%s</p>\n<h2>الدروس</h2>\n%s\n<h2>أسئلة شائعة</h2>\n%s\n'
       '%s<nav class="pn"><a href="../../articles/grade-%d/">مركز مقالات %s</a> <a href="../../watch/#grade-%d">فيديوهات الصف</a> <a href="../../welcome/">عن جيسيكا</a> <a href="../">كل الشروحات</a></nav>\n'
       '<p class="cta">%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a></p>\n</main></body></html>\n') % (
-      e(h1), e(intro(p, n, na)), table, fqh, quizline(p) + blogline(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
+      e(h1), e(intro(p, n, na)), table, fqh, quizline(p) + blogline(p) + hub_review_line(p) + playlist_line(p), p['gnum'], e(p['grade']), p['gnum'], e(CTA_AI), APP, CHANNEL)
     return lang_en(head(t, m, canon) + jld(j_faq) + '\n' + jld(j_list) + '\n' + jld(j_cr) + '\n' + body)
 # The term-review pages, by grade (idea 317). /learn/ is where a student lands in
 # exam season and it never named them; only the pages that exist are listed.
