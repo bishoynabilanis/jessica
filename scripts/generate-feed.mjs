@@ -103,7 +103,26 @@ const articles = fs
   .map((a) => contentItem(path.join('public', 'articles'), a.slug, a.date))
   .filter(Boolean)
 
-items.push(...lessons, ...articles)
+// The four term-review pages are built from scripts/articles/review_t1.json, not from a
+// per-lesson file in scripts/articles/data, so the article scan above never saw them and
+// the exam-season pages were missing from the feed entirely (idea 327). Their date is the
+// last-update date the page prints for a reader, so the item carries the date the page
+// shows rather than one invented here.
+const reviewSlugs = fs.existsSync(path.join('public', 'articles'))
+  ? fs.readdirSync(path.join('public', 'articles')).filter((name) => /^review-t1-/.test(name)).sort()
+  : []
+const reviews = reviewSlugs
+  .map((slug) => {
+    const file = path.join('public', 'articles', slug, 'index.html')
+    if (!fs.existsSync(file)) return null
+    const html = fs.readFileSync(file, 'utf8')
+    const day = html.match(/<p class="pubdate">[^<]*<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1]
+    if (!day) return null
+    return contentItem(path.join('public', 'articles'), slug, `${day}T00:00:00+04:00`)
+  })
+  .filter(Boolean)
+
+items.push(...lessons, ...articles, ...reviews)
 
 // Newest first. A reader with no pubDate orders an RSS feed by position, so the
 // static pages used to fill the top of the feed and the newest lesson sat at
