@@ -69,11 +69,11 @@
       "label": "درس في كراسة القواعد"
     },
     {
-      "src": "./screenshots/lesson-wide.png",
+      "src": "./screenshots/home-wide.png",
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "درس في كراسة القواعد"
+      "label": "الشاشة الرئيسية"
     }
   ]
 }
