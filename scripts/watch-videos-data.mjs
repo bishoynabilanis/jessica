@@ -1800,6 +1800,8 @@ export const VIDEOS = [
     // read off the page itself: its seven sections and eighteen tick-box statements,
     // and the fact that it asks for no answers. It does not borrow the Unit 2 wording.
     id: "pr2-t1-u3-self",
+    prev: "pr2-t1-u3-assess",
+    next: "pr2-t1-r1-l1",
     youtubeId: "54ek1N3R64M",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -1816,6 +1818,8 @@ export const VIDEOS = [
   },
   {
     id: "pr2-t1-u4-l1",
+    prev: "pr2-t1-r1-l1",
+    next: "pr2-t1-u4-l2",
     youtubeId: "RqEFGFK3ODw",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2206,6 +2210,8 @@ export const VIDEOS = [
     // The assessment corner closes its unit, so it sits after the last lesson
     // and before whatever follows Unit 6 in the prev/next chain.
     id: "pr2-t1-u6-assess",
+    prev: "pr2-t1-u6-l6",
+    next: "pr2-t1-r2-l1",
     youtubeId: "R8az_KgmCqA",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2220,6 +2226,39 @@ export const VIDEOS = [
     // No written article exists for this page, so the page must not carry the
     // blog line that promises the same explanation in writing.
     hideBlogLink: true
+  },
+  {
+    id: "pr2-t1-r1-l1",
+    review: 1,
+    reviewAfter: 3,
+    prev: "pr2-t1-u3-self",
+    next: "pr2-t1-u4-l1",
+    youtubeId: "OIitXmlCpGw",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    grade: 8,
+    unit: 8,
+    lesson: 1,
+    titleAr: "Review 1",
+    summaryAr: "مراجعة الوحدة ٣ كلها في فيديو واحد (ص ٥٥-٥٧): الدرس ١ فيه استماع بأربع فقرات وحوار بأربع فقرات وصندوق كلمات بخمس فراغات وكتابة من ٩٠ لـ١٠٠ كلمة، والدرس ٢ صندوق كلمات بأربع فراغات وتدريبين اختيار، والحكاية تقفل المراجعة باختيارين وسؤالين. الكتاب ما بيحطش مفتاح إجابات هنا، فكل إجابة في الفيديو إجابتنا ومكتوب إنها إجابتنا. الاستماع على تسجيل صفحة الكتاب نفسها والفيديو بيشاور على الرابط وما بيشغّلوش.",
+    uploadDate: "2026-12-21T00:00:00+04:00",
+    durationSec: 1108,
+  },
+  {
+    id: "pr2-t1-r2-l1",
+    review: 2,
+    reviewAfter: 6,
+    prev: "pr2-t1-u6-assess",
+    youtubeId: "9V_zg0_-1v8",
+    subject: "english",
+    label: "شرح درس إنجليزي",
+    grade: 8,
+    unit: 9,
+    lesson: 1,
+    titleAr: "Review 2 — Lesson 1",
+    summaryAr: "أول درس في المراجعة ٢ (ص ١٠٠-١٠١): استماع لحكاية دينا من الـQR اللي في الكتاب مع ثلاثة أسئلة، وتكميل ثلاث فراغات، وتدريب المفردات والقواعد بأربع اختيارات، ونص عن رحلة العائلة لجبل فوجي بستة أسئلة، وتحضير كتابة من ٩٠ لـ١٠٠ كلمة عن أهمية الابتكار. الكتاب ما بيحطش مفتاح إجابات، فكل الإجابات إجاباتنا.",
+    uploadDate: "2026-12-28T15:07:05+04:00",
+    durationSec: 780,
   },
   {
     id: "p4-t1-u2-l1",

@@ -1639,6 +1639,28 @@
   "href": "./pr2-t1-u6-assess/"
  },
  {
+  "slug": "pr2-t1-r1-l1",
+  "title": "Review 1",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 8,
+  "lesson": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-r1-l1/"
+ },
+ {
+  "slug": "pr2-t1-r2-l1",
+  "title": "Review 2 — Lesson 1",
+  "grade": 8,
+  "grade_ar": "الثاني الإعدادي",
+  "grade_en": "grade 8",
+  "unit": 9,
+  "lesson": 1,
+  "kind": "lesson",
+  "href": "./pr2-t1-r2-l1/"
+ },
+ {
   "slug": "p4-t1-u2-l1",
   "title": "مساعدة المجتمع",
   "grade": 4,

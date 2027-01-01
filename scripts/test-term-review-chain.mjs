@@ -22,6 +22,13 @@ const EXPECT = [
   ['pr1-t1-u6-l6', 'pr1-t1-u6-l5', 'pr1-t1-r2-l1'],
   ['pr1-t1-r2-l1', 'pr1-t1-u6-l6', 'pr1-t1-r2-l2'],
   ['pr1-t1-r2-l2', 'pr1-t1-r2-l1', null],
+  // prep 2 (grade 8): Review 1 is one video for the whole review (pp. 55-57);
+  // Review 2 Lesson 1 is the only Review 2 video published so far.
+  ['pr2-t1-u3-self', 'pr2-t1-u3-assess', 'pr2-t1-r1-l1'],
+  ['pr2-t1-r1-l1', 'pr2-t1-u3-self', 'pr2-t1-u4-l1'],
+  ['pr2-t1-u4-l1', 'pr2-t1-r1-l1', 'pr2-t1-u4-l2'],
+  ['pr2-t1-u6-assess', 'pr2-t1-u6-l6', 'pr2-t1-r2-l1'],
+  ['pr2-t1-r2-l1', 'pr2-t1-u6-assess', null],
   // prep 3 (grade 9)
   ['p3-t1-u3-l7', 'p3-t1-u3-l6', 'p3-t1-r1-l1'],
   ['p3-t1-r1-l1', 'p3-t1-u3-l7', 'p3-t1-r1-l2'],
