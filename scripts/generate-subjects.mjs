@@ -34,6 +34,21 @@ const GRADES = {
 }
 GRADES[6].en = 'Primary 6'
 
+// The English mirror pages are the hreflang=en alternate of each Arabic grade page and
+// they named no videos and no review page (idea 338). Ids come from the watch pages'
+// own playlist map, so both language versions point at the same playlist.
+const PLAYLIST_T1 = (() => {
+  try {
+    const src = fs.readFileSync(path.join('scripts', 'watch-playlists.mjs'), 'utf8')
+    const body = /ENGLISH_PLAYLISTS_T1\s*=\s*\{([\s\S]*?)\}/.exec(src)
+    if (!body) return {}
+    return Object.fromEntries([...body[1].matchAll(/(\d+):\s*'([A-Za-z0-9_-]+)'/g)].map((m) => [Number(m[1]), m[2]]))
+  } catch {
+    return {}
+  }
+})()
+const REVIEW_PAGE = { 'primary-1': 'review-t1-primary-1', 'prep-1': 'review-t1-prep-1', 'prep-2': 'review-t1-prep-2', 'prep-3': 'review-t1-prep-3' }
+
 const combos = new Map()
 for (const b of books.filter((x) => x.term === 'Term 1')) {
   const key = `${b.grade}|${b.subject}`
@@ -439,6 +454,15 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
   const subjects = [...new Set(list.map((b) => b.subject))]
   const rows = list.map((b) => `<tr><td>${SUBJECT_META[b.subject] ? SUBJECT_META[b.subject].en : b.subject}</td><td>${esc(b.title)}</td><td>${b.sizeMb} MB</td><td><a class="book-link" href="${b.url}" target="_blank" rel="noreferrer">Download PDF</a></td></tr>`).join('')
   const subLinks = subjects.map((s) => SUBJECT_META[s] ? `<a href="./${SUBJECT_META[s].slug}/">${SUBJECT_META[s].en} ${g.en}</a>` : '').filter(Boolean).join('')
+  // The lessons themselves are explained in Arabic, so the line says so.
+  const playlistId = PLAYLIST_T1[Number(gradeNum)]
+  const playlistLink = playlistId
+    ? `<a class="grade-playlist" href="https://www.youtube.com/playlist?list=${playlistId}">▶️ Watch this grade's lessons in order on YouTube (explained in Arabic)</a>`
+    : ''
+  const reviewSlug = REVIEW_PAGE[g.slug]
+  const reviewLink = reviewSlug
+    ? `<a href="../../../../articles/${reviewSlug}/">📝 Term 1 English revision page (in Arabic)</a>`
+    : ''
   const title = `${g.en} Textbooks Term 1 - Free PDF Downloads | Jessica`
   const description = `All official Egyptian Ministry textbooks for ${g.en}, Term 1: ${list.length} free PDF books with direct links, plus offline studying in the Jessica app.`
   const pageHtml = `<!doctype html>
@@ -495,7 +519,7 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
 <li>Jessica turns the PDF into an interactive tutor: ask about any page, get explanations and quiz questions, all offline after a one-time import.</li>
 <li>All books here are free and hosted on the Ministry's own servers - no accounts, no fees.</li>
 </ul></section>
-<div class="rel-grid"><a href="../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a><a href="../../../">🏠 Jessica in English</a><a href="../../../../welcome/grades/${g.slug}/">🇪🇬 النسخة العربية</a></div>
+<div class="rel-grid">${playlistLink}${reviewLink}<a href="../../guides/download-ministry-books/">📥 How to download Ministry books from the official site</a><a href="../../../">🏠 Jessica in English</a><a href="../../../../welcome/grades/${g.slug}/">🇪🇬 النسخة العربية</a></div>
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — Made in Egypt 🇪🇬</span><span><a href="../../">Home</a> · <a href="../../sitemap/">Sitemap</a> · <a href="${BASE}/welcome/en/faq/">Parents FAQ</a> · <a href="../../../../#/disclaimer">Disclaimer</a></span></div></footer>
 </body>
