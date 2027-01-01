@@ -83,12 +83,30 @@ for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
 // A video chip must belong to the row it sits on and open a page that exists: a
 // chip on the wrong lesson sends a reader to a video about something else, which is
 // exactly why prep 1 was left out of the chip until its remap landed (idea 325).
-for (const page of Object.keys(REVIEW_PAGE)) {
+// The rows are cut apart before the chip is looked for: one pattern allowed to run
+// past `</li>` pairs a row's article with the next row's chip, so a chip deleted from
+// the end of the page still passed and a chip deleted from the middle blamed the row
+// above it (Yasser on #496).
+const CHIP_GRADES = new Set([1, 7, 8, 9])
+for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
   const file = path.join(dir, page, 'index.html')
   if (!fs.existsSync(file)) continue
   const html = fs.readFileSync(file, 'utf8')
-  const chips = [...html.matchAll(/<li class="rev-row"><a href="\.\.\/([a-z0-9-]+)\/">[\s\S]*?<a class="vid" href="\.\.\/\.\.\/watch\/([a-z0-9-]+)\/">/g)]
-  for (const [, article, watch] of chips) {
+  const rows = html.split('<li class="rev-row">').slice(1).map((raw) => {
+    const close = raw.indexOf('</li>')
+    return close === -1 ? raw : raw.slice(0, close)
+  })
+  for (const row of rows) {
+    const article = (row.match(/^<a href="\.\.\/([a-z0-9-]+)\/">/) || [])[1]
+    if (!article) {
+      problems.push(`${page}: a review row does not open with its own lesson link`)
+      continue
+    }
+    const watch = (row.match(/<a class="vid" href="\.\.\/\.\.\/watch\/([a-z0-9-]+)\/">/) || [])[1]
+    if (!watch) {
+      if (CHIP_GRADES.has(grade)) problems.push(`${page}: the row for ${article} has no video chip`)
+      continue
+    }
     const watchFile = path.join('public', 'watch', watch, 'index.html')
     if (!fs.existsSync(watchFile)) {
       problems.push(`${page}: the video chip on ${article} points at a missing page (${watch})`)
