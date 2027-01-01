@@ -61,6 +61,29 @@ for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6'
     problems.push(`${file}: names a blog page for a grade that has none`)
   }
 }
+// the English grade pages carry the same line in English (IDEA 290), same rule:
+// a grade with no blog page names none
+const EN_GRADE_PAGES = {
+  'public/welcome/en/grades/prep-1/index.html': 'blog-page_30.html',
+  'public/welcome/en/grades/prep-2/index.html': 'blog-page_142.html',
+  'public/welcome/en/grades/prep-3/index.html': 'blog-page.html',
+  'public/welcome/en/grades/primary-1/index.html': 'blog-page_793.html',
+}
+const EN_TEXT = '📚 Every lesson of this grade, written on the blog'
+for (const [file, slug] of Object.entries(EN_GRADE_PAGES)) {
+  if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
+  const html = readFileSync(file, 'utf8')
+  const hits = [...html.matchAll(/<a href="(https:\/\/jessica-edu-eg\.blogspot\.com\/p\/[^"]+)">📚 Every lesson of this grade, written on the blog/g)].map((m) => m[1])
+  if (hits.length !== 1) problems.push(`${file}: ${hits.length} English grade-page blog link(s), expected 1`)
+  else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
+  if (!html.includes(EN_TEXT)) problems.push(`${file}: the English blog line is missing`)
+}
+for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6']) {
+  const file = `public/welcome/en/grades/${g}/index.html`
+  if (existsSync(file) && readFileSync(file, 'utf8').includes(EN_TEXT)) {
+    problems.push(`${file}: names a blog page for a grade that has none`)
+  }
+}
 for (const file of ['public/learn/prim5-english-t1/index.html']) {
   if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
     problems.push(`${file}: names a blog page for a grade that has none`)
@@ -80,4 +103,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 10)) console.error('  ' + p)
   process.exit(1)
 }
-console.log(`blog grade links: ${Object.keys(HUBS).length} hub(s) + ${Object.keys(GRADE_PAGES).length} grade page(s) link their blog grade page; 0 on lesson pages`)
+console.log(`blog grade links: ${Object.keys(HUBS).length} hub(s) + ${Object.keys(GRADE_PAGES).length} Arabic grade page(s) + ${Object.keys(EN_GRADE_PAGES).length} English grade page(s) link their blog grade page; 0 on lesson pages`)
