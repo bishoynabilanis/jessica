@@ -350,6 +350,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r1-l1",
+    reviewAfter: 3,
+    review: 1,
     prev: "pr1-t1-u3-l6",
     next: "pr1-t1-r1-l2",
     youtubeId: "pz8TtSasPkc",
@@ -365,6 +367,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r1-l2",
+    reviewAfter: 3,
+    review: 1,
     prev: "pr1-t1-r1-l1",
     next: "pr1-t1-u4-l1",
     youtubeId: "FjIS54FA0OM",
@@ -380,6 +384,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r2-l1",
+    reviewAfter: 6,
+    review: 2,
     prev: "pr1-t1-u6-l6",
     next: "pr1-t1-r2-l2",
     youtubeId: "6Wx0bTDhFO8",
@@ -395,6 +401,8 @@ export const VIDEOS = [
   },
   {
     id: "pr1-t1-r2-l2",
+    reviewAfter: 6,
+    review: 2,
     youtubeId: "NsN-_kItocw",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2802,6 +2810,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r1-l1",
+    reviewAfter: 3,
+    review: 1,
     prev: "p3-t1-u3-l7",
     next: "p3-t1-r1-l2",
     youtubeId: "K05UfMuhsg4",
@@ -2817,6 +2827,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r1-l2",
+    reviewAfter: 3,
+    review: 1,
     youtubeId: "htqjI6lwMuQ",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2830,6 +2842,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r1-l3",
+    reviewAfter: 3,
+    review: 1,
     prev: "p3-t1-r1-l2",
     next: "p3-t1-u4-l1",
     youtubeId: "tUWTADcLZKA",
@@ -2845,6 +2859,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r2-l1",
+    reviewAfter: 6,
+    review: 2,
     prev: "p3-t1-u6-l7",
     next: "p3-t1-r2-l2",
     youtubeId: "vLVr3b7AiCQ",
@@ -2860,6 +2876,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r2-l2",
+    reviewAfter: 6,
+    review: 2,
     youtubeId: "ytorXxCd2qk",
     subject: "english",
     label: "شرح درس إنجليزي",
@@ -2873,6 +2891,8 @@ export const VIDEOS = [
   },
   {
     id: "p3-t1-r2-l3",
+    reviewAfter: 6,
+    review: 2,
     youtubeId: "_UWdiolDI_k",
     subject: "english",
     label: "شرح درس إنجليزي",
