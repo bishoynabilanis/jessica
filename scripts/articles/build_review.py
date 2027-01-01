@@ -211,7 +211,12 @@ def page(p):
         return '<li class="rev-row"><a href="../%s/">%s</a>%s</li>' % (l['slug'], e(l['text']), extra)
     units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
         lesson_li(l) for l in u['lessons'])) for u in p['units'])
-    extra_lessons = review_lessons(page_grade, os.path.join('scripts', 'articles', 'data'))
+    # A page may already list its review lessons inside its units (prep-1 and prep-3
+    # do, under «المراجعة 1» and «المراجعة 2»). Only the ones missing from the page are
+    # appended, so no lesson is linked twice (Ibrahim on #495).
+    listed = {l['slug'] for u in p['units'] for l in u['lessons']}
+    extra_lessons = [x for x in review_lessons(page_grade, os.path.join('scripts', 'articles', 'data'))
+                     if x[0] not in listed]
     if extra_lessons:
         units += '\n<h2>%s</h2>\n<ul>%s</ul>' % (e('المراجعة'), ''.join(
             lesson_li({'slug': slug, 'text': title}) for slug, title in extra_lessons))

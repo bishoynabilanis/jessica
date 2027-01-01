@@ -72,7 +72,11 @@ for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
   const html = fs.readFileSync(file, 'utf8')
   const mine = reviewLessons.filter((slug) => GRADE_BY_PREFIX[slug.split('-')[0]] === grade)
   for (const slug of mine) {
-    if (!html.includes(`href="../${slug}/"`)) problems.push(`${page}: does not link the review lesson ${slug}`)
+    // Exactly once: a page that lists its review lessons inside its units and then
+    // appends them again links every one of them twice (Ibrahim on #495).
+    const hits = html.split(`href="../${slug}/"`).length - 1
+    if (hits === 0) problems.push(`${page}: does not link the review lesson ${slug}`)
+    if (hits > 1) problems.push(`${page}: links the review lesson ${slug} ${hits} times`)
   }
 }
 
