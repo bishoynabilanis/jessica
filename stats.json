@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T14:42:14.686Z",
+  "updatedAt": "2027-01-01T15:06:34.213Z",
   "days": [
     {
       "date": "2026-11-15",
@@ -304,6 +304,13 @@
       "opens": 108285,
       "installs": 61,
       "browsers": 126860,
+      "counterVersion": 2
+    },
+    {
+      "date": "2027-01-01",
+      "opens": 119377,
+      "installs": 61,
+      "browsers": 138148,
       "counterVersion": 2
     }
   ]
