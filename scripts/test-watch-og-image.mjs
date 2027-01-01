@@ -72,7 +72,7 @@ for (const file of pages.sort()) {
 
 chk(video > 200, `most pages are video pages (${video})`)
 chk(card === 2, `the two hubs carry the site card (${card})`)
-chk(pages.length === 223, `the watch section is 223 files (${pages.length})`)
+chk(pages.length === 225, `the watch section is 225 files (${pages.length})`)
 chk(redirects === 1, `one moved-slug stub is skipped (${redirects})`)
 
 if (fails) { console.log(`watch og image FAIL ${fails} of ${n}`); process.exit(1) }
