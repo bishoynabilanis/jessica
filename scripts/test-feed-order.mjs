@@ -37,17 +37,24 @@ for (let i = 1; i < dated.length; i += 1) {
 // The four term-review pages are the exam-season pages; the feed missed them entirely
 // because they are built from review_t1.json rather than a per-lesson data file
 // (idea 327). Each must be in the feed, dated the day its own page prints.
-import { existsSync } from 'node:fs'
-for (const slug of ['review-t1-prep-1', 'review-t1-prep-2', 'review-t1-prep-3', 'review-t1-primary-1']) {
+import { existsSync, readdirSync } from 'node:fs'
+// Read the pages from disk rather than a typed list, so a review page added later joins
+// this check the day it is built instead of waiting for someone to edit the list.
+const reviewSlugs = existsSync('public/articles')
+  ? readdirSync('public/articles').filter((name) => /^review-t1-/.test(name)).sort()
+  : []
+assert.ok(reviewSlugs.length > 0, 'no term-review page found under public/articles')
+for (const slug of reviewSlugs) {
   const page = `public/articles/${slug}/index.html`
   assert.ok(existsSync(page), `${slug}: the review page is missing`)
   const html = readFileSync(page, 'utf8')
   const day = html.match(/<p class="pubdate">[^<]*<time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1]
   assert.ok(day, `${slug}: the page prints no last-update date`)
   const url = `https://bishoynabilanis.github.io/jessica/articles/${slug}/`
-  const item = items.find((body) => body.includes(`<guid isPermaLink="true">${url}</guid>`))
-  assert.ok(item, `${slug}: the feed has no item for ${url}`)
-  const stamp = item.match(/<pubDate>([^<]*)<\/pubDate>/)?.[1]
+  const found = items.filter((body) => body.includes(`<guid isPermaLink="true">${url}</guid>`))
+  assert.ok(found.length > 0, `${slug}: the feed has no item for ${url}`)
+  assert.equal(found.length, 1, `${slug}: the feed carries ${found.length} items for ${url}, expected one`)
+  const stamp = found[0].match(/<pubDate>([^<]*)<\/pubDate>/)?.[1]
   assert.ok(stamp, `${slug}: the feed item carries no pubDate`)
   // The feed writes UTC; the page prints a Dubai date, so compare instants, not strings.
   assert.equal(Date.parse(stamp), Date.parse(`${day}T00:00:00+04:00`), `${slug}: the feed says ${stamp}, the page prints ${day}`)
