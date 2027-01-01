@@ -1,0 +1,145 @@
+{
+ "grade": "تانية إعدادي",
+ "term": 1,
+ "unit": 9,
+ "unit_title_en": "Review 2",
+ "book": "English Language, Preparatory 2, Term 1 (Ministry of Education)",
+ "cta": {
+  "app_url": "https://bishoynabilanis.github.io/jessica/",
+  "channel_url": "https://youtube.com/@JessicaEduEG",
+  "text_html": "حمّل تطبيق جيسيكا وتمرّن على الدرس، واشترك في القناة، وابعت المقال لصاحبك."
+ },
+ "upload_date_source": "YouTube watch page (Jessica)",
+ "slug": "pr2-t1-r2-l1",
+ "video_id": "9V_zg0_-1v8",
+ "title": "مراجعة 2 — الدرس 1 (تانية إعدادي) | الابتكار والتكنولوجيا الطبية خطوة بخطوة",
+ "lesson": 1,
+ "topic_en": "Review 2 Lesson 1",
+ "prev": "pr2-t1-r1-l1",
+ "next": null,
+ "pages": "100-101",
+ "source_html": "كتاب الوزارة، الصف الثاني إعدادي، الترم الأول، Review 2، الدرس 1، الصفحتان 100-101.",
+ "meta_description": "شرح Review 2 Lesson 1 للصف الثاني الإعدادي الترم الأول: استماع لحكاية دينا، ومفردات وقواعد الوحدة ٦، ونص جبل فوجي، وكتابة عن الابتكار مع تدريبات وإجاباتها.",
+ "goals": [
+  "هتقدر تجاوب أسئلة استماع عن حكاية <span dir=\"ltr\">Dina</span> بعد ما تسمع الـQR من الكتاب.",
+  "هتقدر تفرّق بين <span dir=\"ltr\">better / best</span> وتستخدم <span dir=\"ltr\">because</span> للسبب.",
+  "هتقدر تكتب ٩٠–١٠٠ كلمة عن أهمية الابتكار في الحياة الحديثة."
+ ],
+ "think_first": "قبل ما تسمع: افتكر كلمة <span dir=\"ltr\">innovation</span> من الوحدة ٦، وقول مثال عليها من حياتك.",
+ "steps": [
+  {
+   "title": "الخطوة ١: الاستماع لحكاية دينا (ص ١٠٠)",
+   "explain_html": "التمرين الأول استماع: حكاية <span dir=\"ltr\">Dina</span> من الـQR اللي في صفحة الكتاب. ثلاثة أسئلة اختيار من متعدد، وبعدها إعادة سماع لتكميل ثلاث فراغات. اسمع مرة كاملة من غير ما تكتب، وبعدين اسمع تاني وإنت بتقرا الأسئلة.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> سؤال <span dir=\"ltr\">What did Dina dream of becoming?</span> — بدل ما تخمّن، اسمع الجملة اللي فيها كلمة <span dir=\"ltr\">dream</span> و<span dir=\"ltr\">becoming</span>، واكتب اللي بيتقال جنبها بالظبط. الأسئلة دي إجابتها في التسجيل، ومش بنكتب إجابة بدالها.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">Dina was always full of ______ .</span> — اسم من الحكاية بيوصف طاقتها.</p>",
+   "complete_answer": {
+    "summary": "مفيش إجابة من عندنا هنا",
+    "answer_html": "الإجابة بتتسمع من التسجيل بتاع الكتاب. اللي بنعمله إننا نحدد الكلمة اللي بندور عليها قبل ما نسمع، ونكتب اللي بيتقال بالظبط."
+   }
+  },
+  {
+   "title": "الخطوة ٢: المفردات والقواعد (ص ١٠٠)",
+   "explain_html": "أربع جمل اختيار من متعدد: مقارنة (<span dir=\"ltr\">better than</span>)، وربط سبب (<span dir=\"ltr\">because</span>)، وكلمتين من مفردات الوحدة (<span dir=\"ltr\">agriculture</span> و<span dir=\"ltr\">impressive</span>). اقرا الجملة كلها وحدّد المطلوب قبل ما تختار.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> <span dir=\"ltr\">My brother's artwork is ______ than mine.</span> — كلمة <span dir=\"ltr\">than</span> بتطلب مقارنة بين اتنين، فالإجابة <span dir=\"ltr\">better</span> مش <span dir=\"ltr\">best</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">She decided to study biomedical engineering ______ she wanted to help people.</span> — إيه الرابط اللي بيوضّح السبب؟</p>",
+   "complete_answer": {
+    "summary": "إجابتنا",
+    "answer_html": "<span dir=\"ltr\">because</span> — الجملة التانية سبب في القرار."
+   }
+  },
+  {
+   "title": "الخطوة ٣: نص جبل فوجي والكتابة (ص ١٠١)",
+   "explain_html": "نص عن رحلة عائلة لجبل فوجي، فيه سؤالين اختيار من متعدد وأربع أسئلة إجابة قصيرة (٣–٦)، وبعده تمرين صندوق كلمات عن مصر القديمة وحوار عن زيارة جاليري. وآخر حاجة: الكتابة ٩٠–١٠٠ كلمة عن أهمية الابتكار.",
+   "worked_html": "<p><b>مثال محلول (من عندنا):</b> سؤال <span dir=\"ltr\">What did Mother use to check if she was walking too much?</span> — النص بيقول <span dir=\"ltr\">a small band on her wrist</span>، يعني <span dir=\"ltr\">a wristband</span>.</p>",
+   "complete_html": "<p><b>كمّل إنت:</b> <span dir=\"ltr\">What did Father use to find his way to Mt. Fuji?</span></p>",
+   "complete_answer": {
+    "summary": "إجابتنا",
+    "answer_html": "الخريطة على تليفونه: <span dir=\"ltr\">a special phone with a map</span>."
+   }
+  }
+ ],
+ "common_mistake_html": "<p><b>الغلطة:</b> تختار <span dir=\"ltr\">best</span> في جملة فيها <span dir=\"ltr\">than</span>.</p><p><b>إزاي تتجنبها:</b> شوف كلمة المقارنة الأول: <span dir=\"ltr\">than</span> معناها مقارنة بين اتنين، فالمطلوب <span dir=\"ltr\">better</span>.</p>",
+ "self_explain_html": "<p>بكلماتك: إمتى أستخدم <span dir=\"ltr\">because</span> وإمتى <span dir=\"ltr\">so</span>؟</p>",
+ "self_explain_answer": {
+  "summary": "الإجابة النموذجية",
+  "answer_html": "<span dir=\"ltr\">because</span> بتجيب السبب بعدها، و<span dir=\"ltr\">so</span> بتجيب النتيجة."
+ },
+ "practice": [
+  {
+   "q_html": "ص ١٠٠ — <span dir=\"ltr\">My brother's artwork is ______ than mine.</span> (a. good · b. better · c. best · d. well)",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. better</span>"
+   }
+  },
+  {
+   "q_html": "ص ١٠٠ — <span dir=\"ltr\">She decided to study biomedical engineering ______ she wanted to help people with new technology.</span> (a. but · b. although · c. so · d. because)",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">d. because</span>"
+   }
+  },
+  {
+   "q_html": "ص ١٠٠ — <span dir=\"ltr\">The ancient Egyptians developed new methods for ______ in the fertile Nile Valley.</span> (a. innovation · b. agriculture · c. tradition · d. recognition)",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">b. agriculture</span> — الوادي الخصيب مكان الزراعة."
+   }
+  },
+  {
+   "q_html": "ص ١٠٠ — <span dir=\"ltr\">The Great Pyramids are an ______ example of ancient architecture.</span> (a. hidden · b. curious · c. impressive · d. biomedical)",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "<span dir=\"ltr\">c. impressive</span>"
+   }
+  },
+  {
+   "q_html": "نص جبل فوجي ص ١٠١ — (١) <span dir=\"ltr\">What did Mother use to check if she was walking too much?</span> (a. A special phone · b. A map · c. A wristband · d. Pictures of Mt. Fuji) و(٢) <span dir=\"ltr\">What helped Amir get more energy when he was tired?</span> (a. Drinking water · b. Seeing pictures of Mt. Fuji · c. The map on the phone · d. Mother's wristband)",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "(١) <span dir=\"ltr\">c. A wristband</span> · (٢) <span dir=\"ltr\">b. Seeing pictures of Mt. Fuji</span>"
+   }
+  },
+  {
+   "q_html": "صندوق الكلمات ص ١٠١ (<span dir=\"ltr\">treasures — mysterious — promote</span>): <span dir=\"ltr\">Many pharaohs built tombs, full of amazing ______. But their secrets often remain ______. Today, efforts are made to ______ understanding of this ancient civilization.</span>",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "بالترتيب: <span dir=\"ltr\">treasures</span> · <span dir=\"ltr\">mysterious</span> · <span dir=\"ltr\">promote</span>"
+   }
+  },
+  {
+   "q_html": "الحوار ص ١٠١ — <span dir=\"ltr\">Nabil: The (1) ______ was truly amazing. · Ayman: What was the most (2) ______ piece you saw? · Nabil: There was a sculpture by a famous (3) ______.</span>",
+   "origin": "own",
+   "origin_label": "إجابتنا — الكتاب مش بيحط مفتاح",
+   "answer": {
+    "summary": "الإجابة",
+    "answer_html": "(1) <span dir=\"ltr\">exhibition</span> · (2) <span dir=\"ltr\">impressive</span> · (3) <span dir=\"ltr\">sculptor</span>"
+   }
+  }
+ ],
+ "summary": [
+  "الاستماع: حدّد الكلمة اللي بتدور عليها قبل التسجيل، والإجابة من التسجيل نفسه.",
+  "المقارنة: <span dir=\"ltr\">than</span> بتطلب <span dir=\"ltr\">better</span> مش <span dir=\"ltr\">best</span>.",
+  "الكتابة: ٩٠–١٠٠ كلمة عن أهمية الابتكار، بأربع جمل كبيرة."
+ ],
+ "speaking_html": "<p>اتدرّب: قول جملتين عن اختراع واحد غيّر حياتك، واستخدم <span dir=\"ltr\">because</span>.</p>",
+ "upload_date": "2026-12-28T00:00:00+04:00",
+ "link_labels": {
+  "prev": "الدرس السابق",
+  "next": "الدرس التالي",
+  "hub": "مركز الصف الثاني الإعدادي",
+  "all": "كل المقالات"
+ }
+}
