@@ -122,6 +122,43 @@ for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
   }
 }
 
+// The review pages declare an ItemList so a crawler reads the lessons and their order
+// instead of inferring them from HTML; the list must be exactly the rows the page shows,
+// in the same order (idea 326).
+for (const page of Object.keys(REVIEW_PAGE)) {
+  const file = path.join(dir, page, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  const rows = html.split('<li class="rev-row">').slice(1).map((raw) => {
+    const close = raw.indexOf('</li>')
+    const row = close === -1 ? raw : raw.slice(0, close)
+    return (row.match(/^<a href="\.\.\/([a-z0-9-]+)\/">/) || [])[1]
+  }).filter(Boolean)
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+  const parsed = []
+  for (const b of blocks) {
+    try { parsed.push(JSON.parse(b)) } catch { problems.push(`${page}: a structured-data block is not valid JSON`) }
+  }
+  const list = parsed.find((d) => d['@type'] === 'ItemList')
+  if (!list) {
+    problems.push(`${page}: the structured data carries no ItemList`)
+    continue
+  }
+  if (list.numberOfItems !== rows.length) {
+    problems.push(`${page}: the ItemList says ${list.numberOfItems} lessons, the page shows ${rows.length}`)
+  }
+  const items = list.itemListElement || []
+  if (items.length !== rows.length) {
+    problems.push(`${page}: the ItemList carries ${items.length} items, the page shows ${rows.length}`)
+  }
+  items.forEach((it, i) => {
+    if (it.position !== i + 1) problems.push(`${page}: ItemList position ${it.position} sits at index ${i}`)
+    if (rows[i] && !String(it.url).endsWith(`/${rows[i]}/`)) {
+      problems.push(`${page}: ItemList item ${i + 1} is ${it.url} but the page's row is ${rows[i]}`)
+    }
+  })
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)

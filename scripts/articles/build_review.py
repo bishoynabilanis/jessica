@@ -203,6 +203,10 @@ def page(p):
       {"@type": "ListItem", "position": 2, "name": "كل المقالات", "item": BASE + "/articles/"},
       {"@type": "ListItem", "position": 3, "name": p['title'], "item": canon}]}
     page_grade = REVIEW_GRADE.get(slug)
+    # The page renders every lesson it links, in book order; the same list feeds the
+    # ItemList below, so the structured data can never name a lesson the page does not
+    # show or miss one it does (idea 326).
+    ordered = []
     def lesson_li(l):
         vid = lesson_video(l['slug'], page_grade) if page_grade in VIDEO_GRADES else None
         # Only a lesson whose page actually plays gets the link: sending a
@@ -210,6 +214,7 @@ def page(p):
         extra = ''
         if vid and vid[1]:
             extra = ' <a class="vid" href="../../watch/%s/">فيديو</a>' % vid[0]
+        ordered.append((l['slug'], l['text']))
         return '<li class="rev-row"><a href="../%s/">%s</a>%s</li>' % (l['slug'], e(l['text']), extra)
     units = '\n'.join('<h2>%s</h2>\n<ul>%s</ul>' % (e(u['label']), ''.join(
         lesson_li(l) for l in u['lessons'])) for u in p['units'])
@@ -222,11 +227,20 @@ def page(p):
     if extra_lessons:
         units += '\n<h2>%s</h2>\n<ul>%s</ul>' % (e('المراجعة'), ''.join(
             lesson_li({'slug': slug, 'text': title}) for slug, title in extra_lessons))
+    # A CollectionPage says "this is a set" and nothing about the set; the ItemList
+    # names its lessons and their order. No Course type is claimed and no rich result is
+    # promised: Google's carousel needs ItemList plus Course/Movie/Recipe/Restaurant, and
+    # none of those describes a revision page (idea 326).
+    item_list = {"@context": "https://schema.org", "@type": "ItemList",
+      "name": p['title'], "url": canon, "numberOfItems": len(ordered),
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [{"@type": "ListItem", "position": i, "name": text,
+        "url": '%s%s/' % (canon, slug_)} for i, (slug_, text) in enumerate(ordered, 1)]}
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
       '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="website">\n'
-      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
+      '<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الدروس</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل المقالات</a></nav>\n'
       '<h1>%s</h1>\n<p class="exam">%s</p>\n<p class="pubdate">آخر تحديث: <time datetime="%s">%s</time></p>\n'
       '<p class="printrow"><button type="button" class="printbtn">اطبع المراجعة</button></p>\n%s\n'
@@ -235,7 +249,7 @@ def page(p):
       '<p class="share"><a href="%s" target="_blank" rel="noopener">شارك على واتساب</a> · <a href="%s" target="_blank" rel="noopener">شارك على فيسبوك</a></p>\n'
       '<script>(function(){document.querySelectorAll(".printbtn").forEach(function(b){b.addEventListener("click",function(){window.print();});});})();</script>\n</main></body></html>\n') % (
       e(p['title']), e(p['meta_description']), canon, e(p['title']), e(p['meta_description']), canon, BASE,
-      CSS + EXTRA_CSS, jld(collection), jld(crumbs), e(p['h1']), e(p['exam_line']), upd, arabic_date(upd), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
+      CSS + EXTRA_CSS, jld(collection), jld(crumbs), jld(item_list), e(p['h1']), e(p['exam_line']), upd, arabic_date(upd), units, e(p['grade_hub']), e(p['grade_hub_label']), e(p['watch_hub']), e(p['watch_hub_label']), e(p['subject_hub']), e(p['subject_hub_label']),
       share_wa, share_fb)
 
 def main():
