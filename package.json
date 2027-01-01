@@ -35,7 +35,7 @@
     "check:grade-hub-quiz": "node scripts/test-grade-hub-quiz-links.mjs",
     "check:feed-order": "node scripts/test-feed-order.mjs",
     "check:en-landing": "node scripts/test-en-landing-links.mjs",
-    "check:learn-grade-hubs": "node scripts/test-learn-grade-hubs.mjs",
+    "check:learn-grade-hubs": "node scripts/test-learn-grade-hubs.mjs && node scripts/test-grade-page-playlist.mjs",
     "check:learn-lesson-counts": "node scripts/test-learn-lesson-counts.mjs",
     "check:birthday": "node scripts/check-birthday.mjs",
     "test:review-labels": "node scripts/test-review-labels.mjs",
