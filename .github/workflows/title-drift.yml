@@ -11,6 +11,7 @@ on:
       - 'public/welcome/feed.xml'
       - 'scripts/generate-feed.mjs'
       - 'scripts/test-hub-links.mjs'
+      - 'scripts/test-term-review-links.mjs'
       - 'scripts/check-article-title-drift.mjs'
   push:
     branches: [main]
@@ -24,6 +25,7 @@ on:
       - 'public/welcome/feed.xml'
       - 'scripts/generate-feed.mjs'
       - 'scripts/test-hub-links.mjs'
+      - 'scripts/test-term-review-links.mjs'
       - 'scripts/check-article-title-drift.mjs'
   schedule:
     - cron: "41 3 * * *"
