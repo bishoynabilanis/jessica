@@ -771,13 +771,20 @@ ${links}
   // The term review page is the one page a pupil opens before the exam; the
   // index is where they browse the lessons, so a grade that has one names it.
   // Same map the lesson pages already use, so the two can never disagree.
+  // A published exam window belongs only to a grade whose window the Ministry has
+  // actually fixed for the whole country. صفوف النقل are scheduled per governorate,
+  // so those grades name the review page and no dates: a wrong date here is worse
+  // than none.
+  const EXAM_T1 = { 9: 'امتحانات الشهادة الإعدادية من ١٤ إلى ٢١ يناير ٢٠٢٧' }
   const reviewLinkFor = (items) => {
     const grade = Number(items[0].grade)
     const slug = REVIEW_T1[grade]
     if (!slug) return ''
     const gradeAr = GRADE_AR[grade] ?? ''
+    const exam = EXAM_T1[grade]
+    const examLine = exam ? `\n      <p class="exam-line">${escText(exam)}</p>` : ''
     return `    <div class="review-more">
-      <a class="review-link" href="../articles/${slug}/">مراجعة إنجليزي الصف ${escText(gradeAr)} للترم الأول</a>
+      <a class="review-link" href="../articles/${slug}/">مراجعة إنجليزي الصف ${escText(gradeAr)} للترم الأول</a>${examLine}
     </div>
 `
   }
