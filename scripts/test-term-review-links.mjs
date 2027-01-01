@@ -172,6 +172,22 @@ for (const page of Object.keys(REVIEW_PAGE)) {
   })
 }
 
+// The two welcome surfaces that send a parent to a grade's books must reach that grade's
+// review page too: the grades index and the home page carried no review link at all
+// (idea 328). The href is checked with the page's own prefix, so a link that only works
+// from one of the two depths fails.
+for (const [file, prefix] of [['public/welcome/index.html', '../'], ['public/welcome/grades/index.html', '../../']]) {
+  if (!fs.existsSync(file)) {
+    problems.push(`${file}: the page is missing`)
+    continue
+  }
+  const html = fs.readFileSync(file, 'utf8')
+  if (!html.includes('class="term-review"')) problems.push(`${file}: no term-review line`)
+  for (const page of Object.keys(REVIEW_PAGE)) {
+    if (!html.includes(`href="${prefix}articles/${page}/"`)) problems.push(`${file}: does not link ${page}`)
+  }
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)
