@@ -8,6 +8,11 @@ export function unitLabel(video) {
     if (!Number.isInteger(video.review) || video.review < 1) {
       throw new Error(`watch-labels: invalid review number ${JSON.stringify(video.review)} for ${video.id}`)
     }
+    // A review has no unit of its own; the book puts it after a named unit, and
+    // the page says which one so the reader never reads it as a unit of its own.
+    if (Number.isInteger(video.reviewAfter) && video.reviewAfter > 0) {
+      return `مراجعة ${video.review} · بعد الوحدة ${video.reviewAfter}`
+    }
     return `مراجعة ${video.review}`
   }
   if (!Number.isInteger(video.unit)) {
@@ -40,6 +45,16 @@ export function lessonTitle(video) {
   const strip = new RegExp(`^\\s*مراجعة\\s*${video.review}\\s*(?:[-–—:،]\\s*)?`)
   // A title that is only its review label leaves nothing to add to the heading.
   return normalised.replace(strip, '').trim()
+}
+
+/**
+ * The heading over the lesson list at the bottom of a page. A review page lists
+ * the other lessons of its review, and repeating the after-unit clause there
+ * would read as if the unit itself were the list's subject.
+ */
+export function unitSectionLabel(video) {
+  if (video.review !== undefined && video.review !== null) return `مراجعة ${video.review}`
+  return unitLabel(video)
 }
 
 /** The one nonempty title a surface can use: the lesson title, or its place in the book. */

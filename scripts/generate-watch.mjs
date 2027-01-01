@@ -23,7 +23,7 @@
  */
 import fs from 'node:fs'
 import { urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
-import { unitLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
+import { unitLabel, unitSectionLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
 import { playlistLink } from './watch-playlists.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
@@ -593,7 +593,7 @@ ${items}
 .unitmore ol{margin:0;padding-inline-start:1.1rem}
 .unitmore li{margin:0 0 6px;font-size:.95rem}
 .unitmore a{text-decoration:none}
-</style><h2>باقي دروس ${escText(unitLabel(video))}</h2><ol>
+</style><h2>باقي دروس ${escText(unitSectionLabel(video))}</h2><ol>
 ${items}
   </ol></section>`
   })()

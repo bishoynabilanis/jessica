@@ -16,7 +16,7 @@ assert.throws(() => unitLabel({ id: 'x', review: 1.5 }), /invalid review number/
 
 for (const v of VIDEOS) {
   const label = unitLabel(v)
-  assert.match(label, /^(الوحدة \d+|مراجعة \d+)$/, `${v.id}: ${label}`)
+  assert.match(label, /^(الوحدة \d+|مراجعة \d+( · بعد الوحدة \d+)?)$/, `${v.id}: ${label}`)
   assert.ok(!label.includes('null'), `${v.id}: ${label}`)
 }
 
