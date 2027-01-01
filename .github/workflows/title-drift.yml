@@ -4,12 +4,14 @@ on:
     paths:
       - 'public/articles/**'
       - 'scripts/articles/**'
+      - 'scripts/learn/**'
       - 'scripts/check-article-title-drift.mjs'
   push:
     branches: [main]
     paths:
       - 'public/articles/**'
       - 'scripts/articles/**'
+      - 'scripts/learn/**'
       - 'scripts/check-article-title-drift.mjs'
   schedule:
     - cron: "41 3 * * *"
