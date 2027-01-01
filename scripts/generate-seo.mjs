@@ -560,6 +560,16 @@ const cards = Object.entries(LABELS)
   })
   .join('')
 
+// The four grades that have a term-review page get one line on the grades index, built
+// from the pages that exist on disk so a missing one is never linked (idea 328).
+const REVIEW_INDEX = [['primary-1', 'أولى ابتدائي'], ['prep-1', 'أولى إعدادي'], ['prep-2', 'تانية إعدادي'], ['prep-3', 'تالتة إعدادي']]
+const reviewIndexLinks = REVIEW_INDEX
+  .filter(([slug]) => fs.existsSync(path.join('public', 'articles', `review-t1-${slug === 'primary-1' ? 'primary-1' : slug.replace('prep-', 'prep-')}`, 'index.html')))
+  .map(([slug, label]) => `<a href="../../articles/review-t1-${slug}/">${label}</a>`)
+const reviewIndexLine = reviewIndexLinks.length
+  ? `<p class="term-review">مراجعة الترم الأول في الإنجليزي: ${reviewIndexLinks.join(' · ')}</p>`
+  : ''
+
 const gradeCards = Object.entries(LABELS)
   .map(([g, [ar, en, slug]]) => {
     const count = books.filter((book) => book.grade === Number(g) && book.term === 'Term 1').length
@@ -635,6 +645,7 @@ fs.writeFileSync(
   </div>
 </section>
 <div class="grades">${gradeCards}</div>
+${reviewIndexLine}
 <section class="about" style="margin-top:34px">
   <h2 style="font-size:20px;margin-bottom:10px">إزاي تختار الكتاب اللي محتاجه؟</h2>
   <p>كل صفحة صف فيها كتب المواد الأساسية للترم الأول، وكل كتاب ليه صفحة رسمية على سيرفر الوزارة. الطريقة الأسرع:</p>
