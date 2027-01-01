@@ -18,11 +18,13 @@ SAFE = re.compile(r'^[A-Za-z0-9_-]+$')
 REQ = ['slug', 'title', 'h1', 'meta_description', 'exam_line', 'grade_hub', 'grade_hub_label', 'units', 'watch_hub', 'watch_hub_label', 'subject_hub', 'subject_hub_label']
 REVIEW_GRADE = {'review-t1-primary-1': 1, 'review-t1-prep-1': 7, 'review-t1-prep-2': 8, 'review-t1-prep-3': 9}
 # Grades whose watch rows are the book's own lessons, checked title by title.
-# Prep 1 is not one of them: its watch rows are grammar videos (الأجهزة الرقمية,
+# Prep 1 used to be left out: its watch rows were grammar videos (الأجهزة الرقمية,
 # المضارع البسيط, ظروف التكرار) while the book's Unit 1 runs A Day in my Digital
 # Life, How We Use Technology, Digital Devices - the same drift Prep 2 had before
-# its remap. Linking there would open a page about another lesson.
-VIDEO_GRADES = {1, 8, 9}
+# its remap. That remap has since landed: on 2027-01-01 every one of the grade's 40
+# English videos carries the same slug, unit and lesson as its book article (the
+# 41st is a science video and never reaches this page), so the chip is safe to show.
+VIDEO_GRADES = {1, 7, 8, 9}
 ARTICLE_GRADE = {'خامسة ابتدائي': 5, 'أولى إعدادي': 7, 'تانية إعدادي': 8, 'تالتة إعدادي': 9}
 
 REVIEW_PUBLISHED = '2026-12-11'  # the day these four pages first went live (git)

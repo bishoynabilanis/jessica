@@ -80,6 +80,30 @@ for (const [page, grade] of Object.entries(REVIEW_PAGE)) {
   }
 }
 
+// A video chip must belong to the row it sits on and open a page that exists: a
+// chip on the wrong lesson sends a reader to a video about something else, which is
+// exactly why prep 1 was left out of the chip until its remap landed (idea 325).
+for (const page of Object.keys(REVIEW_PAGE)) {
+  const file = path.join(dir, page, 'index.html')
+  if (!fs.existsSync(file)) continue
+  const html = fs.readFileSync(file, 'utf8')
+  const chips = [...html.matchAll(/<li class="rev-row"><a href="\.\.\/([a-z0-9-]+)\/">[\s\S]*?<a class="vid" href="\.\.\/\.\.\/watch\/([a-z0-9-]+)\/">/g)]
+  for (const [, article, watch] of chips) {
+    const watchFile = path.join('public', 'watch', watch, 'index.html')
+    if (!fs.existsSync(watchFile)) {
+      problems.push(`${page}: the video chip on ${article} points at a missing page (${watch})`)
+      continue
+    }
+    // The chip belongs to its row when the video page links that row's article:
+    // grade 8 and 9 name their watch pages pr2-/p3- while the article keeps p2-/p3-,
+    // so the slug alone cannot prove the pairing.
+    const watchHtml = fs.readFileSync(watchFile, 'utf8')
+    if (!watchHtml.includes(`articles/${article}/`)) {
+      problems.push(`${page}: the video chip on ${article} opens ${watch}, which links another lesson`)
+    }
+  }
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`FAIL ${p}`)
   process.exit(1)
