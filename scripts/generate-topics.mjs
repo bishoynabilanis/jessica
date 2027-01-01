@@ -3,6 +3,17 @@ import path from 'node:path'
 import { VIDEOS } from './watch-videos-data.mjs'
 import { SUBJECT_AR } from './subject-links.mjs'
 
+// The four term-review pages are the exam-season surfaces, and this index is the last
+// hub that carried no route to them (idea 329). The links come from the pages that exist
+// on disk, so a missing one is never linked.
+const REVIEW_TOPICS = [['review-t1-primary-1', 'أولى ابتدائي'], ['review-t1-prep-1', 'أولى إعدادي'], ['review-t1-prep-2', 'تانية إعدادي'], ['review-t1-prep-3', 'تالتة إعدادي']]
+const reviewLineLinks = REVIEW_TOPICS
+  .filter(([slug]) => fs.existsSync(path.join('public', 'articles', slug, 'index.html')))
+  .map(([slug, label]) => `<a href="../../articles/${slug}/">${label}</a>`)
+const reviewLine = reviewLineLinks.length
+  ? `<p class="term-review">مراجعة الترم الأول في الإنجليزي: ${reviewLineLinks.join(' · ')}</p>`
+  : ''
+
 const BASE = 'https://bishoynabilanis.github.io/jessica'
 const OUT = 'public/welcome/topics'
 
@@ -1169,6 +1180,7 @@ ${TOPICS.map((topic) => `  <a class="topic-card" href="./${topic.slug}/">
   <a href="../guides/">📘 أدلة المذاكرة</a>
   <a href="../install/">📲 تثبيت التطبيق</a>
 </div>
+${reviewLine}
 ${shareRow('مواضيع المذاكرة — Jessica', `${BASE}/welcome/topics/`)}
 </div></main>
 <footer><div class="wrap foot"><span>© Jessica — صُنع في مصر 🇪🇬</span><span><a href="../">الرئيسية</a> · <a href="../sitemap/">خريطة الموقع</a> · <a href="${BASE}/welcome/faq/">أسئلة الأهل</a> · <a href="../grades/">كتب الوزارة</a> · <a href="../../">التطبيق</a></span></div></footer>
