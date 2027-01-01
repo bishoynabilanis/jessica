@@ -3,7 +3,7 @@
    it read a grade the way the reader writes it?
 
    The hub's «مراجعة الترم الأول» line links the four review pages, but the search
-   on the same page only carried the 134 lesson articles, so typing «مراجعة» there
+   on the same page only carried the lesson articles, so typing «مراجعة» there
    returned lessons and never the review page itself (idea 260).
 
    This reads the hub, takes the review links it actually prints, and checks every
@@ -103,8 +103,8 @@ chk(unit6.length > 0 && unit6.every((e) => e.unit === 6), `«الوحدة 6» st
 chk(unit6.every((e) => !e.slug.startsWith('review-t1-')), 'the unit filter excludes the review pages')
 
 const lessons = index.filter((e) => !e.slug.startsWith('review-t1-'))
-chk(lessons.length === 134, `the 134 lesson articles are still there (${lessons.length})`)
-chk(index.length === 138, `the index is 134 lessons + 4 reviews (${index.length})`)
+chk(lessons.length === 135, `the 135 lesson articles are still there (${lessons.length})`)
+chk(index.length === 139, `the index is 135 lessons + 4 reviews (${index.length})`)
 
 if (fails) { console.log(`article search review FAIL ${fails} of ${n}`); process.exit(1) }
 console.log(`article search review: ok (${linked.length} review pages in the index, «مراجعة» reaches all of them)`)
