@@ -56,12 +56,14 @@ const PLAYLIST_T1 = Object.fromEntries(
 const WORDING = 'شوف فيديوهات إنجليزي الصف بالترتيب على يوتيوب'
 for (const [slug, grade] of Object.entries(HUB_GRADE)) {
   const file = `public/learn/${slug}/index.html`
-  if (!existsSync(file)) continue
+  assert.ok(existsSync(file), `${slug}: /learn/ hub page is missing (${file})`)
   const html = readFileSync(file, 'utf8')
   const want = PLAYLIST_T1[grade]
   assert.ok(want, `no Term-1 English playlist is mapped for grade ${grade}`)
-  const ids = [...new Set([...html.matchAll(/youtube\.com\/playlist\?list=([A-Za-z0-9_-]+)/g)].map((m) => m[1]))]
-  assert.deepEqual(ids, [want], `${slug}: playlist links are ${JSON.stringify(ids)}, expected only ${want}`)
+  const lines = html.match(/class="grade-playlist"/g) ?? []
+  assert.equal(lines.length, 1, `${slug}: has ${lines.length} playlist lines, expected exactly 1`)
+  const ids = [...html.matchAll(/youtube\.com\/playlist\?list=([A-Za-z0-9_-]+)/g)].map((m) => m[1])
+  assert.deepEqual(ids, [want], `${slug}: playlist links are ${JSON.stringify(ids)}, expected exactly [${want}]`)
   assert.ok(html.includes(WORDING), `${slug}: the playlist link does not carry the site's wording`)
 }
 
