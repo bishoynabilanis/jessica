@@ -101,7 +101,9 @@ def rowname(d):
     if t.startswith(('Unit', 'Review')): return t
     return 'Unit %d Lesson %d %s' % (d['unit'], d['lesson'], d['topic_en'])
 # The grade's index page on the Jessica blog, when that grade has one there.
-BLOG_GRADE_PAGE = {9: 'blog-page', 1: 'blog-page_793', 7: 'blog-page_30', 8: 'blog-page_142'}
+# خامسة ابتدائي (5) gained one on 2026-01-02 (blog-page_341) and the site's grade page and
+# article hub already link it; /learn/ was the last surface still claiming the grade has none.
+BLOG_GRADE_PAGE = {9: 'blog-page', 1: 'blog-page_793', 5: 'blog-page_341', 7: 'blog-page_30', 8: 'blog-page_142'}
 
 
 def blogline(p):
