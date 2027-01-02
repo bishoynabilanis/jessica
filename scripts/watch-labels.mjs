@@ -108,6 +108,63 @@ export function ogTitle(video, gradeAr) {
 }
 
 /**
+ * The <title> text of a lesson page: the lesson name first, then its subject and
+ * grade, then its place in the book.
+ *
+ * Google truncates a title link to fit the device width and warns against
+ * boilerplate titles that differ by one piece of information only. The old order
+ * put the generic «شرح درس إنجليزي» first and the lesson name last, so the only
+ * part that tells two pages apart was the part that got cut. This order puts the
+ * name first and drops the repeated brand suffix, which the result already shows
+ * as the site name. Title text only: the <h1>, the social card and the page body
+ * keep the long form.
+ *
+ * The subject comes from the entry itself, so a science lesson says «علوم» and is
+ * never labelled English. A review names its review number, not its after-unit
+ * clause, which would add a clause that says nothing about this page.
+ */
+export function searchTitle(video, gradeAr) {
+  const subject = SUBJECT_AR[video.subject] ?? SUBJECT_AR.english
+  const isReview = video.review !== undefined && video.review !== null
+  const name = isReview ? reviewName(video) : lessonTitle(video)
+  // A name that already says which unit it belongs to («ركن التقييم في الوحدة
+  // الرابعة», «مراجعة الوحدة الأولى») must not repeat the unit after it. A bare
+  // «الوحدة» does not name one: «خريطة الوحدة» is a unit map, and dropping the
+  // unit from it would leave the page without its place in the book.
+  const namesUnit = /الوحدة\s+(الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|\d)/.test(name)
+  const place = isReview || namesUnit
+    ? ''
+    : (Number.isInteger(video.unit) ? `الوحدة ${video.unit}` : '')
+  const lessonNo = place ? lessonNumberLabel(video) : ''
+  const bookPart = [place, lessonNo].filter(Boolean).join(' ')
+  // One dash is a separator; a second one in the same title reads as a list.
+  // A review's dash is ours («مراجعة 1 — الدرس 1»), so it keeps the em dash
+  // before the subject; only a dash that came in with the name forces the dot.
+  const sep = name.includes('—') && !isReview ? ' · ' : ' — '
+  const head = [name, [subject, gradeAr].filter(Boolean).join(' ')].filter(Boolean).join(sep)
+  return bookPart ? `${head} · ${bookPart}` : head
+}
+
+/**
+ * A review's search name: «مراجعة N — الدرس M», built from the entry's own
+ * numbers rather than from the title text. The title may spell it "Review 1
+ * Lesson 1", "Review 1" or "Review 2 — Lesson 1", and any words it adds beyond
+ * the numbers («The Story») are kept in parentheses so nothing is lost.
+ */
+function reviewName(video) {
+  const parts = [`مراجعة ${video.review}`]
+  if (Number.isInteger(video.lesson) && video.lesson > 0) parts.push(`الدرس ${video.lesson}`)
+  const title = lessonTitle(video)
+  const extra = title
+    .replace(new RegExp(`^Review\\s*${video.review}\\s*(?:[—–-]|:)?\\s*`, 'i'), '')
+    .replace(new RegExp(`^Lesson\\s*${video.lesson}\\b\\s*`, 'i'), '')
+    .replace(/^[—–-]\s*/, '')
+    .trim()
+  const name = parts.join(' — ')
+  return extra ? `${name} (${extra})` : name
+}
+
+/**
  * A subject label for the watch index row, so a science lesson inside an English
  * grade section says so. It sits immediately before the lesson title, as a
  * compact label, so a wrapped row never ends on a separator. English is the
