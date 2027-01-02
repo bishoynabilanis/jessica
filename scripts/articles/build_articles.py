@@ -328,6 +328,9 @@ def quiz_link(grade, grade_ar):
 # each other; a grade without a blog page names none.
 BLOG_GRADE_PAGE = {
     1: 'blog-page_793',   # أولى ابتدائي
+    2: 'blog-page_01',    # تانية ابتدائي
+    4: 'blog-page_755',   # رابعة ابتدائي
+    5: 'blog-page_341',   # خامسة ابتدائي
     7: 'blog-page_30',    # أولى إعدادي
     8: 'blog-page_142',   # تانية إعدادي
     9: 'blog-page',       # تالتة إعدادي
@@ -340,6 +343,17 @@ def blog_grade_link(grade, grade_ar):
         return ''
     return ('<p class="blog-grade"><a href="https://jessica-edu-eg.blogspot.com/p/%s.html">'
             'كل دروس %s على المدونة</a></p>\n' % (slug, e(grade_ar)))
+
+
+# The seven lessons Search Console reports as «Crawled - currently not indexed» (2 Jan
+# 2027). They get one extra footer line to the grade's subject page and the /learn/
+# hub, because those are the pages Google already indexes for this site. Scoped to the
+# seven on purpose: a footer change on all 139 lesson pages would move every article's
+# sitemap lastmod for a link most of them already have elsewhere.
+SUBJECT_LINK_SLUGS = {
+    'p4-t1-u2-l1', 'p4-t1-u2-l2', 'p4-t1-u2-l3', 'p4-t1-u2-l4', 'p4-t1-u2-l5',
+    'p2-t1-u1-l4', 'p2-t1-u1-l6',
+}
 
 
 def page(d, titles):
@@ -386,6 +400,15 @@ def page(d, titles):
         '<div class="q"><small class="tag">%s</small><div class="qrow"><b dir="ltr">%d.</b><div>%s</div></div>%s</div>' % (e(q['origin_label']), i + 1, ex(q['q_html']), det(q['answer']['summary'], q['answer']['answer_html'])) for i, q in enumerate(lc['items'])))
     note = ex(d.get('note_html') or '')
     c = d['cta']
+    # The article already links its own /watch/ lesson and its grade hub, but it never
+    # linked the grade's subject page — the indexed page that carries the ministry books,
+    # the review and the video list.
+    subj = QUIZ_SLUG.get(g)
+    learn_extra = '' if (d['term'] == 1 and g in LEARN_HUB) else ' · <a href="../../learn/">كل الدروس مرتبة بالصف والترم</a>'
+    subject_line = ''
+    if s in SUBJECT_LINK_SLUGS and subj:
+        subject_line = ('<p class="subject-link"><a href="../../welcome/grades/%s/english/">إنجليزي %s: كتب الوزارة والمراجعة</a>%s</p>\n'
+                        % (subj, e(d['grade']), learn_extra))
     cta = '%s <a href="%s">التطبيق</a> · <a href="%s">القناة</a> · <a href="%s">فيسبوك</a>' % (c['text_html'], e(c['app_url']), e(c['channel_url']), FB)
     # Open Graph wants the same dates the page already declares in its JSON-LD:
     # article:published_time mirrors datePublished, and article:modified_time is added
@@ -417,12 +440,12 @@ def page(d, titles):
       '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'
       '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
-      '<p class="cta">%s</p>\n<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
+      '<p class="cta">%s</p>\n%s<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
       e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), art_time_meta, og_img_meta, CSS, jld(article), jld(video), jld(crumbs),
       e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link + quiz,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
-      ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta)
+      ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta, subject_line)
     share = 'https://wa.me/?text=' + quote(d['title'] + ' ' + url(s), safe='')
     share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(url(s), safe='')
     html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a>'
@@ -625,6 +648,9 @@ HUB_VID_EXCLUDE = {
     'p3-t1-u1-l3', 'p3-t1-u1-l4', 'p3-t1-u2-l2', 'p3-t1-u2-l3', 'p3-t1-u2-l4',
 }
 
+HUB_NOTE_CSS = ('li.hub-row{display:block}li.hub-row>.row-note{color:#4b5563;font-size:15px;line-height:1.9;margin:4px 0 0}'
+  'li.hub-unit{list-style:none;margin:18px 0 0;padding:0;font-size:17px;color:#0b5f56}')
+
 HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'
   'li.hub-row>a:first-child{flex:1 1 auto;min-width:0}'
   'li.hub-row>a.vid{flex:0 0 auto;min-height:44px;line-height:44px;padding:0 10px;border-radius:8px;'
@@ -670,6 +696,8 @@ def hub_jsonld(canon, title, items):
     elems, seen = [], set()
     for it in items:
         href = it[0] if isinstance(it, (list, tuple)) else it
+        if str(href).startswith('#'):
+            continue
         u = urljoin(canon, str(href))
         if u in seen:
             continue
@@ -682,25 +710,38 @@ def hub_jsonld(canon, title, items):
             % (json.dumps(crumb, ensure_ascii=False), json.dumps(lst, ensure_ascii=False)))
 
 
-def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False, blog_grade=None, review_grade=None):
+def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, extra='', top='', quiz_grade=None, quiz_grade_ar='', learn_grade=None, dates=None, row_css=False, blog_grade=None, review_grade=None, row_notes=None):
     rows = []
     has_vid = False
+    has_note = False
     has_date = False
     for item in items:
         h, t = item[0], item[1]
+        if str(h).startswith('#'):
+            rows.append('<li class="hub-unit"><b>%s</b></li>' % bdi(t))
+            continue
         vid = item[2] if len(item) > 2 and item[2] else None
         slug = h.rstrip('/').rsplit('/', 1)[-1]
         when = (dates or {}).get(slug)
         date = stamp(when) if when else ''
         has_date = has_date or bool(date)
+        # One line of the lesson's own summary under its title: a grade hub that only
+        # lists titles reads as a thin page (grade-4 carried 246 words). The line is the
+        # lesson's first summary sentence, so the hub cannot say anything the article
+        # does not already say.
+        note_html = ''
+        note = (row_notes or {}).get(slug)
+        if note:
+            has_note = True
+            note_html = '<div class="row-note">%s</div>' % e(note)
         if vid:
             has_vid = True
-            rows.append('<li class="hub-row"><a href="%s">%s</a>%s'
-                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, bdi(t), date, e(vid)))
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s%s'
+                        '<a class="vid" href="../../watch/%s/">فيديو</a></li>' % (h, bdi(t), date, note_html, e(vid)))
         else:
             # Same row class either way: a plain <li> fell back to the list's own
             # layout and the date sat glued to the title (grade-9, #448).
-            rows.append('<li class="hub-row"><a href="%s">%s</a>%s</li>' % (h, bdi(t), date))
+            rows.append('<li class="hub-row"><a href="%s">%s</a>%s%s</li>' % (h, bdi(t), date, note_html))
     lis = ''.join(rows)
     watch = ('<p><a href="../../watch/#grade-%d">فيديوهات الصف</a></p>' % watch_grade) if watch_grade else ''
     pl = english_playlist(watch_grade) if watch_grade else None
@@ -716,8 +757,26 @@ def hub(title, items, desc, canon, crumb_up, search=False, watch_grade=None, ext
     page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<meta property="og:type" content="website"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">\n<meta property="og:image" content="%s/og.jpg"><meta name="twitter:card" content="summary_large_image">\n<style>%s</style></head><body><main>\n'
-      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', blog_grade_link(blog_grade, quiz_grade_ar) if blog_grade else '', learn_link(learn_grade) if learn_grade else '', term_review_link(review_grade, quiz_grade_ar) if review_grade else '', crumb_up)
+      '<h1>%s</h1><p>%s</p>%s<ul class="hub-links">%s</ul>%s%s%s%s%s%s%s<p><a href="%s">رجوع</a></p></main></body></html>\n') % (e(title), e(desc), canon, e(title), e(desc), canon, BASE, CSS + (SEARCH_CSS if search else '') + (HUB_VID_CSS if (has_vid or has_date or row_css) else '') + (HUB_NOTE_CSS if has_note else ''), e(title), e(desc), top, lis, SEARCH_FORM if search else '', watch, extra, quiz_link(quiz_grade, quiz_grade_ar) if quiz_grade else '', blog_grade_link(blog_grade, quiz_grade_ar) if blog_grade else '', learn_link(learn_grade) if learn_grade else '', term_review_link(review_grade, quiz_grade_ar) if review_grade else '', crumb_up)
     return page.replace('</head>', hub_jsonld(canon, title, items) + '</head>', 1)
+
+def row_note(d):
+    """One line under a hub row: the lesson's own first summary sentence.
+
+    The hub already listed the lesson title; a title alone is not a reason for a page
+    to rank, and the grade hubs that carry few articles (Grade 4: five, Grade 5: five)
+    read as thin. The text comes from the article's own summary list, so the hub never
+    says anything the article does not say.
+    """
+    try:
+        raw = d['summary'][0]
+    except (KeyError, IndexError, TypeError):
+        return ''
+    txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', raw)).strip()
+    if len(txt) > 150:
+        txt = txt[:150].rsplit(' ', 1)[0] + '…'
+    return txt
+
 
 def main():
     default_data = Path(__file__).resolve().parent / 'data'
@@ -747,6 +806,7 @@ def main():
     if not lessons: return
     # The hubs stamp each lesson link with the date that lesson's own page declares.
     dates = published_dates(out)
+    notes = {d['slug']: row_note(d) for d in lessons}
     grades = sorted({(GRADE_NUM[d['grade']], d['grade']) for d in lessons})
     links = [('grade-%d/' % g, 'دروس ' + gar) for g, gar in grades]
     lessons_p1 = sorted(build_p1.L, key=lambda d: (d['u'], d['n'])) if complete else []
@@ -756,13 +816,26 @@ def main():
         for g, gar in grades:
             path = out / ('grade-%d' % g) / 'index.html'
             path.parent.mkdir(parents=True, exist_ok=True)
-            its = [('../%s/' % d['slug'], d['title'],
-                    None if d['slug'] in HUB_VID_EXCLUDE else watch_id(g, d['unit'], d['lesson']))
-                   for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])) if GRADE_NUM[d['grade']] == g]
+            its = []
+            cur_unit = None
+            for d in sorted(lessons, key=lambda x: (x['unit'], x['lesson'])):
+                if GRADE_NUM[d['grade']] != g:
+                    continue
+                # The book is organised by unit; the hub listed every lesson in one flat
+                # list. A unit heading costs nothing and shows the reader where the lesson
+                # sits in the book.
+                if d['unit'] != cur_unit:
+                    cur_unit = d['unit']
+                    ut = d.get('unit_title_en') or ''
+                    its.append(('#unit-%d' % d['unit'],
+                                'الوحدة %s%s' % (str(d['unit']).translate(AR_DIGITS), (': ' + ut) if ut else ''),
+                                None))
+                its.append(('../%s/' % d['slug'], d['title'],
+                            None if d['slug'] in HUB_VID_EXCLUDE else watch_id(g, d['unit'], d['lesson'])))
             path.write_text(hub('شرح إنجليزي %s: كل الدروس' % gar, its,
               'كل مقالات شرح الإنجليزي لـ%s في مكان واحد، كل مقال مربوط بفيديو الدرس وأسئلة تجرّب بيها نفسك.' % gar,
               url('grade-%d' % g), '../', watch_grade=g, quiz_grade=g, quiz_grade_ar=gar, learn_grade=g, blog_grade=g, review_grade=g,
-              dates=dates), encoding='utf-8')
+              dates=dates, row_notes=notes), encoding='utf-8')
         if complete:
             slug, grade = build_p1.HUB, build_p1.G
             items = [(f"../{d['slug']}/", f"الوحدة {d['u']}، الدرس {d['n']}: {d['ta']}",
