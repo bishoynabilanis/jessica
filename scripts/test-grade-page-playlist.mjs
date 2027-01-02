@@ -84,21 +84,39 @@ for (const [slug, grade] of Object.entries(REVIEW_PAGES)) {
   assert.ok(html.includes(WORDING), `${slug}: the playlist link does not carry the site's wording`)
   reviewChecked += 1
 }
-// The two lines are links like any other and need the same 44px touch target; the rule
-// lives in the shared CSS of each page family, so a page carrying a line must carry it.
-const TOUCH = /\.term-review a[^{]*\{[^}]*min-height:44px|\.grade-playlist a[^{]*\{[^}]*min-height:44px/
+// The two lines are links like any other and need the same 44px touch target. Two shapes
+// exist: the class on the paragraph (<p class="term-review"><a>) and the class on the
+// anchor itself (<a class="grade-playlist">), so the CSS has to cover both, and the guard
+// checks the form the page actually uses rather than just the rule text.
+// A selector may sit anywhere in a selector list, so match it as one entry of the rule's
+// selector list and then look for the declaration inside that rule.
+const touchRule = (selector) => new RegExp(selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[,{][^}]*min-height:44px')
+const TOUCH_SELECTORS = {
+  'p.term-review': touchRule('.term-review a'),
+  'p.grade-playlist': touchRule('.grade-playlist a'),
+  'a.term-review': touchRule('a.term-review'),
+  'a.grade-playlist': touchRule('a.grade-playlist'),
+}
 const TOUCH_PAGES = [
   'public/articles/review-t1-prep-3/index.html',
   'public/articles/grade-9/index.html',
+  'public/articles/p1-t1-u1-l1/index.html',
   'public/learn/prep3-english-t1/index.html',
+  'public/watch/p3-t1-u1-l1/index.html',
   'public/watch/index.html',
-  'public/welcome/grades/prep-3/index.html',
+  'public/welcome/grades/prep-1/index.html',
+  'public/welcome/en/grades/prep-1/index.html',
   'public/welcome/topics/index.html',
 ]
 for (const file of TOUCH_PAGES) {
   assert.ok(existsSync(file), `${file} is missing`)
   const html = readFileSync(file, 'utf8')
-  if (!html.includes('class="term-review"') && !html.includes('class="grade-playlist"')) continue
-  assert.ok(TOUCH.test(html), `${file}: the review/playlist link has no 44px touch target rule`)
+  const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('')
+  for (const [shape, re] of Object.entries(TOUCH_SELECTORS)) {
+    const cls = shape.split('.')[1]
+    const tag = shape.split('.')[0]
+    if (!html.includes(`<${tag} class="${cls}"`)) continue
+    assert.ok(re.test(css), `${file}: <${tag} class="${cls}"> has no 44px touch target rule`)
+  }
 }
-console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked; review pages: ${reviewChecked} page(s) checked; touch target on ${TOUCH_PAGES.length} page families`)
+console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked; review pages: ${reviewChecked} page(s) checked; touch target checked on ${TOUCH_PAGES.length} pages`)

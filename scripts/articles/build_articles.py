@@ -89,7 +89,7 @@ CSS = ("body{margin:0;font:18px/1.9 system-ui,'Noto Naskh Arabic',sans-serif;bac
  "iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}details{background:#fff;border:1px solid #eee;border-radius:10px;padding:10px 14px;margin:8px 0}"
  "summary{min-height:44px;display:flex;align-items:center;cursor:pointer}a{color:#0a58ca}nav.pn a,.cta a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
  "/* the review and playlist lines are links too: same 44px touch target as the rest (idea 339 review) */"
- ".term-review a,.grade-playlist a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}"
+ ".term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}"
  ".ex{display:block;text-align:left;margin:4px 0}.qrow{display:flex;gap:8px;align-items:baseline}.qrow>div{flex:1;min-width:0}.tag{display:block;width:fit-content;margin-bottom:4px;background:#eef;border-radius:6px;padding:0 6px;font-size:14px}.badge{display:block;width:fit-content;margin:6px 0 0;font-size:14px;background:#ffe3a3;border-radius:8px;padding:2px 8px}.printbtn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #0a58ca;background:#fff;color:#0a58ca;font:inherit;cursor:pointer}@media print{nav,.cta,iframe,.printbtn{display:none}body{font-size:20px;background:#fff}main{max-width:none}th,td{border:1px solid #000}}"
  ".skip{position:absolute;top:-70px;right:0;background:#0b7d6e;color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;z-index:9}.skip:focus{top:0}"
  ".pubdate{color:#6b7280;font-size:15px;white-space:nowrap}.pubdate time{font-variant-numeric:normal}"

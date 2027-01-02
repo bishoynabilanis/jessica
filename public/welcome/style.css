@@ -215,4 +215,4 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; font-size: inheri
 .watch-more ol { margin: 0; }
 
 /* review and playlist lines carry the same 44px touch target as other links */
-.term-review a,.grade-playlist a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}
+.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}

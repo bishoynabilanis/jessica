@@ -136,6 +136,7 @@ function faqSection(faqItems) {
 const STYLE = `
   .sub-hero { padding: 60px 0 20px; text-align: center; }
   .sub-hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 12px 0; }
+  .term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}
   .sub-hero p { color: var(--muted); max-width: 680px; margin-inline: auto; line-height: 2; }
   .books-table { width: 100%; border-collapse: collapse; margin-top: 22px; border-radius: 18px; overflow: hidden; }
   .books-table th, .books-table td { border-bottom: 1px solid var(--line); padding: 12px 14px; text-align: start; font-size: 13px; }

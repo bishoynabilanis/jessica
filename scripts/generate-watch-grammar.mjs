@@ -224,6 +224,7 @@ const html = `<!DOCTYPE html>
 </script>
 <style>
 main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
+.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}
 .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
 .cards li { border: 1px solid #ddd; border-radius: 0.6rem; padding: 0.75rem; }
 .cards h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
@@ -306,6 +307,7 @@ ${videoJsonLd(video)}
 ${breadcrumbJson(video)}
 <style>
 main { max-width: 36rem; margin: 0 auto; padding: 0 0.75rem; }
+.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}
 .meta { color: #555; font-size: 0.9rem; margin: 0 0 0.75rem; }
 iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; }
 nav { margin-top: 1.25rem; display: grid; gap: 0.5rem; }
