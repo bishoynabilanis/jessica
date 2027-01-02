@@ -24,11 +24,11 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/": {
-  "hash": "ebc8aa0626ccb76574b3766569d643ce36cd2394",
+  "hash": "52d5194b23cd4476d8ed03cdf581bbfee3029e8f",
   "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/": {
-  "hash": "b17f1defdf23530fe8e81101e8e102b8eb69ec83",
+  "hash": "df47d0c887ec2c61c2e39aa3886fb8a728e92bdb",
   "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/primary-6/": {
@@ -572,7 +572,7 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-4/": {
-  "hash": "c47faa9c2c3e66c407e19fb575e027348d3ec1de",
+  "hash": "1d3a67f5e9d089040e33099308ef4f932a850770",
   "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/primary-4/english/": {
@@ -616,7 +616,7 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/en/grades/primary-5/": {
-  "hash": "32e2fcac81fd3a775ef606c929e5923c995e3a6a",
+  "hash": "83166b1865c21920074d752c5fc630469ca9a7cb",
   "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/welcome/grades/primary-5/english/": {
@@ -1004,24 +1004,24 @@
   "date": "2027-01-01"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-4/": {
-  "hash": "8f230af3d56f625ee1d72b0483123a80e23a4cb4",
-  "date": "2027-01-01"
+  "hash": "e127f627c5b8ca3a7e285cde7015f4835d28392e",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-5/": {
-  "hash": "76d7ee322ec22827386430eecf7c5e5d4fe93f37",
-  "date": "2026-12-30"
+  "hash": "141476b133e3e69a47ef7b98c02502d4e7847c95",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-7/": {
-  "hash": "6a299b6025d98ca5cd9f885690b93a00f8b7e3ae",
-  "date": "2027-01-01"
+  "hash": "96b39e9278c45a8381f65c919fb930be253aaf3b",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-8/": {
-  "hash": "d0859248e3bd4112c88c282585616a0ce50bebe0",
-  "date": "2027-01-01"
+  "hash": "cc8d4751e7a14de46d9e74360b6a5217b18c2c37",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/grade-9/": {
-  "hash": "6b5a454429a232c76f9c6dd15bc30826874a55d5",
-  "date": "2027-01-01"
+  "hash": "59c14886bb6a98bba72e35039d100e8dea4143a6",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p1-t1-u1-l1/": {
   "hash": "f6623a13d8acf3b6d122e667cd32f389b88103bd",
@@ -1084,16 +1084,16 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l4/": {
-  "hash": "0b3cf4c7d6b5f22921c070c1f85d5ccbfeea1943",
-  "date": "2026-12-30"
+  "hash": "c8b4c95de04ea2f4c83dc2188f2ca6622521d644",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l5/": {
   "hash": "fa8c37e0c694d320e166d66c7b932b23ba27c523",
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p2-t1-u1-l6/": {
-  "hash": "13b8a5281c97d8b4f3d6a4fc110a266d8c99e7d1",
-  "date": "2026-12-30"
+  "hash": "ccc18583a6d257c6a5f561e62f8c0274d3aa7361",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p2-t1-u2-l1/": {
   "hash": "a82c20d6b9ccb9fdbcd336ec37ab733873136993",
@@ -1372,24 +1372,24 @@
   "date": "2026-12-30"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p4-t1-u2-l1/": {
-  "hash": "cc862fd7b907d0c142a54d69fa03787a481fb827",
-  "date": "2026-12-30"
+  "hash": "b317f77a2ca5ef6f683d98b3b7386d682c420038",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p4-t1-u2-l2/": {
-  "hash": "d893f959534066fe18c4a575e8f458681672cebb",
-  "date": "2026-12-30"
+  "hash": "06b835886b5ab23d68e225740c9349352f530bcd",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p4-t1-u2-l3/": {
-  "hash": "35dd10e17eec28e3ec917d5e37362287f2d365e3",
-  "date": "2026-12-30"
+  "hash": "a12f2bced5609dd4dbf80c0d7e742bd9181d499b",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p4-t1-u2-l4/": {
-  "hash": "c1c54d344204452db681759370c51f6694931eb6",
-  "date": "2027-01-01"
+  "hash": "e24c101cdd6c59efe93bb289e93f8449a4e48992",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p4-t1-u2-l5/": {
-  "hash": "ff20d591f485537ff1aec546f064ecb83078b2e7",
-  "date": "2027-01-01"
+  "hash": "5288171a1ace14eae43be476fe5ee8dc64ca680d",
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/p5-t1-u5-l1/": {
   "hash": "0b7bb6c82cb0ffbd988db05c6c4f51678bfddbec",
@@ -1545,7 +1545,7 @@
  },
  "https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u6-l3/": {
   "hash": "480e2ff71f713dcc722e691c3b5dd335472d6204",
-  "date": "2026-12-30"
+  "date": "2027-01-02"
  },
  "https://bishoynabilanis.github.io/jessica/articles/pr1-t1-u6-l4/": {
   "hash": "25847e6d01db7278186ff34edf4045d35d59b8ce",

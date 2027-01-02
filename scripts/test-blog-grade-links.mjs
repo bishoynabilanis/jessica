@@ -11,6 +11,8 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const BASE = 'https://jessica-edu-eg.blogspot.com/p/'
 const HUBS = {
+  'public/articles/grade-4/index.html': 'blog-page_755.html',
+  'public/articles/grade-5/index.html': 'blog-page_341.html',
   'public/articles/grade-7/index.html': 'blog-page_30.html',
   'public/articles/grade-8/index.html': 'blog-page_142.html',
   'public/articles/grade-9/index.html': 'blog-page.html',
@@ -25,7 +27,7 @@ for (const [file, slug] of Object.entries(HUBS)) {
   else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
 }
 // a grade hub with no blog page must not carry the line
-for (const file of ['public/articles/grade-4/index.html', 'public/articles/grade-5/index.html']) {
+for (const file of []) {
   if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
     problems.push(`${file}: names a blog page for a grade that has none`)
   }
@@ -45,6 +47,8 @@ const GRADE_PAGES = {
   'public/welcome/grades/prep-2/index.html': 'blog-page_142.html',
   'public/welcome/grades/prep-3/index.html': 'blog-page.html',
   'public/welcome/grades/primary-1/index.html': 'blog-page_793.html',
+  'public/welcome/grades/primary-4/index.html': 'blog-page_755.html',
+  'public/welcome/grades/primary-5/index.html': 'blog-page_341.html',
 }
 for (const [file, slug] of Object.entries(GRADE_PAGES)) {
   if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
@@ -55,7 +59,7 @@ for (const [file, slug] of Object.entries(GRADE_PAGES)) {
   if (hits.length !== 1) problems.push(`${file}: ${hits.length} grade-page blog link(s) in grade-nav, expected 1`)
   else if (hits[0] !== BASE + slug) problems.push(`${file}: grade-nav links ${hits[0]}, expected ${BASE + slug}`)
 }
-for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6']) {
+for (const g of ['primary-2', 'primary-3', 'primary-6']) {
   const file = `public/welcome/grades/${g}/index.html`
   if (existsSync(file) && readFileSync(file, 'utf8').includes('كل دروس الصف')) {
     problems.push(`${file}: names a blog page for a grade that has none`)
@@ -68,6 +72,8 @@ const EN_GRADE_PAGES = {
   'public/welcome/en/grades/prep-2/index.html': 'blog-page_142.html',
   'public/welcome/en/grades/prep-3/index.html': 'blog-page.html',
   'public/welcome/en/grades/primary-1/index.html': 'blog-page_793.html',
+  'public/welcome/en/grades/primary-4/index.html': 'blog-page_755.html',
+  'public/welcome/en/grades/primary-5/index.html': 'blog-page_341.html',
 }
 const EN_TEXT = '📚 Every lesson of this grade, written on the blog'
 for (const [file, slug] of Object.entries(EN_GRADE_PAGES)) {
@@ -78,7 +84,7 @@ for (const [file, slug] of Object.entries(EN_GRADE_PAGES)) {
   else if (hits[0] !== BASE + slug) problems.push(`${file}: links ${hits[0]}, expected ${BASE + slug}`)
   if (!html.includes(EN_TEXT)) problems.push(`${file}: the English blog line is missing`)
 }
-for (const g of ['primary-2', 'primary-3', 'primary-4', 'primary-5', 'primary-6']) {
+for (const g of ['primary-2', 'primary-3', 'primary-6']) {
   const file = `public/welcome/en/grades/${g}/index.html`
   if (existsSync(file) && readFileSync(file, 'utf8').includes(EN_TEXT)) {
     problems.push(`${file}: names a blog page for a grade that has none`)

@@ -531,7 +531,7 @@ for (const [gradeKey, [arLabel, enLabel, slug]] of Object.entries(LABELS)) {
   // The blog keeps one written index per grade, and these pages are the "pick your
   // grade" surface the app links to. A grade with no blog page yet gets no link,
   // never a link to a page that is not there.
-  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
+  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'primary-4': 'blog-page_755', 'primary-5': 'blog-page_341', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
   // The grade's Term-1 English playlist, from the map the watch pages already use, so a
   // grade page and a lesson page can never name different playlists (idea 336).
   const playlist = PLAYLIST_GRADE_PAGES.has(slug) && PLAYLIST_T1[GRADE_NUMBER[slug]]
