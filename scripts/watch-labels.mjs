@@ -108,6 +108,37 @@ export function ogTitle(video, gradeAr) {
 }
 
 /**
+ * The <title> text of a lesson page: the lesson name first, then its subject and
+ * grade, then its place in the book.
+ *
+ * Google truncates a title link to fit the device width and warns against
+ * boilerplate titles that differ by one piece of information only. The old order
+ * put the generic «شرح درس إنجليزي» first and the lesson name last, so the only
+ * part that tells two pages apart was the part that got cut. This order puts the
+ * name first and drops the repeated brand suffix, which the result already shows
+ * as the site name. Title text only: the <h1>, the social card and the page body
+ * keep the long form.
+ *
+ * The subject comes from the entry itself, so a science lesson says «علوم» and is
+ * never labelled English. A review names its review number, not its after-unit
+ * clause, which would add a clause that says nothing about this page.
+ */
+export function searchTitle(video, gradeAr) {
+  const subject = SUBJECT_AR[video.subject] ?? SUBJECT_AR.english
+  const isReview = video.review !== undefined && video.review !== null
+  // A review's own title already carries its review number, so repeating it as a
+  // book place would say the same thing twice and spend the width on it.
+  const place = isReview
+    ? `مراجعة ${video.review}`
+    : (Number.isInteger(video.unit) ? `الوحدة ${video.unit}` : '')
+  const lessonNo = lessonNumberLabel(video)
+  const bookPart = isReview ? '' : [place, lessonNo].filter(Boolean).join(' ')
+  const head = [lessonTitle(video) || place, [subject, gradeAr].filter(Boolean).join(' ')]
+    .filter(Boolean).join(' — ')
+  return bookPart ? `${head} · ${bookPart}` : head
+}
+
+/**
  * A subject label for the watch index row, so a science lesson inside an English
  * grade section says so. It sits immediately before the lesson title, as a
  * compact label, so a wrapped row never ends on a separator. English is the

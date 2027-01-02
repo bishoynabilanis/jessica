@@ -23,7 +23,7 @@
  */
 import fs from 'node:fs'
 import { urlsetDocument, writeSitemapIndex } from './sitemap-files.mjs'
-import { unitLabel, unitSectionLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName } from './watch-labels.mjs'
+import { unitLabel, unitSectionLabel, lessonTitle, displayTitle, pageTitle, ogTitle, subjectName, searchTitle } from './watch-labels.mjs'
 import { playlistLink } from './watch-playlists.mjs'
 import { subjectLink as subjectLinkFor, subjectDestination, SUBJECT_AR } from './subject-links.mjs'
 import path from 'node:path'
@@ -417,6 +417,7 @@ function renderUnavailablePage(video) {
     UNIT: String(video.unit),
     UNIT_LABEL: escText(unitLabel(video)),
     TITLE_AR_TEXT: escText(lessonTitle(video)),
+    TITLE_TEXT: escText(searchTitle(video, gradeAr)),
     H1_TEXT: escText(pageTitle(video, gradeAr)),
     H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
@@ -610,6 +611,7 @@ ${items}
     PART_PHRASE: video.lesson > 0 ? `، الدرس ${video.lesson}` : '',
     TITLE_AR_TEXT: escText(lessonTitle(video)),
     TITLE_AR_ATTR: escAttr(lessonTitle(video)),
+    TITLE_TEXT: escText(searchTitle(video, gradeAr)),
     H1_TEXT: escText(pageTitle(video, gradeAr)),
     H1_HTML: withEnLabel(escText(pageTitle(video, gradeAr))),
     OG_TITLE: escAttr(ogTitle(video, gradeAr)),
