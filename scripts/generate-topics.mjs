@@ -990,6 +990,7 @@ function head({ topic, ld }) {
 <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
 <style>
+.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}
   .article { max-width: 780px; margin: 0 auto; padding: 40px 0 60px; }
   .article .eyebrow { display: inline-flex; }
   .article h1 { font-size: clamp(27px, 4vw, 40px); line-height: 1.45; margin: 14px 0; }
@@ -1129,6 +1130,7 @@ const hub = `<!doctype html>
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <style>
+.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}
   .topic-hero { padding: 46px 0 10px; text-align: center; }
   .topic-hero h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.45; margin: 12px 0; }
   .topic-hero p { color: var(--muted); font-size: 15px; line-height: 2; max-width: 640px; margin: 0 auto; }

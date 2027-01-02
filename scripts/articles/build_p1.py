@@ -252,6 +252,10 @@ def make(d):
     # blog line above the print script.
     ov = HEAD_OVERRIDE.get(slug, {})
     head_extra = ''
+    # These twelve pages are patched from a committed template, so they carry no CSS of
+    # their own to edit: the touch-target rule for the term-review line goes in with the
+    # head extras (idea 339 review).
+    head_extra += '<style>.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}</style>'
     if ov.get('article'):
         head_extra += '<script type="application/ld+json">' + ov['article'] + '</script>'
     head_extra += video_jsonld(slug, ttl, meta)
