@@ -57,6 +57,12 @@ const topics = urls.filter((url) => /\/welcome\/topics\/[^/]+\/$/.test(url))
 const quizzes = urls.filter((url) => /\/welcome\/quiz\/[^/]+\/$/.test(url))
 const guides = urls.filter((url) => /\/welcome\/guides\/[^/]+\/$/.test(url))
 const monthly = urls.filter((url) => /\/welcome\/monthly\/[^/]+\/$/.test(url))
+/* The subject pages under each grade (math, science, arabic, english, french,
+   social studies) carry the official book links and were in the XML sitemap but
+   in no bucket here, so neither HTML map listed them (idea 345). The monthly
+   index itself was missed too: the bucket above only matched its children. */
+const subjects = urls.filter((url) => /\/welcome\/grades\/[^/]+\/[^/]+\/$/.test(url))
+const monthlyIndex = [`${BASE}/welcome/monthly/`].filter((url) => urls.includes(url))
 const watch = urls.filter((url) => /\/watch\//.test(url))
 const articles = urls.filter((url) => /\/articles\//.test(url))
 /* The ordered learning guides are in the XML sitemap (sitemap-pages.xml carries
@@ -150,11 +156,12 @@ ${sharedStyle}
   <div class="map-grid">
     <section><h2>الميزات</h2><ul>${links(featuresAr, arHref)}</ul></section>
     <section><h2>الصفوف الدراسية</h2><ul>${links(grades, arHref)}</ul></section>
+    ${subjects.length ? `<section><h2>المواد</h2><ul>${links(subjects, arHref)}</ul></section>` : ''}
     <section><h2>مواضيع المذاكرة</h2><ul>${links(topics, arHref)}</ul></section>
     <section><h2>اختبارات سريعة</h2><ul>${links(quizzes, arHref)}</ul></section>
     <section><h2>الأدلة</h2><ul>${links(guides, arHref)}</ul></section>
     ${learn.length ? `<section><h2>الشروحات مرتّبة بالصف والترم</h2><ul>${links(learn, arHref)}</ul></section>` : ''}
-    <section><h2>المنهج شهر بشهر</h2><ul>${links(monthly, arHref)}</ul></section>
+    <section><h2>المنهج شهر بشهر</h2><ul>${links([...monthlyIndex, ...monthly], arHref)}</ul></section>
     ${watch.length ? `<section><h2>دروس الفيديو</h2><ul>${links(watch, arHref)}</ul></section>` : ''}
     ${articles.length ? `<section><h2>المقالات</h2><ul>${links(articles, arHref)}</ul></section>` : ''}
     <section><h2>صفحات التطبيق</h2><ul>${links(arCore, arHref)}</ul></section>
@@ -209,7 +216,7 @@ ${sharedStyle}
     <section><h2>Features</h2><ul>${links(featuresEn, enHref)}</ul></section>
     <section><h2>English pages</h2><ul>${links(enCore, enHref)}</ul></section>
     <section><h2>English topics</h2><ul>${links(enOther.filter((url) => url.includes('/topics/')), enHref)}</ul></section>
-    <section><h2>Arabic pages</h2><ul dir="rtl">${links([...grades, ...topics, ...quizzes, ...guides, ...monthly, ...featuresAr, ...arCore], enHref)}</ul></section>
+    <section><h2>Arabic pages</h2><ul dir="rtl">${links([...grades, ...subjects, ...topics, ...quizzes, ...guides, ...monthlyIndex, ...monthly, ...featuresAr, ...arCore], enHref)}</ul></section>
     ${learn.length ? `<section><h2>Learning guides (Arabic)</h2><ul dir="rtl">${links(learn, enHref)}</ul></section>` : ''}
   </div>
   <h2 style="font-size:21px">How to use this map</h2>
