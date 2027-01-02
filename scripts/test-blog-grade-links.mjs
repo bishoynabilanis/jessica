@@ -33,7 +33,10 @@ for (const file of []) {
   }
 }
 // the /learn/ hub of a grade with a blog page links it too; a held grade names none
-const LEARN = { 'public/learn/prep3-english-t1/index.html': 'blog-page.html' }
+const LEARN = {
+  'public/learn/prep3-english-t1/index.html': 'blog-page.html',
+  'public/learn/prim5-english-t1/index.html': 'blog-page_341.html',
+}
 for (const [file, slug] of Object.entries(LEARN)) {
   if (!existsSync(file)) { problems.push(`${file} is missing`); continue }
   const hits = [...readFileSync(file, 'utf8').matchAll(/<p class="blog-grade"><a href="([^"]+)"/g)].map((m) => m[1])
@@ -90,7 +93,7 @@ for (const g of ['primary-2', 'primary-3', 'primary-6']) {
     problems.push(`${file}: names a blog page for a grade that has none`)
   }
 }
-for (const file of ['public/learn/prim5-english-t1/index.html']) {
+for (const file of []) {
   if (existsSync(file) && readFileSync(file, 'utf8').includes('class="blog-grade"')) {
     problems.push(`${file}: names a blog page for a grade that has none`)
   }

@@ -86,7 +86,7 @@ def meta(p, n, na=None):
     elif na == 0: tail = 'بفيديو لكل درس، على كتاب الوزارة الرسمي، ومجانًا من جيسيكا'
     else: tail = 'بفيديو شرح لكل درس ومقال مكتوب لـ%d منها، على كتاب الوزارة، ومجانًا' % na
     return 'شرح %s %s %s: %s%d درس %s، مرتبة وحدة بوحدة.' % (p['subject'], p['gradelong'], p['termlong'], cur, n, tail)
-LEARN_CSS = ('.term-review a,a.term-review,.grade-playlist a,a.grade-playlist{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}' 'table.learn-table{display:table;overflow:visible}' 'table.learn-table th,table.learn-table td{overflow-wrap:anywhere}' '@media (max-width:640px){' 'table.learn-table thead{display:none}' 'table.learn-table,table.learn-table tbody,table.learn-table tr,table.learn-table td{display:block;width:auto}' 'table.learn-table tr{border:1px solid #ddd;border-radius:12px;margin:0 0 10px;padding:8px 10px;background:#fff}' 'table.learn-table td{border:0;padding:3px 0}' 'table.learn-table td::before{content:attr(data-label);display:block;font-size:13px;color:#666}' '}')
+LEARN_CSS = ('.term-review a,a.term-review,.grade-playlist a,a.grade-playlist,.blog-grade a{display:inline-flex;align-items:center;min-height:44px;padding:11px 8px}' 'table.learn-table{display:table;overflow:visible}' 'table.learn-table th,table.learn-table td{overflow-wrap:anywhere}' '@media (max-width:640px){' 'table.learn-table thead{display:none}' 'table.learn-table,table.learn-table tbody,table.learn-table tr,table.learn-table td{display:block;width:auto}' 'table.learn-table tr{border:1px solid #ddd;border-radius:12px;margin:0 0 10px;padding:8px 10px;background:#fff}' 'table.learn-table td{border:0;padding:3px 0}' 'table.learn-table td::before{content:attr(data-label);display:block;font-size:13px;color:#666}' '}')
 def title(p): return 'شرح %s %s %s - فيديوهات مجانية | جيسيكا' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
 def head(t, d, canon, og='website'):
     return ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
@@ -101,7 +101,9 @@ def rowname(d):
     if t.startswith(('Unit', 'Review')): return t
     return 'Unit %d Lesson %d %s' % (d['unit'], d['lesson'], d['topic_en'])
 # The grade's index page on the Jessica blog, when that grade has one there.
-BLOG_GRADE_PAGE = {9: 'blog-page', 1: 'blog-page_793', 7: 'blog-page_30', 8: 'blog-page_142'}
+# خامسة ابتدائي (5) gained one on 2027-01-02 (blog-page_341) and the site's grade page and
+# article hub already link it; /learn/ was the last surface still claiming the grade has none.
+BLOG_GRADE_PAGE = {9: 'blog-page', 1: 'blog-page_793', 5: 'blog-page_341', 7: 'blog-page_30', 8: 'blog-page_142'}
 
 
 def blogline(p):
