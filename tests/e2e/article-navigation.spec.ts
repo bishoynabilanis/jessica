@@ -27,13 +27,25 @@ test('article index and grade hubs reach every lesson in the correct grade', asy
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${canonicalBase}${hub}/`)
     const expected = items.filter((slug) => prefixes.some((prefix) => slug.startsWith(prefix))).sort()
     expect(expected.length).toBeGreaterThan(0)
-    const rows = await page.locator('main ul li').evaluateAll((items) =>
+    const cells = await page.locator('main ul.hub-links > li').evaluateAll((items) =>
       items.map((li) => {
         const art = li.querySelector('a:not(.vid)')
         const vid = li.querySelector('a.vid')
-        return { art: art?.getAttribute('href') ?? '', vid: vid?.getAttribute('href') ?? '' }
+        return {
+          // A unit heading row carries no lesson link: it names the book unit the
+          // lessons under it belong to (#510). It is the only row allowed to.
+          unit: li.classList.contains('hub-unit'),
+          text: (li.textContent ?? '').trim(),
+          art: art?.getAttribute('href') ?? '',
+          vid: vid?.getAttribute('href') ?? '',
+        }
       }),
     )
+    for (const cell of cells.filter((c) => c.unit)) {
+      expect(cell.text).not.toBe('')
+      expect(cell.art).toBe('')
+    }
+    const rows = cells.filter((c) => !c.unit)
     expect(rows.map((row) => row.art).sort()).toEqual(expected.map((slug) => `../${slug}/`))
     // A row may also carry a video shortcut. It must point at an existing video
     // page, and that page must belong to the same lesson: every video page links
