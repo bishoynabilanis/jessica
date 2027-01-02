@@ -61,6 +61,10 @@ def main():
         disp = ("Unit %d Lesson %d %s" % (r["unit"], r["lesson"], r["titleAr"] or "")).strip()
         rows.append({
             "page": page,
+            # The watch page this video already has on the site (the watch data id is
+            # the page slug). Without it the /learn/ row falls back to YouTube even
+            # though a lesson page exists (idea 349).
+            "watch": r["id"],
             "unit": r["unit"],
             "lesson": r["lesson"],
             "video_id": r["youtubeId"],

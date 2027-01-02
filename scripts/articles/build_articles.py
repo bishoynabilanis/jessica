@@ -398,6 +398,19 @@ def page(d, titles):
     listen = '' if not lc else '<h2>%s</h2><p>%s</p>%s\n' % (e(lc['title']), ex(lc['intro_html']), ''.join(
         '<div class="q"><small class="tag">%s</small><div class="qrow"><b dir="ltr">%d.</b><div>%s</div></div>%s</div>' % (e(q['origin_label']), i + 1, ex(q['q_html']), det(q['answer']['summary'], q['answer']['answer_html'])) for i, q in enumerate(lc['items'])))
     note = ex(d.get('note_html') or '')
+    # A parent's questions about the lesson, answered from the lesson's own content.
+    # Rendered as <details> so the article stays scannable, and declared as FAQPage so a
+    # search engine reads the same pairs the reader does.
+    faq_pairs = [(x['q'], x['a']) for x in (d.get('faq') or []) if x.get('q') and x.get('a')]
+    faq_html = ''
+    if faq_pairs:
+        faq_html = ('<h2>أسئلة شائعة</h2>\n'
+                    + ''.join('<details><summary>%s</summary><div><p>%s</p></div></details>\n' % (e(q), e(a))
+                              for q, a in faq_pairs))
+    faq_json = ({'@context': 'https://schema.org', '@type': 'FAQPage',
+                 'mainEntity': [{'@type': 'Question', 'name': q,
+                                 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq_pairs]}
+                if faq_pairs else None)
     c = d['cta']
     # The article already links its own /watch/ lesson and its grade hub, but it never
     # linked the grade's subject page — the indexed page that carries the ministry books,
@@ -424,10 +437,15 @@ def page(d, titles):
     og_img_meta = ('<meta property="og:image" content="%s"><meta property="og:image:width" content="%d">'
                    '<meta property="og:image:height" content="%d"><meta property="og:image:alt" content="%s">') % (
         og_image, variant['width'], variant['height'], e(d['title']))
+    # The page's structured data, one block per line, and no blank line when a block is
+    # absent: an empty slot here would rewrite every article page's bytes and move its
+    # sitemap lastmod for nothing.
+    head_jsonld = '\n'.join(x for x in (jld(article), jld(video), jld(crumbs),
+                                        jld(faq_json) if faq_json else '') if x) + '\n'
     html_page = ('<!doctype html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="index,follow,max-image-preview:large">\n'
       '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s">\n<link rel="alternate" type="application/rss+xml" title="Jessica — أحدث الدروس والمقالات" href="https://bishoynabilanis.github.io/jessica/welcome/feed.xml">\n'
       '<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="../../icons/icon-192.png">\n<meta name="theme-color" content="#05070f">\n'
-      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n%s%s<meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s\n%s\n%s\n</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
+      '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:type" content="article">\n%s%s<meta name="twitter:card" content="summary_large_image">\n<style>%s</style>\n%s</head><body><a class="skip" href="#main">تخطَّ إلى الشرح</a><main id="main">\n'
       '<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">%s</a> › <a href="../grade-%d/">%s</a></nav>\n'
       '<h1>%s<span class="badge">%s · ترم %d · وحدة %d · درس %d</span></h1>\n'
       '%s'
@@ -437,14 +455,14 @@ def page(d, titles):
       '<p><a href="https://www.youtube.com/watch?v=%s">شاهد الفيديو على يوتيوب</a></p>\n%s'
       '<h2>هتعرف إيه</h2><ul>%s</ul>\n<h2>فكّر الأول</h2><p>%s</p>\n'
       '<h2>الشرح خطوة خطوة</h2>%s%s\n%s<h2>غلطة شائعة</h2>%s\n'
-      '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n'
+      '<h2>جرّب بنفسك</h2>%s\n<h2>اتأكد إنك فهمت</h2>%s%s\n<h2>اتكلم مع زميلك</h2>%s\n<h2>الخلاصة</h2><ol>%s</ol>\n%s'
       '<nav class="pn" aria-label="التنقل بين الدروس">%s</nav>\n<p>المصدر: %s</p>\n'
       '<p class="cta">%s</p>\n%s<p class="blog"><a href="https://jessica-edu-eg.blogspot.com/">المدونة: نفس الشرح مكتوب</a> · <a href="../../welcome/install/">ثبّت جيسيكا على جهازك</a></p>\n' + PRINT_JS + '\n</main></body></html>\n') % (
-      e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), art_time_meta, og_img_meta, CSS, jld(article), jld(video), jld(crumbs),
+      e(d['title']), e(d['meta_description']), url(s), e(d['title']), e(d['meta_description']), url(s), art_time_meta, og_img_meta, CSS, head_jsonld,
       e(L['all']), g, e(d['grade']), h1_title(d['title']), e(d['grade']), d['term'], d['unit'], d['lesson'], chapter_line(d), reading_minutes(d), d['video_id'], e(d['title']), d['video_id'], watch_link + review_link + quiz,
       ''.join('<li>%s</li>' % ex(x) for x in d['goals']), ex(d['think_first']), steps, note, listen, ex(d['common_mistake_html']),
       prac, ex(d['self_explain_html']), det(d['self_explain_answer']['summary'], d['self_explain_answer']['answer_html']), ex(d['speaking_html']),
-      ''.join('<li>%s</li>' % ex(x) for x in d['summary']), ' '.join(nav), d['source_html'], cta, subject_line)
+      ''.join('<li>%s</li>' % ex(x) for x in d['summary']), faq_html, ' '.join(nav), d['source_html'], cta, subject_line)
     share = 'https://wa.me/?text=' + quote(d['title'] + ' ' + url(s), safe='')
     share_fb = 'https://www.facebook.com/sharer/sharer.php?u=' + quote(url(s), safe='')
     html_page = html_page.replace(PRINT_BTN, PRINT_BTN[:-4] + ' <a class="share" href="%s" target="_blank" rel="noopener">%s</a>'
@@ -648,7 +666,13 @@ HUB_VID_EXCLUDE = {
 }
 
 HUB_NOTE_CSS = ('li.hub-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}'
-  'li.hub-row>.row-note{flex:1 0 100%;order:3;color:#4b5563;font-size:15px;line-height:1.9;margin:4px 0 0}'
+  # One shape for every row, so a long title and a short one do not produce two
+  # different layouts on the same page (main, 2026-01-02): the title takes its own
+  # line, the date and the video button share the next, the summary sits under both.
+  'li.hub-row>a:first-child{flex:1 1 100%}'
+  'li.hub-row>.pubdate{order:2}'
+  'li.hub-row>a.vid{order:3}'
+  'li.hub-row>.row-note{flex:1 0 100%;order:4;color:#4b5563;font-size:15px;line-height:1.9;margin:4px 0 0}'
   # The note row must not flatten the video button: `display:block` on the row turned
   # a.vid back into an inline box and its min-height:44px stopped applying, so the
   # button measured 18px high on a phone (Yasser, #510). Keeping the row a flex

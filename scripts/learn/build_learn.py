@@ -52,8 +52,13 @@ def _playlists():
 
 PLAYLISTS_T1 = _playlists()
 def video_link(d):
-    if d.get('slug') and d['slug'] in WATCH_IDS:
-        return '<a href="../../watch/%s/">شرح %s على الموقع</a>' % (d['slug'], e(rowname(d)))
+    # A row that came from the site's own watch data names its lesson page in `watch`;
+    # an article row names it in `slug`. Either way, a lesson page that exists is the
+    # link the reader gets: the table already promises «بيوديك لصفحة الدرس على الموقع»
+    # (idea 349). YouTube is the fallback only for a lesson with no page here.
+    watch = d.get('watch') or (d['slug'] if d.get('slug') in WATCH_IDS else None)
+    if watch and watch in WATCH_IDS:
+        return '<a href="../../watch/%s/">شرح %s على الموقع</a>' % (watch, e(rowname(d)))
     return '<a href="https://www.youtube.com/watch?v=%s">شرح %s على يوتيوب</a>' % (d['video_id'], e(rowname(d)))
 CTA_AI = 'الشرح والتدريب جوه التطبيق بمساعدة الذكاء الاصطناعي، والفيديوهات مأخوذة من كتاب الوزارة.'
 def tags(s): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s)).strip()
@@ -146,7 +151,8 @@ def build_page(p, lessons):
     fqh = ''.join('<details><summary>%s</summary><div>%s</div></details>' % (e(q), e(a)) for q, a in fq)
     j_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in fq]}
     j_list = {"@context":"https://schema.org","@type":"ItemList","name":t,"numberOfItems":n,"itemListElement":[
-        {"@type":"ListItem","position":i+1,"url":('%s/articles/%s/' % (BASE, d['slug'])) if d.get('slug') else 'https://www.youtube.com/watch?v='+d['video_id'],"name":rowname(d)} for i,d in enumerate(lessons)]}
+        {"@type":"ListItem","position":i+1,"url":(('%s/articles/%s/' % (BASE, d['slug'])) if d.get('slug') else
+          (('%s/watch/%s/' % (BASE, d['watch'])) if d.get('watch') in WATCH_IDS else 'https://www.youtube.com/watch?v='+d['video_id'])),"name":rowname(d)} for i,d in enumerate(lessons)]}
     j_cr = crumbs([('Jessica جيسيكا', BASE+'/'), ('كل الشروحات', BASE+'/learn/'), (t.split(' - ')[0], canon)])
     h1 = 'شرح %s %s %s' % (p['subject'], p['grade'], p['term'].replace('1', 'اول'))
     body = ('</head><body><main>\n<nav aria-label="breadcrumb"><a href="../../">Jessica جيسيكا</a> › <a href="../">كل الشروحات</a></nav>\n'
@@ -202,7 +208,7 @@ def main():
         seen = {(d.get('unit'), d.get('lesson')) for d in lessons}
         for v in vids:
             if v['page'] == p['slug'] and (v.get('unit'), v.get('lesson')) not in seen:
-                lessons.append({'video_id': v['video_id'], 'title': v['title'], 'disp': v.get('disp'), 'unit': v.get('unit', 0), 'lesson': v.get('lesson', 0), 'slug': None, 'summary': None})
+                lessons.append({'video_id': v['video_id'], 'title': v['title'], 'disp': v.get('disp'), 'unit': v.get('unit', 0), 'lesson': v.get('lesson', 0), 'slug': None, 'watch': v.get('watch'), 'summary': None})
         lessons.sort(key=lambda d: (d['unit'], d['lesson']))
         if not lessons: continue
         os.makedirs(os.path.join(out, p['slug']), exist_ok=True)
