@@ -126,16 +126,39 @@ export function ogTitle(video, gradeAr) {
 export function searchTitle(video, gradeAr) {
   const subject = SUBJECT_AR[video.subject] ?? SUBJECT_AR.english
   const isReview = video.review !== undefined && video.review !== null
-  // A review's own title already carries its review number, so repeating it as a
-  // book place would say the same thing twice and spend the width on it.
-  const place = isReview
-    ? `مراجعة ${video.review}`
+  const name = isReview ? reviewName(video) : lessonTitle(video)
+  // A name that already says which unit it belongs to («ركن التقييم في الوحدة
+  // الرابعة») must not repeat the unit after it.
+  const place = isReview || /الوحدة/.test(name)
+    ? ''
     : (Number.isInteger(video.unit) ? `الوحدة ${video.unit}` : '')
-  const lessonNo = lessonNumberLabel(video)
-  const bookPart = isReview ? '' : [place, lessonNo].filter(Boolean).join(' ')
-  const head = [lessonTitle(video) || place, [subject, gradeAr].filter(Boolean).join(' ')]
-    .filter(Boolean).join(' — ')
+  const lessonNo = place ? lessonNumberLabel(video) : ''
+  const bookPart = [place, lessonNo].filter(Boolean).join(' ')
+  // One dash is a separator; a second one in the same title reads as a list.
+  // A review's dash is ours («مراجعة 1 — الدرس 1»), so it keeps the em dash
+  // before the subject; only a dash that came in with the name forces the dot.
+  const sep = name.includes('—') && !isReview ? ' · ' : ' — '
+  const head = [name, [subject, gradeAr].filter(Boolean).join(' ')].filter(Boolean).join(sep)
   return bookPart ? `${head} · ${bookPart}` : head
+}
+
+/**
+ * A review's search name: «مراجعة N — الدرس M», built from the entry's own
+ * numbers rather than from the title text. The title may spell it "Review 1
+ * Lesson 1", "Review 1" or "Review 2 — Lesson 1", and any words it adds beyond
+ * the numbers («The Story») are kept in parentheses so nothing is lost.
+ */
+function reviewName(video) {
+  const parts = [`مراجعة ${video.review}`]
+  if (Number.isInteger(video.lesson) && video.lesson > 0) parts.push(`الدرس ${video.lesson}`)
+  const title = lessonTitle(video)
+  const extra = title
+    .replace(new RegExp(`^Review\\s*${video.review}\\s*(?:[—–-]|:)?\\s*`, 'i'), '')
+    .replace(new RegExp(`^Lesson\\s*${video.lesson}\\b\\s*`, 'i'), '')
+    .replace(/^[—–-]\s*/, '')
+    .trim()
+  const name = parts.join(' — ')
+  return extra ? `${name} (${extra})` : name
 }
 
 /**
