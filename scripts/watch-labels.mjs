@@ -128,8 +128,11 @@ export function searchTitle(video, gradeAr) {
   const isReview = video.review !== undefined && video.review !== null
   const name = isReview ? reviewName(video) : lessonTitle(video)
   // A name that already says which unit it belongs to («ركن التقييم في الوحدة
-  // الرابعة») must not repeat the unit after it.
-  const place = isReview || /الوحدة/.test(name)
+  // الرابعة», «مراجعة الوحدة الأولى») must not repeat the unit after it. A bare
+  // «الوحدة» does not name one: «خريطة الوحدة» is a unit map, and dropping the
+  // unit from it would leave the page without its place in the book.
+  const namesUnit = /الوحدة\s+(الأولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|\d)/.test(name)
+  const place = isReview || namesUnit
     ? ''
     : (Number.isInteger(video.unit) ? `الوحدة ${video.unit}` : '')
   const lessonNo = place ? lessonNumberLabel(video) : ''
