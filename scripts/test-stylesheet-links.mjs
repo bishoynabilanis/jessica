@@ -25,8 +25,8 @@ for (const page of pages) {
   const base = posix.dirname('/' + page.slice(ROOT.length + 1).split('\\').join('/'))
   for (const m of html.matchAll(/<link\b[^>]*>/g)) {
     const tag = m[0]
-    if (!/\brel="stylesheet"/.test(tag)) continue
-    const href = tag.match(/\bhref="([^"]+)"/)?.[1]
+    if (!/\brel=(["'])stylesheet\1/.test(tag)) continue
+    const href = tag.match(/\bhref=(["'])([^"']+)\1/)?.[2]
     if (!href) continue
     links++
     if (/^(https?:)?\/\//.test(href)) {
