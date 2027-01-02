@@ -213,3 +213,6 @@ button.btn { border: 0; cursor: pointer; font-family: inherit; font-size: inheri
 .watch-more summary:focus-visible { outline: 3px solid var(--mint, #2ee6c5); outline-offset: 3px; border-radius: 6px; }
 .watch-more[open] summary { margin-bottom: 4px; }
 .watch-more ol { margin: 0; }
+
+/* review and playlist lines carry the same 44px touch target as other links */
+.term-review a,.grade-playlist a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}

@@ -836,6 +836,7 @@ ${gradeTargetCss}
 .book-shortcuts{margin:.1rem 0 .75rem}
 .book-shortcuts[hidden]{display:none}
 .review-more .exam-line{margin:.35rem 0 0;font-weight:600}
+.term-review a,.grade-playlist a{display:inline-block;min-block-size:44px;line-height:44px;padding:0 8px}
 .book-shortcut{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:.35rem .7rem;border:1px solid #0b7d6e;border-radius:.4rem;background:#e6f7f3;color:#0a5b50;font-weight:700;font-size:.95rem;line-height:1.35;text-decoration:none}
 .book-shortcut:hover,.book-shortcut:focus-visible{background:#d3f0e9}
 .book-shortcut[hidden]{display:none}

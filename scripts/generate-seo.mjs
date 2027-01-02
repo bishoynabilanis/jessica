@@ -230,6 +230,8 @@ function page(grade, { title, description, body, slug }) {
 <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
 <style>
+.term-review a,.grade-playlist a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}
+
   .grade-hero { padding: 60px 0 20px; text-align: center; }
   .grade-hero h1 { font-size: clamp(30px, 4vw, 46px); margin: 12px 0; }
   .grade-hero p { color: var(--muted); max-width: 680px; margin-inline: auto; }
@@ -632,6 +634,8 @@ fs.writeFileSync(
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <style>
+.term-review a,.grade-playlist a{display:inline-block;min-height:44px;line-height:44px;padding:0 8px}
+
   .grade-hero { padding: 60px 0 20px; text-align: center; }
   .grade-hero h1 { font-size: clamp(30px, 4vw, 46px); margin: 12px 0; }
   .grade-hero p { color: var(--muted); max-width: 680px; margin-inline: auto; line-height: 2; }

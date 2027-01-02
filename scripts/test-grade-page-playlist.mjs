@@ -84,4 +84,21 @@ for (const [slug, grade] of Object.entries(REVIEW_PAGES)) {
   assert.ok(html.includes(WORDING), `${slug}: the playlist link does not carry the site's wording`)
   reviewChecked += 1
 }
-console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked; review pages: ${reviewChecked} page(s) checked`)
+// The two lines are links like any other and need the same 44px touch target; the rule
+// lives in the shared CSS of each page family, so a page carrying a line must carry it.
+const TOUCH = /\.term-review a[^{]*\{[^}]*min-height:44px|\.grade-playlist a[^{]*\{[^}]*min-height:44px/
+const TOUCH_PAGES = [
+  'public/articles/review-t1-prep-3/index.html',
+  'public/articles/grade-9/index.html',
+  'public/learn/prep3-english-t1/index.html',
+  'public/watch/index.html',
+  'public/welcome/grades/prep-3/index.html',
+  'public/welcome/topics/index.html',
+]
+for (const file of TOUCH_PAGES) {
+  assert.ok(existsSync(file), `${file} is missing`)
+  const html = readFileSync(file, 'utf8')
+  if (!html.includes('class="term-review"') && !html.includes('class="grade-playlist"')) continue
+  assert.ok(TOUCH.test(html), `${file}: the review/playlist link has no 44px touch target rule`)
+}
+console.log(`grade pages: playlist line on ${checked} approved page(s), none elsewhere; English mirrors: ${enChecked} page(s) checked; review pages: ${reviewChecked} page(s) checked; touch target on ${TOUCH_PAGES.length} page families`)
