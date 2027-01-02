@@ -115,6 +115,12 @@
   <priority>0.8</priority>
 </url>
   <url>
+  <loc>https://bishoynabilanis.github.io/jessica/sitemap/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.5</priority>
+</url>
+  <url>
   <loc>https://bishoynabilanis.github.io/jessica/welcome/en/faq/</loc>
   <lastmod>2026-12-30</lastmod>
   <changefreq>monthly</changefreq>
