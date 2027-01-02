@@ -24,6 +24,7 @@
     "check:root-links": "node scripts/test-root-links.mjs",
     "check:review-dates": "node scripts/test-review-dates.mjs",
     "check:head-links": "node scripts/test-head-links.mjs",
+    "check:stylesheets": "node scripts/test-stylesheet-links.mjs",
     "check:lastmod": "node scripts/test-sitemap-lastmod.mjs",
     "check:welcome-install": "node scripts/test-welcome-install.mjs",
     "check:welcome-feed": "node scripts/test-welcome-feed.mjs",
