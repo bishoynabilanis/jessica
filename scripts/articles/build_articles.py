@@ -328,7 +328,6 @@ def quiz_link(grade, grade_ar):
 # each other; a grade without a blog page names none.
 BLOG_GRADE_PAGE = {
     1: 'blog-page_793',   # أولى ابتدائي
-    2: 'blog-page_01',    # تانية ابتدائي
     4: 'blog-page_755',   # رابعة ابتدائي
     5: 'blog-page_341',   # خامسة ابتدائي
     7: 'blog-page_30',    # أولى إعدادي
@@ -648,7 +647,13 @@ HUB_VID_EXCLUDE = {
     'p3-t1-u1-l3', 'p3-t1-u1-l4', 'p3-t1-u2-l2', 'p3-t1-u2-l3', 'p3-t1-u2-l4',
 }
 
-HUB_NOTE_CSS = ('li.hub-row{display:block}li.hub-row>.row-note{color:#4b5563;font-size:15px;line-height:1.9;margin:4px 0 0}'
+HUB_NOTE_CSS = ('li.hub-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}'
+  'li.hub-row>.row-note{flex:1 0 100%;order:3;color:#4b5563;font-size:15px;line-height:1.9;margin:4px 0 0}'
+  # The note row must not flatten the video button: `display:block` on the row turned
+  # a.vid back into an inline box and its min-height:44px stopped applying, so the
+  # button measured 18px high on a phone (Yasser, #510). Keeping the row a flex
+  # container and pinning the button keeps the 44px target #506 shipped.
+  'li.hub-row>a.vid{display:inline-flex;align-items:center;justify-content:center}'
   'li.hub-unit{list-style:none;margin:18px 0 0;padding:0;font-size:17px;color:#0b5f56}')
 
 HUB_VID_CSS = ('li.hub-row{display:flex;align-items:baseline;gap:8px}'

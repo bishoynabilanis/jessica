@@ -463,7 +463,7 @@ for (const [gradeNum, g] of Object.entries(GRADES)) {
   // The blog keeps one written index per grade. Only a grade with a blog page gets the
   // line, the same rule the Arabic grade pages follow (#472); the English page names it
   // in English (idea 290, rebased onto the playlist/review lines from idea 338).
-  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
+  const BLOG_GRADE_PAGE = { 'primary-1': 'blog-page_793', 'primary-4': 'blog-page_755', 'primary-5': 'blog-page_341', 'prep-1': 'blog-page_30', 'prep-2': 'blog-page_142', 'prep-3': 'blog-page' }
   const blogLink = BLOG_GRADE_PAGE[g.slug]
     ? `<a href="https://jessica-edu-eg.blogspot.com/p/${BLOG_GRADE_PAGE[g.slug]}.html">📚 Every lesson of this grade, written on the blog ←</a>`
     : ''
